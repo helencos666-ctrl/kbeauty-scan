@@ -585,8 +585,6 @@ def db():
                         cur.execute(MIGRATE_FANPLACES)
                         from dazi import MIGRATE_DAZI
                         cur.execute(MIGRATE_DAZI)
-                        from event_gma import MIGRATE_EVENT_GMA
-                        cur.execute(MIGRATE_EVENT_GMA)
                         from premium_promo import MIGRATE_PREMIUM_PROMO
                         cur.execute(MIGRATE_PREMIUM_PROMO)
                     ensure_bot(conn)

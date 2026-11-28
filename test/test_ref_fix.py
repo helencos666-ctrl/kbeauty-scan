@@ -30,7 +30,7 @@ def rd(*p):
 
 def static_checks():
     ref, login, pwa = rd("static", "ref.js"), rd("static", "login.html"), rd("static", "pwa.js")
-    page, me = rd("static", "event-gma.html"), rd("static", "me.html")
+    me = rd("static", "me.html")
     check("ref.js：邀请码 cookie + localStorage 双存", "lh_invc" in ref and "document.cookie" in ref and "localStorage" in ref)
     check("ref.js：localStorage 丢了用 cookie 恢复", "用 cookie 恢复" in ref and "getCookie" in ref)
     check("ref.js：未登录/活动未开始不清除", "'inactive'" in ref and "'guest'" in ref and "clear()" in ref)
@@ -38,10 +38,8 @@ def static_checks():
     check("ref.js：去登录链接带 inv（URL 兜底）", "/login" in ref and "'inv='" in ref)
     check("登录页加载 ref.js 并随注册提交 inv", "/static/ref.js" in login and "body.inv = LHRef.code()" in login and "LHRef.post('/api/community/register'" in login)
     check("pwa.js：有邀请码时任何页面都加载 ref.js", "lh_invc" in pwa and "/static/ref.js" in pwa)
-    check("活动页：邀请码大字 + 复制邀请码按钮", 'class="codebar"' in page and "gCpCode" in page and "font-size:30px" in page)
-    check("活动页：邀请链接字号 ≥ 14px", ".gma-link{word-break:break-all;font-size:14px" in page)
-    check("我的页：邀请码/推广码大字 + 复制按钮，链接 ≥ 14px", "mgCopyCode" in me and "mpCopyCode" in me and "font-size:14px;line-height:1.5" in me and "font-size:13px;color:#4A5560;margin:6px 0 10px" not in me)
-    check("缓存版本 v102", "lvhan-shell-v102" in rd("static", "sw.js") and "?v=100" not in login)
+    check("我的页：邀请码/推广码大字 + 复制按钮，链接 ≥ 14px", "mpCopyCode" in me and "font-size:14px;line-height:1.5" in me and "font-size:13px;color:#4A5560;margin:6px 0 10px" not in me)
+    check("缓存版本 v102", "lvhan-shell-v103" in rd("static", "sw.js") and "?v=100" not in login)
     fonts = Path(ROOT, "fonts")
     check("字体子集和 OFL 许可随仓库", (fonts / "NotoSansCJKsc-Regular-subset.otf").is_file() and (fonts / "NotoSansCJKsc-Bold-subset.otf").is_file() and "SIL OPEN FONT LICENSE" in (fonts / "OFL.txt").read_text())
     import community  # noqa: F401  (先于 promo，避免循环导入)
@@ -61,15 +59,12 @@ def static_checks():
     saved = (promo._SYS_FONT, promo._SYS_FONT_BOLD)
     promo._SYS_FONT = promo._SYS_FONT_BOLD = Path("/nonexistent/x.ttc")
     try:
-        import event_gma as G
         from PIL import Image
-        png = G.render_event_qr_png("https://lvhanzhushou.com/event/seoul-movie-awards?inv=3K6GZG", "3K6GZG")
-        im = Image.open(io.BytesIO(png)).convert("L")
-        w, h = im.size
-        band = im.crop((0, 0, w, 100)).point(lambda v: 255 if v < 140 else 0)
-        bbox = band.getbbox()
-        check("事件二维码顶部标题宽度正常（不是极小的方框字）", bbox is not None and (bbox[2] - bbox[0]) > 400, bbox)
         png2 = promo.render_promo_qr_png("A08", "艾丽丝推广")
+        im = Image.open(io.BytesIO(png2)).convert("L")
+        band = im.crop((0, 0, im.size[0], 110)).point(lambda v: 255 if v < 140 else 0)
+        bbox = band.getbbox()
+        check("推广二维码顶部标题宽度正常（不是极小的方框字）", bbox is not None and (bbox[2] - bbox[0]) > 150, bbox)
         check("推广员二维码也能出图", len(png2) > 2000)
     finally:
         promo._SYS_FONT, promo._SYS_FONT_BOLD = saved
@@ -105,7 +100,6 @@ def main():
     os.environ["ADMIN_PASSWORD"] = "test-admin-pw-1234"
     C._schema_ready = False
     C._psycopg = None
-    import event_gma as G
     import me as M
     app = FastAPI()
     app.include_router(C.router)
@@ -131,10 +125,10 @@ def main():
         return cli, r.json(), cli.get("/api/community/me").json()["user"]["id"]
 
     def cnt(cli):
-        return cli.get("/api/event/gma/me").json()["count"]
+        return sum(1 for i in cli.get("/api/ref/me").json()["invites"] if i["status"] in ("pending", "valid", "frozen"))
 
     alice, _, uid_a = reg("alice")
-    code = alice.get("/api/event/gma/me").json()["code"]
+    code = alice.get("/api/ref/me").json()["code"]
 
     # A：注册即绑定
     b1, j, u1 = reg("bob1", inv=code)
@@ -217,49 +211,6 @@ def main():
         n_audit = one("SELECT count(*) AS n FROM c_ref_backfill")["n"]
         n_added = one("SELECT count(*) AS n FROM c_ref_backfill WHERE outcome='added'")["n"]
         check("每次补录（含跳过）都有审计行", n_audit >= 6 and n_added == 1, (n_audit, n_added))
-
-        # 一次性任务：按注册时间唯一匹配
-        t_ok = datetime.datetime(2026, 11, 28, 11, 41, 45, 540000, tzinfo=datetime.timezone.utc)
-        w1, _, uw1 = reg("jobok")
-        w2, _, uw2 = reg("jobdup1")
-        w3, _, uw3 = reg("jobdup2")
-        c2.execute("UPDATE c_users SET created_at=%s WHERE id=%s", (t_ok - datetime.timedelta(seconds=1), uw1))
-        t_dup = datetime.datetime(2026, 11, 28, 11, 45, 11, 242000, tzinfo=datetime.timezone.utc)
-        c2.execute("UPDATE c_users SET created_at=%s WHERE id IN (%s,%s)", (t_dup - datetime.timedelta(seconds=1), uw2, uw3))
-        # 让账号看起来在 48 小时内：把邀请有奖起始/结束放宽，并把「现在」之外的账号时间留给补录的 48h 判断
-        c2.execute("UPDATE c_ref_config SET starts_at='2026-01-01', ends_at='2030-01-01' WHERE id=1")
-        c2.commit()
-        old_jobs = M.BACKFILL_JOBS
-        M.BACKFILL_JOBS = [("t-job", "a", code, t_ok.isoformat()), ("t-job", "b", code, t_dup.isoformat()), ("t-job", "c", code, "2026-11-28T09:00:00+00:00")]
-        try:
-            M.run_backfill_jobs()
-            rows = c2.execute("SELECT target,outcome,detail FROM c_ref_backfill WHERE job_key='t-job' ORDER BY target").fetchall()
-            by = {r["target"]: r for r in rows}
-            check("一次性任务：按时间唯一匹配到账号 + 规则通过 → added",
-                  by["a"]["outcome"] == "added" and one("SELECT 1 AS x FROM c_ref_invites WHERE invitee_id=%s", uw1), by["a"])
-            check("一次性任务：同一时刻匹配到多个账号 → 不补", by["b"]["outcome"] == "skipped" and "不唯一" in by["b"]["detail"], by["b"])
-            check("一次性任务：找不到账号 → 不补", by["c"]["outcome"] == "skipped" and "0 个" in by["c"]["detail"], by["c"])
-            n1 = one("SELECT count(*) AS n FROM c_ref_backfill WHERE job_key='t-job'")["n"]
-            M.run_backfill_jobs()
-            n2 = one("SELECT count(*) AS n FROM c_ref_backfill WHERE job_key='t-job'")["n"]
-            check("一次性任务幂等：再跑不重复写", n1 == 3 and n2 == 3, (n1, n2))
-        finally:
-            M.BACKFILL_JOBS = old_jobs
-        # 唯一匹配且在 48h 内 → added：把时间设成「刚刚」，并让任务时间也是刚刚
-        z, _, uz = reg("jobnow")
-        c2.execute("UPDATE c_users SET created_at=now()-interval '3 hours' WHERE id=%s", (uz,))
-        c2.commit()
-        now = c2.execute("SELECT created_at AS t FROM c_users WHERE id=%s", (uz,)).fetchone()["t"]
-        M.BACKFILL_JOBS = [("t-job2", "a", code, (now + datetime.timedelta(seconds=1)).isoformat())]  # 窗口：注册时间前 6 秒~后 2 秒
-        before = cnt(alice)
-        try:
-            M.run_backfill_jobs()
-        finally:
-            M.BACKFILL_JOBS = old_jobs
-        r = one("SELECT outcome FROM c_ref_backfill WHERE job_key='t-job2'")
-        check("一次性任务：唯一匹配 + 规则通过 → added，计数 +1", r and r["outcome"] == "added" and cnt(alice) == before + 1, (r, cnt(alice), before))
-        check("正式任务清单 4 条：3K6GZG ×2、TZCGEU ×2",
-              [x[2] for x in old_jobs].count("3K6GZG") == 2 and [x[2] for x in old_jobs].count("TZCGEU") == 2 and len(old_jobs) == 4)
 
     # 管理员接口
     adm = TestClient(app)

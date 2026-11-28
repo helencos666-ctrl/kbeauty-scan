@@ -30,8 +30,8 @@ items = cfg.get("items") or []
 by_id = {i["id"]: i for i in items}
 
 check("配置默认开启且有起止日期", cfg.get("enabled") is True and "starts" in cfg and "ends" in cfg)
-check("配置至少 8 条活动", len(items) >= 8, len(items))
-for key in ("invite", "lanjing-sim", "hamcho-10", "daega-10", "beansbins-11", "seoul-film", "merchant-free", "promoter", "blogger"):
+check("配置至少 7 条活动", len(items) >= 7, len(items))
+for key in ("invite", "lanjing-sim", "hamcho-10", "daega-10", "merchant-free", "promoter", "blogger"):
     check("含活动 %s" % key, key in by_id)
     it = by_id.get(key) or {}
     check("%s 为进行中且可关闭" % key, it.get("enabled") is True and it.get("status") == "active")
@@ -53,7 +53,7 @@ check("推广员应聘走站内咨询", (pr.get("href") or "").startswith("/cons
 check("推广员按钮为应聘/咨询", "应聘" in (pr.get("cta") or "") and "咨询" in (pr.get("cta") or ""))
 check("推广员注明合作协议为准", pr.get("note") == "具体规则以合作协议为准" or "具体规则以合作协议为准" in pr_text)
 
-for key in ("hamcho-10", "daega-10", "beansbins-11", "seoul-film", "lanjing-sim"):
+for key in ("hamcho-10", "daega-10", "lanjing-sim"):
     it = by_id[key]
     blob = json.dumps(it, ensure_ascii=False)
     check("%s 不是筹备中/即将开放" % key, "筹备中" not in blob and "即将开放" not in blob)
@@ -72,18 +72,13 @@ check("博主注明标准结算与名额规则", "优质标准与结算规则以
 
 check("酱蟹链到美食页", (by_id["hamcho-10"].get("href") or "").startswith("/food#hamcho"))
 check("烤肉链到美食页", (by_id["daega-10"].get("href") or "").startswith("/food#daega"))
-check("咖啡优惠链到美食页", (by_id["beansbins-11"].get("href") or "") == "/food#beansbins-myeongdong")
-bb = json.dumps(by_id["beansbins-11"], ensure_ascii=False)
-check("咖啡口令为 prettyskin", "prettyskin" in bb and "PrettySkin" not in bb and "Prettyskin" not in bb)
-check("咖啡优惠不含无限次使用", "无限次" not in bb)
-check("咖啡优惠注明以店内/现场为准", "以店内为准" in bb or "现场规则为准" in bb)
+check("咖啡优惠卡已撤下", "beansbins-11" not in by_id and "BEANSBINS" not in json.dumps(cfg, ensure_ascii=False))
 check("电话卡链到蓝憬活动", by_id["lanjing-sim"].get("href") == "/ads/lanjing")
 check("入驻链到 /partner", by_id["merchant-free"].get("href") == "/partner")
 
 
-film = by_id["seoul-film"]
-check("电影大奖「查看说明」链到活动页，不再指向本页锚点", film.get("href") == "/event/seoul-movie-awards" and film.get("cta") == "查看说明")
-check("电影大奖说明含邀请 5 人与主办方确认", "邀请 5 位好友" in (film.get("body") or "") and "主办方确认为准" in ((film.get("body") or "") + (film.get("note") or "")))
+check("电影大奖卡已删除", "seoul-film" not in by_id and "电影" not in json.dumps(cfg, ensure_ascii=False))
+check("关闭的卡不会被页面渲染", "it.enabled !== false" in js)
 check("活动页异步渲染后会滚到 #锚点", "function jumpHash" in js and "jumpHash()" in js)
 check("活动页给卡片留出顶部锚点边距", "scroll-margin-top" in page)
 
@@ -96,14 +91,14 @@ for name, txt in (("开业配置和活动页", blob), ("pwa.css", pwa_css), ("pw
 check("活动页读取配置并渲染列表", "opening-promos.json" in js and "renderList" in js and "LHOpening" in page)
 check("弹层每日一次写入 localStorage", "lh_opening_popup_day" in json.dumps(cfg) and "localStorage.setItem" in js)
 check("弹层只在首页出现", "onHome" in js and "openPromoSheet" in js)
-check("pwa.js 会加载开业脚本", "opening-promos.js?v=102" in pwa_js)
+check("pwa.js 会加载开业脚本", "opening-promos.js?v=103" in pwa_js)
 check("pwa.css 开业期间我的为红色", "body.lh-opening nav.tabbar a.me" in pwa_css and "#C62828" in pwa_css)
 check("pwa.css 有「开」角标", "tab-hot" in pwa_css)
 check("我的页有开业活动入口且保留邀请有奖", 'id="openPromoRow"' in me and 'href="/opening"' in me and 'href="/invite"' in me)
 check("邀请有奖仍在开业活动下方", me.index('id="openPromoRow"') < me.index('href="/invite"'))
 check("存在 /opening 路由与 SEO", 'p_opening' in read("me.py") and '"/opening"' in seo)
-check("sw.js 含活动页与配置", "'/opening'" in sw and "opening-promos.json?v=102" in sw)
-check("sw.js CACHE 为 v76", "lvhan-shell-v102" in sw)
+check("sw.js 含活动页与配置", "'/opening'" in sw and "opening-promos.json?v=103" in sw)
+check("sw.js CACHE 为 v76", "lvhan-shell-v103" in sw)
 
 print("%s passed, %s failed" % (ok, fail))
 if fail:

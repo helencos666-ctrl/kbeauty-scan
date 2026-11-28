@@ -213,15 +213,15 @@ PAGES = {
     "/invite": ("邀请有奖 · 旅韩助手", "邀请同行一起用旅韩助手，好友完成首次使用后双方都可获得站内抵用券。", "旅韩助手", False),
     "/opening": (
         "开业活动 · 旅韩助手",
-        "旅韩助手开业活动：邀请有奖、电话卡、到店优惠、电影节门票和商家入驻免费。规则以本页和店家现场说明为准。",
+        "旅韩助手开业活动：邀请有奖、电话卡、到店优惠和商家入驻免费。规则以本页和店家现场说明为准。",
         "开业活动,邀请有奖,旅韩助手",
         True,
     ),
     "/event/seoul-movie-awards": (
-        "首尔国际电影大奖 12月17日 · 邀请好友领入场名额 · 旅韩助手",
-        "2026 第14届首尔国际电影大奖（12月17日，广津华克山庄）。邀请 5 位好友注册旅韩助手，即可申请免费入场名额，名额有限，最终以主办方确认为准。",
-        "首尔国际电影大奖,旅韩助手",
-        True,
+        "活动已结束 · 旅韩助手",
+        "这个活动已经结束。",
+        "旅韩助手",
+        False,
     ),
     "/services": (
         "服务商家 · 旅韩助手",
@@ -336,7 +336,7 @@ FILE_PATHS = {
     "festival.html": "/festival",
     "invite.html": "/invite",
     "opening.html": "/opening",
-    "event-gma.html": "/event/seoul-movie-awards",
+    "event-ended.html": "/event/seoul-movie-awards",
     "services.html": "/services",
     "consult.html": "/consult",
     "notices.html": "/community/notices",
@@ -381,7 +381,7 @@ SITEMAP_PATHS = [
     "/", "/attractions", "/food", "/shopping", "/tips", "/beauty", "/faq",
     "/community", "/dazi", "/community/boards", "/community/rate", "/community/friends",
     "/rules", "/member", "/shops", "/pay", "/tax-refund", "/visa", "/itineraries", "/privacy", "/terms", "/promo/rules",
-    "/services", "/partner", "/shops/join-guide", "/deals", "/festival", "/opening", "/event/seoul-movie-awards", "/places", "/trips",
+    "/services", "/partner", "/shops/join-guide", "/deals", "/festival", "/opening", "/places", "/trips",
 ]
 
 router = APIRouter()

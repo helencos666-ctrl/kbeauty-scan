@@ -158,7 +158,7 @@ def p_invite():
 @router.get("/opening")
 def p_opening():
     return _page("opening.html", "/opening", extra={"title": "开业活动 · 旅韩助手",
-                                                     "description": "旅韩助手开业活动：邀请有奖、电话卡、到店优惠、电影节门票和商家入驻免费。规则以本页和店家现场说明为准。"})
+                                                     "description": "旅韩助手开业活动：邀请有奖、电话卡、到店优惠和商家入驻免费。规则以本页和店家现场说明为准。"})
 
 # ---------------- 我的 ----------------
 @router.get("/api/me/summary")
@@ -554,34 +554,6 @@ def backfill_invite(conn, code, invitee_id, evidence, actor="admin", job_key="",
                VALUES (%s,%s,'pending',%s,'管理员补录',%s,NULL) ON CONFLICT (invitee_id) DO NOTHING""",
       (inviter["id"], u["id"], ("补录：" + evidence)[:120], devs[0] if devs else None))
     return done("added", evidence, inviter["id"])
-
-# 一次性补录：2026-11-28 邀请码在注册后丢失（登录页没带 ref.js）的访客。
-# 证据来自请求日志：同一客户端先打开带该邀请码的活动页、随后注册，注册后没有绑定请求。
-# 日志只有时间没有账号，所以按「注册时间前后几秒内创建、且唯一」的账号补；对不上或不唯一就不补。
-# 不补：同一客户端重复注册的账号（IPv6 完整地址与已绑账号相同，同设备只计一个）、与已绑账号同 IPv4 的再次注册（无法确认不是同一设备）。
-# t4：与已绑好友同一 /64 网段，但 IPv6 后半段不同（不同设备）、只注册了一次，按设备规则可补。
-BACKFILL_JOBS = [
-    ("gma-20261128", "t1", "3K6GZG", "2026-11-28T11:41:45.540+00:00"),
-    ("gma-20261128", "t2", "3K6GZG", "2026-11-28T11:45:11.242+00:00"),
-    ("gma-20261128", "t3", "TZCGEU", "2026-11-28T11:37:43.835+00:00"),
-    ("gma-20261128", "t4", "TZCGEU", "2026-11-28T11:21:38.633+00:00"),
-]
-BACKFILL_EVIDENCE = "请求日志：先打开带邀请码的活动页再注册，注册后无绑定请求（邀请码丢失）"
-
-def run_backfill_jobs():
-    done = 0
-    with db() as conn:
-        for job, target, code, at in BACKFILL_JOBS:
-            if q(conn, "SELECT 1 AS x FROM c_ref_backfill WHERE job_key=%s AND target=%s", (job, target), one=True):
-                continue
-            t = datetime.datetime.fromisoformat(at)
-            rows = q(conn, "SELECT id FROM c_users WHERE created_at BETWEEN %s AND %s", (t - BACKFILL_WINDOW[0], t + BACKFILL_WINDOW[1]))
-            if len(rows) != 1:
-                _audit(conn, job, target, code, None, None, "skipped", "按注册时间找到 %d 个账号，不唯一/找不到，未补" % len(rows), "system")
-                continue
-            backfill_invite(conn, code, rows[0]["id"], BACKFILL_EVIDENCE, "system", job, target)
-            done += 1
-    return done
 
 @router.post("/api/admin/referral/backfill")
 async def api_admin_referral_backfill(req: Request):
