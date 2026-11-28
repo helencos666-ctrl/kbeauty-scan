@@ -1,3 +1,11 @@
+## 2026-11-29 圣水内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 4 条：圣水大桥（성수대교，landmark）、应峰山（응봉산，nature）、首尔自来水博物馆（수도박물관，hidden）、箭串桥／沙谷里石桥（살곶이다리，landmark）；static/shopping-stores.json 新增 MUSINSA STANDARD（圣水店）（무신사 스탠다드 성수，fashion，area_id: seongsu）。地点按 VisitSeoul / VisitKorea 官方页核对；购物条目的 source_url 与 source_note 随条目记录（attractions 的 schema 无 source_url，来源记在内容日志）。
+- 新增 8 张实景照片，均为 Wikimedia Commons 自由授权（Public domain / CC0 / CC BY-SA 2.0 / CC BY-SA 4.0 / KOGL Type 1），宽 ≤1280px、JPEG < 300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 美食与咖啡本轮未新增：已有条目（咖啡安尼恩、大林仓库、夏雨、圣水咖啡街）之外，没有找到同时有官方页面与自由授权实景照片的店，按规则跳过。
+- scripts/gen_official_daily_images.py 新增两张 11-29 卡片（圣水快闪预约排队、快递短信防诈），配色为藕荷/米杏与灰绿/淡紫，原有 20 张卡片输出不变（md5 核对）。
+- official_daily.json 追加 2026-11-29 两条官方帖（board: daily）：圣水快闪店预约与排队、邮局短信防诈清单。
+
 ## 2026-11-28 撤下并删除首尔国际电影大奖「邀请 5 人领入场名额」活动（以本节为准）
 
 - 用户 23:07 要求全部删除：活动页、申请接口、二维码/海报生成、我的页进度卡、后台申请列表、开业活动卡、首页速报条目、官方信息卡和资讯帖（软删除）、`c_event_claims` 表（整表 DROP）、补录审计和补录邀请行都已移除；老链接 `/event/seoul-movie-awards` 只剩一个不含活动名的「活动已结束」页。`MOVIE_EVENT_ENABLED` 开关随功能代码一起删除，不再可恢复（需要的话从 git 历史找回）。补录任务清单已移除，管理员补录接口和审计表保留给普通邀请使用。

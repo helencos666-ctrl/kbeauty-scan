@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -816,6 +816,34 @@
         "/static/shop-photos/jeju-jungang-underground-arcade.jpg"
       ],
       "photo_credit": "照片：Abasaa / Wikimedia Commons / Public domain"
+    },
+    {
+      "id": "musinsa-standard-seongsu",
+      "name_zh": "MUSINSA STANDARD（圣水店）",
+      "name_ko": "무신사 스탠다드 성수",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 圣水",
+      "area_id": "seongsu",
+      "category": "fashion",
+      "desc": "圣水洞演武场街上的 MUSINSA STANDARD 门店，开在旧厂房改成的红砖楼里，门口保留着 MUSINSA 大字招牌和砖墙。1 层是女装，2 层是男装，衬衫、外套、裤子和配饰按色系摆开，版型以基本款为主，可以试穿；店里有试衣间和自助结账。逛完顺着演武场街往首尔林方向走，一路都是小店和咖啡店。",
+      "transport": "地铁2号线圣水站（성수역）3号出口步行约 7 分钟（约 470 米），沿演武场街（연무장길）按 83 号门牌找；从首尔林站步行也在 10 分钟左右。",
+      "tips": [
+        "1 层女装、2 层男装，试衣间在店内。",
+        "周末下午试衣要排队，平日上午人少些。",
+        "营业时间和临时活动以门店公告为准。"
+      ],
+      "station": "성수역",
+      "hours": "每天 11:00–22:00（以门店公告为准）。",
+      "address": "서울 성동구 연무장길 83 (성수동2가) 1–2층",
+      "map_query": "무신사 스탠다드 성수",
+      "source_note": "查阅 2026-11-29。韩国旅游发展局 VisitKorea 页「무신사 스탠다드 성수」：圣水洞咖啡街附近的线下门店，1–2 层，可试穿，店内设试衣间与自助结账；地址 서울 성동구 연무장길 83（성수동2가）。营业时间与退税以门店公告为准。",
+      "source_url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=433b5270-c384-4d0c-8f26-3986ac4c9da1",
+      "cover": "/static/shop-photos/musinsa-standard-seongsu-cover.jpg",
+      "photos": [
+        "/static/shop-photos/musinsa-standard-seongsu-cover.jpg"
+      ],
+      "photo_credit": "照片：Aspere / Wikimedia Commons / CC0"
     }
   ]
 }

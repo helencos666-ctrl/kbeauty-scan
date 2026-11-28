@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -2810,6 +2810,115 @@
         "/static/attraction-photos/sinchang-windmill-coast-pavilion.jpg"
       ],
       "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "seongsu-bridge",
+      "name_zh": "圣水大桥",
+      "name_ko": "성수대교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 圣水 / 纛岛",
+      "category": "landmark",
+      "desc": "跨在汉江上的公路桥，一头是圣水洞，一头是狎鸥亭，红色钢桁架在江面上很好认。1979 年通车，1994 年发生坍塌事故后拆除重建，1997 年重新开放，现在是双向八车道。看桥不必上桥，从圣水洞往江边走，到纛岛汉江公园一侧的自行车道，能从桥下穿过；傍晚桥身和江面一起入镜，天黑后桥灯亮起，风比市区大。",
+      "transport": "地铁2号线纛岛站（뚝섬역）出站往江边步行约 10 分钟；或从首尔林南侧沿汉江步道步行约 15 分钟到桥下。",
+      "tips": [
+        "桥上是车行道，拍照到北岸的汉江公园一侧。",
+        "日落后桥灯亮起，江边风大，冬天多穿一件。",
+        "可以和纛岛汉江公园、首尔林排在同一天。"
+      ],
+      "hours": "全天开放；桥面为车行道路，观景在两岸公园。",
+      "fee": "免费",
+      "address": "서울 성동구 성수동 ~ 강남구 압구정동",
+      "map_query": "성수대교",
+      "station": "뚝섬역",
+      "cover": "/static/attraction-photos/seongsu-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seongsu-bridge-cover.jpg",
+        "/static/attraction-photos/seongsu-bridge-night.jpg"
+      ],
+      "photo_credit": "照片：Chelsea Hicks、Kaitak89 / Wikimedia Commons / Public domain"
+    },
+    {
+      "id": "eungbongsan",
+      "name_zh": "应峰山",
+      "name_ko": "응봉산",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 鹰峰",
+      "category": "nature",
+      "desc": "城东区金湖洞和鹰峰洞之间的低山，海拔 95.4 米，山脚是汉江与中浪川交汇的地方。从鹰峰站一侧上山，台阶和土路交替，慢慢走 20 分钟左右到山顶的八角亭；亭子正对汉江，能望见首尔林、南山和江对岸的楼群，傍晚和夜里来拍照的人不少。春天山坡上一片连翘，山脚铁路边也是常被取景的角度。",
+      "transport": "京义中央线鹰峰站（응봉역）出站就是登山口；也可从首尔林站沿中浪川步道步行约 20–25 分钟。",
+      "tips": [
+        "台阶不少，穿防滑的鞋。",
+        "春天连翘开花时人多，早上或工作日下午清静些。",
+        "山顶没有商店，水和外套自己带。",
+        "夜里上山带手电，尽量结伴。"
+      ],
+      "hours": "全天开放。",
+      "fee": "免费",
+      "address": "서울 성동구 금호동·응봉동 일대",
+      "map_query": "응봉산",
+      "station": "응봉역",
+      "cover": "/static/attraction-photos/eungbongsan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/eungbongsan-cover.jpg",
+        "/static/attraction-photos/eungbongsan-han-river.jpg"
+      ],
+      "photo_credit": "照片：Republic of Korea / Wikimedia Commons / CC BY-SA 2.0；Taewangkorea / CC BY-SA 4.0"
+    },
+    {
+      "id": "waterworks-museum",
+      "name_zh": "首尔自来水博物馆",
+      "name_ko": "수도박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 圣水",
+      "category": "hidden",
+      "desc": "首尔林旁边的红砖建筑群，原是 1908 年建成的纛岛水源地净水厂，现在作为自来水博物馆开放。厂房的拱形窗、石砌门廊和「1908」铭牌都还在，室内摆着当年的水泵、管道和配水设备，展板讲首尔自来水一百多年来的变化。院子不大，看完展可以顺着步道走到首尔林和汉江边。",
+      "transport": "水仁盆唐线首尔林站（서울숲역）3号出口步行约 5 分钟（约 300 米）；地铁2号线纛岛站步行约 10 分钟。",
+      "tips": [
+        "周一闭馆，1 月 1 日和春节、中秋当天也不开。",
+        "展厅和院子都免费。",
+        "和首尔林、纛岛汉江公园可以排半天。",
+        "老建筑里有台阶，推婴儿车走侧门更方便。"
+      ],
+      "hours": "周二至周日 09:00–18:00；每周一、1 月 1 日、春节与中秋当天闭馆。",
+      "fee": "免费",
+      "address": "서울 성동구 왕십리로 27 (성수동1가)",
+      "map_query": "수도박물관",
+      "station": "서울숲역",
+      "cover": "/static/attraction-photos/waterworks-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/waterworks-museum-cover.jpg",
+        "/static/attraction-photos/waterworks-museum-pump.jpg"
+      ],
+      "photo_credit": "照片：Korearoadtour / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "salgoji-bridge",
+      "name_zh": "箭串桥（沙谷里石桥）",
+      "name_ko": "살곶이다리",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 杏堂",
+      "category": "landmark",
+      "desc": "汉阳城外的一座朝鲜时期石桥，1420 年开始修建，1483 年完工，横跨清溪川与中浪川汇入汉江前的水道。桥面铺着长条石板，桥下是成排的菱形石柱，涨水时水会漫过下层，旧时被叫作「双层桥」。1967 年定为史迹第 160 号，2011 年改定为宝物第 1738 号。桥边连着沙谷里公园和中浪川步道，散步、骑车的人常从这里经过，日落时桥身和倒影都好拍。",
+      "transport": "地铁2号线汉阳大学站（한양대역）3号出口步行约 260 米；从圣水站坐 2 号线两站即到。",
+      "tips": [
+        "桥面石板高低不平，走路看脚下。",
+        "雨后水位上涨，别下到河边。",
+        "和沙谷里公园、中浪川步道一起走，傍晚来凉快。"
+      ],
+      "hours": "全天开放。",
+      "fee": "免费",
+      "address": "서울 성동구 행당동 61-1",
+      "map_query": "살곶이다리",
+      "station": "한양대역",
+      "cover": "/static/attraction-photos/salgoji-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/salgoji-bridge-cover.jpg"
+      ],
+      "photo_credit": "照片：Cultural Heritage Administration（韩国国家遗产厅）/ Wikimedia Commons / KOGL Type 1"
     }
   ]
 }
