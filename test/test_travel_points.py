@@ -386,6 +386,8 @@ def main():
         for path, word in (("/points", "旅行币积分"), ("/points/rules", "不可兑换现金"), ("/tp/scan", "到店打卡"), ("/tp/merchant", "店员")):
             h = anon.get(path)
             check(path + " 200", h.status_code == 200 and word in h.text and "noindex" in h.text, h.status_code)
+        rt = Path(ROOT, "static/tp-rules.html").read_text(encoding="utf-8")
+        check("规则页用 TRAVEL POINT 版标志", "logo-point-512.jpg" in rt and "logo-final" not in rt and Path(ROOT, "static/travel-points/logo-point-512.jpg").is_file())
         for rel in ("travel_points.py", "static/points.html", "static/tp-rules.html", "static/tp-scan.html", "static/tp-merchant.html"):
             txt = Path(ROOT, rel).read_text(encoding="utf-8")
             check("无密钥字样 " + rel, "DATABASE_URL" not in txt and "sk-" not in txt and ".secrets" not in txt)
