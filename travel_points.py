@@ -165,6 +165,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS tp_payments_idem_uidx ON tp_payments(merchant_
 CREATE UNIQUE INDEX IF NOT EXISTS tp_payments_token_uidx ON tp_payments(token_id) WHERE token_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS tp_payments_m_month_idx ON tp_payments(merchant_id, month, id);
 CREATE UNIQUE INDEX IF NOT EXISTS c_points_mpay_uidx ON c_points_ledger(item_key) WHERE kind IN ('merchant_pay', 'merchant_pay_void');
+-- 满额才能用：每满 step_krw 消费可用 step_points 积分（全局在 tp_kv，商家可单独覆盖；NULL=跟随全局）
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS tier_step_krw INT;
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS tier_step_points INT;
+ALTER TABLE tp_payments ADD COLUMN IF NOT EXISTS bill_krw INT;
 
 CREATE OR REPLACE FUNCTION tp_admin_log_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN RAISE EXCEPTION 'tp_admin_log is append-only'; END $$;
@@ -177,6 +181,7 @@ CREATE TRIGGER tp_admin_log_guard_trg BEFORE UPDATE OR DELETE ON tp_admin_log
 def seed_rules(conn):
     """建表后执行（随迁移一起提交）：默认规则 + 服务端签名密钥（只存库，不出现在前端或日志）。"""
     q(conn, "INSERT INTO tp_kv(k,v) VALUES ('sign_key', %s) ON CONFLICT (k) DO NOTHING", (secrets.token_hex(32),))
+    q(conn, "INSERT INTO tp_kv(k,v) VALUES ('pay_step_krw','100000'),('pay_step_points','10000') ON CONFLICT (k) DO NOTHING")
     for kind, label, pts, dcap, mcap, half in DEFAULT_RULES:
         q(conn, """INSERT INTO tp_rules(kind,label,points,daily_cap,monthly_cap,half_for_new)
                    VALUES (%s,%s,%s,%s,%s,%s) ON CONFLICT (kind) DO NOTHING""", (kind, label, pts, dcap, mcap, half))
@@ -456,6 +461,7 @@ def payload(conn, uid):
         "redemptions": my_redemptions(conn, uid),
         "payments": __import__("travel_points_krw").my_payments(conn, uid),
         "pay_merchants": [r["name"] for r in q(conn, "SELECT name FROM tp_merchants WHERE active AND amount_redeem ORDER BY id")],
+        "pay_rule": __import__("travel_points_krw").global_rule(conn),
         "history": [{"id": r["id"], "kind": r["kind"],
                      "label": LABELS.get(r["kind"]) or POINT_RULES.get(r["kind"], {}).get("label", r["kind"]),
                      "points": r["points"], "note": r["note"], "time": _ts(r["created_at"])} for r in hist],
@@ -750,7 +756,8 @@ def api_tp_m_me(req: Request):
         r = q(conn, """SELECT count(*) AS n FROM tp_redemptions WHERE merchant_id=%s AND status='redeemed'
                        AND (redeemed_at AT TIME ZONE 'Asia/Seoul')::date=%s""", (m["id"], day), one=True)["n"]
         return {"merchant": m["name"], "slug": m["slug"], "scans_today": n, "redeemed_today": r,
-                "staff": m["_staff"], "amount_redeem": m["amount_redeem"], "per_tx_cap": m["per_tx_cap"]}
+                "staff": m["_staff"], "amount_redeem": m["amount_redeem"], "per_tx_cap": m["per_tx_cap"],
+                "pay_rule": __import__("travel_points_krw").merchant_rule(conn, m)}
 
 
 @router.get("/api/tp/merchant/qr")
@@ -856,18 +863,21 @@ async def api_admin_tp_merchant(req: Request):
         raise HTTPException(400, "金额格式不对")
     if not (1000 <= per_tx <= 500000 and 1000 <= day_cap <= 5000000 and per_tx <= day_cap):
         raise HTTPException(400, "单笔上限 1,000–500,000 韩元，每日上限 1,000–5,000,000 韩元，且单笔不超过每日")
+    from travel_points_krw import parse_tier
+    t_krw, t_pts = parse_tier(d.get("tier_step_krw"), d.get("tier_step_points"), allow_empty=True)
     with db() as conn:
         need_admin(conn, req)
         row = q(conn, """INSERT INTO tp_merchants(slug,name,area,link,active) VALUES (%s,%s,%s,%s,%s)
                          ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name, area=EXCLUDED.area, link=EXCLUDED.link,
                          active=EXCLUDED.active RETURNING id""", (slug, name, area, link, bool(d.get("active"))), one=True)
-        q(conn, "UPDATE tp_merchants SET amount_redeem=%s, per_tx_cap=%s, daily_cap_krw=%s WHERE id=%s",
-          (bool(d.get("amount_redeem")), per_tx, day_cap, row["id"]))
+        q(conn, "UPDATE tp_merchants SET amount_redeem=%s, per_tx_cap=%s, daily_cap_krw=%s, tier_step_krw=%s, tier_step_points=%s WHERE id=%s",
+          (bool(d.get("amount_redeem")), per_tx, day_cap, t_krw, t_pts, row["id"]))
         if pin:
             q(conn, "UPDATE tp_merchants SET pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
               (hash_pw(pin), row["id"]))
         q(conn, "INSERT INTO tp_admin_log(action,target,reason) VALUES ('merchant_upsert',%s,%s)",
-          ("merchant:%s%s amount_redeem=%s cap=%d/%d" % (slug, " +pin" if pin else "", bool(d.get("amount_redeem")), per_tx, day_cap), reason))
+          ("merchant:%s%s amount_redeem=%s cap=%d/%d tier=%s" % (slug, " +pin" if pin else "", bool(d.get("amount_redeem")), per_tx, day_cap,
+                                                                 "%d/%d" % (t_krw, t_pts) if t_krw else "global"), reason))
     return {"ok": True, "id": row["id"]}
 
 
@@ -1042,6 +1052,11 @@ def p_tp_merchant():
 @router.get("/admin/tp")
 def p_tp_admin():
     return _page("tp-admin.html", "/admin/tp")
+
+
+@router.get("/admin/tp/card")
+def p_tp_card():
+    return _page("tp-card.html", "/admin/tp/card")
 
 
 from travel_points_krw import router as _krw_router   # noqa: E402

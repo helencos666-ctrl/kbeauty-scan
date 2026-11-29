@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>商家店员页 · 旅韩助手</title>
-<meta name="description" content="旅行币积分合作商家店员页：显示打卡二维码、核销兑换码。">
+<meta name="description" content="旅行币积分合作商家店员页：打卡二维码、核销兑换码、积分抵扣。">
 <meta name="theme-color" content="#0f1f3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,52 +18,78 @@
 </head>
 <body>
 <header class="tp-head">
-  <h1>商家店员页</h1>
-  <p>旅行币积分 · 打卡、核销与积分抵扣</p>
+  <h1>매장 직원 페이지 · 商家店员页</h1>
+  <p>여행포인트 사용 · 旅行币积分 打卡、核销与积分抵扣</p>
 </header>
+<style>
+.bi small{display:block;font-size:.78em;opacity:.8;font-weight:500}
+.big{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:24px;font-weight:700;margin-bottom:8px;box-sizing:border-box}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.chips button{padding:12px 0;border:1px solid #d4af5f;border-radius:12px;background:#fff8e6;font-size:16px;font-weight:700;color:#7a5a12}
+.bigbtn{width:100%;padding:16px;border:0;border-radius:14px;background:#11706a;color:#fff;font-size:20px;font-weight:800;line-height:1.25}
+.bigbtn small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.bigbtn:disabled{background:#9bb8b5}
+.sumline{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sumline b{font-size:20px}
+.lbl{font-size:15px;font-weight:700;margin:6px 0 4px}
+.lbl small{font-weight:500;color:#667;margin-left:4px}
+</style>
 <main>
   <div class="err" id="err"></div>
   <div class="ok" id="ok"></div>
   <div class="card" id="login" style="display:none">
-    <h2>店员登录</h2>
-    <p class="tip" style="margin-top:0">输入旅韩助手发给本店的店铺码和 PIN。PIN 只给店员，不要告诉顾客。</p>
-    <input id="lm" placeholder="店铺码" autocomplete="username" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
-    <input id="ls" placeholder="店员名字（记录谁操作，可选）" maxlength="20" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
-    <input id="lp" type="password" inputmode="numeric" placeholder="PIN（6–12 位数字）" autocomplete="current-password" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
-    <button class="btn primary block" id="lb" type="button">登录</button>
+    <h2 class="bi">직원 로그인<small>店员登录</small></h2>
+    <p class="tip" style="margin-top:0">旅韩助手에서 받은 매장 코드와 PIN을 입력하세요. PIN은 고객에게 알려주지 마세요.<br>输入旅韩助手发给本店的店铺码和 PIN。PIN 只给店员，不要告诉顾客。</p>
+    <div class="lbl">매장 코드<small>店铺码</small></div>
+    <input id="lm" class="big" style="font-size:18px" placeholder="shop-code" autocomplete="username" autocapitalize="none">
+    <div class="lbl">직원 이름 (선택)<small>店员名字（可选）</small></div>
+    <input id="ls" class="big" style="font-size:18px" maxlength="20" placeholder="예: 민수 / 例：小李">
+    <div class="lbl">PIN<small>6–12 자리 숫자 · 6–12 位数字</small></div>
+    <input id="lp" class="big" type="password" inputmode="numeric" autocomplete="current-password">
+    <button class="bigbtn" id="lb" type="button">로그인<small>登录</small></button>
   </div>
   <div id="panel" style="display:none">
     <div class="card" id="payCard" style="display:none;border:2px solid #d4af5f">
-      <h2>积分抵扣（1 积分 = ₩1）</h2>
-      <div id="payInfo"><p class="tip" style="margin-top:0">扫顾客「到店抵扣」付款码，或输入 8 位付款码。</p></div>
-      <div class="row" id="payCodeRow"><input id="payCode" placeholder="顾客付款码（8 位）" maxlength="12" autocapitalize="characters" style="flex:1;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:17px;letter-spacing:2px;text-transform:uppercase"><button class="btn ghost" id="payLook" type="button">查询</button></div>
-      <div id="payAmt" style="display:none;margin-top:10px">
-        <input id="amt" inputmode="numeric" placeholder="抵扣金额（韩元）" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:22px;margin-bottom:8px">
-        <button class="btn primary block" id="payGo" type="button">确认抵扣</button>
+      <h2 class="bi">포인트 사용 (1P = ₩1)<small>积分抵扣（1 积分 = 1 韩元）</small></h2>
+      <div id="payStep1">
+        <p class="tip" style="margin-top:0">① 고객의 결제 QR을 휴대폰 카메라로 스캔하거나 8자리 코드를 입력하세요.<br>扫顾客的付款码，或输入 8 位付款码。</p>
+        <div class="row"><input id="payCode" placeholder="ABCD2345" maxlength="12" autocapitalize="characters" style="flex:1;min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:22px;letter-spacing:3px;text-transform:uppercase"><button class="btn primary" id="payLook" type="button" style="font-size:16px">조회<br><span style="font-size:12px">查询</span></button></div>
+      </div>
+      <div id="payInfo"></div>
+      <div id="payAmt" style="display:none;margin-top:6px">
+        <div class="lbl">② 결제 총액<small>消费总额（韩元）</small></div>
+        <input id="bill" class="big" inputmode="numeric" placeholder="₩ 0" autocomplete="off">
+        <div class="chips"><button type="button" data-add="100000">+10만</button><button type="button" data-add="50000">+5만</button><button type="button" data-add="10000">+1만</button><button type="button" data-add="0">지움<br><span style="font-size:11px">清空</span></button></div>
+        <div id="ruleTip" class="tip" style="margin:0 0 8px"></div>
+        <div class="sumline"><span>최대 사용 가능<br><small>最多可抵</small></span><b id="maxShow" style="color:#b8862b">₩0</b></div>
+        <div class="lbl" style="margin-top:10px">③ 사용 포인트<small>本次抵扣（可改小）</small></div>
+        <input id="amt" class="big" inputmode="numeric" placeholder="₩ 0" autocomplete="off">
+        <div class="sumline"><span>고객 결제 금액<br><small>顾客实付</small></span><b id="toPay">₩0</b></div>
+        <button class="bigbtn" id="payGo" type="button" style="margin-top:12px" disabled>사용 확정<small>确认抵扣</small></button>
       </div>
       <div id="payDone"></div>
     </div>
     <div class="card" style="text-align:center">
-      <h2 id="mname">本店</h2>
-      <p class="tip" style="margin-top:0">让顾客用手机扫下面的二维码打卡（30 秒自动更换）</p>
+      <h2 id="mname">본점</h2>
+      <p class="tip" style="margin-top:0">고객 방문 체크인 QR (30초마다 변경)<br>让顾客扫码打卡（30 秒自动更换）</p>
       <img id="qr" class="tp-qr" alt="打卡二维码" style="width:220px;height:220px">
       <div class="tp-code" id="tok">------</div>
       <p class="tip" id="cnt"></p>
     </div>
     <div class="card">
-      <h2>核销兑换码</h2>
-      <input id="code" placeholder="顾客出示的 8 位兑换码" maxlength="12" autocapitalize="characters" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:20px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">
-      <button class="btn primary block" id="rb" type="button">确认核销</button>
-      <p class="tip">一码只能核销一次；只能核销本店的券。</p>
+      <h2 class="bi">쿠폰 사용 처리<small>核销兑换码</small></h2>
+      <input id="code" class="big" placeholder="8자리 쿠폰 코드 · 8 位兑换码" maxlength="12" autocapitalize="characters" style="font-size:20px;letter-spacing:3px;text-transform:uppercase">
+      <button class="bigbtn" id="rb" type="button">쿠폰 확인<small>确认核销</small></button>
+      <p class="tip">코드는 한 번만 사용 가능 · 一码只能核销一次；只能核销本店的券。</p>
     </div>
     <div class="card" id="sumCard" style="display:none">
-      <h2>积分抵扣账单</h2>
-      <div class="row"><input id="mon" type="month" style="padding:8px;border:1px solid var(--line);border-radius:10px;font-size:15px"><button class="btn ghost sm" id="monGo" type="button">查看</button></div>
+      <h2 class="bi">포인트 사용 내역<small>积分抵扣账单</small></h2>
+      <div class="row"><input id="mon" type="month" style="padding:8px;border:1px solid var(--line);border-radius:10px;font-size:15px"><button class="btn ghost sm" id="monGo" type="button">조회 查看</button></div>
       <div id="sum" style="margin-top:8px"></div>
       <div id="sumList"></div>
-      <p class="tip">抵扣金额由旅韩助手每月用韩元和本店结算。10 分钟内输错可撤销。</p>
+      <p class="tip">사용된 금액은 운영사(旅韩助手)가 매월 원화로 정산합니다. 잘못 입력 시 10분 안에 취소 가능.<br>抵扣金额由旅韩助手每月用韩元和本店结算。10 分钟内输错可撤销。</p>
     </div>
-    <button class="btn gray block" id="out" type="button">退出登录</button>
+    <button class="btn gray block" id="out" type="button">로그아웃 · 退出登录</button>
   </div>
 </main>
 <script src="/static/community.js?v=105"></script>
@@ -72,34 +98,54 @@
   var err = document.getElementById('err'), ok = document.getElementById('ok'), timer = null;
   function show(el, t){ el.textContent = t || ''; el.style.display = t ? 'block' : 'none'; }
   var qs = new URLSearchParams(location.search);
+  if (qs.get('m')) document.getElementById('lm').value = qs.get('m').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
   if (qs.get('code')) document.getElementById('code').value = qs.get('code').toUpperCase().slice(0, 12);
   var payCode = (qs.get('pay') || '').toUpperCase().slice(0, 12), me = null, payIdem = '';
   function idem(){ var a = new Uint8Array(12); crypto.getRandomValues(a); return 'p' + Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function won(n){ return '₩' + Number(n || 0).toLocaleString(); }
+  var pv = null;
+  function num(v){ var n = parseInt(String(v || '').replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
+  function calcMax(bill){ if (!pv) return 0; var t = Math.floor(bill / pv.rule.step_krw) * pv.rule.step_points; return Math.max(0, Math.min(t, pv.limit_other, bill)); }
+  function recalc(fromBill){
+    var bill = num(billEl.value), mx = calcMax(bill);
+    if (fromBill) amtEl.value = mx ? mx.toLocaleString() : '';
+    var a = Math.min(num(amtEl.value), mx);
+    document.getElementById('maxShow').textContent = won(mx);
+    document.getElementById('toPay').textContent = won(Math.max(0, bill - a));
+    var tip = document.getElementById('ruleTip');
+    if (bill && bill < pv.rule.step_krw) tip.innerHTML = '<b style="color:#c0392b">' + won(pv.rule.step_krw) + ' 이상 결제 시 사용 가능<br>消费满 ' + won(pv.rule.step_krw) + ' 才能用积分</b>';
+    else tip.innerHTML = won(pv.rule.step_krw) + ' 마다 ' + Number(pv.rule.step_points).toLocaleString() + 'P 사용 가능 · 每满 ' + won(pv.rule.step_krw) + ' 可用 ' + Number(pv.rule.step_points).toLocaleString() + ' 积分<br>고객 잔액 · 顾客余额 ' + Number(pv.balance).toLocaleString() + 'P' + (pv.limit_other < pv.balance ? ' · 이번 한도 · 本次上限 ' + won(pv.limit_other) : '');
+    document.getElementById('payGo').disabled = !(a > 0);
+  }
+  var billEl = document.getElementById('bill'), amtEl = document.getElementById('amt');
+  billEl.oninput = function(){ var b = num(billEl.value); billEl.value = b ? b.toLocaleString() : ''; recalc(true); };
+  amtEl.oninput = function(){ var a = num(amtEl.value), mx = calcMax(num(billEl.value)); if (a > mx) a = mx; amtEl.value = a ? a.toLocaleString() : ''; recalc(false); };
+  document.querySelectorAll('[data-add]').forEach(function(b){ b.onclick = function(){ var add = +b.getAttribute('data-add'); var v = add ? num(billEl.value) + add : 0; billEl.value = v ? v.toLocaleString() : ''; recalc(true); }; });
   async function lookPay(code){
     document.getElementById('payDone').innerHTML = '';
     try {
-      var pv = await LH.api('POST', '/api/tp/merchant/pay/preview', {code: code});
+      pv = await LH.api('POST', '/api/tp/merchant/pay/preview', {code: code});
       payCode = code; payIdem = idem();
-      document.getElementById('payInfo').innerHTML = '<p style="margin:0;font-size:15px;line-height:1.7">顾客：<b>' + LH.esc(pv.customer) + '</b><br>本次最多可抵：<b style="color:#b8862b;font-size:20px">' + won(pv.max_amount) + '</b><br><span class="tip">付款码剩 ' + pv.expires_in + ' 秒 · 单笔上限 ' + won(pv.per_tx_cap) + '</span></p>';
-      document.getElementById('payAmt').style.display = pv.max_amount > 0 ? 'block' : 'none';
-      document.getElementById('amt').value = ''; document.getElementById('amt').focus();
-    } catch(e){ show(err, e.message); document.getElementById('payAmt').style.display = 'none'; }
+      document.getElementById('payInfo').innerHTML = '<p style="margin:6px 0;font-size:15px;line-height:1.7">고객 · 顾客：<b>' + LH.esc(pv.customer) + '</b> · ' + Number(pv.balance).toLocaleString() + 'P<br><span class="tip">QR 유효 · 付款码剩 ' + pv.expires_in + ' 秒</span></p>';
+      document.getElementById('payStep1').style.display = 'none';
+      document.getElementById('payAmt').style.display = 'block';
+      billEl.value = ''; amtEl.value = ''; recalc(true); billEl.focus();
+    } catch(e){ show(err, e.message); pv = null; document.getElementById('payAmt').style.display = 'none'; }
   }
   document.getElementById('payLook').onclick = function(){ var c = document.getElementById('payCode').value.trim().toUpperCase(); if (c) lookPay(c); };
   document.getElementById('payGo').onclick = async function(){
-    var a = parseInt(String(document.getElementById('amt').value).replace(/[^0-9]/g, ''), 10);
-    if (!a || a <= 0){ show(err, '请输入金额'); return; }
-    if (!confirm('确认从顾客积分抵扣 ' + won(a) + '？')) return;
+    var bill = num(billEl.value), a = num(amtEl.value);
+    if (!a || a <= 0){ show(err, '금액을 입력하세요 · 请输入金额'); return; }
+    if (!confirm('결제 ' + won(bill) + ' 중 ' + won(a) + ' 포인트 사용, 고객 결제 ' + won(bill - a) + '\n消费 ' + won(bill) + '，抵扣 ' + won(a) + '，顾客实付 ' + won(bill - a) + '。确认？')) return;
     var b = this; b.disabled = true;
     try {
-      var r = await LH.api('POST', '/api/tp/merchant/pay', {code: payCode, amount: a, idempotency_key: payIdem});
+      var r = await LH.api('POST', '/api/tp/merchant/pay', {code: payCode, bill: bill, amount: a, idempotency_key: payIdem});
       document.getElementById('payAmt').style.display = 'none';
       document.getElementById('payInfo').innerHTML = '';
-      document.getElementById('payDone').innerHTML = '<div class="ok" style="display:block;font-size:18px;text-align:center">✅ 抵扣成功 <b>' + won(r.amount) + '</b><br><span style="font-size:13px">' + LH.esc(r.time || '') + ' · 请按原价减去 ' + won(r.amount) + ' 收款</span></div>';
-      show(err, ''); history.replaceState(null, '', '/tp/merchant'); loadSum();
-    } catch(e){ show(err, e.message); }
-    b.disabled = false;
+      document.getElementById('payStep1').style.display = 'block'; document.getElementById('payCode').value = '';
+      document.getElementById('payDone').innerHTML = '<div class="ok" style="display:block;font-size:18px;text-align:center;line-height:1.6">✅ 사용 완료 · 抵扣成功 <b>' + won(r.amount) + '</b><br>고객 결제 · 顾客实付 <b style="font-size:24px">' + won(r.to_pay) + '</b><br><span style="font-size:13px">' + LH.esc(r.time || '') + ' · 결제 총액 · 消费 ' + won(r.bill) + '</span></div>';
+      show(err, ''); pv = null; history.replaceState(null, '', '/tp/merchant'); loadSum();
+    } catch(e){ show(err, e.message); b.disabled = false; }
   };
   async function loadSum(){
     if (!me || !me.amount_redeem) return;
@@ -107,13 +153,13 @@
     try {
       var s = await LH.api('GET', '/api/tp/merchant/pay/summary' + (mon ? '?month=' + encodeURIComponent(mon) : ''));
       if (!mon) document.getElementById('mon').value = s.month;
-      document.getElementById('sum').innerHTML = '<p style="margin:0;font-size:15px;line-height:1.8">' + LH.esc(s.month) + ' 有效抵扣 <b>' + s.count + '</b> 笔，合计 <b style="color:#b8862b">' + won(s.total_krw) + '</b>' + (s.void_count ? '（另有 ' + s.void_count + ' 笔已撤销）' : '') + '<br>结算状态：' + (s.settled ? '已结算（' + LH.esc(s.settled_on) + '）' : '未结算') + '</p>';
+      document.getElementById('sum').innerHTML = '<p style="margin:0;font-size:15px;line-height:1.8">' + LH.esc(s.month) + ' · ' + s.count + '건 · 笔，합계 · 合计 <b style="color:#b8862b">' + won(s.total_krw) + '</b>' + (s.void_count ? '（취소 · 已撤销 ' + s.void_count + '）' : '') + '<br>정산 · 结算：' + (s.settled ? '완료 · 已结算（' + LH.esc(s.settled_on) + '）' : '미정산 · 未结算') + '</p>';
       document.getElementById('sumList').innerHTML = s.items.slice(0, 30).map(function(x){
-        return '<div class="tp-hist"><div>' + won(x.amount) + ' · ' + LH.esc(x.customer) + '<div class="d">' + LH.esc(x.time) + (x.staff ? ' · ' + LH.esc(x.staff) : '') + (x.status === 'void' ? ' · 已撤销' : '') + '</div></div>' +
-          (x.can_void ? '<button class="btn gray sm" type="button" data-void="' + x.id + '">撤销</button>' : '') + '</div>';
+        return '<div class="tp-hist"><div>' + won(x.amount) + (x.bill ? ' / ' + won(x.bill) : '') + ' · ' + LH.esc(x.customer) + '<div class="d">' + LH.esc(x.time) + (x.staff ? ' · ' + LH.esc(x.staff) : '') + (x.status === 'void' ? ' · 취소됨 已撤销' : '') + '</div></div>' +
+          (x.can_void ? '<button class="btn gray sm" type="button" data-void="' + x.id + '">취소<br>撤销</button>' : '') + '</div>';
       }).join('');
       document.querySelectorAll('[data-void]').forEach(function(b){ b.onclick = async function(){
-        var why = prompt('撤销原因（例如：金额输错）'); if (!why) return;
+        var why = prompt('취소 사유 · 撤销原因（例：금액 오류 / 金额输错）'); if (!why) return;
         try { var r = await LH.api('POST', '/api/tp/merchant/pay/' + b.getAttribute('data-void') + '/void', {reason: why}); show(ok, r.message); loadSum(); } catch(e){ show(err, e.message); }
       }; });
     } catch(e){}
@@ -130,13 +176,13 @@
     try {
       me = await LH.api('GET', '/api/tp/merchant/me');
       document.getElementById('login').style.display = 'none'; document.getElementById('panel').style.display = 'block';
-      document.getElementById('mname').textContent = me.merchant + (me.staff ? ' · 店员 ' + me.staff : '');
+      document.getElementById('mname').textContent = me.merchant + (me.staff ? ' · 직원 店员 ' + me.staff : '');
       document.getElementById('payCard').style.display = me.amount_redeem ? 'block' : 'none';
       document.getElementById('sumCard').style.display = me.amount_redeem ? 'block' : 'none';
       if (me.amount_redeem && payCode){ document.getElementById('payCode').value = payCode; lookPay(payCode); payCode = ''; }
-      else if (!me.amount_redeem && qs.get('pay')) show(err, '本店尚未开通积分抵扣，请联系旅韩助手');
+      else if (!me.amount_redeem && qs.get('pay')) show(err, '포인트 사용 미개통 매장입니다 · 本店尚未开通积分抵扣，请联系旅韩助手');
       loadSum();
-      document.getElementById('cnt').textContent = '今日打卡 ' + me.scans_today + ' 人 · 今日核销 ' + me.redeemed_today + ' 张';
+      document.getElementById('cnt').textContent = '오늘 체크인 · 今日打卡 ' + me.scans_today + ' · 오늘 쿠폰 · 今日核销 ' + me.redeemed_today;
       refresh();
     } catch(e){ clearTimeout(timer); document.getElementById('panel').style.display = 'none'; document.getElementById('login').style.display = 'block'; }
   }
@@ -146,8 +192,8 @@
   };
   document.getElementById('rb').onclick = async function(){
     var c = document.getElementById('code').value.trim();
-    if (!c){ show(err, '请输入兑换码'); return; }
-    if (!confirm('确认核销兑换码 ' + c.toUpperCase() + '？核销后不能撤销。')) return;
+    if (!c){ show(err, '코드를 입력하세요 · 请输入兑换码'); return; }
+    if (!confirm('쿠폰 ' + c.toUpperCase() + ' 사용 처리? 취소 불가\n确认核销兑换码 ' + c.toUpperCase() + '？核销后不能撤销。')) return;
     try { var r = await LH.api('POST', '/api/tp/merchant/redeem', {code: c}); show(ok, r.message); show(err, ''); document.getElementById('code').value = ''; start(); }
     catch(e){ show(err, e.message); show(ok, ''); }
   };

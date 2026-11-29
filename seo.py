@@ -137,6 +137,12 @@ PAGES = {
         "旅韩助手",
         False,
     ),
+    "/admin/tp/card": (
+        "商家柜台卡 · 旅行币积分 · 旅韩助手",
+        "旅行币积分商家柜台卡生成。",
+        "旅韩助手",
+        False,
+    ),
     "/coupons": (
         "卡券 · 旅韩助手",
         "查看旅韩助手卡券。新人券仅作展示，人工开通时由管理员核对抵扣。",
@@ -347,6 +353,7 @@ FILE_PATHS = {
     "tp-scan.html": "/tp/scan",
     "tp-merchant.html": "/tp/merchant",
     "tp-admin.html": "/admin/tp",
+    "tp-card.html": "/admin/tp/card",
     "coupons.html": "/coupons",
     "shops.html": "/shops",
     "pay.html": "/pay",

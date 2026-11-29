@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>商家柜台卡 · 旅行币积分 · 旅韩助手</title>
+<meta name="description" content="旅行币积分商家柜台卡生成（A6 / A5，PDF 与 PNG）。">
+<meta name="theme-color" content="#0f1f3d">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/travel-points/tp.css?v=105">
+</head>
+<body>
+<header class="tp-head">
+  <h1>商家柜台卡</h1>
+  <p>매장 카운터 안내 카드 · A6 / A5 · PDF / PNG</p>
+</header>
+<main>
+  <div class="err" id="err"></div>
+  <div class="card" id="need" style="display:none"><p>请先在 <a href="/admin">管理后台</a> 登录，再回到本页。</p></div>
+  <div id="app" style="display:none">
+    <div class="card">
+      <h2 id="cardTitle">柜台卡</h2>
+      <p class="tip" style="margin-top:0">二维码打开店员页并自动填好店铺码，<b>不含 PIN</b>；店员还要输入 PIN 才能登录。打印后放在收银台。</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <select id="size" style="padding:8px;border:1px solid var(--line);border-radius:10px;font-size:15px"><option value="a6">A6（105×148mm）</option><option value="a5">A5（148×210mm）</option></select>
+        <button class="btn primary sm" id="dlPdf" type="button">下载 PDF</button>
+        <button class="btn ghost sm" id="dlPng" type="button">下载 PNG</button>
+        <a class="btn gray sm" href="/admin/tp">返回后台</a>
+      </div>
+    </div>
+    <div class="card" style="padding:10px"><canvas id="cv" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px"></canvas></div>
+  </div>
+</main>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var SIZES = {a6: {w: 1240, h: 1748, pw: 297.64, ph: 419.53}, a5: {w: 1748, h: 2480, pw: 419.53, ph: 595.28}};
+  var FONT = "'Noto Sans KR','Noto Sans CJK KR','Noto Sans CJK SC','Apple SD Gothic Neo','PingFang SC','Malgun Gothic','Microsoft YaHei',sans-serif";
+  var qs = new URLSearchParams(location.search), data = null, logo = null, qrImg = null;
+  var err = document.getElementById('err');
+  function show(t){ err.textContent = t || ''; err.style.display = t ? 'block' : 'none'; }
+  function load(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = no; i.src = src; }); }
+  function wan(n){ return (n >= 10000 && n % 1000 === 0) ? (n / 10000) + '만' : Number(n).toLocaleString(); }
+  function cw(n){ return (n >= 10000 && n % 1000 === 0) ? (n / 10000) + '万' : Number(n).toLocaleString(); }
+  function wrap(ctx, text, maxW){
+    var out = [], line = '';
+    Array.from(text).forEach(function(ch){ var t = line + ch; if (ctx.measureText(t).width > maxW && line){ out.push(line); line = ch; } else line = t; });
+    if (line) out.push(line); return out;
+  }
+  function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function draw(){
+    var S = SIZES[document.getElementById('size').value], cv = document.getElementById('cv'), k = S.w / 1240;
+    cv.width = S.w; cv.height = S.h;
+    var c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0);
+    var H = S.h / k, W = 1240, NAVY = '#0f1f3d', GOLD = '#c9a24a';
+    c.fillStyle = '#fbf8f1'; c.fillRect(0, 0, W, H);
+    c.fillStyle = NAVY; c.fillRect(0, 0, W, 330);
+    c.fillStyle = GOLD; c.fillRect(0, 330, W, 10);
+    // logo（圆形裁切）
+    c.save(); c.beginPath(); c.arc(185, 165, 128, 0, Math.PI * 2); c.clip(); c.drawImage(logo, 185 - 134, 165 - 134, 268, 268); c.restore();
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    c.fillStyle = GOLD; c.font = '800 66px ' + FONT; c.fillText('여행포인트 사용 매장', 345, 140);
+    c.fillStyle = '#ffffff'; c.font = '700 56px ' + FONT; c.fillText('可用旅行币积分抵扣', 345, 215);
+    c.fillStyle = '#e9d9ae'; c.font = '600 34px ' + FONT; c.fillText('TRAVEL POINT · 1P = ₩1', 345, 275);
+    // 店名
+    c.textAlign = 'center'; c.fillStyle = NAVY; c.font = '800 86px ' + FONT;
+    var nameLines = wrap(c, data.name, W - 120).slice(0, 2), y = 450;
+    nameLines.forEach(function(l){ c.fillText(l, W / 2, y); y += 100; });
+    // 满额规则
+    var R = data.rule; y += 0;
+    c.fillStyle = '#fff6df'; rrect(c, 70, y - 20, W - 140, 190, 28); c.fill(); c.strokeStyle = GOLD; c.lineWidth = 5; c.stroke();
+    c.fillStyle = '#7a5a12'; c.font = '800 52px ' + FONT; c.fillText(wan(R.step_krw) + '원 결제마다 ' + wan(R.step_points) + ' 포인트 사용', W / 2, y + 55);
+    c.font = '700 46px ' + FONT; c.fillText('消费满' + cw(R.step_krw) + '韩元可用' + cw(R.step_points) + '积分', W / 2, y + 125);
+    y += 230;
+    // 3 步（韩文在上，中文在下）
+    var steps = [
+      ['旅韩助手 앱 → 내 포인트 → 매장 사용 → 결제 QR 열기', '打开旅韩助手「我的积分 → 到店抵扣」生成付款码'],
+      ['결제할 때 직원에게 QR 보여주기', '结账时把付款码给店员扫'],
+      ['직원이 결제 총액 입력 → 포인트 할인 확정', '店员输入消费总额，确认抵扣，按余额收款']
+    ];
+    c.textAlign = 'left';
+    steps.forEach(function(s, i){
+      c.fillStyle = NAVY; c.beginPath(); c.arc(120, y + 30, 40, 0, Math.PI * 2); c.fill();
+      c.fillStyle = GOLD; c.font = '800 48px ' + FONT; c.textAlign = 'center'; c.fillText(String(i + 1), 120, y + 47); c.textAlign = 'left';
+      c.fillStyle = NAVY; c.font = '700 40px ' + FONT;
+      var ko = wrap(c, s[0], W - 260); ko.forEach(function(l, j){ c.fillText(l, 190, y + 44 + j * 50); });
+      var yy = y + 44 + ko.length * 50;
+      c.fillStyle = '#4a5568'; c.font = '500 36px ' + FONT;
+      var zh = wrap(c, s[1], W - 260); zh.forEach(function(l, j){ c.fillText(l, 190, yy + j * 46); });
+      y = yy + zh.length * 46 + 34;
+    });
+    // 店员二维码
+    var qs2 = Math.min(330, H - y - 150);
+    c.strokeStyle = '#d9d2c0'; c.lineWidth = 3; c.setLineDash([14, 10]); c.beginPath(); c.moveTo(70, y); c.lineTo(W - 70, y); c.stroke(); c.setLineDash([]);
+    y += 30;
+    c.fillStyle = '#ffffff'; rrect(c, 70, y, qs2 + 40, qs2 + 40, 20); c.fill();
+    c.imageSmoothingEnabled = false; c.drawImage(qrImg, 90, y + 20, qs2, qs2); c.imageSmoothingEnabled = true;
+    var tx = 70 + qs2 + 80;
+    c.fillStyle = NAVY; c.font = '800 42px ' + FONT; c.fillText('직원 전용 QR', tx, y + 70);
+    c.font = '700 38px ' + FONT; c.fillText('店员专用二维码', tx, y + 122);
+    c.fillStyle = '#4a5568'; c.font = '500 30px ' + FONT;
+    ['스캔 → 직원 페이지 (PIN 필요)', '扫码打开店员页（需输入 PIN）', '매장 코드 · 店铺码: ' + data.slug].forEach(function(l, j){
+      wrap(c, l, W - tx - 60).slice(0, 2).forEach(function(ll, jj){ c.fillText(ll, tx, y + 180 + j * 50 + jj * 36); });
+    });
+    // 页脚
+    c.textAlign = 'center'; c.fillStyle = NAVY; c.fillRect(0, H - 90, W, 90);
+    c.fillStyle = '#e9d9ae'; c.font = '500 28px ' + FONT;
+    c.fillText('포인트는 현금 교환·양도 불가 · 积分不可兑现、不可转让 · lvhanzhushou.com', W / 2, H - 35);
+    if (data.sample){ c.save(); c.translate(W / 2, H / 2); c.rotate(-0.5); c.fillStyle = 'rgba(200,40,40,.13)'; c.font = '900 200px ' + FONT; c.fillText('SAMPLE', 0, 60); c.restore(); }
+  }
+  function bytesFromDataUrl(u){ var b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function makePdf(){
+    var S = SIZES[document.getElementById('size').value], cv = document.getElementById('cv');
+    var jpg = bytesFromDataUrl(cv.toDataURL('image/jpeg', 0.93)), enc = new TextEncoder(), parts = [], offs = [], len = 0;
+    function add(x){ var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }
+    function obj(n, body){ offs[n] = len; add(n + ' 0 obj\n'); body(); add('\nendobj\n'); }
+    add('%PDF-1.4\n');
+    obj(1, function(){ add('<< /Type /Catalog /Pages 2 0 R >>'); });
+    obj(2, function(){ add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'); });
+    obj(3, function(){ add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + S.pw + ' ' + S.ph + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>'); });
+    obj(4, function(){ add('<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); add(jpg); add('\nendstream'); });
+    var cs = 'q ' + S.pw + ' 0 0 ' + S.ph + ' 0 0 cm /Im0 Do Q';
+    obj(5, function(){ add('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'); });
+    var xref = len, x = 'xref\n0 6\n0000000000 65535 f \n';
+    for (var i = 1; i <= 5; i++) x += ('0000000000' + offs[i]).slice(-10) + ' 00000 n \n';
+    add(x + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    return new Blob(parts, {type: 'application/pdf'});
+  }
+  function fname(ext){ return 'travel-point-card-' + data.slug + '-' + document.getElementById('size').value + '.' + ext; }
+  function save(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+  document.getElementById('size').onchange = draw;
+  document.getElementById('dlPng').onclick = function(){ document.getElementById('cv').toBlob(function(b){ save(b, fname('png')); }, 'image/png'); };
+  document.getElementById('dlPdf').onclick = function(){ save(makePdf(), fname('pdf')); };
+  try {
+    var url = qs.get('sample') ? '/api/admin/tp/card?sample=1' : '/api/admin/tp/card?merchant_id=' + encodeURIComponent(parseInt(qs.get('m') || '0', 10) || 0);
+    data = await LH.api('GET', url);
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('cardTitle').textContent = '柜台卡 · ' + data.name + (data.sample ? '（样卡，未建商家）' : '');
+    logo = await load('/static/travel-points/logo-point-512.jpg'); qrImg = await load(data.qr);
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    draw(); window.__cardReady = true;
+  } catch(e){ if (e.status === 401) document.getElementById('need').style.display = 'block'; else show(e.message || '加载失败'); }
+})();
+</script>
+</body>
+</html>

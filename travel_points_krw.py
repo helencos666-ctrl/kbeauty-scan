@@ -5,6 +5,8 @@
 - 扣分与付款记录在同一事务里完成；流水记商家、店员、时间、金额、用户（对方账户 sys:merchant_pay:<商家ID>，即运营方应付商家）。
 - 店员 10 分钟内可撤销（退回积分、留记录）；已结算月份不可撤销。
 - 抵扣的钱由运营方月底按商家汇总、以韩元线下结算，后台可导出 CSV、标记「已结算」。
+- 满额才能用：每满 step_krw（默认 ₩100,000）消费可用 step_points（默认 10,000）积分；不满不可用。
+  店员先输入消费总额，服务端按规则算出最多可抵（再取余额、单笔、每日上限的最小值）；全局规则在后台可调，商家可单独覆盖。
 - 用户仍不能购买、转让或提现积分；没有任何充值或提现接口。
 """
 from __future__ import annotations
@@ -24,6 +26,58 @@ USER_DAILY_PAYS = 5
 CODE_RE = re.compile("^[%s]{8}$" % TP.CODE_ALPHABET)
 IDEM_RE = re.compile(r"^[A-Za-z0-9._:-]{8,80}$")
 MONTH_RE = re.compile(r"^(20\d\d)-(0[1-9]|1[0-2])$")
+DEFAULT_STEP_KRW = 100000
+DEFAULT_STEP_POINTS = 10000
+BILL_MAX = 100_000_000
+
+
+def parse_tier(step_krw, step_points, allow_empty=False):
+    """校验「每满 X 韩元可用 Y 积分」。allow_empty=True 时两项都空表示跟随全局（返回 None, None）。"""
+    e1, e2 = step_krw in (None, ""), step_points in (None, "")
+    if allow_empty and e1 and e2:
+        return None, None
+    try:
+        a = int(str(step_krw).replace(",", "").strip())
+        b = int(str(step_points).replace(",", "").strip())
+    except Exception:
+        raise HTTPException(400, "满额规则要同时填「每满多少韩元」和「可用多少积分」（整数）")
+    if not (10000 <= a <= 10_000_000 and 100 <= b <= a):
+        raise HTTPException(400, "满额规则：每满 10,000–10,000,000 韩元，可用 100 积分到同等金额之间")
+    return a, b
+
+
+def global_rule(conn):
+    rows = {r["k"]: r["v"] for r in q(conn, "SELECT k, v FROM tp_kv WHERE k IN ('pay_step_krw','pay_step_points')")}
+    try:
+        a, b = parse_tier(rows.get("pay_step_krw", DEFAULT_STEP_KRW), rows.get("pay_step_points", DEFAULT_STEP_POINTS))
+    except HTTPException:
+        a, b = DEFAULT_STEP_KRW, DEFAULT_STEP_POINTS
+    return {"step_krw": a, "step_points": b, "source": "global"}
+
+
+def merchant_rule(conn, m):
+    if m.get("tier_step_krw") and m.get("tier_step_points"):
+        return {"step_krw": int(m["tier_step_krw"]), "step_points": int(m["tier_step_points"]), "source": "merchant"}
+    return global_rule(conn)
+
+
+def tier_allowance(bill, rule):
+    """消费 bill 韩元时按满额规则最多可用的积分：floor(bill/step)*points。"""
+    if bill <= 0:
+        return 0
+    return (int(bill) // rule["step_krw"]) * rule["step_points"]
+
+
+def _parse_bill(raw, required=True):
+    if raw in (None, "") and not required:
+        return None
+    try:
+        b = int(str(raw).replace(",", "").replace("₩", "").strip())
+    except Exception:
+        raise HTTPException(400, "请输入消费总额（整数韩元）/ 결제 총액을 입력하세요")
+    if b <= 0 or b > BILL_MAX:
+        raise HTTPException(400, "消费总额不对 / 결제 금액 오류")
+    return b
 
 
 def _now():
@@ -82,8 +136,10 @@ def api_pay_token(req: Request):
         if not row:
             raise HTTPException(500, "生成失败，请重试")
         bal = TP.balance(conn, u["id"])
+        rule = global_rule(conn)
     url = _origin(req) + "/tp/merchant?pay=" + code
-    return {"ok": True, "id": row["id"], "code": code, "expires_in": PAY_TOKEN_SECONDS, "qr": _qr_data(url), "balance": bal}
+    return {"ok": True, "id": row["id"], "code": code, "expires_in": PAY_TOKEN_SECONDS, "qr": _qr_data(url), "balance": bal,
+            "rule": rule}
 
 
 @router.get("/api/tp/pay-token/{tid}")
@@ -97,17 +153,17 @@ def api_pay_token_status(req: Request, tid: int):
         if t["status"] == "active" and out["expires_in"] <= 0:
             out["status"] = "expired"
         if t["payment_id"]:
-            p = q(conn, """SELECT p.amount, p.status, p.created_at, m.name FROM tp_payments p
+            p = q(conn, """SELECT p.amount, p.bill_krw, p.status, p.created_at, m.name FROM tp_payments p
                            JOIN tp_merchants m ON m.id=p.merchant_id WHERE p.id=%s""", (t["payment_id"],), one=True)
-            out.update({"amount": p["amount"], "merchant": p["name"], "payment_status": p["status"], "time": _ts(p["created_at"])})
+            out.update({"amount": p["amount"], "bill": p["bill_krw"], "merchant": p["name"], "payment_status": p["status"], "time": _ts(p["created_at"])})
         out["balance"] = TP.balance(conn, u["id"])
         return out
 
 
 def my_payments(conn, uid):
-    rows = q(conn, """SELECT p.id, p.amount, p.status, p.created_at, p.voided_at, m.name FROM tp_payments p
+    rows = q(conn, """SELECT p.id, p.amount, p.bill_krw, p.status, p.created_at, p.voided_at, m.name FROM tp_payments p
                       JOIN tp_merchants m ON m.id=p.merchant_id WHERE p.user_id=%s ORDER BY p.id DESC LIMIT 20""", (uid,))
-    return [{"id": r["id"], "amount": r["amount"], "status": r["status"], "merchant": r["name"],
+    return [{"id": r["id"], "amount": r["amount"], "bill": r["bill_krw"], "status": r["status"], "merchant": r["name"],
              "time": _ts(r["created_at"]), "voided_at": _ts(r["voided_at"])} for r in rows]
 
 
@@ -150,7 +206,12 @@ async def api_m_pay_preview(req: Request):
         limit("tpmpv:" + str(m["id"]), 60, 600)
         t = _token_for_merchant(conn, m, d.get("code"))
         u = q(conn, "SELECT nickname FROM c_users WHERE id=%s", (t["user_id"],), one=True)
-        return {"ok": True, "customer": _mask(u["nickname"] if u else ""), "max_amount": _max_amount(conn, m, t["user_id"]),
+        bill = _parse_bill(d.get("bill"), required=False)
+        rule = merchant_rule(conn, m)
+        other = _max_amount(conn, m, t["user_id"])
+        return {"ok": True, "customer": _mask(u["nickname"] if u else ""), "balance": TP.balance(conn, t["user_id"]),
+                "limit_other": other, "rule": rule, "bill": bill,
+                "max_amount": min(other, tier_allowance(bill, rule), bill) if bill else 0,
                 "per_tx_cap": m["per_tx_cap"], "expires_in": max(0, int((t["expires_at"] - _now()).total_seconds()))}
 
 
@@ -167,13 +228,15 @@ async def api_m_pay(req: Request):
         raise HTTPException(400, "请输入整数韩元金额")
     if amount <= 0:
         raise HTTPException(400, "金额必须大于 0")
+    bill = _parse_bill(d.get("bill"))
     with db() as conn:
         m = _need_amount_merchant(conn, req)
         limit("tpmpay:" + str(m["id"]), 30, 600, "操作太频繁，请稍后再试")
         limit("tpmpayip:" + ip_of(req), 60, 600, "操作太频繁，请稍后再试")
         prev = q(conn, "SELECT * FROM tp_payments WHERE merchant_id=%s AND idempotency_key=%s", (m["id"], idem), one=True)
         if prev:
-            return {"ok": True, "already": True, "payment_id": prev["id"], "amount": prev["amount"],
+            return {"ok": True, "already": True, "payment_id": prev["id"], "amount": prev["amount"], "bill": prev["bill_krw"],
+                    "to_pay": (prev["bill_krw"] or 0) - prev["amount"],
                     "message": "已抵扣 ₩{:,}".format(prev["amount"])}
         t = _token_for_merchant(conn, m, d.get("code"), lock=True)
         uid = t["user_id"]
@@ -185,6 +248,12 @@ async def api_m_pay(req: Request):
         if n >= USER_DAILY_PAYS:
             TP.flag(conn, uid, "pay_many", "当天抵扣次数达到 %d" % USER_DAILY_PAYS, m["id"])
             raise HTTPException(400, "该顾客今天抵扣次数已达上限")
+        rule = merchant_rule(conn, m)
+        allow = tier_allowance(bill, rule)
+        if allow <= 0:
+            raise HTTPException(400, "消费满 ₩{0:,} 才能用积分 / ₩{0:,} 이상 결제 시 사용 가능".format(rule["step_krw"]))
+        if amount > allow or amount > bill:
+            raise HTTPException(400, "消费 ₩{0:,} 最多可用 {1:,} 积分 / 최대 {1:,}P".format(bill, min(allow, bill)))
         if amount > m["per_tx_cap"]:
             raise HTTPException(400, "单笔最多抵扣 ₩{:,}".format(m["per_tx_cap"]))
         if amount > m["daily_cap_krw"] - _merchant_today_total(conn, m["id"]):
@@ -195,17 +264,17 @@ async def api_m_pay(req: Request):
         month = _month_start()
         if q(conn, "SELECT 1 AS x FROM tp_settlements WHERE merchant_id=%s AND month=%s", (m["id"], month), one=True):
             raise HTTPException(400, "本月账单已结算，暂不能抵扣，请联系旅韩助手")
-        pay = q(conn, """INSERT INTO tp_payments(user_id,merchant_id,session_id,staff_name,amount,token_id,idempotency_key,month)
-                         VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id, created_at""",
-                (uid, m["id"], m["_sid"], m["_staff"], amount, t["id"], idem, month), one=True)
+        pay = q(conn, """INSERT INTO tp_payments(user_id,merchant_id,session_id,staff_name,amount,bill_krw,token_id,idempotency_key,month)
+                         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id, created_at""",
+                (uid, m["id"], m["_sid"], m["_staff"], amount, bill, t["id"], idem, month), one=True)
         lid = TP.post_entry(conn, uid, "merchant_pay", -amount, counter="sys:merchant_pay:%d" % m["id"],
-                            item_key="pay:%d" % pay["id"], note="到店抵扣 · %s · ₩%s" % (m["name"], "{:,}".format(amount)),
+                            item_key="pay:%d" % pay["id"], note="到店抵扣 · %s · ₩%s（消费 ₩%s）" % (m["name"], "{:,}".format(amount), "{:,}".format(bill)),
                             req=req, actor="merchant:%d:%s" % (m["id"], m["_staff"] or "店员"))
         if not lid or TP.balance(conn, uid) < 0:
             raise HTTPException(409, "抵扣失败，请重试")
         q(conn, "UPDATE tp_payments SET ledger_id=%s WHERE id=%s", (lid, pay["id"]))
         q(conn, "UPDATE tp_pay_tokens SET status='used', used_at=now(), payment_id=%s WHERE id=%s", (pay["id"], t["id"]))
-        return {"ok": True, "payment_id": pay["id"], "amount": amount, "time": _ts(pay["created_at"]),
+        return {"ok": True, "payment_id": pay["id"], "amount": amount, "bill": bill, "to_pay": bill - amount, "time": _ts(pay["created_at"]),
                 "message": "抵扣成功 ₩{:,}".format(amount), "void_minutes": VOID_MINUTES}
 
 
@@ -241,7 +310,7 @@ async def api_m_pay_void(req: Request, pid: int):
 
 
 def _month_rows(conn, mid, month):
-    return q(conn, """SELECT p.id, p.user_id, u.member_no, u.nickname, p.amount, p.status, p.staff_name, p.created_at,
+    return q(conn, """SELECT p.id, p.user_id, u.member_no, u.nickname, p.amount, p.bill_krw, p.status, p.staff_name, p.created_at,
                              p.voided_at, p.void_reason, p.settlement_id
                       FROM tp_payments p LEFT JOIN c_users u ON u.id=p.user_id
                       WHERE p.merchant_id=%s AND p.month=%s ORDER BY p.id""", (mid, month))
@@ -249,10 +318,11 @@ def _month_rows(conn, mid, month):
 
 def _summary(conn, mid, month):
     r = q(conn, """SELECT COALESCE(SUM(amount) FILTER (WHERE status='done'),0) AS total,
+                          COALESCE(SUM(bill_krw) FILTER (WHERE status='done'),0) AS bills,
                           count(*) FILTER (WHERE status='done') AS n, count(*) FILTER (WHERE status='void') AS nvoid
                    FROM tp_payments WHERE merchant_id=%s AND month=%s""", (mid, month), one=True)
     st = q(conn, "SELECT * FROM tp_settlements WHERE merchant_id=%s AND month=%s", (mid, month), one=True)
-    return {"month": month.strftime("%Y-%m"), "total_krw": int(r["total"]), "count": int(r["n"]), "void_count": int(r["nvoid"]),
+    return {"month": month.strftime("%Y-%m"), "total_krw": int(r["total"]), "bill_total_krw": int(r["bills"]), "count": int(r["n"]), "void_count": int(r["nvoid"]),
             "settled": bool(st), "settled_on": st["settled_on"].isoformat() if st else None,
             "settled_total": int(st["total_krw"]) if st else None, "note": st["note"] if st else ""}
 
@@ -264,7 +334,7 @@ def api_m_pay_summary(req: Request, month: str = ""):
         m = TP.need_merchant(conn, req)
         out = _summary(conn, m["id"], mo)
         cutoff = _now() - datetime.timedelta(minutes=VOID_MINUTES)
-        out["items"] = [{"id": r["id"], "amount": r["amount"], "status": r["status"], "staff": r["staff_name"],
+        out["items"] = [{"id": r["id"], "amount": r["amount"], "bill": r["bill_krw"], "status": r["status"], "staff": r["staff_name"],
                          "customer": _mask(r["nickname"]), "time": _ts(r["created_at"]),
                          "can_void": r["status"] == "done" and not r["settlement_id"] and r["created_at"] >= cutoff}
                         for r in reversed(_month_rows(conn, m["id"], mo)[-100:])]
@@ -295,7 +365,7 @@ def api_admin_settlement_items(req: Request, mid: int, month: str = ""):
         need_admin(conn, req)
         rows = _month_rows(conn, mid, mo)
         return {"summary": _summary(conn, mid, mo), "items": [
-            {"id": r["id"], "time": _ts(r["created_at"]), "amount": r["amount"], "status": r["status"],
+            {"id": r["id"], "time": _ts(r["created_at"]), "amount": r["amount"], "bill": r["bill_krw"], "status": r["status"],
              "staff": r["staff_name"], "member_no": r["member_no"], "user_id": r["user_id"],
              "voided_at": _ts(r["voided_at"]), "void_reason": r["void_reason"]} for r in rows]}
 
@@ -314,15 +384,15 @@ def api_admin_settlement_csv(req: Request, month: str = "", merchant_id: int = 0
                (merchant_id,) if merchant_id else ())
         buf = io.StringIO()
         w = csv.writer(buf)
-        w.writerow(["月份", "商家", "抵扣ID", "时间(韩国)", "金额(韩元)", "状态", "店员", "会员编号", "撤销时间", "撤销原因"])
+        w.writerow(["月份", "商家", "抵扣ID", "时间(韩国)", "消费金额(韩元)", "抵扣金额(韩元)", "状态", "店员", "会员编号", "撤销时间", "撤销原因"])
         for m in ms:
             for r in _month_rows(conn, m["id"], mo):
-                w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], r["id"], _ts(r["created_at"]), r["amount"],
+                w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], r["id"], _ts(r["created_at"]), r["bill_krw"], r["amount"],
                             "有效" if r["status"] == "done" else "已撤销", r["staff_name"], r["member_no"],
                             _ts(r["voided_at"]), r["void_reason"])])
             s = _summary(conn, m["id"], mo)
             if s["count"] or s["void_count"]:
-                w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], "合计", "", s["total_krw"], "%d 笔有效" % s["count"],
+                w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], "合计", "", s["bill_total_krw"], s["total_krw"], "%d 笔有效" % s["count"],
                             "", "", "", "已结算 " + s["settled_on"] if s["settled"] else "未结算")])
     data = "\ufeff" + buf.getvalue()
     fn = "travel-points-settlement-%s.csv" % mo.strftime("%Y-%m")
@@ -356,3 +426,44 @@ async def api_admin_settle(req: Request):
         q(conn, "INSERT INTO tp_admin_log(action,target,amount,reason) VALUES ('settle',%s,%s,%s)",
           ("merchant:%d month:%s" % (mid, mo.strftime("%Y-%m")), s["total_krw"], ("已结算 %s %s" % (settled_on, note)).strip()))
     return {"ok": True, "settlement_id": row["id"], "total_krw": s["total_krw"], "count": s["count"]}
+
+
+# ---------------- 管理员：满额规则 + 柜台卡 ----------------
+@router.get("/api/admin/tp/pay-rule")
+def api_admin_pay_rule(req: Request):
+    with db() as conn:
+        need_admin(conn, req)
+        return global_rule(conn)
+
+
+@router.post("/api/admin/tp/pay-rule")
+async def api_admin_pay_rule_set(req: Request):
+    csrf(req)
+    d = await _json(req)
+    a, b = parse_tier(d.get("step_krw"), d.get("step_points"))
+    reason = TP._reason(d)
+    with db() as conn:
+        need_admin(conn, req)
+        q(conn, "INSERT INTO tp_kv(k,v) VALUES ('pay_step_krw',%s),('pay_step_points',%s) ON CONFLICT (k) DO UPDATE SET v=EXCLUDED.v",
+          (str(a), str(b)))
+        q(conn, "INSERT INTO tp_admin_log(action,target,reason) VALUES ('pay_rule',%s,%s)", ("global %d/%d" % (a, b), reason))
+    return {"ok": True, "step_krw": a, "step_points": b}
+
+
+SAMPLE_CARD = {"name": "SAMPLE 샘플", "slug": "sample"}
+
+
+@router.get("/api/admin/tp/card")
+def api_admin_card(req: Request, merchant_id: int = 0, sample: int = 0):
+    """柜台卡数据：店名 + 打开店员页（已填店铺码，不含 PIN）的二维码 + 满额规则。样卡不建任何商家。"""
+    with db() as conn:
+        need_admin(conn, req)
+        if sample:
+            m, rule = dict(SAMPLE_CARD), global_rule(conn)
+        else:
+            m = q(conn, "SELECT * FROM tp_merchants WHERE id=%s", (merchant_id,), one=True)
+            if not m:
+                raise HTTPException(404, "找不到商家")
+            rule = merchant_rule(conn, m)
+    url = _origin(req) + "/tp/merchant?m=" + m["slug"]
+    return {"name": m["name"], "slug": m["slug"], "url": url, "qr": _qr_data(url), "rule": rule, "sample": bool(sample)}
