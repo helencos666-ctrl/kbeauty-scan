@@ -74,8 +74,7 @@ pre.ko{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:8px;fo
 <header class="hd">
   <a class="back" href="javascript:history.back()" aria-label="返回">‹</a>
   <div class="av" id="av">韩</div>
-  <div class="who"><div class="nm" id="nm">店长小韩</div><div class="st"><i></i>在线</div></div>
-  <button class="hbtn" id="human">转人工</button>
+  <div class="who"><div class="nm" id="nm">在线咨询</div><div class="st"><i></i>在线</div></div>
 </header>
 <div class="chipsbar" id="chips"></div>
 <main class="msgs" id="msgs" aria-live="polite"></main>
@@ -127,8 +126,8 @@ function translate(row, text){
 function card(c){
   var h = '';
   if (c.type==='booking') return bookingCard(c.prefill);
-  if (c.type==='handoff') h = '<div class="card"><h4>'+(c.reason==='medical'?'已转给诊所医生':'已转给店里的人')+'</h4><div class="small" style="margin:0">'+(c.reason==='medical'?'是否适合、副作用等由医生解答，回复会出现在这里；预约、路线我继续帮您办。':(c.reason==='complaint'?'投诉和退款由店里的人处理，聊天记录已一并转交，结果会在这里回复您。':'已经帮你转给店里的工作人员，聊天记录已一并转交，回复会出现在这里。'))+'</div></div>';
-  else if (c.type==='ask_shop') h = '<div class="card"><div class="small" style="margin:0">已记下：向店里确认「'+esc(c.topic)+'」，有答复就在这里告诉您。</div></div>';
+  if (c.type==='handoff') return;
+  else if (c.type==='ask_shop') h = '<div class="card"><div class="small" style="margin:0">已记下「'+esc(c.topic)+'」，我确认一下马上回您。</div></div>';
   else if (c.type==='pending') h = '<div class="card"><h4>⏳ 等待'+(M.kind==='clinic'?'室长':'店里')+'确认 · '+esc(c.no)+'</h4><div>'+esc(c.date)+' '+esc(c.time)+' · '+esc(c.party)+' 位'+(c.item?' · '+esc(c.item):'')+'</div><div class="small">一确认我就在这里通知您。</div></div>';
   else if (c.type==='confirmed'){
     h = '<div class="card"><h4><span class="ok">✓ 已确认</span> · '+esc(c.no)+'</h4><div style="font-size:16px;font-weight:700">'+esc(c.date)+' '+esc(c.time)+' · '+esc(c.party)+' 位</div>'+
@@ -260,9 +259,6 @@ function subwayRoute(origin){  // 本地 / Kakao 不可用时：复用网站离�
            '<br>按站间距离估算（数据：OpenStreetMap），实际以地图 App 为准。</div>'+legs+dest;
   });
 }
-function human(){
-  post('/api/ai-chat/'+slug+'/handoff',{sid:sid,reason:'user'}).then(function(j){ note('已转给店里的工作人员'); render(j.msg, false); });
-}
 var LIVE = {booking:1, origin_ask:1, route:1};   // 只在最新一条消息上才显示的交互卡片
 function render(m, live){
   if (!m || seen[m.id]) return; seen[m.id] = 1; lastId = Math.max(lastId, m.id);
@@ -313,7 +309,6 @@ function autosize(){ inp.style.height='auto'; inp.style.height=Math.min(110,inp.
 inp.addEventListener('input', autosize);
 inp.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); } });
 sendBtn.onclick = function(){ send(); };
-document.getElementById('human').onclick = human;
 // 键盘弹起时输入栏保持在键盘上方（iOS Safari / 微信内置浏览器）
 if (window.visualViewport){
   var vv = window.visualViewport;

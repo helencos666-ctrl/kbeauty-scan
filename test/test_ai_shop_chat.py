@@ -32,14 +32,30 @@ def ask(slug, text, new=False):
         elif ev == "done": done = data
     return txt, [x["type"] for x in cards], done
 
-HOST = {"dayone": "Dayone店长小韩", "hamcho": "咸草酱蟹店长小韩", "daega": "大家烤肉店长小韩"}
+HOST = {"dayone": "Dayone·小D", "hamcho": "咸草酱蟹·小蟹", "daega": "大家烤肉·小烤"}
+NICK = {"dayone": "小D", "hamcho": "小蟹", "daega": "小烤"}
 for s in ("dayone", "hamcho", "daega"):
     m = c.get(f"/api/ai-chat/{s}/meta").json()
-    check(f"{s} 店长名称", m["host_name"] == HOST[s] and m["host_name"] in m["greeting"])
-    check(f"{s} 开场不出现 AI/平台字样", "AI" not in m["greeting"] and "旅韩助手" not in m["greeting"] and "官方" not in m["greeting"])
+    check(f"{s} 店长名称", m["host_name"] == HOST[s] and m["assistant_nickname"] == NICK[s] and m["host_name"] in m["greeting"])
+    check(f"{s} 开场不出现 AI/平台/转人工字样", "AI" not in m["greeting"] and "旅韩助手" not in m["greeting"] and "官方" not in m["greeting"] and "转人工" not in m["greeting"] and "小韩" not in m["greeting"])
     check(f"{s} 有本店头像", m["avatar"].startswith("/static/") and "icon-" not in m["avatar"])
     check(f"{s} 快捷按钮", m["chips"] == ["本月活动", "价格", "怎么预约", "怎么走", "为什么选我们"])
     check(f"{s} 有韩文地址和地图链接", m["address_ko"] and m["maps"]["naver"].startswith("https://map.naver.com"))
+
+check("新店从店名派生两字昵称，不共用小韩",
+      A.derive_nickname("釜山海鲜汤", "haesundang") == "小汤" and
+      A.derive_nickname("Sunny Chicken", "sunny") == "小S" and
+      A.derive_nickname("明洞炸鸡店", "fried") == "小鸡" and
+      len({A.derive_nickname("海鲜汤","a"), A.derive_nickname("Sunny Chicken","b"), A.derive_nickname("炸鸡店","c")}) == 3 and
+      "小韩" not in (A.derive_nickname("海鲜汤","a") + A.derive_nickname("Sunny Chicken","b") + A.host_name({"slug":"newshop","brand":"弘大咖啡","kind":"food","name":"弘大咖啡","short":"弘大咖啡"})))
+os.environ["AI_CHAT_SETTINGS_KEY"] = "test-settings-key"
+r = c.get("/api/ai-chat/hamcho/settings")
+check("无密钥不能读设置", r.status_code == 401)
+r = c.post("/api/ai-chat/hamcho/settings", json={"assistant_nickname": "蟹蟹"}, headers={"X-Shop-Key": "test-settings-key"})
+check("可在设置里改昵称", r.status_code == 200 and r.json()["assistant_nickname"] == "蟹蟹" and r.json()["host_name"] == "咸草酱蟹·蟹蟹")
+check("改完后开场用新昵称", c.get("/api/ai-chat/hamcho/meta").json()["host_name"] == "咸草酱蟹·蟹蟹")
+r = c.post("/api/ai-chat/hamcho/settings", json={"assistant_nickname": "小蟹"}, headers={"X-Shop-Key": "test-settings-key"})
+check("改回默认昵称", r.status_code == 200 and r.json()["host_name"] == "咸草酱蟹·小蟹")
 
 t, cards, _ = ask("dayone", "皮肤科有什么活动")
 check("活动未提供 → 待商家提供，不编折扣", "待商家提供" in t and "ask_shop" in cards)
@@ -56,15 +72,15 @@ check("给出发地 → 路线卡（会话状态存库）", "route" in cards)
 t, cards, _ = ask("dayone", "超声刀是什么")
 check("知识库里的术语可以对应", "超声刀（Ulthera）" in t)
 t, cards, _ = ask("dayone", "做完有副作用吗")
-check("医疗问题转人工", "handoff" in cards and "医生" in t)
+check("医疗问题：口头跟进，不出现转人工卡片", "我确认一下马上回您" in t and "handoff" not in cards and "转人工" not in t and "转给" not in t)
 t, cards, _ = ask("hamcho", "我要投诉，退款")
-check("投诉/退款转人工", "handoff" in cards and "店里的人" in t)
+check("投诉/退款：口头跟进，不出现转人工", "我确认一下马上回您" in t and "handoff" not in cards and "转人工" not in t)
 t, cards, _ = ask("hamcho", "你是真人吗")
-check("认真问是不是真人 → 如实说是智能助手，先不转", "智能助手" in t and "handoff" not in cards and "转人工" in t)
+check("认真问是不是真人 → 线上小助手，不称真人、不提AI/转人工",
+      "线上小助手" in t and "第一时间" in t and "handoff" not in cards and "转人工" not in t and "AI" not in t and "真人" not in t)
+# identity is user message not in reply - "真人" might not be in reply. Good.
 t, cards, _ = ask("hamcho", "找人工客服")
-check("明确要转人工 → 标记转给店里", "handoff" in cards and "工作人员" in t)
-r = c.post("/api/ai-chat/hamcho/handoff", json={"sid": sid("hamcho"), "reason": "user"})
-check("转人工接口写入标记并回复", r.status_code == 200 and r.json()["ok"] and "工作人员" in r.json()["message"])
+check("客人要找人时不提供转人工", "转人工" not in t and "handoff" not in cards and ("跟进" in t or "跟我说" in t))
 t, cards, _ = ask("hamcho", "有花生过敏能吃吗")
 check("饭店过敏问题 → 去问店里，不转医疗", "ask_shop" in cards and "handoff" not in cards)
 t, cards, _ = ask("hamcho", "4个人多少钱")
@@ -89,6 +105,69 @@ check("静默时段顺延到 08:30", A._quiet_shift(A.datetime.datetime(2026, 12
 check("页面路由", c.get("/ai/dayone").status_code == 200 and c.get("/ai/nope").status_code == 404)
 check("输入停顿随字数增加但有上限", A.typing_ms(10) < A.typing_ms(80) <= 1600 and A.typing_ms(0) == 400)
 page = c.get("/ai/dayone").text
-check("聊天页不露出 AI/官方/旅韩助手字样", "AI" not in page and "旅韩助手" not in page and "官方" not in page)
+check("聊天页不露出 AI/官方/旅韩助手/转人工字样", "AI" not in page and "旅韩助手" not in page and "官方" not in page and "转人工" not in page)
+check("设置页可打开", c.get("/ai/dayone/settings").status_code == 200)
+
+import json, threading, time
+import psycopg
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+def handoff_rows(sess):
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        return list(conn.execute("SELECT reason, shop, question, detail FROM ai_handoffs WHERE session_id=%s ORDER BY id", (sess,)))
+
+# ---- 店主提醒：缺价格 + webhook ----
+got = {}
+class _Hook(BaseHTTPRequestHandler):
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        got["body"] = json.loads(self.rfile.read(n) or b"{}")
+        self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+    def log_message(self, *args):
+        pass
+httpd = HTTPServer(("127.0.0.1", 0), _Hook)
+threading.Thread(target=httpd.serve_forever, daemon=True).start()
+os.environ["AI_CHAT_OWNER_WEBHOOK_URL"] = f"http://127.0.0.1:{httpd.server_address[1]}/alert"
+t, cards, _ = ask("dayone", "皮秒大概多少钱？", new=True)
+time.sleep(0.4)
+rows = handoff_rows(sid("dayone"))
+check("缺价格口头说马上回您", "我确认一下马上回您" in t and "转人工" not in t)
+check("缺信息写入 owner_alert 并带上问题", any(r[0]=="owner_alert" and r[1]=="dayone" and "皮秒" in (r[2] or "") for r in rows), )
+check("webhook 含店铺、问题和会话链接",
+      got.get("body", {}).get("shop")=="dayone" and "皮秒" in (got["body"].get("question") or "") and
+      got["body"].get("sid")==sid("dayone") and "/ai/dayone" in (got["body"].get("link") or ""))
+httpd.shutdown()
+os.environ.pop("AI_CHAT_OWNER_WEBHOOK_URL", None)
+check("未配置通知渠道时只写日志", A.notify_owner({"shop":"dayone","question":"测试","sid":"s","link":"/ai/dayone?sid=s"}) == "log")
+rows = handoff_rows(sid("dayone"))  # medical was earlier on a different sid? dayone sid was reused then new=True reset
+# 投诉会话应有 owner_alert + complaint
+comp_sid = sid("hamcho")
+# 上面已对 hamcho 问过投诉
+rows_h = handoff_rows(comp_sid)
+check("投诉在后台静默标记 complaint 和 owner_alert",
+      {r[0] for r in rows_h} >= {"complaint", "owner_alert"})
+
+# ---- 周末预约 ----
+sun = A.datetime.datetime(2026, 12, 6, 11, 0, tzinfo=A.KST)  # Sunday
+A._CLOCK["offset"] = sun - A.datetime.datetime.now(A.KST)
+try:
+    t, cards, _ = ask("hamcho", "预约成功了吗？", new=True)
+    check("周末无预约时说明还没有记录，不假称已确认", "预约记录" in t or "还没" in t)
+    t, cards, _ = ask("hamcho", "想订周六晚上4个人")
+    check("周末提出订位 → 告知周一确认", "周末店里休息哦" in t and "周一" in t and "booking" in cards)
+    r = c.post("/api/ai-chat/hamcho/booking", json={"sid": sid("hamcho"), "date": "2099-12-09", "time": "19:00", "party": 4, "name": "WANG"})
+    check("周末提交预约也说明周一再确认", r.status_code == 200 and "周末店里休息哦" in r.json()["message"]["body"] and "周一" in r.json()["message"]["body"])
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        conn.execute("UPDATE ai_bookings SET status='confirmed', confirmed_at=now() WHERE no=%s", (r.json()["booking_no"],))
+        conn.commit()
+    t, cards, _ = ask("hamcho", "预约成功了吗？")
+    check("店里已确认则转达结果，不再说周末再等", "已经确认" in t and "周末店里休息" not in t)
+    c.post("/api/ai-chat/hamcho/settings", json={"weekend_can_reply": True}, headers={"X-Shop-Key": "test-settings-key"})
+    t, cards, _ = ask("hamcho", "想再订位")
+    check("打开周末可回复后不再说周末休息", "周末店里休息" not in t and "booking" in cards)
+    c.post("/api/ai-chat/hamcho/settings", json={"weekend_can_reply": False, "assistant_nickname": "小蟹"},
+           headers={"X-Shop-Key": "test-settings-key"})
+finally:
+    A._CLOCK["offset"] = A.datetime.timedelta(0)
 
 print("FAILS", fails); sys.exit(1 if fails else 0)

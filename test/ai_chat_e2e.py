@@ -34,7 +34,7 @@ def wait(url):
 
 def start_servers():
     with psycopg.connect(DB) as c:
-        c.execute("DROP TABLE IF EXISTS ai_shop_notices, ai_kb_gaps, ai_handoffs, ai_jobs, ai_bookings, ai_messages, ai_sessions CASCADE")
+        c.execute("DROP TABLE IF EXISTS ai_shop_notices, ai_kb_gaps, ai_handoffs, ai_jobs, ai_bookings, ai_messages, ai_sessions, ai_shop_settings CASCADE")
     fp, ap = free_port(), free_port()
     env = dict(os.environ, PORT=str(fp))
     f = subprocess.Popen([PY, "scripts/fake_deepseek.py"], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -92,7 +92,7 @@ def run(c, FAKE):
     c.post("/api/ai-chat/_jobs/tick", json={"reset_clock": True})
     # ---------- 1. 会话 + DeepSeek 流式 ----------
     s = c.post("/api/ai-chat/hamcho/session", json={}).json(); sid = s["sid"]
-    check("新会话：开场是本店店长小韩，不出现 AI/平台字样", s["messages"][0]["kind"] == "greeting" and "咸草酱蟹店长小韩" in s["messages"][0]["body"] and "AI" not in s["messages"][0]["body"] and "旅韩助手" not in s["messages"][0]["body"])
+    check("新会话：开场是咸草酱蟹·小蟹，不出现 AI/平台/转人工字样", s["messages"][0]["kind"] == "greeting" and "咸草酱蟹·小蟹" in s["messages"][0]["body"] and "AI" not in s["messages"][0]["body"] and "旅韩助手" not in s["messages"][0]["body"] and "转人工" not in s["messages"][0]["body"] and "小韩" not in s["messages"][0]["body"])
     txt, cards, done, first = ask(c, "hamcho", sid, "4个人多少钱？")
     last = httpx.get(FAKE + "/last").json()
     check("走 DeepSeek 流式（engine=deepseek）", done.get("engine") == "deepseek", done)

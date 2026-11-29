@@ -1,11 +1,12 @@
-"""自营店铺 AI 即时客服（Dayone 皮肤科 / 元祖咸草酱蟹 / 崔家の大家烤肉）
+"""自营店铺即时客服（Dayone 皮肤科 / 元祖咸草酱蟹 / 崔家の大家烤肉）
 
-- 与会员私信（chat.py / friends.py）分开：没有「对方回复前最多 3 条」限制，AI 即时回复。
-- 开场自动声明 AI 身份（人工智能基本法第 31 条）。
-- 只按店铺知识库回答；知识库里没有的（价格、活动、术语、优势）一律说「我去和店里确认」，标记 待商家提供。
+- 与会员私信（chat.py / friends.py）分开：没有「对方回复前最多 3 条」限制，即时回复。
+- 每家店有自己的可爱昵称（可在店家设置里改）；开场不出现「AI」「转人工」或平台字样。
+- 只按店铺知识库回答；知识库里没有的（价格、活动、术语、优势）告诉客人「我确认一下马上回您」，并静默通知平台负责人。
 - 回答以 SSE 流式返回；预约、路线以卡片形式内嵌在聊天里。
-- AI 全程负责：咨询 → 推荐 → 路线 → 预约 → 提醒 → 到店签到 → 回访；店里/室长只点 确定/改时间/不可以。
-- 转人工只在三种情况：医疗专业问题（适合与否、副作用）、投诉、退款。
+- 全程负责：咨询 → 推荐 → 路线 → 预约 → 提醒 → 到店签到 → 回访；店里/室长只点 确定/改时间/不可以。
+- 投诉、退款、医疗问题不在聊天里提「转人工」，只说店里会跟进；后台静默记入 ai_handoffs。
+- 周末或休息日问预约进度：默认告知「周末店里休息，周一确认」；店里已经回复的，转达店里的答复。可在设置里打开「周末也能回复」。
 - 有 DEEPSEEK_API_KEY 时由 DeepSeek 流式生成（知识库 + 规则要点做依据，逐句过滤价格与违禁词）；
   没有 key 或调用失败时退回规则引擎原文，保证不编造。AI_CHAT_LLM=0 可强制关闭。
 - 会话、消息、预约、定时任务（沉默追问、前一天/2 小时提醒、到店签到、D+1/D+7/D+30 回访）存 Postgres（DATABASE_URL），
@@ -13,7 +14,7 @@
 """
 from __future__ import annotations
 
-import asyncio, datetime, json, os, re, secrets, time
+import asyncio, datetime, json, logging, os, re, secrets, time
 from urllib.parse import quote
 
 from fastapi import APIRouter, HTTPException, Request
@@ -105,15 +106,155 @@ def build_kb():
 KB = build_kb()
 
 
+DOW = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+DOW_CN = {"mon": "周一", "tue": "周二", "wed": "周三", "thu": "周四", "fri": "周五", "sat": "周六", "sun": "周日"}
+DEFAULT_NICKNAMES = {"dayone": "小D", "hamcho": "小蟹", "daega": "小烤"}
+NICK_KEYS = ["酱蟹", "烤肉", "皮肤科", "皮肤", "火锅", "海鲜", "咖啡", "蛋糕",
+             "鸡", "蟹", "烤", "锅", "面", "鱼", "虾", "茶", "酒", "汤", "饼"]
+NICK_SKIP = set("的之の店店铺舖馆館科院所堂楼樓家元祖崔明洞首尔와은이과점관  ")
+FOLLOW_UP = "我确认一下马上回您"
+IDENTITY_REPLY = "我是店里的线上小助手，店里确认的事我会第一时间帮您跟进哦"
+
+
+def default_open_hours(slug, kind=None):
+    if slug == "dayone":
+        return {
+            "mon": ["10:30", "21:00"], "tue": ["10:30", "21:00"],
+            "wed": ["10:30", "20:00"], "thu": ["10:30", "20:00"],
+            "fri": ["10:30", "21:00"], "sat": ["10:30", "16:00"], "sun": None,
+            "break": ["13:00", "14:00"], "break_days": ["mon", "tue", "wed", "thu", "fri"],
+        }
+    if slug == "hamcho":
+        return {d: ["11:30", "22:00"] for d in DOW}
+    if slug == "daega":
+        return {d: ["08:30", "24:00"] for d in DOW}
+    hours = {d: ["10:00", "22:00"] for d in DOW}
+    if kind == "clinic":
+        hours["sun"] = None
+    return hours
+
+
+def derive_nickname(name, slug=""):
+    """从店名取一个好听的两字昵称（小+关键字），各店不共用同一个名字。"""
+    name = (name or "").strip()
+    slug = (slug or "").strip()
+    first = name.split()[0] if name else ""
+    if first and re.match(r"^[A-Za-z0-9]", first) and not re.search(r"[\u4e00-\u9fff]", first):
+        return "小" + first[0].upper()
+    hits = []
+    for kw in NICK_KEYS:
+        pos = name.rfind(kw)
+        if pos >= 0:
+            hits.append((pos + len(kw), len(kw), kw))
+    if hits:
+        kw = max(hits)[2]
+        if kw in ("皮肤科", "皮肤"):
+            return "小肤"
+        if kw == "烤肉":
+            return "小烤"
+        return "小" + kw[-1]
+    chars = [c for c in name if "\u4e00" <= c <= "\u9fff" and c not in NICK_SKIP]
+    if chars:
+        return "小" + chars[-1]
+    letter = next((c for c in slug if c.isalpha()), "")
+    if letter:
+        return "小" + letter.upper()
+    if name:
+        return "小" + name[-1]
+    return "小店"
+
+
+def assistant_nick(s):
+    n = (s.get("assistant_nickname") or "").strip()
+    if n:
+        return n[:12]
+    slug = s.get("slug") or ""
+    if slug in DEFAULT_NICKNAMES:
+        return DEFAULT_NICKNAMES[slug]
+    return derive_nickname(s.get("brand") or s.get("short") or s.get("name") or "", slug)
+
+
 def host_name(s):
-    return f"{s['brand']}店长小韩"
+    brand = s.get("brand") or s.get("short") or s.get("name") or "本店"
+    return f"{brand}·{assistant_nick(s)}"
 
 
 def greeting(s):
     who = host_name(s)
     if s["kind"] == "clinic":
-        return f"您好，我是{who}。预约、怎么走直接跟我说就行；要是问适不适合、副作用，我再帮您转给医生看哦。"
+        return f"您好，我是{who}。预约、怎么走直接跟我说就行～"
     return f"您好，我是{who}。订位、菜单、怎么走直接跟我说就行哈。"
+
+
+def _hm(val):
+    if not val:
+        return None
+    if str(val).startswith("24:00"):
+        return 24 * 60
+    try:
+        h, m = map(int, str(val).split(":")[:2])
+        return h * 60 + m
+    except ValueError:
+        return None
+
+
+def open_hours(s):
+    h = s.get("open_hours") or default_open_hours(s.get("slug") or "", s.get("kind"))
+    return h if isinstance(h, dict) else default_open_hours(s.get("slug") or "", s.get("kind"))
+
+
+def is_weekend(at=None):
+    return (at or now()).astimezone(KST).weekday() >= 5
+
+
+def staff_can_reply(s, at=None):
+    """店员现在能不能确认预约。周末默认不能，除非设置了 weekend_can_reply。"""
+    at = (at or now()).astimezone(KST)
+    if is_weekend(at) and not s.get("weekend_can_reply"):
+        return False
+    key = DOW[at.weekday()]
+    hours = open_hours(s)
+    return hours.get(key) not in (None, [], "")
+
+
+def next_staff_day_cn(s, at=None):
+    at = (at or now()).astimezone(KST)
+    for i in range(1, 8):
+        t = at + datetime.timedelta(days=i)
+        if staff_can_reply(s, t):
+            return DOW_CN[DOW[t.weekday()]]
+    return "上班后"
+
+
+def closed_followup_text(s, at=None):
+    at = at or now()
+    nxt = next_staff_day_cn(s, at)
+    if is_weekend(at):
+        return f"周末店里休息哦，{nxt}上班确认好马上告诉您～"
+    return f"今天店里休息哦，{nxt}上班确认好马上告诉您～"
+
+
+def relay_booking(s, booking):
+    """店里已经有答复时，把结果转给客人。"""
+    if not booking:
+        return None
+    st = booking.get("status")
+    slot = booking.get("slot_at")
+    when = slot.astimezone(KST).strftime("%m月%d日 %H:%M") if slot else ""
+    no = booking.get("no") or ""
+    if st == "confirmed":
+        return f"店里已经确认啦，时间是 {when}（#{no}），到时候见～"
+    if st == "reschedule_proposed":
+        alts = booking.get("alt_times") or []
+        extra = "、".join(str(x) for x in alts[:4]) if alts else "店里给了新时间"
+        return f"店里已经回了，想请您看这几个时间：{extra}。点一下就能定，不合适再告诉我。"
+    if st == "declined":
+        reason = booking.get("decline_reason") or ""
+        tail = f"（{reason}）" if reason else ""
+        return f"店里回了，这次约不上{tail}。您要不要换个时间？我帮您再问问。"
+    if st == "cancelled":
+        return f"这条预约（#{no}）已经取消了。要重新订的话直接跟我说就行。"
+    return None
 
 
 def chips(s):
@@ -122,7 +263,8 @@ def chips(s):
 
 def public_meta(s):
     return {"slug": s["slug"], "kind": s["kind"], "name": s["name"], "short": s["short"],
-            "brand": s["brand"], "host_name": host_name(s), "avatar": s.get("avatar") or "",
+            "brand": s["brand"], "host_name": host_name(s), "assistant_nickname": assistant_nick(s),
+            "avatar": s.get("avatar") or "",
             "greeting": greeting(s), "chips": chips(s), "address_ko": s["address_ko"], "maps": s["maps"],
             "dest_station_ko": s["dest_station_ko"], "walk_from_station": s["walk_from_station"],
             "map_query": s["map_query"], "items": [i["name"] for i in s["items"]], "points": s["points"]}
@@ -143,7 +285,8 @@ INTENTS = [
     ("route", r"怎么走|怎么去|路线|在哪|地址|交通|地铁|打车|出租车|坐车|导航"),
     ("offer", r"活动|折扣|优惠|打折|特价|便宜点"),
     ("price", r"价格|多少钱|价目|费用|收费|人均|菜单"),
-    ("booking", r"预约|订位|订座|预订|订吗|能订|想订|要订|帮我订|怎么约|约一下|想约|几点可以|包间"),
+    ("booking_status", r"预约(成功|确认|好了|定了)|订(上|好|成功)了吗|确认了吗|有回(复|音)了吗|店里回了吗|约好了吗|订位成功|有没有确认"),
+    ("booking", r"预约|订位|订座|预订|订吗|能订|想订|要订|帮我订|再订|订一个|订一位|怎么约|约一下|想约|几点可以|包间"),
     ("why", r"优势|为什么选|好在哪|比别的|区别|靠谱"),
     ("term", r"是啥|是什么|什么意思|啥意思"),
 ]
@@ -212,8 +355,18 @@ def booking_prefill(text):
     return out
 
 
-def answer(s, text, state):
-    """返回 (文字段落列表, 卡片列表, 新状态)"""
+def _booking_note(s, booking=None):
+    """休息日预约说明：店里已回复则转达；待确认且店员休息则告知何时能确认。"""
+    relayed = relay_booking(s, booking)
+    if relayed:
+        return relayed, False
+    if booking and booking.get("status") == "requested" and not staff_can_reply(s):
+        return closed_followup_text(s), True
+    return None, not staff_can_reply(s)
+
+
+def answer(s, text, state, booking=None):
+    """返回 (文字段落列表, 卡片列表, 新状态)。booking 为当前会话中的预约（可能为空）。"""
     paras, cards = [], []
     clinic = s["kind"] == "clinic"
     if state.get("await") == "origin":
@@ -227,16 +380,15 @@ def answer(s, text, state):
             continue
         seen.add(intent)
         if intent == "complaint":
-            paras.append("真抱歉给您添麻烦了。投诉和退款我马上转给店里的人处理，记录会一起交过去，结果还在这儿回复您。")
+            paras.append(f"真抱歉给您添麻烦了。{FOLLOW_UP}，店里会跟进处理。")
             cards.append({"type": "handoff", "reason": "complaint"})
         elif intent == "identity":
-            paras.append("我是本店的智能助手，不是店里的工作人员本人。有需要的话，点右上角「转人工」，我可以帮你转给店里的人哦。")
+            paras.append(IDENTITY_REPLY)
         elif intent == "human":
-            paras.append("好的，我这就帮你转给店里的工作人员，聊天记录会一起交过去，回复还会出现在这里。")
-            cards.append({"type": "handoff", "reason": "user"})
+            paras.append("您直接跟我说就行，店里确认的事我会第一时间帮您跟进哦。")
         elif intent == "medical":
-            paras.append("这个得医生来判断，我不能替医生回答，也不能承诺效果。我先帮您记下来，转给诊所面诊时说明。"
-                         if clinic else "这个问题我先去和店里确认一下，确认了再回您。")
+            paras.append(("这个得店里确认一下，我不能替医生判断，也不能承诺效果。" + FOLLOW_UP + "。")
+                         if clinic else ("这个问题我先去和店里对一下，" + FOLLOW_UP + "。"))
             cards.append({"type": "handoff", "reason": "medical"} if clinic else {"type": "ask_shop", "topic": part[:30]})
         elif intent == "route":
             paras.append(f"可以呀，您从哪里出发呢？发酒店名、地铁站或地址都行。{'诊所' if clinic else '店'}的韩文地址是：{s['address_ko']}，打车时直接给司机看就行。")
@@ -246,7 +398,7 @@ def answer(s, text, state):
             if s["offers"]:
                 paras.append("本月活动是这样的：" + "；".join(s["offers"]) + "。")
             else:
-                paras.append(f"本月活动{('诊所' if clinic else '店里')}还没告诉我呢（{TBD}），我先去问一下，确认了马上回您，不会自己编折扣。")
+                paras.append(f"本月活动{('诊所' if clinic else '店里')}还没告诉我呢（{TBD}），{FOLLOW_UP}，不会自己编折扣。")
                 cards.append({"type": "ask_shop", "topic": "本月活动"})
         elif intent == "price":
             priced = [i for i in s["items"] if i.get("price")]
@@ -254,19 +406,37 @@ def answer(s, text, state):
                 paras.append("按店里价目表：" + "，".join(f"{i['name']} ₩{i['price']:,}" for i in priced) + "。")
             elif clinic:
                 paras.append("诊所官网列出的项目有：" + "、".join(i["name"] for i in s["items"]) +
-                             f"。具体价格诊所还没给我（{TBD}），我去确认。最终价格以医生面诊后的方案为准哦。")
+                             f"。具体价格诊所还没给我（{TBD}），{FOLLOW_UP}。最终价格以医生面诊后的方案为准哦。")
                 cards.append({"type": "ask_shop", "topic": "价目表"})
             else:
-                paras.append(f"菜单价格店里还没同步给我（{TBD}），我去问店里，避免报错价。" +
+                paras.append(f"菜单价格店里还没同步给我（{TBD}），{FOLLOW_UP}，避免报错价。" +
                              (("店里介绍：" + s["tips"][0]) if s["tips"] else ""))
                 cards.append({"type": "ask_shop", "topic": "菜单价格"})
+        elif intent == "booking_status":
+            if not booking:
+                paras.append("还没看到您的预约记录呢。要现在订的话，在下面卡片里填一下就行。")
+                cards.append({"type": "booking", "prefill": booking_prefill(text)})
+            else:
+                note, _off = _booking_note(s, booking)
+                if note:
+                    paras.append(note)
+                elif booking.get("status") == "requested":
+                    paras.append("已经发给店里了，一确认我就在这里告诉您，您先不用一直等着～")
+                else:
+                    paras.append("还没看到您的预约记录呢。要现在订的话，在下面卡片里填一下就行。")
+                    cards.append({"type": "booking", "prefill": booking_prefill(text)})
         elif intent == "booking":
+            note, _off = _booking_note(s, booking)
             if clinic:
                 paras.append("预约的话，在下面卡片里选日期、时间和想了解的项目就行，我发给诊所室长确认。"
                              "确认后我会在这儿通知您，前一天和到店前 2 小时也会提醒。")
             else:
                 paras.append("订位很简单：在下面卡片里填日期、时间和人数，我发给店里确认，确认后马上在这里通知您。"
                              "前一天和到店前 2 小时我会提醒您，到了门口点「我到了」就行。")
+            if note and booking and booking.get("status") in ("confirmed", "reschedule_proposed", "declined"):
+                paras.append(note)
+            elif not staff_can_reply(s):
+                paras.append(closed_followup_text(s))
             paras.append(f"到店消费核销后可获得本店积分（{s['points']['rate_text']}），只能在本店抵扣，不能提现或转让，"
                          f"有效期 {s['points']['expiry_months']} 个月。")
             cards.append({"type": "booking", "prefill": booking_prefill(text)})
@@ -274,7 +444,8 @@ def answer(s, text, state):
             if s["facts"]:
                 paras.append("我不和其他" + ("诊所" if clinic else "店") + "做比较，只说可以核实的情况。" + " ".join(s["facts"]))
             else:
-                paras.append(f"店里的特色资料还没整理给我（{TBD}），我只能先告诉您公开介绍：{s['intro'][:80]}…")
+                paras.append(f"店里的特色资料还没整理给我（{TBD}），{FOLLOW_UP}。我先告诉您公开介绍：{s['intro'][:80]}…")
+                cards.append({"type": "ask_shop", "topic": "店铺特色"})
         elif intent == "term":
             tterm = term_of(part)
             it = find_item(s, tterm) if tterm else None
@@ -282,18 +453,18 @@ def answer(s, text, state):
                 paras.append(f"「{tterm}」对应诊所项目「{it['name']}」。项目细节和是否适合您，请以医生面诊说明为准。")
             else:
                 paras.append(f"「{tterm or part}」在{('诊所' if clinic else '店里')}给我的资料里没有找到（{TBD}），"
-                             "我去确认这是不是店里的项目，确认后再告诉您，不乱猜。")
+                             f"{FOLLOW_UP}，不乱猜。")
                 cards.append({"type": "ask_shop", "topic": f"{tterm or part} 是什么"})
         else:
             if re.search(r"^(你好|您好|hi|hello|在吗)", part, re.I):
                 paras.append("您好，想先了解本月活动、价格、预约还是路线？点上面的按钮也可以。")
             else:
-                paras.append("这个问题我手上的资料里没有，我去和店里确认，有答复就在这里告诉您。")
+                paras.append(f"这个问题我手上的资料里没有，{FOLLOW_UP}。")
                 cards.append({"type": "ask_shop", "topic": part[:30]})
     # 去重卡片
     uniq, keys = [], set()
     for c in cards:
-        k = (c["type"], c.get("topic"))
+        k = (c["type"], c.get("topic") or c.get("reason"))
         if k not in keys:
             keys.add(k)
             uniq.append(c)
@@ -301,9 +472,11 @@ def answer(s, text, state):
 
 
 def guard_out(text, s):
-    """出站过滤：违禁词替换；知识库外的价格数字一律拦截。"""
+    """出站过滤：违禁词替换；知识库外的价格数字一律拦截。「第一时间」不是广告用语，予以保留。"""
+    text = (text or "").replace("第一时间", "[[PROMPTLY]]")
     for w in FORBIDDEN:
         text = text.replace(w, "")
+    text = text.replace("[[PROMPTLY]]", "第一时间")
     known = {str(i["price"]) for i in s["items"] if i.get("price")}
     def chk(m):
         num = re.sub(r"[^\d]", "", m.group(0))
@@ -354,6 +527,15 @@ CREATE TABLE IF NOT EXISTS ai_kb_gaps(
 CREATE TABLE IF NOT EXISTS ai_shop_notices(
   id BIGSERIAL PRIMARY KEY, shop TEXT NOT NULL, booking_id BIGINT NOT NULL, kind TEXT NOT NULL, body_ko TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(), sent_at TIMESTAMPTZ);
+CREATE TABLE IF NOT EXISTS ai_shop_settings(
+  shop TEXT PRIMARY KEY,
+  assistant_nickname TEXT NOT NULL DEFAULT '',
+  weekend_can_reply BOOLEAN NOT NULL DEFAULT FALSE,
+  hours JSONB,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+ALTER TABLE ai_handoffs ADD COLUMN IF NOT EXISTS shop TEXT;
+ALTER TABLE ai_handoffs ADD COLUMN IF NOT EXISTS question TEXT NOT NULL DEFAULT '';
+ALTER TABLE ai_handoffs ADD COLUMN IF NOT EXISTS detail TEXT NOT NULL DEFAULT '';
 """
 _schema_done = set()
 
@@ -477,19 +659,24 @@ def kb_public(s):
 
 def system_prompt(s):
     who = "诊所" if s["kind"] == "clinic" else "餐厅"
+    hours = s.get("hours") or ""
+    can_weekend = "可以" if s.get("weekend_can_reply") else "不可以"
     return (f"你是{host_name(s)}，代表本店（{s['short']}，{who}）用微信聊天的口气回复中国客人。"
             "回复要像店里的人在回消息，不要像平台官方客服，不要出现「旅韩助手」「官方」或平台字样。"
             "不要自称是真人，也不要编自己的姓名、经历或故事。"
-            "如果客人认真问你是不是真人、是不是机器人，就简短如实说：「我是本店的智能助手，有需要也可以帮你转给店里的工作人员哦。」\n"
+            f"如果客人认真问你是不是真人、是不是机器人，就温和如实说：「{IDENTITY_REPLY}」。不要说自己是真人，也不要提「AI」或「转人工」。\n"
             "硬性规则：\n"
             "1. 只能使用【店铺资料】和每轮【本轮要点】里的事实，不得新增任何价格、折扣、活动、优势、路线、营业时间或数字。\n"
-            f"2. 要点里写「{TBD}」或「去确认」的地方必须保留「去和店里确认」的意思，不能猜。\n"
+            f"2. 要点里写「{TBD}」或「去确认」或「我确认一下马上回您」的地方必须保留这个意思，不能猜。资料不够、医疗问题、投诉退款或预约说不清时，用口语告诉客人「{FOLLOW_UP}」。\n"
             "3. 不做医疗判断，不承诺效果，不与其他店比较，不给店外联系方式或微信号。\n"
             "4. 按客人需要推荐，不为了提成推贵的项目。\n"
-            "5. 短、口语、暖和，一次回 1 到 3 句短句；不要用列表或 markdown，不要说「作为 AI」或「我是 AI」。一次只问一个问题。"
+            "5. 短、口语、暖和，一次回 1 到 3 句短句；不要用列表或 markdown，不要说「作为 AI」或「我是 AI」或「转人工」。一次只问一个问题。"
             "可以偶尔用呢、哈、哦，但不要每句都用。表情只用在很自然的时候，而且要少。"
             "不要再自我介绍；不要复述卡片里的表单或路线细节（卡片由系统显示）。\n"
-            "6. 只输出给客人的中文回复正文。\n"
+            f"6. 营业时间：{hours or '以店铺资料为准'}。周末店员默认{can_weekend}回复确认预约。"
+            f"如果本轮要点写了休息日说明，必须保留「{closed_followup_text(s) if not staff_can_reply(s) else '店里正常确认'}」的意思；"
+            "店里已经确认或改期的，转达店里的答复，不要再说还没确认。\n"
+            "7. 只输出给客人的中文回复正文。\n"
             "【店铺资料】" + _j(kb_public(s)))
 
 
@@ -555,16 +742,125 @@ async def draft_chunks(text):
 # ======================================================================
 # 页面与会话
 # ======================================================================
+def conversation_link(slug, sid, base=""):
+    base = (base or os.environ.get("AI_CHAT_PUBLIC_BASE", "")).rstrip("/")
+    path = f"/ai/{slug}?sid={sid}"
+    return (base + path) if base else path
+
+
+def notify_owner(payload):
+    """立刻通知平台负责人：webhook 或 Telegram，地址和密钥只来自环境变量。未配置则写日志。"""
+    hook = os.environ.get("AI_CHAT_OWNER_WEBHOOK_URL", "").strip()
+    tg_token = os.environ.get("AI_CHAT_OWNER_TELEGRAM_BOT_TOKEN", "").strip()
+    tg_chat = os.environ.get("AI_CHAT_OWNER_TELEGRAM_CHAT_ID", "").strip()
+    text = ("【店主提醒】{shop} 有一条需要跟进的咨询\n问题：{question}\n会话：{link}"
+            .format(shop=payload.get("shop") or "", question=payload.get("question") or "",
+                    link=payload.get("link") or ""))
+    try:
+        if hook:
+            import httpx
+            httpx.post(hook, json=payload, timeout=5)
+            logging.info("owner_alert sent via webhook shop=%s sid=%s", payload.get("shop"), payload.get("sid"))
+            return "webhook"
+        if tg_token and tg_chat:
+            import httpx
+            url = f"https://api.telegram.org/bot{tg_token}/sendMessage"
+            httpx.post(url, json={"chat_id": tg_chat, "text": text}, timeout=5)
+            logging.info("owner_alert sent via telegram shop=%s sid=%s", payload.get("shop"), payload.get("sid"))
+            return "telegram"
+    except Exception:  # noqa: BLE001
+        logging.exception("owner_alert notify failed shop=%s sid=%s", payload.get("shop"), payload.get("sid"))
+        return "error"
+    logging.info("owner_alert (no notify channel) shop=%s sid=%s q=%s link=%s",
+                 payload.get("shop"), payload.get("sid"), payload.get("question"), payload.get("link"))
+    return "log"
+
+
+def public_cards(cards):
+    """发给客人的卡片里不出现转人工或内部标记。"""
+    return [c for c in (cards or []) if c.get("type") not in ("handoff",)]
+
+
+def record_followups(conn, s, sid, text, cards, base=""):
+    """静默写入 ai_handoffs，并在需要时通知平台负责人。不向客人展示。"""
+    reasons = []
+    details = []
+    for c in cards or []:
+        if c.get("type") == "handoff":
+            reasons.append(c.get("reason") or "user")
+            details.append(c.get("reason") or "user")
+        elif c.get("type") == "ask_shop":
+            details.append("missing_info")
+    if any(r in ("complaint", "medical", "unclear_booking") or d == "missing_info" for r, d in
+           [(x, x) for x in reasons] + [("", x) for x in details]):
+        if "owner_alert" not in reasons:
+            reasons.append("owner_alert")
+    # missing_info only in details
+    if "missing_info" in details and "owner_alert" not in reasons:
+        reasons.append("owner_alert")
+    slug = s.get("slug") or ""
+    seen = set()
+    for r in reasons:
+        if r in seen:
+            continue
+        seen.add(r)
+        detail = ",".join(sorted(set(details))) if r == "owner_alert" else (r or "")
+        q(conn, "INSERT INTO ai_handoffs(session_id, reason, shop, question, detail) VALUES (%s,%s,%s,%s,%s)",
+          (sid, r, slug, (text or "")[:300], detail[:80]))
+    channel = None
+    if "owner_alert" in seen:
+        payload = {"type": "owner_alert", "shop": slug, "shop_name": s.get("short") or s.get("name") or slug,
+                   "question": (text or "")[:300], "sid": sid, "link": conversation_link(slug, sid, base),
+                   "detail": ",".join(sorted(set(details)))}
+        channel = notify_owner(payload)
+    return list(seen), channel
+
+
+def _settings_auth(req):
+    key = os.environ.get("AI_CHAT_SETTINGS_KEY", "").strip()
+    got = (req.headers.get("x-shop-key") or req.query_params.get("key") or "").strip()
+    if key:
+        return bool(got) and secrets.compare_digest(got, key)
+    return os.environ.get("AI_CHAT_DEV") == "1"
+
+
+def _shop_settings_row(slug):
+    if not _db_url():
+        return None
+    try:
+        with db() as conn:
+            return q(conn, "SELECT * FROM ai_shop_settings WHERE shop=%s", (slug,), one=True)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _shop(slug):
-    s = KB.get(slug)
-    if not s:
+    base = KB.get(slug)
+    if not base:
         raise HTTPException(404, "店铺不存在")
+    s = dict(base)
+    s.setdefault("assistant_nickname", DEFAULT_NICKNAMES.get(slug, ""))
+    s.setdefault("weekend_can_reply", False)
+    s.setdefault("open_hours", default_open_hours(slug, s.get("kind")))
+    row = _shop_settings_row(slug)
+    if row:
+        if (row.get("assistant_nickname") or "").strip():
+            s["assistant_nickname"] = row["assistant_nickname"].strip()[:12]
+        s["weekend_can_reply"] = bool(row.get("weekend_can_reply"))
+        if row.get("hours"):
+            s["open_hours"] = row["hours"]
     return s
 
 
 @router.get("/ai/shop/{token}")
 def p_shop_confirm(token: str):
     return FileResponse(os.path.join(BASE, "static", "ai-shop-confirm.html"), headers={"Cache-Control": "no-store"})
+
+
+@router.get("/ai/{slug}/settings")
+def p_ai_settings(slug: str):
+    _shop(slug)
+    return FileResponse(os.path.join(BASE, "static", "ai-shop-settings.html"), headers={"Cache-Control": "no-store"})
 
 
 @router.get("/ai/{slug}")
@@ -576,6 +872,51 @@ def p_ai_chat(slug: str):
 @router.get("/api/ai-chat/{slug}/meta")
 def api_meta(slug: str):
     return public_meta(_shop(slug))
+
+
+def settings_public(s):
+    hours = open_hours(s)
+    return {
+        "slug": s["slug"], "name": s["name"], "short": s["short"], "brand": s["brand"],
+        "assistant_nickname": assistant_nick(s), "host_name": host_name(s),
+        "weekend_can_reply": bool(s.get("weekend_can_reply")),
+        "open_hours": hours, "hours_text": s.get("hours") or "",
+    }
+
+
+@router.get("/api/ai-chat/{slug}/settings")
+def api_settings_get(slug: str, req: Request):
+    if not _settings_auth(req):
+        raise HTTPException(401, "需要店家设置密钥")
+    return settings_public(_shop(slug))
+
+
+@router.post("/api/ai-chat/{slug}/settings")
+async def api_settings_set(slug: str, req: Request):
+    if not _settings_auth(req):
+        raise HTTPException(401, "需要店家设置密钥")
+    _shop(slug)
+    d = await _body(req)
+    nick = str(d.get("assistant_nickname") or "").strip()[:12]
+    hours = d.get("hours") or d.get("open_hours")
+    if hours is not None and not isinstance(hours, dict):
+        raise HTTPException(400, "营业时间格式不正确")
+    weekend = d.get("weekend_can_reply")
+    weekend = None if weekend is None else bool(weekend)
+
+    def work():
+        with db() as conn:
+            row = q(conn, "SELECT * FROM ai_shop_settings WHERE shop=%s", (slug,), one=True)
+            cur_nick = nick if nick else ((row or {}).get("assistant_nickname") or "")
+            cur_week = (row or {}).get("weekend_can_reply") if weekend is None else weekend
+            cur_hours = hours if hours is not None else ((row or {}).get("hours"))
+            q(conn, "INSERT INTO ai_shop_settings(shop, assistant_nickname, weekend_can_reply, hours, updated_at) "
+                    "VALUES (%s,%s,%s,%s::jsonb,%s) "
+                    "ON CONFLICT (shop) DO UPDATE SET assistant_nickname=EXCLUDED.assistant_nickname, "
+                    "weekend_can_reply=EXCLUDED.weekend_can_reply, hours=EXCLUDED.hours, updated_at=EXCLUDED.updated_at",
+              (slug, cur_nick, bool(cur_week), _j(cur_hours) if cur_hours is not None else None, now()))
+        return settings_public(_shop(slug))
+    return await asyncio.to_thread(work)
 
 
 def _booking_out(b):
@@ -647,14 +988,14 @@ async def api_stream(slug: str, req: Request):
                            "ORDER BY id", (sid,))
             um = add_msg(conn, sid, "user", text)
             cancel_jobs(conn, sid, ["nudge1", "nudge2"])
-            paras, cards, new_state = answer(s, text, sess["state"] or {})
+            booking = _active_booking(conn, sid)
+            paras, cards, new_state = answer(s, text, sess["state"] or {}, booking=booking)
             q(conn, "UPDATE ai_sessions SET state=%s::jsonb WHERE id=%s", (_j(new_state), sid))
             for c in cards:
                 if c["type"] == "ask_shop":
                     q(conn, "INSERT INTO ai_kb_gaps(shop, session_id, topic) VALUES (%s,%s,%s)", (slug, sid, c.get("topic") or ""))
-                if c["type"] == "handoff":
-                    q(conn, "INSERT INTO ai_handoffs(session_id, reason) VALUES (%s,%s)", (sid, c.get("reason") or "user"))
-            return hist, paras, cards, new_state, um["id"]
+            record_followups(conn, s, sid, text, cards, base=_base_url(req))
+            return hist, paras, public_cards(cards), new_state, um["id"]
     hist, paras, cards, new_state, uid = await asyncio.to_thread(before)
     draft = guard_out("\n\n".join(paras), s)
 
@@ -777,8 +1118,11 @@ async def api_booking(slug: str, req: Request):
             msg_ko = shop_message_ko(s, b, link)
             q(conn, "INSERT INTO ai_shop_notices(shop, booking_id, kind, body_ko) VALUES (%s,%s,'request',%s)", (slug, b["id"], msg_ko))
             who = "室长" if s["kind"] == "clinic" else "店里"
-            m = add_msg(conn, sid, "ai", f"已把预约 #{no}（{slot.strftime('%m月%d日 %H:%M')} · {party}位）发给{who}，"
-                                         f"{who}一确认我就在这里通知您。您可以先逛别的，不用一直等着～",
+            body = (f"已把预约 #{no}（{slot.strftime('%m月%d日 %H:%M')} · {party}位）发给{who}，"
+                    f"{who}一确认我就在这里通知您。您可以先逛别的，不用一直等着～")
+            if not staff_can_reply(s):
+                body += "\n" + closed_followup_text(s)
+            m = add_msg(conn, sid, "ai", body,
                         [{"type": "pending", **_booking_out(b)}], kind="booking")
             out = {"ok": True, "booking_no": no, "status": "requested", "message": _msg_out(m)}
             if os.environ.get("AI_CHAT_DEV") == "1":       # 只在本地演示返回店方链接；线上只发给店方
@@ -955,16 +1299,18 @@ async def api_checkin(slug: str, req: Request):
 
 @router.post("/api/ai-chat/{slug}/handoff")
 async def api_handoff(slug: str, req: Request):
+    """后台静默标记，不再对客人说「转人工」。"""
     s = _shop(slug)
     d = await _body(req)
-    reason = str(d.get("reason") or "user")[:30]
+    reason = str(d.get("reason") or "owner_alert")[:30]
 
     def work():
         with db() as conn:
             get_session(conn, slug, d.get("sid"))
-            q(conn, "INSERT INTO ai_handoffs(session_id, reason) VALUES (%s,%s)", (d["sid"], reason))
-            msg = "好的，已经帮你转给店里的工作人员了，聊天记录会一起交过去，回复还会出现在这里哦。"
-            m = add_msg(conn, d["sid"], "ai", msg, kind="handoff")
+            q(conn, "INSERT INTO ai_handoffs(session_id, reason, shop, question, detail) VALUES (%s,%s,%s,%s,%s)",
+              (d["sid"], reason, slug, str(d.get("question") or "")[:300], reason))
+            msg = FOLLOW_UP + "，店里确认的事我会第一时间告诉您。"
+            m = add_msg(conn, d["sid"], "ai", msg)
             return {"ok": True, "message": msg, "msg": _msg_out(m)}
     return await asyncio.to_thread(work)
 
