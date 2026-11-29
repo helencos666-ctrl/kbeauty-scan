@@ -44,7 +44,7 @@ def check_source_fixes():
     check("发帖提交前重建内存 File 并限制 18MB", "arrayBuffer()" in newp and "18 * 1024 * 1024" in newp)
     check("pick 压缩完成后再清空 value", "ok.push(await LH.compress" in newp and "this.value = ''" in newp)
     check("后端识别空包并给出准确提示", "上传内容未到达服务器" in py and "post_upload_empty" in py)
-    check("sw.js 缓存为 v99", "lvhan-shell-v105" in sw and "shops.js?v=105" in sw)
+    check("sw.js 缓存为 v99", "lvhan-shell-v106" in sw and "shops.js?v=105" in sw)
     check("community-new 使用 v105", "?v=105" in newp and "?v=91" not in newp)
 
 # ---------------- local server ----------------
@@ -85,7 +85,7 @@ def start_server():
 CORE_PATHS = [
     "/", "/shops", "/shops?cat=clinic", "/partner", "/join-guide", "/merchant-start",
     "/me", "/community", "/community/new", "/community/new?listing=1",
-    "/trips", "/festival", "/member", "/login",
+    "/trips", "/festival", "/concerts", "/weather", "/member", "/login",
     "/shops/join-guide", "/shops/start", "/shops/examples/guide", "/shops?cat=guide",
     "/shops/examples/clinic", "/community?board=clinic",
 ]

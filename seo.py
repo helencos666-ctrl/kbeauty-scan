@@ -239,6 +239,18 @@ PAGES = {
         "韩国购物节,Korea Grand Sale,冬季购物季,免税店优惠,韩国退税,旅韩助手",
         True,
     ),
+    "/concerts": (
+        "首尔近期演唱会与购票信息 · 旅韩助手",
+        "2026年12月至2027年2月首尔及附近可核对的演唱会场次与官方购票入口。信息摘自官方售票页或所属社公告，请以官方为准。",
+        "首尔演唱会,K-pop购票,Melon Ticket,NOL Interpark,旅韩助手",
+        True,
+    ),
+    "/weather": (
+        "首尔天气预报（约两周） · 旅韩助手",
+        "首尔及釜山、济州今天起约16天天气预报：气温、天气描述、降水概率，数据来自公开气象接口，远期预报仅供参考。",
+        "首尔天气,韩国天气预报,釜山天气,济州天气,旅韩助手",
+        True,
+    ),
     "/me": ("我的 · 旅韩助手", "我的旅行币积分、卡券、帖子与常用工具。", "旅韩助手", False),
     "/invite": ("邀请有奖 · 旅韩助手", "邀请同行一起用旅韩助手，好友完成首次使用后双方都可获得站内抵用券。", "旅韩助手", False),
     "/opening": (
@@ -369,6 +381,8 @@ FILE_PATHS = {
     "me.html": "/me",
     "deals.html": "/deals",
     "festival.html": "/festival",
+    "concerts.html": "/concerts",
+    "weather.html": "/weather",
     "invite.html": "/invite",
     "opening.html": "/opening",
     "event-ended.html": "/event/seoul-movie-awards",
@@ -417,7 +431,7 @@ SITEMAP_PATHS = [
     "/", "/attractions", "/food", "/shopping", "/tips", "/beauty", "/faq",
     "/community", "/dazi", "/community/boards", "/community/rate", "/community/friends",
     "/rules", "/member", "/shops", "/pay", "/tax-refund", "/visa", "/itineraries", "/privacy", "/terms", "/promo/rules",
-    "/services", "/partner", "/shops/join-guide", "/deals", "/festival", "/opening", "/places", "/trips",
+    "/services", "/partner", "/shops/join-guide", "/deals", "/festival", "/concerts", "/weather", "/opening", "/places", "/trips",
 ]
 
 router = APIRouter()

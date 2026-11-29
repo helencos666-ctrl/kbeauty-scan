@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "title": "近期首尔活动",
- "disclaimer": "活动信息摘自主办方或官方页面（2026-11-28 查阅），日期、时间和费用可能调整，请以官方公告为准。",
+ "disclaimer": "活动信息摘自主办方或官方页面（2026-11-29 查阅），日期、时间和费用可能调整，请以官方公告为准。演唱会只收录能在官方售票页或所属社公告核对的场次；请只在官方渠道购票，谨防黄牛与诈骗，转卖实名票可能无法入场。",
  "items": [
   {
    "id": "gangnam-eyes-2026",
@@ -145,6 +145,427 @@
    "tip": "人流量很大，现场会交通管制，提前规划回程、看好随身物品。",
    "source": "2026首尔冬季庆典官网",
    "source_url": "https://www.winterfestival.co.kr/cn/program-festivals"
+  },
+  {
+   "id": "onewe-winter-2026",
+   "title": "2026 ONEWE SEASON LIVE ‘冬花 : ONE moment WE bloom’",
+   "artist": "ONEWE",
+   "category": "concert",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "area": "光津",
+   "place": "YES24 LIVE HALL（光津区广场洞）；最近地铁请以场馆官网为准",
+   "hours": "12月12日（六）18:00；12月13日（日）17:00（韩国时间）",
+   "fee": "普通开售 143,000韩元；粉丝预售 132,000韩元（所属社公告）",
+   "tip": "售票处为 Melon Ticket 与 YES24 Ticket。各渠道每场预售 1 人 1 张，普通开售含预售在内 1 人 2 张。",
+   "source": "ONEWE 所属社 RBW 官方公告（2026-11-06）",
+   "source_url": "https://onewe.co.kr/contents/6aed84031f413d3d1054e117",
+   "ticket": {
+    "price": "粉丝预售 132,000韩元；普通开售 143,000韩元（所属社公告，以售票页为准）",
+    "sale": "粉丝认证自 2026-11-12 10:00 起至预售结束；粉丝预售 11月16日 20:00–23:59；普通开售 11月17日 20:00 起；轮椅席 11月18日 09:00 起（均为韩国时间）",
+    "channels": [
+     {
+      "name": "所属社官方公告（含售票说明）",
+      "url": "https://onewe.co.kr/contents/6aed84031f413d3d1054e117"
+     },
+     {
+      "name": "Melon Ticket",
+      "url": "https://ticket.melon.com/main/index.htm"
+     },
+     {
+      "name": "YES24 Ticket",
+      "url": "https://ticket.yes24.com/"
+     }
+    ],
+    "foreigners": "所属社公告未单独写明外国人购票方式。请在 Melon Ticket 或 YES24 Ticket 官方页面查看是否提供全球站、护照实名及海外卡支付，购票前以官方说明为准。",
+    "sold_out": false,
+    "sold_out_note": "余票情况以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "day6-present-2026",
+   "title": "2026 DAY6 Special Concert ‘The Present’",
+   "artist": "DAY6",
+   "category": "concert",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "area": "松坡·奥林匹克公园",
+   "place": "KSPO DOME（奥林匹克公园，地铁5号线、9号线奥林匹克公园站3号出口）",
+   "hours": "12月18日（五）19:00；12月19日（六）18:00；12月20日（日）17:00（韩国时间）",
+   "fee": "全席 154,000韩元",
+   "tip": "所属社曾向媒体通报三场均已售罄，请以官方售票页实时余票（含取消票）为准，不要购买来路不明的转卖票。",
+   "source": "NOL World 官方售票页；奥林匹克公园官网",
+   "source_url": "https://world.nol.com/zh-CN/ticket/products/26016335",
+   "ticket": {
+    "price": "全席 154,000韩元（含税，官方售票页）",
+    "sale": "粉丝预售已于 2026-11-19 20:00 举行；普通开售已于 11月20日 20:00 开始（韩国时间）",
+    "channels": [
+     {
+      "name": "NOL World（官方售票）",
+      "url": "https://world.nol.com/zh-CN/ticket/products/26016335"
+     },
+     {
+      "name": "奥林匹克公园官方场次页",
+      "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?evtSeq=5178&mid=a20301010100"
+     }
+    ],
+    "foreigners": "可通过 NOL World 官方全球站购票，费用以韩元结算。购票姓名须与有效证件一致，具体护照认证与支付方式以 NOL World 页面说明为准。",
+    "sold_out": false,
+    "sold_out_note": "所属社通报称三场均已售罄，请以官方售票页实时余票（含取消票）为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "ftisland-ftsode-2026",
+   "title": "2026 FTISLAND CONCERT ‘FTSODE’",
+   "artist": "FTISLAND",
+   "category": "concert",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "area": "首尔",
+   "place": "명화라이브홀（Myunghwa Live Hall）；地址与交通以官方售票页为准",
+   "hours": "2026年12月26日至27日，开演时间以官方售票页为准",
+   "fee": "约 132,000–143,000韩元（以官方售票页为准）",
+   "tip": "主办为 FNC Entertainment。NOL World 官方页提供全球购票入口。",
+   "source": "NOL World 官方售票页",
+   "source_url": "https://world.nol.com/en/ticket/products/26015500",
+   "ticket": {
+    "price": "约 132,000–143,000韩元（Interpark/NOL 官方页所列，请以页面实时价格为准）",
+    "sale": "开售时间以 NOL World / Interpark 官方售票页为准",
+    "channels": [
+     {
+      "name": "NOL World（官方售票）",
+      "url": "https://world.nol.com/en/ticket/products/26015500"
+     }
+    ],
+    "foreigners": "可通过 NOL World 官方全球站购票，费用以韩元结算。购票姓名须与有效证件一致，具体认证与支付方式以官方页面说明为准。",
+    "sold_out": false,
+    "sold_out_note": "余票情况以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "skz-runit-seoul-2027",
+   "title": "Stray Kids World Tour 〈RUN IT SEOUL SPECIAL〉",
+   "artist": "Stray Kids",
+   "category": "concert",
+   "start": "2027-01-01",
+   "end": "2027-01-02",
+   "area": "九老",
+   "place": "高尺天空巨蛋（Gocheok Sky Dome）；地铁1号线九一站一带，出口请以场馆公告为准",
+   "hours": "1月1日（五）18:00；1月2日（六）17:00（韩国时间）",
+   "fee": "票价以所属社官方公告及售票页为准",
+   "tip": "所属社公告已公布开票时间，但正文未列出票价和具体售票链接；请从公告中的「国内页 / 全球页」按钮进入官方售票页。",
+   "source": "JYP Entertainment 所属社官方公告（2026-11-24）",
+   "source_url": "https://straykids.jype.com/notice/b6bj5grg",
+   "ticket": {
+    "price": "以所属社官方公告及售票页为准（查阅时公告正文未列明票价）",
+    "sale": "粉丝预售：国内页 2026-12-07 19:00–23:59；全球页 12月8日 19:00–23:59；普通开售 12月9日 19:00 起（均为韩国时间）",
+    "channels": [
+     {
+      "name": "所属社官方公告（国内页/全球页入口）",
+      "url": "https://straykids.jype.com/notice/b6bj5grg"
+     }
+    ],
+    "foreigners": "所属社公告提供全球购票页入口。具体是否需要护照认证、海外卡支付及取票方式，以公告中的全球页说明为准。",
+    "sold_out": false,
+    "sold_out_note": "查阅时普通开售尚未开始，余票以开售后官方售票页为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "mamamoo-4ward-2027",
+   "title": "마마무(MAMAMOO) 2026 WORLD TOUR [4WARD] FINALE in SEOUL",
+   "artist": "MAMAMOO",
+   "category": "concert",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "area": "松坡·奥林匹克公园",
+   "place": "Ticketlink Live Arena（原手球竞技场，奥林匹克公园内；地铁5号线奥林匹克公园站3号出口）",
+   "hours": "1月2日（六）17:00；1月3日（日）16:00（韩国时间）",
+   "fee": "声检席 198,000韩元；站席/指定席/轮椅席普通开售 176,000韩元（粉丝预售站席等为 165,000韩元）",
+   "tip": "售票处为 Melon Ticket 与 Ticketlink。所属社提醒各渠道分区不同，请看对应售票页说明。",
+   "source": "MAMAMOO 所属社 RBW 官方公告（2026-11-26）",
+   "source_url": "https://mamamoo.co.kr/contents/6b08de44e64ed3125fb709f4",
+   "ticket": {
+    "price": "声检席 198,000韩元；站席/指定席/轮椅席普通开售 176,000韩元，粉丝预售 165,000韩元（所属社公告）",
+    "sale": "粉丝认证自 2026-11-27 20:00 起至预售结束；粉丝预售 11月30日 20:00 至 12月3日 23:59；普通开售 12月4日 20:00 起；轮椅席 12月7日 10:00 起（均为韩国时间）",
+    "channels": [
+     {
+      "name": "所属社官方公告（含售票说明）",
+      "url": "https://mamamoo.co.kr/contents/6b08de44e64ed3125fb709f4"
+     },
+     {
+      "name": "Melon Ticket",
+      "url": "https://ticket.melon.com/main/index.htm"
+     },
+     {
+      "name": "Ticketlink",
+      "url": "https://www.ticketlink.co.kr/"
+     }
+    ],
+    "foreigners": "所属社公告写明 Melon Ticket 与 Ticketlink 为官方售票处。外国人购票请查看各平台全球站是否开放、是否需要护照实名及海外卡，以官方说明为准。",
+    "sold_out": false,
+    "sold_out_note": "查阅时普通开售尚未开始，余票以开售后官方售票页为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "exo-kase-2027",
+   "title": "EXO-KASE Fancon Tour - SILENT CITY in SEOUL",
+   "artist": "EXO-KASE",
+   "category": "concert",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "area": "城北·安岩",
+   "place": "高丽大学和平体育馆（고려대학교 화정체육관）；地铁6号线安岩站一带，出口请以场馆公告为准",
+   "hours": "1月8日（五）19:00；1月9日（六）18:00；1月10日（日）17:00（韩国时间）",
+   "fee": "VIP席 165,000韩元；普通席 143,000韩元（含税）",
+   "tip": "1月8日为追加场次。全球站需预先完成护照认证。VIP席含声检，缺席声检不能部分退款。",
+   "source": "Weverse EXO 官方公告（追加场次）",
+   "source_url": "https://weverse.io/exo/notice/41359",
+   "ticket": {
+    "price": "VIP席 165,000韩元 / 普通席 143,000韩元（含税，所属社公告）",
+    "sale": "追加场次（1月8日）：国内粉丝预售 2026-11-30 19:00–23:59；全球粉丝预售 12月2日 19:00–23:59；普通开售 12月3日 19:00 起（韩国时间）。此前周末场普通开售已于 11月25日开始。",
+    "channels": [
+     {
+      "name": "Weverse 官方公告（含 Melon Ticket 说明）",
+      "url": "https://weverse.io/exo/notice/41359"
+     },
+     {
+      "name": "Melon Ticket 全球站",
+      "url": "https://tkglobal.melon.com/"
+     }
+    ],
+    "foreigners": "全球站购票需预先完成护照认证，购票姓名须与护照一致；全球页一般使用海外发行信用卡。详情以 Melon Ticket Global 及所属社公告为准。",
+    "sold_out": false,
+    "sold_out_note": "周末场已开售，追加场次普通开售时间见上；余票以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "nctwish-seoul-2027",
+   "title": "NCT WISH 2nd CONCERT TOUR ‘INTO THE WISH : Face Our WISH’ IN SEOUL",
+   "artist": "NCT WISH",
+   "category": "concert",
+   "start": "2027-01-14",
+   "end": "2027-01-16",
+   "area": "九老",
+   "place": "高尺天空巨蛋（Gocheok Sky Dome）；地铁1号线九一站一带，出口请以场馆公告为准",
+   "hours": "1月15日（五）18:00；1月16日（六）17:00（韩国时间）。Melon Ticket 追加场次公告另列 1月14日（四）19:00 一场，请以官方售票页为准。",
+   "fee": "VIP席 220,000韩元；普通席 165,000韩元（含税）",
+   "tip": "全球站需预先完成护照认证。VIP席含声检，缺席声检不能部分退款。原公告为 15–16 日两场，追加场次请再核对售票页。",
+   "source": "Weverse NCT WISH 官方公告；Melon Ticket 追加场次公告",
+   "source_url": "https://weverse.io/nctwish/notice/40039",
+   "ticket": {
+    "price": "VIP席 220,000韩元 / 普通席 165,000韩元（含税，所属社公告）",
+    "sale": "原场次普通开售已于 2026-11-04 20:00 开始。追加场次（1月14日）：国内粉丝预售 12月2日 20:00；全球粉丝预售 12月3日 20:00；普通开售 12月4日 20:00 起（韩国时间，以 Melon Ticket 公告为准）",
+    "channels": [
+     {
+      "name": "Weverse 官方公告（含 Melon Ticket 说明）",
+      "url": "https://weverse.io/nctwish/notice/40039"
+     },
+     {
+      "name": "Melon Ticket 全球站",
+      "url": "https://tkglobal.melon.com/"
+     }
+    ],
+    "foreigners": "全球站购票需预先完成护照认证，购票姓名须与护照一致；全球页一般使用海外发行信用卡。详情以 Melon Ticket Global 及所属社公告为准。",
+    "sold_out": false,
+    "sold_out_note": "原场次已开售，追加场次开售时间见上；余票以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "taeyeon-fly-2027",
+   "title": "TAEYEON CONCERT - F.L.Y. in Seoul",
+   "artist": "TAEYEON",
+   "category": "concert",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "area": "松坡·奥林匹克公园",
+   "place": "KSPO DOME（奥林匹克公园，地铁5号线、9号线奥林匹克公园站3号出口）",
+   "hours": "1月15日（五）19:00；1月16日、17日（六、日）17:00（韩国时间）",
+   "fee": "指定席（含视野受限席）165,000韩元（含税）",
+   "tip": "全球站需预先完成护照认证。粉丝预售面向 TAEYEON 或少女时代 S♡NE 官方粉丝会员（全球），每场预售 1 人 1 张。",
+   "source": "Weverse TAEYEON 官方公告；奥林匹克公园官网",
+   "source_url": "https://weverse.io/taeyeon/notice/41091",
+   "ticket": {
+    "price": "指定席 165,000韩元（含税；场馆页同时列出视野受限席同价）",
+    "sale": "粉丝认证：国内页至 2026-12-01 23:59、全球页至 12月2日 23:59；国内粉丝预售 12月1日 20:00–23:59；全球粉丝预售 12月2日 20:00–23:59；普通开售 12月3日 20:00 起（韩国时间）",
+    "channels": [
+     {
+      "name": "Weverse 官方公告（含 Melon Ticket 说明）",
+      "url": "https://weverse.io/taeyeon/notice/41091"
+     },
+     {
+      "name": "Melon Ticket 全球站",
+      "url": "https://tkglobal.melon.com/"
+     },
+     {
+      "name": "奥林匹克公园官方场次页",
+      "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?evtSeq=5181&mid=a20301010100"
+     }
+    ],
+    "foreigners": "全球站购票需预先完成护照认证，购票姓名须与护照一致；全球页使用海外发行信用卡。详情以 Melon Ticket Global 及所属社公告为准。",
+    "sold_out": false,
+    "sold_out_note": "查阅时普通开售尚未开始，余票以开售后官方售票页为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "hyukoh-33-seoul-2027",
+   "title": "HYUKOH [33] TOUR - SEOUL",
+   "artist": "HYUKOH",
+   "category": "concert",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "area": "松坡·奥林匹克公园",
+   "place": "奥林匹克公园奥林匹克大厅（올림픽홀）；交通请以场馆/公园官网为准",
+   "hours": "1月16日（六）18:00；1月17日（日）17:00（韩国时间）",
+   "fee": "站席/R席 154,000韩元；S席 143,000韩元；A席 132,000韩元",
+   "tip": "以上日期与票价来自奥林匹克公园官方场次页。如另有追加场次，请以官方售票页为准。",
+   "source": "奥林匹克公园官方场次页",
+   "source_url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?evtSeq=5184&mid=a20301010100",
+   "ticket": {
+    "price": "站席/R席 154,000韩元；S席 143,000韩元；A席 132,000韩元（场馆官方页）",
+    "sale": "开售时间以官方售票页为准",
+    "channels": [
+     {
+      "name": "奥林匹克公园官方场次页",
+      "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?evtSeq=5184&mid=a20301010100"
+     }
+    ],
+    "foreigners": "场馆页未单独写明外国人购票方式。请在官方售票页查看是否提供全球站、护照实名及海外卡支付。",
+    "sold_out": false,
+    "sold_out_note": "余票情况以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "epikhigh-2027",
+   "title": "2027 에픽하이 콘서트",
+   "artist": "EPIK HIGH",
+   "category": "concert",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "area": "松坡·奥林匹克公园",
+   "place": "KSPO DOME（奥林匹克公园，地铁5号线、9号线奥林匹克公园站3号出口）",
+   "hours": "1月22日（五）20:00；1月23日（六）18:00；1月24日（日）16:00",
+   "fee": "R席 176,000韩元；S席 165,000韩元；A席 154,000韩元",
+   "tip": "主办为 Show Note。场馆页咨询电话为 Melon Ticket 客服 1899-0042，售票渠道请再以官方售票页确认为准。",
+   "source": "奥林匹克公园官方场次页",
+   "source_url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?evtSeq=5176&mid=a20301010100",
+   "ticket": {
+    "price": "R席 176,000韩元；S席 165,000韩元；A席 154,000韩元（场馆官方页）",
+    "sale": "普通开售已于较早前开始，余票以官方售票页为准",
+    "channels": [
+     {
+      "name": "奥林匹克公园官方场次页",
+      "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?evtSeq=5176&mid=a20301010100"
+     }
+    ],
+    "foreigners": "场馆页未单独写明外国人购票方式。请在官方售票页查看是否提供全球站、护照实名及海外卡支付。",
+    "sold_out": false,
+    "sold_out_note": "余票情况以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "katseye-wildworld-2027",
+   "title": "KATSEYE: THE WILDWORLD TOUR",
+   "artist": "KATSEYE",
+   "category": "concert",
+   "start": "2027-02-04",
+   "end": "2027-02-04",
+   "area": "松坡·奥林匹克公园",
+   "place": "KSPO DOME（奥林匹克公园，地铁5号线、9号线奥林匹克公园站3号出口）",
+   "hours": "2027年2月4日，开演时间以官方售票页为准（15岁以上）",
+   "fee": "P席 176,000韩元；站席/R席 165,000韩元；S席 154,000韩元；A席 143,000韩元；B席 132,000韩元",
+   "tip": "普通开售已于 2026-11-12 12:00 开始。VIP 周边商品另在官方 Weverse Shop 出售，与门票不是同一入口。",
+   "source": "NOL World 官方售票页；Weverse KATSEYE 官方公告",
+   "source_url": "https://world.nol.com/en/ticket/products/26015604",
+   "ticket": {
+    "price": "P席 176,000 / 站席·R席 165,000 / S席 154,000 / A席 143,000 / B席 132,000韩元（NOL World 官方页）",
+    "sale": "会员预售与艺人码预售已结束；普通开售已于 2026-11-12 12:00（韩国时间）开始",
+    "channels": [
+     {
+      "name": "NOL World（官方售票）",
+      "url": "https://world.nol.com/en/ticket/products/26015604"
+     },
+     {
+      "name": "Weverse 官方购票公告",
+      "url": "https://weverse.io/katseye/notice/40503"
+     }
+    ],
+    "foreigners": "可通过 NOL World 官方全球站购票，费用以韩元结算。购票姓名须与有效证件一致，具体认证与支付方式以 NOL World 页面说明为准。",
+    "sold_out": false,
+    "sold_out_note": "余票情况以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "rescene-blooming-2027",
+   "title": "2027 RESCENE CONCERT IN SEOUL 〈NOTES : BLOOMING〉",
+   "artist": "RESCENE",
+   "category": "concert",
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "area": "松坡·奥林匹克公园",
+   "place": "奥林匹克公园奥林匹克大厅（Olympic Hall）；交通请以场馆/公园官网为准",
+   "hours": "2027年2月19日至21日，开演时间以官方售票页为准（7岁以上）",
+   "fee": "VIP席 187,000韩元；普通席 143,000韩元",
+   "tip": "官方售票页为 NOL World。开演时间请以售票页为准。",
+   "source": "NOL World 官方售票页",
+   "source_url": "https://world.nol.com/en/ticket/products/26016795",
+   "ticket": {
+    "price": "VIP席 187,000韩元；普通席 143,000韩元（NOL World 官方页）",
+    "sale": "开售时间以 NOL World 官方售票页为准",
+    "channels": [
+     {
+      "name": "NOL World（官方售票）",
+      "url": "https://world.nol.com/en/ticket/products/26016795"
+     }
+    ],
+    "foreigners": "可通过 NOL World 官方全球站购票，费用以韩元结算。购票姓名须与有效证件一致，具体认证与支付方式以 NOL World 页面说明为准。",
+    "sold_out": false,
+    "sold_out_note": "余票情况以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "cnblue-ebdd-2027",
+   "title": "2027 CNBLUE LIVE ‘에바뛰콘 - KEEP DREAMIN’, KEEP RUNNIN’’",
+   "artist": "CNBLUE",
+   "category": "concert",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "area": "松坡·奥林匹克公园",
+   "place": "KSPO DOME（奥林匹克公园，地铁5号线、9号线奥林匹克公园站3号出口）",
+   "hours": "2月20日（六）18:00；2月21日（日）17:00（韩国时间）",
+   "fee": "R席 165,000韩元；S席 143,000韩元；A席 121,000韩元",
+   "tip": "官方售票处为 Ticketlink。普通开售另在所属社公告中列有 Trip.com、Ctrip，亦请从官方公告进入，不要使用来路不明的转卖链接。",
+   "source": "Ticketlink 官方售票页及官方开票公告",
+   "source_url": "https://www.ticketlink.co.kr/global/zh/product/66731",
+   "ticket": {
+    "price": "R席 165,000韩元；S席 143,000韩元；A席 121,000韩元（Ticketlink 官方公告）",
+    "sale": "会员预售已于 2026-11-20 至 11月22日举行；普通开售已于 11月23日 20:00 开始（韩国时间）",
+    "channels": [
+     {
+      "name": "Ticketlink 全球站（官方售票）",
+      "url": "https://www.ticketlink.co.kr/global/zh/product/66731"
+     },
+     {
+      "name": "Ticketlink 官方开票公告",
+      "url": "https://www.ticketlink.co.kr/global/zh/help/notice/66365"
+     }
+    ],
+    "foreigners": "可通过 Ticketlink 全球站购票。所属社公告写明：在韩文页完成会员认证则只能在韩文页预售，在全球页认证则在全球页预售。支付与证件要求以官方页面说明为准。",
+    "sold_out": false,
+    "sold_out_note": "普通开售已开始，余票以官方售票页实时显示为准。",
+    "checked": "2026-11-29"
+   }
   }
  ]
 }

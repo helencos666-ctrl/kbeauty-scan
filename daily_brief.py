@@ -209,6 +209,8 @@ def _norm(t):
 def events_for(d, horizon=21, limit=6, extra=None):
     out, seen = [], set()
     for e in list(_load("events.json").get("items", [])) + list(extra or []):
+        if (e.get("category") or "") == "concert":
+            continue
         n = _norm(e.get("title"))
         if not n or any(n in x or x in n for x in seen):
             continue
@@ -225,6 +227,28 @@ def events_for(d, horizon=21, limit=6, extra=None):
         item["days_left"] = (t - d).days
         out.append(item)
     out.sort(key=lambda x: (x["status"] != "ongoing", x["days_to_start"], x["days_left"]))
+    return out[:limit]
+
+
+def concerts_for(d, horizon=100, limit=20):
+    """即将到来的演唱会（来自 events.json 里 category=concert 的人工核对条目）。"""
+    out = []
+    end_cap = datetime.date(2027, 2, 28)
+    for e in _load("events.json").get("items", []):
+        if (e.get("category") or "") != "concert":
+            continue
+        try:
+            s, t_end = datetime.date.fromisoformat(e["start"]), datetime.date.fromisoformat(e["end"])
+        except Exception:  # noqa: BLE001
+            continue
+        if t_end < d or t_end > end_cap or (s - d).days > horizon:
+            continue
+        item = dict(e)
+        item["status"] = "ongoing" if s <= d else "upcoming"
+        item["days_to_start"] = max(0, (s - d).days)
+        item["days_left"] = (t_end - d).days
+        out.append(item)
+    out.sort(key=lambda x: (x["status"] != "ongoing", x["days_to_start"], x["start"], x["title"]))
     return out[:limit]
 
 
@@ -246,6 +270,256 @@ def api_daily_brief():
         exh = (exh[k:] + exh[:k])[:2]
     return {"date": d.isoformat(), "weekday": "周" + wd, "weather": get("weather"), "fx": get("fx"),
             "events": events_for(d, extra=vs.get("events")), "exhibitions": exh,
+            "concerts": concerts_for(d),
             "more_events_url": VS_BASE + "/events-bk",
+            "concerts_url": "/concerts", "weather_url": "/weather",
             "tip": tip_for(d), "official": get("official") or [],
-            "note": "天气、汇率每天自动更新，仅供参考；活动以主办方官方公告为准。"}
+            "note": "天气、汇率每天自动更新，仅供参考；活动与演唱会以主办方官方公告为准。谨防黄牛与诈骗，只在官方渠道购票。"}
+
+
+# ---------------- 16-day forecast (Open-Meteo, fallback MET Norway) ----------------
+CITIES = {
+    "seoul": {"zh": "首尔", "lat": 37.5665, "lon": 126.9780},
+    "busan": {"zh": "釜山", "lat": 35.1796, "lon": 129.0756},
+    "jeju": {"zh": "济州", "lat": 33.4996, "lon": 126.5312},
+}
+WX16_TTL = 2 * 3600
+_wx16 = {}  # city -> {"v": ..., "t": ...}
+_wx16_lock = threading.Lock()
+
+# WMO Weather interpretation codes used by Open-Meteo
+_WMO = [
+    ((0,), "晴", "☀️"),
+    ((1,), "晴间多云", "🌤️"),
+    ((2,), "多云", "⛅"),
+    ((3,), "阴", "☁️"),
+    ((45, 48), "有雾", "🌫️"),
+    ((51, 53, 56), "小雨", "🌦️"),
+    ((55, 57), "雨", "🌧️"),
+    ((61, 80), "小雨", "🌦️"),
+    ((63, 81), "中雨", "🌧️"),
+    ((65, 82), "大雨", "🌧️"),
+    ((66, 67), "冻雨", "🌧️"),
+    ((71, 85), "小雪", "🌨️"),
+    ((73, 86), "中雪", "🌨️"),
+    ((75, 77), "大雪", "❄️"),
+    ((95, 96, 99), "雷阵雨", "⛈️"),
+]
+
+
+def _wmo(code):
+    try:
+        code = int(code)
+    except (TypeError, ValueError):
+        return "", "🌡️"
+    for keys, desc, icon in _WMO:
+        if code in keys:
+            return desc, icon
+    return "天气代码 %s" % code, "🌡️"
+
+
+def _http_client(timeout=12):
+    import httpx
+    try:
+        return httpx.Client(timeout=timeout, headers={"User-Agent": UA},
+                            transport=httpx.HTTPTransport(local_address="0.0.0.0"))
+    except Exception:  # noqa: BLE001
+        return httpx.Client(timeout=timeout, headers={"User-Agent": UA})
+
+
+def fetch_open_meteo(city):
+    import httpx
+    info = CITIES[city]
+    url = "https://api.open-meteo.com/v1/forecast"
+    params = {
+        "latitude": info["lat"], "longitude": info["lon"],
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,apparent_temperature_max,apparent_temperature_min",
+        "timezone": "Asia/Seoul", "forecast_days": 16,
+    }
+    last = None
+    for attempt, to in enumerate((15, 25), 1):
+        try:
+            with _http_client(timeout=to) as c:
+                r = c.get(url, params=params)
+                r.raise_for_status()
+                j = r.json()
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if attempt == 2:
+                raise
+    else:
+        raise last
+    daily = j.get("daily") or {}
+    dates = daily.get("time") or []
+    if len(dates) < 7:
+        raise ValueError("short forecast")
+    days = []
+    wdnames = "一二三四五六日"
+    for i, ds in enumerate(dates):
+        d = datetime.date.fromisoformat(ds)
+        desc, icon = _wmo((daily.get("weather_code") or [None])[i] if i < len(daily.get("weather_code") or []) else None)
+        def _num(key):
+            arr = daily.get(key) or []
+            if i >= len(arr) or arr[i] is None:
+                return None
+            try:
+                return float(arr[i])
+            except (TypeError, ValueError):
+                return None
+        tmin, tmax = _num("temperature_2m_min"), _num("temperature_2m_max")
+        if tmin is None and tmax is None:
+            continue
+        pop = _num("precipitation_probability_max")
+        days.append({
+            "date": ds, "weekday": "周" + wdnames[d.weekday()],
+            "desc": desc, "icon": icon,
+            "min": None if tmin is None else round(tmin, 1),
+            "max": None if tmax is None else round(tmax, 1),
+            "precip_prob": None if pop is None else int(round(pop)),
+            "precip_mm": (lambda v: None if v is None else round(v, 1))(_num("precipitation_sum")),
+            "wind_kmh": (lambda v: None if v is None else round(v, 1))(_num("wind_speed_10m_max")),
+            "feels_min": (lambda v: None if v is None else round(v, 1))(_num("apparent_temperature_min")),
+            "feels_max": (lambda v: None if v is None else round(v, 1))(_num("apparent_temperature_max")),
+        })
+    if len(days) < 7:
+        raise ValueError("too few days")
+    return {
+        "city": city, "city_zh": info["zh"], "days": days,
+        "source": "Open-Meteo", "source_url": "https://open-meteo.com/",
+        "note": "远期预报仅供参考，出门前请再核对。",
+        "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+    }
+
+
+def fetch_met_daily(city):
+    """MET Norway compact：通常约 9–10 天，无降水概率时该字段留空。"""
+    import httpx
+    info = CITIES[city]
+    with _http_client(timeout=12) as c:
+        r = c.get("https://api.met.no/weatherapi/locationforecast/2.0/compact",
+                  params={"lat": info["lat"], "lon": info["lon"]})
+        r.raise_for_status()
+        ts = r.json()["properties"]["timeseries"]
+    by = {}
+    for row in ts:
+        t = datetime.datetime.fromisoformat(row["time"].replace("Z", "+00:00")).astimezone(KST)
+        det = row["data"]["instant"]["details"]
+        bucket = by.setdefault(t.date(), {"temps": [], "rain": 0.0, "syms": [], "winds": [], "feels": []})
+        if det.get("air_temperature") is not None:
+            bucket["temps"].append(det["air_temperature"])
+        if det.get("wind_speed") is not None:
+            bucket["winds"].append(det["wind_speed"] * 3.6)  # m/s -> km/h
+        n1 = row["data"].get("next_1_hours") or {}
+        bucket["rain"] += float((n1.get("details") or {}).get("precipitation_amount") or 0)
+        if 8 <= t.hour <= 20:
+            s = _sym((n1.get("summary") or {}).get("symbol_code") or
+                     ((row["data"].get("next_6_hours") or {}).get("summary") or {}).get("symbol_code"))
+            if s:
+                bucket["syms"].append(s)
+    ICON = {"晴": "☀️", "晴间多云": "🌤️", "多云": "⛅", "阴": "☁️", "有雾": "🌫️",
+            "小雨": "🌦️", "下雨": "🌧️", "大雨": "🌧️", "小雪": "🌨️", "下雪": "🌨️", "大雪": "❄️",
+            "雨夹雪": "🌨️", "雷阵雨": "⛈️"}
+    wdnames = "一二三四五六日"
+    days = []
+    for d in sorted(by):
+        b = by[d]
+        if not b["temps"]:
+            continue
+        desc = max(set(b["syms"]), key=b["syms"].count) if b["syms"] else ""
+        days.append({
+            "date": d.isoformat(), "weekday": "周" + wdnames[d.weekday()],
+            "desc": desc, "icon": ICON.get(desc, "🌡️"),
+            "min": round(min(b["temps"]), 1), "max": round(max(b["temps"]), 1),
+            "precip_prob": None,
+            "precip_mm": round(b["rain"], 1),
+            "wind_kmh": round(max(b["winds"]), 1) if b["winds"] else None,
+            "feels_min": None, "feels_max": None,
+        })
+    if len(days) < 3:
+        raise ValueError("short met forecast")
+    return {
+        "city": city, "city_zh": info["zh"], "days": days,
+        "source": "挪威气象局 MET Norway（CC BY 4.0）", "source_url": "https://api.met.no/",
+        "note": "当前为较短预报（未能取到完整两周数据），远期预报仅供参考，出门前请再核对。",
+        "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+    }
+
+
+def get_forecast(city="seoul", background=True):
+    if city not in CITIES:
+        city = "seoul"
+    with _wx16_lock:
+        rec = dict(_wx16.get(city) or {})
+    val, t0 = rec.get("v"), rec.get("t") or 0.0
+    stale = time.time() - t0 > WX16_TTL
+    key = "wx16:" + city
+    if stale and key not in _refreshing:
+        _refreshing.add(key)
+
+        def _run():
+            try:
+                try:
+                    val2 = fetch_open_meteo(city)
+                except Exception as e1:  # noqa: BLE001
+                    _log("open-meteo %s failed %s, try MET" % (city, type(e1).__name__))
+                    val2 = fetch_met_daily(city)
+                with _wx16_lock:
+                    _wx16[city] = {"v": val2, "t": time.time()}
+            except Exception as e2:  # noqa: BLE001
+                _log("forecast %s failed %s" % (city, type(e2).__name__))
+                with _wx16_lock:
+                    old = _wx16.get(city) or {}
+                    # keep last good value; retry sooner
+                    if old.get("v"):
+                        _wx16[city] = {"v": old["v"], "t": time.time() - WX16_TTL + FAIL_RETRY}
+            finally:
+                _refreshing.discard(key)
+
+        if background:
+            threading.Thread(target=_run, daemon=True).start()
+        else:
+            _run()
+            with _wx16_lock:
+                rec = dict(_wx16.get(city) or {})
+            val = rec.get("v")
+    return val
+
+
+@router.get("/api/weather")
+def api_weather(city: str = "seoul"):
+    city = (city or "seoul").strip().lower()
+    if city not in CITIES:
+        from fastapi import HTTPException
+        raise HTTPException(404, "unknown city")
+    data = get_forecast(city, background=False)
+    if not data:
+        return {"city": city, "city_zh": CITIES[city]["zh"], "days": [],
+                "source": "", "source_url": "", "note": "暂时取不到预报，请稍后再看，或出门前查当地天气预报。",
+                "updated": None, "cities": {k: v["zh"] for k, v in CITIES.items()}}
+    out = dict(data)
+    out["cities"] = {k: v["zh"] for k, v in CITIES.items()}
+    return out
+
+
+@router.get("/api/concerts")
+def api_concerts():
+    d = today()
+    ev = _load("events.json")
+    return {"date": d.isoformat(), "items": concerts_for(d),
+            "disclaimer": ev.get("disclaimer") or "",
+            "warning": "谨防黄牛与诈骗，只在官方渠道购票，转卖实名票可能无法入场。日期、票价和余票可能调整，请以官方售票页为准。",
+            "updated": ev.get("updated")}
+
+
+@router.get("/concerts")
+def concerts_page():
+    from seo import html_file_response
+    return html_file_response("concerts.html", "/concerts")
+
+
+@router.get("/weather")
+def weather_page():
+    from seo import html_file_response
+    return html_file_response("weather.html", "/weather")
+

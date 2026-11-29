@@ -30,7 +30,7 @@ PAGES = [  # path, 必须出现的文字
     ("/", "旅韩助手"), ("/food", "美食"), ("/attractions", "景点"), ("/shopping", "购物"),
     ("/tips", "攻略"), ("/visa", "签证"), ("/tax-refund", "退税"), ("/faq", "常见问题"),
     ("/community", "韩友圈"), ("/community/rate", "汇率"), ("/shops", "商"), ("/login", "登录"),
-    ("/me", "我的"), ("/dazi", "搭子"), ("/festival", "购物节"), ("/trips", "行程"),
+    ("/me", "我的"), ("/dazi", "搭子"), ("/festival", "购物节"), ("/concerts", "演唱会"), ("/weather", "天气"), ("/trips", "行程"),
 ]
 
 results = []

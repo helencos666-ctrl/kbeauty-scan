@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>首尔近期演唱会与购票信息 · 旅韩助手</title>
+<meta name="description" content="2026年12月至2027年2月首尔及附近可核对的演唱会场次与官方购票入口。信息摘自官方售票页或所属社公告，请以官方为准。">
+<meta name="theme-color" content="#146E68">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=106">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=106">
+<link rel="stylesheet" href="/static/pwa.css?v=106">
+<link rel="stylesheet" href="/static/community.css?v=106">
+<link rel="stylesheet" href="/static/me.css?v=106">
+<style>
+.conpage .metop{background:linear-gradient(90deg,#146E68,#1a8a82);color:#fff}
+.conpage .metop .back{color:#fff}
+.hero{background:linear-gradient(145deg,#146E68 0%,#1a8a82 60%,#C9A227 100%);color:#fff;border-radius:18px;padding:18px 16px;margin:0 0 14px}
+.hero h1{margin:4px 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13.5px;line-height:1.65;opacity:.96}
+.warn{background:#FFF6E8;border:1px solid #F0D9A8;color:#6a4a10;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.65;margin:0 0 14px}
+.card{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 4px 16px rgba(20,110,104,.08)}
+.card h2{margin:0 0 6px;font-size:17px;line-height:1.4}
+.meta{margin:0 0 8px;font-size:13px;color:#555;line-height:1.65}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin:0 6px 6px 0;background:#FFE9C7;color:#8a5a00}
+.tag.on{background:#D8F3EC;color:#0f6b55}
+.tag.concert{background:#F3E8FF;color:#6b3fa0}
+details.tix{margin-top:8px;background:#F2F8F7;border-radius:10px;padding:8px 10px}
+details.tix summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#146E68;list-style:none}
+details.tix summary::-webkit-details-marker{display:none}
+details.tix summary:after{content:" ▾";font-weight:400}
+details.tix[open] summary:after{content:" ▴"}
+details.tix p{margin:8px 0 0;font-size:13px;line-height:1.65;color:#234}
+details.tix a{color:#146E68;font-weight:700;word-break:break-all}
+.note{font-size:12px;color:#888;line-height:1.65;margin:8px 0 20px}
+</style>
+</head>
+<body class="mepage conpage">
+<div class="metop"><a class="back" href="/" aria-label="返回首页">‹</a>近期演唱会</div>
+<main class="mewrap">
+  <div class="hero">
+    <div style="font-size:13px;opacity:.9">旅韩助手整理</div>
+    <h1>🎤 首尔近期演唱会</h1>
+    <p>收录 2026年12月1日至 2027年2月28日，在首尔及附近（如奥林匹克公园、高尺巨蛋等）举办、并能在官方来源核对的场次。票价、开票时间和余票可能调整，请以官方售票页为准。</p>
+  </div>
+  <div class="warn">谨防黄牛与诈骗，只在官方渠道购票，转卖实名票可能无法入场。本页不提供代抢、加价或二手转票链接。</div>
+  <div id="list">正在读取场次…</div>
+  <p class="note" id="src"></p>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script>
+(function(){
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function md(d){ var p = (d||'').split('-'); return p.length === 3 ? (+p[1]) + '月' + (+p[2]) + '日' : d; }
+  function chans(t){
+    var list = (t && t.channels) || [];
+    if (!list.length) return '';
+    return list.map(function(c){
+      return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>';
+    }).join('　');
+  }
+  fetch('/api/concerts', {credentials:'same-origin'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var box = document.getElementById('list');
+    if (!d || !d.items || !d.items.length){
+      box.textContent = '暂时没有已核对的近期场次，请稍后再看，或以官方售票网为准。';
+      return;
+    }
+    box.innerHTML = d.items.map(function(e){
+      var t = e.ticket || {};
+      var tag = e.status === 'ongoing'
+        ? '<i class="tag on">进行中</i>'
+        : '<i class="tag">' + (e.days_to_start === 0 ? '今天开始' : (e.days_to_start === 1 ? '明天开始' : e.days_to_start + '天后')) + '</i>';
+      return '<article class="card" id="' + esc(e.id) + '">' +
+        '<div>' + tag + '<i class="tag concert">🎤 演唱会</i></div>' +
+        '<h2>' + esc(e.title) + '</h2>' +
+        '<p class="meta">' + (e.artist ? esc(e.artist) + ' · ' : '') + md(e.start) + (e.start !== e.end ? '–' + md(e.end) : '') +
+          (e.hours ? '<br>' + esc(e.hours) : '') +
+          '<br>' + esc(e.place || '') +
+          (e.fee ? '<br>票价：' + esc(e.fee) : '') + '</p>' +
+        '<details class="tix"><summary>购票信息</summary>' +
+          (t.sale ? '<p>开票时间：' + esc(t.sale) + '</p>' : '') +
+          (t.price ? '<p>票价：' + esc(t.price) + '</p>' : '') +
+          (t.channels && t.channels.length ? '<p>官方渠道：' + chans(t) + '</p>' : '') +
+          (t.foreigners ? '<p>外国人购票：' + esc(t.foreigners) + '</p>' : '') +
+          (t.sold_out_note ? '<p>' + esc(t.sold_out_note) + '</p>' : '') +
+          (e.tip ? '<p>' + esc(e.tip) + '</p>' : '') +
+          '<p>来源：' + esc(e.source || '') + (t.checked ? '（查阅 ' + esc(t.checked) + '）' : '') +
+            (e.source_url ? ' · <a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">查看来源页</a>' : '') + '</p>' +
+        '</details></article>';
+    }).join('');
+    document.getElementById('src').textContent = (d.warning || '') + (d.disclaimer ? ' ' + d.disclaimer : '');
+  }).catch(function(){
+    document.getElementById('list').textContent = '读取失败，请稍后重试。';
+  });
+})();
+</script>
+<script src="/static/pwa.js?v=106" defer></script>
+</body>
+</html>

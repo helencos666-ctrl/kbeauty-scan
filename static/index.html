@@ -385,6 +385,15 @@ body.is-home .disclaimer{display:none}
 .brief-tip a{color:#146E68}
 .brief-src{font-size:11px;color:#999;margin-top:8px;line-height:1.5}
 .brief-src a{color:#999}
+.brief-cell.wxlink{text-decoration:none;color:#234}
+.brief-cell.wxlink .more{display:block;margin-top:2px;font-size:11px;color:#146E68}
+.brief-ev i.concert{background:#F3E8FF;color:#6b3fa0}
+.brief-tix{margin:4px 0 2px;background:#F2F8F7;border-radius:10px;padding:6px 8px}
+.brief-tix summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#146E68;list-style:none}
+.brief-tix summary::-webkit-details-marker{display:none}
+.brief-tix p{margin:6px 0 0;font-size:12px;line-height:1.6;color:#456}
+.brief-tix a{color:#146E68;font-weight:700}
+.brief-more{display:block;padding:8px 0 2px;font-size:13px;font-weight:700;color:#146E68;text-decoration:none}
 </style>
 </head>
 <body class="is-home">
@@ -427,10 +436,10 @@ body.is-home .disclaimer{display:none}
     <section class="brief" id="briefBlk" hidden>
       <div class="brief-h"><b>📰 今日旅韩速报</b><span id="briefDate"></span></div>
       <div class="brief-row">
-        <div class="brief-cell" id="briefWx"></div>
+        <a class="brief-cell wxlink" id="briefWx" href="/weather"></a>
         <a class="brief-cell" id="briefFx" href="/community/rate" style="text-decoration:none"></a>
       </div>
-      <div id="briefEvWrap" hidden><div class="brief-sec">🎄 近期活动</div><div id="briefEv"></div></div>
+      <div id="briefEvWrap" hidden><div class="brief-sec">🎄 近期活动</div><div id="briefEv"></div><div id="briefConcerts"></div></div>
       <div id="briefExWrap" hidden><div class="brief-sec">🖼️ 今天可以看的展览</div><div id="briefEx"></div></div>
       <div id="briefTipWrap" hidden><div class="brief-sec">💡 今日贴士</div><div class="brief-tip" id="briefTip"></div></div>
       <div id="briefOffWrap" hidden><div class="brief-sec">📝 小编今日帖</div><div id="briefOff"></div></div>
@@ -1805,9 +1814,9 @@ drawScenes();
     document.getElementById('briefDate').textContent = md(d.date) + ' ' + (d.weekday || '');
     var w = d.weather, wx = document.getElementById('briefWx');
     if (w && (w.min != null || w.now != null)) {
-      wx.innerHTML = '<em>首尔' + esc(w.label || '') + '天气' + (w.desc ? ' · ' + esc(w.desc) : '') + '</em><strong>' + (w.min != null ? esc(Math.round(w.min)) + '° ~ ' + esc(Math.round(w.max)) + '°' : esc(Math.round(w.now)) + '°') + '</strong>' + (w.rain_mm >= 0.5 ? ' ☔ 约' + esc(w.rain_mm) + 'mm' : '');
+      wx.innerHTML = '<em>首尔' + esc(w.label || '') + '天气' + (w.desc ? ' · ' + esc(w.desc) : '') + '</em><strong>' + (w.min != null ? esc(Math.round(w.min)) + '° ~ ' + esc(Math.round(w.max)) + '°' : esc(Math.round(w.now)) + '°') + '</strong>' + (w.rain_mm >= 0.5 ? ' ☔ 约' + esc(w.rain_mm) + 'mm' : '') + '<span class="more">查看近两周预报 ›</span>';
       src.push('天气：' + esc(w.source));
-    } else { wx.innerHTML = '<em>首尔天气</em>暂未取到，出门前看看天气预报'; }
+    } else { wx.innerHTML = '<em>首尔天气</em>暂未取到，出门前看看天气预报<span class="more">查看近两周预报 ›</span>'; }
     var f = d.fx, fx = document.getElementById('briefFx');
     if (f && f.cny_krw) {
       fx.innerHTML = '<em>参考汇率 ›</em><strong>¥1 ≈ ₩' + esc(f.cny_krw) + '</strong><br>₩1万 ≈ ¥' + esc((10000 / f.cny_krw).toFixed(1));
@@ -1820,6 +1829,28 @@ drawScenes();
         return '<a class="brief-ev" href="' + esc(e.source_url) + '" target="_blank" rel="noopener">' + tag + esc(e.title) +
           '<small>' + md(e.start) + '–' + md(e.end) + ' · ' + esc(e.place) + ' · ' + esc(e.fee) + '（来源：' + esc(e.source) + '）</small></a>';
       }).join('');
+      document.getElementById('briefEvWrap').hidden = false;
+    }
+    var cons = d.concerts || [];
+    if (cons.length) {
+      var more = d.concerts_url || '/concerts';
+      document.getElementById('briefConcerts').innerHTML = '<div class="brief-sec">🎤 近期演唱会</div>' + cons.slice(0, 3).map(function(e){
+        var t = e.ticket || {};
+        var tag = e.status === 'ongoing' ? '<i class="on">进行中</i>' : '<i>' + (e.days_to_start === 1 ? '明天开始' : (e.days_to_start === 0 ? '今天开始' : e.days_to_start + '天后')) + '</i>';
+        var links = (t.channels || []).map(function(c){
+          return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>';
+        }).join('　');
+        return '<div class="brief-ev"><i class="concert">🎤 演唱会</i>' + tag + esc(e.title) +
+          '<small>' + md(e.start) + (e.start !== e.end ? '–' + md(e.end) : '') + ' · ' + esc(e.place || '') + (e.fee ? ' · ' + esc(e.fee) : '') + '</small>' +
+          '<details class="brief-tix"><summary>购票信息</summary>' +
+            (t.sale ? '<p>开票时间：' + esc(t.sale) + '</p>' : '') +
+            (t.price ? '<p>票价：' + esc(t.price) + '</p>' : '') +
+            (links ? '<p>官方渠道：' + links + '</p>' : '') +
+            (t.foreigners ? '<p>外国人购票：' + esc(t.foreigners) + '</p>' : '') +
+            (t.sold_out_note ? '<p>' + esc(t.sold_out_note) + '</p>' : '') +
+            '<p>谨防黄牛与诈骗，只在官方渠道购票，转卖实名票可能无法入场。</p>' +
+          '</details></div>';
+      }).join('') + '<a class="brief-more" href="' + esc(more) + '">查看全部演唱会 ›</a>';
       document.getElementById('briefEvWrap').hidden = false;
     }
     var ex = d.exhibitions || [];
@@ -1846,7 +1877,7 @@ drawScenes();
 })();
 </script>
 <script src="/static/maps.js"></script>
-<script src="/static/pwa.js?v=105" defer></script>
+<script src="/static/pwa.js?v=106" defer></script>
 
 <script>
 (function(){

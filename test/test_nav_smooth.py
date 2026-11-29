@@ -31,7 +31,7 @@ seo = read("seo.py")
 lanjing = read("lanjing_seed.py")
 
 # ---------- Service Worker ----------
-check("sw.js CACHE is lvhan-shell-v105", "lvhan-shell-v105" in sw)
+check("sw.js CACHE is lvhan-shell-v106", "lvhan-shell-v106" in sw)
 check("sw.js 无旧缓存名 v63", "lvhan-shell-v63" not in sw)
 check("sw.js 使用 ?v=105", "?v=105" in sw)
 check("sw.js SHELL 含 pwa.js?v=105", "/static/pwa.js?v=105" in sw)

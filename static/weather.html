@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>首尔天气预报（约两周） · 旅韩助手</title>
+<meta name="description" content="首尔及釜山、济州今天起约16天天气预报：气温、天气描述、降水概率。数据来自公开气象接口，远期预报仅供参考。">
+<meta name="theme-color" content="#146E68">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=106">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=106">
+<link rel="stylesheet" href="/static/pwa.css?v=106">
+<link rel="stylesheet" href="/static/community.css?v=106">
+<link rel="stylesheet" href="/static/me.css?v=106">
+<style>
+.wxpage .metop{background:linear-gradient(90deg,#146E68,#1a8a82);color:#fff}
+.wxpage .metop .back{color:#fff}
+.hero{background:linear-gradient(145deg,#146E68,#3AA8A0);color:#fff;border-radius:18px;padding:18px 16px;margin:0 0 14px}
+.hero h1{margin:4px 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13.5px;line-height:1.65;opacity:.96}
+.cities{display:flex;gap:8px;margin:0 0 12px}
+.cities button{flex:1;border:1px solid #cfe3e0;background:#fff;border-radius:999px;padding:8px 0;font-size:14px;color:#146E68}
+.cities button.on{background:#146E68;color:#fff;border-color:#146E68}
+.day{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;box-shadow:0 2px 10px rgba(20,110,104,.07)}
+.day .ico{font-size:26px;width:36px;text-align:center}
+.day .when{width:72px;flex:none}
+.day .when b{display:block;font-size:14px}
+.day .when span{font-size:12px;color:#888}
+.day .mid{flex:1;min-width:0;font-size:13.5px;line-height:1.5;color:#234}
+.day .temp{font-size:16px;font-weight:800;color:#123;white-space:nowrap}
+.note{font-size:12px;color:#888;line-height:1.65;margin:10px 0 20px}
+.note a{color:#146E68}
+.empty{padding:20px 8px;color:#666}
+</style>
+</head>
+<body class="mepage wxpage">
+<div class="metop"><a class="back" href="/" aria-label="返回首页">‹</a>天气预报</div>
+<main class="mewrap">
+  <div class="hero">
+    <div style="font-size:13px;opacity:.9" id="updated"></div>
+    <h1 id="h1">🌤 首尔天气预报</h1>
+    <p>今天起约两周的每日气温、天气和降水概率。远期预报仅供参考，出门前请再核对。</p>
+  </div>
+  <div class="cities" id="cities"></div>
+  <div id="list">正在读取预报…</div>
+  <p class="note" id="src"></p>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script>
+(function(){
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function md(d){ var p = (d||'').split('-'); return p.length === 3 ? (+p[1]) + '月' + (+p[2]) + '日' : d; }
+  var city = (new URLSearchParams(location.search).get('city') || 'seoul').toLowerCase();
+  function load(c){
+    city = c;
+    var u = new URL(location.href); u.searchParams.set('city', c); history.replaceState(null, '', u);
+    document.getElementById('list').textContent = '正在读取预报…';
+    fetch('/api/weather?city=' + encodeURIComponent(c), {credentials:'same-origin'}).then(function(r){ return r.ok ? r.json() : null; }).then(render).catch(function(){
+      document.getElementById('list').innerHTML = '<p class="empty">读取失败，请稍后重试，或出门前查当地天气预报。</p>';
+    });
+  }
+  function render(d){
+    if (!d){ document.getElementById('list').innerHTML = '<p class="empty">暂时取不到预报。</p>'; return; }
+    var cities = d.cities || {seoul:'首尔',busan:'釜山',jeju:'济州'};
+    document.getElementById('cities').innerHTML = Object.keys(cities).map(function(k){
+      return '<button type="button" class="' + (k === d.city ? 'on' : '') + '" data-city="' + esc(k) + '">' + esc(cities[k]) + '</button>';
+    }).join('');
+    document.getElementById('cities').onclick = function(ev){
+      var b = ev.target.closest('button[data-city]'); if (b) load(b.getAttribute('data-city'));
+    };
+    document.getElementById('h1').textContent = '🌤 ' + (d.city_zh || '') + '天气预报';
+    document.getElementById('updated').textContent = d.updated ? ('更新于 ' + d.updated + '（韩国时间）') : '';
+    var days = d.days || [];
+    if (!days.length){
+      document.getElementById('list').innerHTML = '<p class="empty">' + esc(d.note || '暂时取不到预报。') + '</p>';
+    } else {
+      document.getElementById('list').innerHTML = days.map(function(x, i){
+        var label = i === 0 ? '今天' : (i === 1 ? '明天' : esc(x.weekday));
+        var temp = (x.min != null && x.max != null) ? (Math.round(x.min) + '° ~ ' + Math.round(x.max) + '°') : '气温暂缺';
+        var bits = [];
+        if (x.precip_prob != null) bits.push('降水概率 ' + x.precip_prob + '%');
+        if (x.precip_mm != null && x.precip_mm > 0) bits.push('降水约 ' + x.precip_mm + 'mm');
+        if (x.wind_kmh != null) bits.push('风 ' + Math.round(x.wind_kmh) + ' km/h');
+        if (x.feels_min != null && x.feels_max != null) bits.push('体感 ' + Math.round(x.feels_min) + '° ~ ' + Math.round(x.feels_max) + '°');
+        return '<div class="day"><div class="ico">' + esc(x.icon || '') + '</div>' +
+          '<div class="when"><b>' + label + '</b><span>' + md(x.date) + '</span></div>' +
+          '<div class="mid"><b>' + esc(x.desc || '') + '</b>' + (bits.length ? '<br>' + esc(bits.join(' · ')) : '') + '</div>' +
+          '<div class="temp">' + esc(temp) + '</div></div>';
+      }).join('');
+    }
+    var src = [];
+    if (d.source) src.push('数据来源：' + d.source);
+    document.getElementById('src').innerHTML = esc(src.join(' ')) +
+      (d.source_url ? ' <a href="' + esc(d.source_url) + '" target="_blank" rel="noopener">来源网站</a>。' : '。') +
+      esc(d.note || '远期预报仅供参考。');
+  }
+  load(city);
+})();
+</script>
+<script src="/static/pwa.js?v=106" defer></script>
+</body>
+</html>
