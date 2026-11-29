@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>韩国皮肤科 · 旅韩助手</title>
+<meta name="description" content="旅韩助手韩国皮肤科专区：入驻诊所、本月项目价、礼券和中文咨询。">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/shop-v2.css?v=112">
+</head>
+<body class="sv sv-d th-pearl">
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  // 皮肤科专区：搜索 + 区域（来自真实入驻数据）+ 两列诊所卡片 + 浮动 AI 咨询。只列站内审核入驻的诊所。
+  var esc = LH.esc, box = document.getElementById('box');
+  var r;
+  try { r = await LH.api('GET', '/api/medical/hub'); }
+  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div></div>'; return; }
+  if (r.unavailable){ box.innerHTML = '<div class="card"><div class="empty">' + esc(r.message) + '</div><a class="btn primary block" href="/shops">查看其他商家分类</a></div>'; return; }
+  function krw(n){ return '₩' + Number(n).toLocaleString('en-US'); }
+  var consultHref = r.consult.kind === 'pick' ? '' : r.consult.href;
+  var cl = r.clinics || [], areas = r.areas || [];
+  var area = '', kw = '';
+  box.innerHTML = '<div class="m-head2"><div><h1>韩国皮肤科</h1><span>审核入驻的医疗机构 · 价格由诊所发布</span></div><a href="/me/bookings">我的预约 ›</a></div>' +
+    '<label class="m-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mq" type="search" placeholder="搜索诊所或项目，如 Dayone、提升" autocomplete="off"></label>' +
+    (areas.length > 1 ? '<div class="m-areas"><button type="button" class="on" data-a="">全部</button>' + areas.map(function(a){ return '<button type="button" data-a="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '') +
+    '<div class="m-grid" id="mg"></div><div class="disclaim">' + esc(r.disclaimer) + '</div>' +
+    (consultHref ? '<a class="d-fab" href="' + esc(consultHref) + '"><i>💬</i>AI 咨询</a>' : '');
+  function card(c){
+    return '<a class="m-c" href="' + esc(c.href) + '"><span class="ph">' + (c.photo ? '<img loading="lazy" alt="' + esc(c.name) + '" src="' + esc(c.photo) + '">' : '') + (c.tag ? '<i class="tag">' + esc(c.tag) + '</i>' : '') + '</span>' +
+      '<span class="bd"><b>' + esc(c.name) + '</b>' + (c.name_ko && c.name.indexOf(c.name_ko) < 0 ? '<small>' + esc(c.name_ko) + '</small>' : '') + '<small class="ar">' + esc(c.area || '') + (c.rating && c.rating.count ? ' · <i class="rt">★ ' + c.rating.avg.toFixed(1) + '（' + c.rating.count + '）</i>' : '') + '</small>' +
+      '<span class="ft">' + (c.from_krw ? '<span class="pr">' + (c.from_sample ? '<em>示例</em>' : '') + krw(c.from_krw) + '<small> 起</small></span>' : '<span class="pr none">价格待诊所提供</span>') +
+      (c.booked ? '<span class="bk">已约' + c.booked + '</span>' : '') + '</span></span></a>';
+  }
+  function paint(){
+    var k = kw.trim().toLowerCase();
+    var list = cl.filter(function(c){ return (!area || c.area === area) && (!k || (c.search || '').toLowerCase().indexOf(k) >= 0); });
+    document.getElementById('mg').innerHTML = list.length ? list.map(card).join('') : '<div class="card m-empty">没有找到相关诊所' + (consultHref ? '，可以<a href="' + esc(consultHref) + '">问 AI</a>' : '') + '</div>';
+  }
+  paint();
+  document.getElementById('mq').addEventListener('input', function(e){ kw = e.target.value; paint(); });
+  box.querySelectorAll('[data-a]').forEach(function(b){ b.onclick = function(){ area = b.getAttribute('data-a'); box.querySelectorAll('[data-a]').forEach(function(o){ o.classList.toggle('on', o === b); }); paint(); }; });
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

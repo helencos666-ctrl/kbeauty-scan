@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>医生团队 · 旅韩助手</title>
+<meta name="description" content="诊所公开的医生资料与介绍。">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/shop-v2.css?v=112">
+</head>
+<body class="sv sv-d">
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc on" aria-current="page"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var esc = LH.esc, box = document.getElementById('box');
+  var m = location.pathname.match(/\/shops\/p\/(\d+)\/doctors(?:\/(\d+))?/), pid = m ? +m[1] : 0, did = m && m[2] ? +m[2] : 0;
+  var r;
+  try { r = await LH.api('GET', '/api/providers/' + pid + '/doctors'); }
+  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div><a class="btn ghost block" href="/shops/p/' + pid + '">返回店铺</a></div>'; return; }
+  document.body.classList.add('th-' + (r.theme || 'pearl'));
+  var shop = '/shops/p/' + pid, list = shop + '/doctors';
+  var SIL = '<svg viewBox="0 0 120 150" class="sil"><circle cx="60" cy="52" r="26"/><path d="M14 150c0-30 20-52 46-52s46 22 46 52z"/></svg>';
+  var docs = r.items || [];
+  var PH = docs.length ? [] : [{name: '院长', title: '照片与介绍 待商家提供'}, {name: '医生', title: '照片与介绍 待商家提供'}, {name: '医生', title: '照片与介绍 待商家提供'}];
+  function pic(d, cls){ return '<div class="' + cls + '">' + (d.photo ? '<img alt="' + esc(d.name) + '" src="' + esc(d.photo) + '">' : SIL) + '</div>'; }
+  function chips(d){ return (d.specialties || []).length ? '<div class="dchips">' + d.specialties.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : ''; }
+  var top = function(back, t){ return '<div class="d-top"><a href="' + back + '">‹ 返回</a><div class="brand">' + esc(t) + '<small>' + esc(r.name) + '</small></div><span class="sp"></span></div>'; };
+  var fab = '<a class="d-fab" href="' + esc(r.cta.href) + '" data-cta="ask"><i>💬</i>在线咨询</a>';
+  var note = '<div class="disclaim">' + esc(r.note) + '</div>';
+  function ask(d){ return r.cta.kind === 'ai' ? r.cta.href + '?q=' + encodeURIComponent('想咨询' + d.name + (d.title ? '（' + d.title + '）' : '') + '医生，预约面诊') : r.cta.href; }
+  var d = did ? docs.filter(function(x){ return x.id === did; })[0] : null;
+  if (did && d){
+    box.innerHTML = top(list, '医生介绍') + '<div class="card ddet">' + pic(d, 'dbig') + '<h1>' + esc(d.name) + '</h1>' + (d.title ? '<div class="dtitle">' + esc(d.title) + '</div>' : '') + chips(d) +
+      (d.bio ? '<p>' + esc(d.bio) + '</p>' : '<p class="tbdp"><span class="d-tbd">介绍 待商家提供</span></p>') +
+      '<a class="btn primary block dbook" href="' + esc(ask(d)) + '">咨询 ' + esc(d.name) + ' · 预约面诊</a></div>' + note + fab;
+    return;
+  }
+  box.innerHTML = top(shop, '医生团队') +
+    '<div class="dlh"><b>' + (docs.length ? docs.length + ' 位医生' : '医生团队') + '</b><span>' + (docs.length ? '诊所同意公开的医生资料' : '照片与介绍 待商家提供') + '</span></div>' +
+    '<div class="dlist">' + (docs.length ? docs : PH).map(function(x){
+      var inner = pic(x, 'dph') + '<div class="dbd"><b>' + esc(x.name) + '</b><span>' + esc(x.title || '') + '</span>' + chips(x) + '</div>';
+      if (!x.id) return '<div class="card dcard ph">' + inner + '</div>';
+      return '<div class="card dcard"><a class="dlink" href="' + list + '/' + x.id + '">' + inner + '</a><a class="dask" href="' + esc(ask(x)) + '">咨询</a></div>';
+    }).join('') + '</div>' + note + fab;
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

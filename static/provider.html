@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>商家详情 · 旅韩助手</title>
-<meta name="description" content="旅韩助手商家详情：服务介绍、价格和照片。">
+<meta name="description" content="旅韩助手商家详情：本月活动、价目表、地址营业时间与站内咨询。">
 <meta name="theme-color" content="#146E68">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,13 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
 <link rel="stylesheet" href="/static/pwa.css?v=105">
 <link rel="stylesheet" href="/static/community.css?v=105">
-<style>
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
-.gal a{display:block;border-radius:12px;overflow:hidden;background:#E3EEEC;aspect-ratio:4/3}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal.n1{grid-template-columns:1fr}
-.gal.n2{grid-template-columns:repeat(2,1fr)}
-</style>
+<link rel="stylesheet" href="/static/shop-v2.css?v=112">
 </head>
 <body>
 <header>
@@ -29,7 +23,7 @@
 </header>
 <main>
   <div id="box"><div class="card">加载中…</div></div>
-  <p style="font-size:12px;color:#888;text-align:center;margin:10px 0 16px;line-height:1.7">价格和服务以商家说明为准，仅供参考。请通过站内咨询联系，不要添加站外联系方式。<br><a href="/terms" style="color:#2c7be5">用户协议与免责声明</a> · <a href="/rules" style="color:#2c7be5">社区约定</a></p>
+  <p style="font-size:12px;color:#888;text-align:center;margin:10px 0 16px;line-height:1.7">价格、活动和服务以商家说明为准，仅供参考，以到店确认为准。请通过站内咨询联系，不要添加站外联系方式。<br><a href="/terms" style="color:#2c7be5">用户协议与免责声明</a> · <a href="/rules" style="color:#2c7be5">社区约定</a></p>
 </main>
 <nav class="tabbar" aria-label="底部导航">
   <a href="/" data-nav="home"><i>🏠</i>首页</a>
@@ -43,38 +37,307 @@
 <script src="/static/community.js?v=105"></script>
 <script>
 (async function(){
+  // 店铺页设计方案：?style=d 品牌小程序式（默认，用户选定的参考结构） · ?style=a 信息清晰（点评/Naver） · b 图片沉浸（小红书） · c 预约优先（Catchtable/新氧）
+  var DEFAULT_STYLE = 'a';   // 用户选定方案后再改（d = 品牌小程序式）
+  var esc = LH.esc;
+  var st = (LH.qs('style') || DEFAULT_STYLE).toLowerCase(); if (['a','b','c','d'].indexOf(st) < 0) st = DEFAULT_STYLE;
+  document.body.classList.add('sv', 'sv-' + st);
   var m = location.pathname.match(/\/shops\/p\/(\d+)/), pid = m ? +m[1] : 0;
   var mm = location.pathname.match(/\/shops\/m\/([a-z0-9\-]+)/), slug = mm ? mm[1] : '';
   var box = document.getElementById('box');
   var r;
   try { r = await LH.api('GET', slug ? ('/api/shops/partners/' + encodeURIComponent(slug)) : ('/api/providers/' + pid)); }
-  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + LH.esc(e.message) + '</div><a class="btn ghost block" href="/shops">返回全部商家</a></div>'; document.getElementById('hsub').textContent = ''; return; }
+  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div><a class="btn ghost block" href="/shops">返回全部商家</a></div>'; document.getElementById('hsub').textContent = ''; return; }
   if (r && r.unavailable){
+    document.body.classList.remove('sv-b');
     document.getElementById('hname').textContent = r.message || '该项目暂未开放';
     document.getElementById('hsub').textContent = '';
-    box.innerHTML = '<div class="card"><div class="empty">' + LH.esc(r.detail || r.message || '该项目暂未开放') + '</div><a class="btn primary block" href="/shops">查看其他商家分类</a></div>';
+    box.innerHTML = '<div class="card"><div class="empty">' + esc(r.detail || r.message || '该项目暂未开放') + '</div><a class="btn primary block" href="/shops">查看其他商家分类</a></div>';
     return;
   }
   var s = r.item;
+  var catLabel = (s.category === 'clinic') ? '皮肤科' : (s.category_name || '');
+  if (s.category === 'clinic') document.title = (s.name || '') + ' · 皮肤科 · 旅韩助手';
+  var x = null;
+  if (!slug){ try { x = await LH.api('GET', '/api/providers/' + pid + '/extras'); } catch(e){ x = null; } }
+  if (x && x.unavailable) x = null;
   document.getElementById('hname').textContent = s.name;
-  document.getElementById('hsub').textContent = (s.area || '') + ' · ' + (s.category_name || '');
-  document.getElementById('back').href = s.category ? ('/shops?cat=' + encodeURIComponent(s.category)) : '/shops';
-  var photos = s.photos || (s.photo ? [s.photo] : []);
-  var gal = photos.length
-    ? '<div class="gal n' + Math.min(photos.length, 6) + '">' + photos.slice(0, 6).map(function(u, i){
-        return '<a href="' + LH.esc(u) + '" target="_blank" rel="noopener"><img alt="' + LH.esc(s.name) + ' 照片' + (i+1) + '" loading="lazy" src="' + LH.esc(u) + '"></a>';
-      }).join('') + '</div>'
-    : '<div class="gallery-empty">商家还没有上传照片</div>';
-  box.innerHTML =
-    '<div class="card">' + gal +
-      '<div class="meta" style="margin-bottom:6px"><span class="tag">' + LH.esc(s.category_name || '') + '</span><span>' + LH.esc(s.area || '') + '</span></div>' +
-      (s.services ? '<p style="margin:8px 0;line-height:1.7;white-space:pre-wrap">' + LH.esc(s.services) + '</p>' : '') +
-    '</div>' +
-    (s.body ? '<div class="card"><h2>服务介绍</h2><p style="margin:0;line-height:1.75;white-space:pre-wrap">' + LH.esc(s.body) + '</p></div>' : '') +
-    '<div class="card">' + LH.consultBtn(s.consult_kind || 'provider', s.id, '立即咨询（站内沟通）') + '<div class="tip" style="margin:6px 0 0">所有咨询在站内完成，请勿添加站外联系方式。</div></div>' +
-    (slug ? '' : '<div class="card"><h2>价格</h2><p style="white-space:pre-wrap;margin:0;line-height:1.75">' + LH.esc(s.price || '暂未填写') + '</p></div>') +
-    (s.hours ? '<div class="card"><h2>时间</h2><p style="margin:0">' + LH.esc(s.hours) + '</p></div>' : '') +
-    (s.address ? '<div class="card"><h2>地址</h2><p style="margin:0">' + LH.esc(s.address) + '</p></div>' : '');
+  document.getElementById('hsub').textContent = (s.area || '') + ' · ' + catLabel;
+  var backHref = s.category ? ('/shops?cat=' + encodeURIComponent(s.category)) : '/shops';
+  document.getElementById('back').href = backHref;
+
+  function fmtKrw(n){ return (n == null || n === '') ? '' : '₩' + Number(n).toLocaleString('en-US'); }
+  function md(iso){ var p = (iso || '').split('-'); return p.length === 3 ? (+p[1]) + '月' + (+p[2]) + '日' : iso; }
+  function ym(v){ var p = (v || '').split('-'); return p.length === 2 ? p[0] + '年' + (+p[1]) + '月' : v; }
+  function when(a){ return md(a.starts_on) + ' – ' + md(a.ends_on) + (a.days_left != null ? (a.days_left === 0 ? ' · 今天结束' : ' · 还剩 ' + a.days_left + ' 天') : ''); }
+  var isSample = /示例/.test(s.name || '') || LH.qs('demo') === '1';
+  var photos = (s.photos || (s.photo ? [s.photo] : [])).slice(0, 6);
+  var acts = (x && x.activities) || [];
+  var info = (x && x.info) || {address: s.address || '', hours: s.hours || '', map_links: null, cn_service_name: '', pay_names: [], highlights: [], transit: ''};
+  var cta = (x && x.cta) || {label: '咨询/预约', href: LH.consultHref(s.consult_kind || 'provider', s.id), hint: '站内咨询'};
+  var dir = x && x.directions;
+  var hls = (info.highlights || []).slice();
+  if (info.cn_service === 'yes' || info.cn_service === 'partial') hls.unshift(info.cn_service === 'yes' ? '🀄 中文服务' : '🀄 部分时段中文');
+
+  // ---------- 积木 ----------
+  function emptyOwner(msg, tip){
+    return '<div class="empty-mini">' + msg + (x && x.can_edit ? '<br><a href="' + esc(x.manage_url) + '">' + tip + ' ›</a>' : '') + '</div>';
+  }
+  function heroStd(){
+    if (!photos.length) return '<div class="hero-empty">商家还没有上传店铺照片</div>';
+    return '<div class="hero" id="hero"><div class="track">' + photos.map(function(u, i){
+        return '<a class="slide" href="' + esc(u) + '" target="_blank" rel="noopener"><img alt="' + esc(s.name) + ' 照片' + (i+1) + '"' + (i ? ' loading="lazy"' : '') + ' src="' + esc(u) + '"></a>';
+      }).join('') + '</div>' + (photos.length > 1 ? '<div class="dots">' + photos.map(function(_, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div><span class="cnt" id="heroCnt">1/' + photos.length + '</span>' : '') + '</div>';
+  }
+  function managedLine(){
+    if (!x) return '';
+    var t = [];
+    if (x.managed_label) t.push('<b>✓</b>' + esc(x.managed_label));
+    if (x.updated) t.push('更新于 ' + esc(x.updated.slice(0, 10)));
+    return t.length ? '<div class="managed-line">' + t.join(' · ') + '</div>' : '';
+  }
+  function hlChips(){ return hls.length ? '<div class="hl-chips">' + hls.map(function(h){ return '<span>' + esc(h) + '</span>'; }).join('') + '</div>' : ''; }
+  function actBadge(){ return acts.length ? '<span class="badge-act">🔥 本月活动</span>' : ''; }
+  function actsStd(){
+    return '<div class="card" id="secActs"><div class="sec-h"><h2>🔥 本月活动</h2><small>到期自动下架</small></div>' +
+      (acts.length ? acts.map(function(a){
+        return '<div class="act"><h3>' + esc(a.title) + '</h3><div class="when">' + when(a) + '</div>' +
+          (a.detail ? '<p>' + esc(a.detail) + '</p>' : '') + (a.conditions ? '<p class="cond">参与条件：' + esc(a.conditions) + '</p>' : '') + '</div>';
+      }).join('') : emptyOwner('商家暂未发布本月活动。到店前可以先点「咨询/预约」问问。', '去发布本月活动')) + '</div>';
+  }
+  function disclaimerBox(){ return '<div class="note-box' + (x.price_mode === 'discount' ? ' warn' : '') + '">' + esc(x.disclaimer) + (x.price_mode !== 'discount' && x.rate ? ' 人民币按参考汇率 1 元≈' + Math.round(x.rate) + ' 韩元估算。' : '') + '</div>'; }
+  function legacyPrice(){ return (s.price && !(x.menu || []).length && x.price_mode !== 'discount') ? '<div class="note-box"><b>商家入驻时填写的价格说明：</b><br>' + esc(s.price).replace(/\n/g, '<br>') + '</div>' : ''; }
+  function pricesStd(){
+    if (!x) return slug ? '' : '<div class="card"><h2>价格</h2><p style="white-space:pre-wrap;margin:0;line-height:1.75">' + esc(s.price || '暂未填写') + '</p></div>';
+    if (x.price_mode === 'discount'){
+      var d = x.discounts || [];
+      return '<div class="card" id="secPrices"><div class="sec-h"><h2>💉 本月折扣</h2><small>' + esc(ym(x.month)) + '</small></div>' +
+        (d.length ? '<table class="disc-t"><thead><tr><th>项目</th><th class="r">原价</th><th class="r">活动价</th></tr></thead><tbody>' +
+          d.map(function(it){
+            return '<tr><td>' + esc(it.item) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '<small>适用：' + esc(ym(it.valid_month)) + '</small></td>' +
+              '<td class="r"><s>' + fmtKrw(it.orig_krw) + '</s></td><td class="r"><span class="promo">' + fmtKrw(it.promo_krw) + '</span>' + (it.off_pct ? '<span class="off">-' + it.off_pct + '%</span>' : '') +
+              (it.promo_cny ? '<small>约 ¥' + it.promo_cny + '</small>' : '') + '</td></tr>';
+          }).join('') + '</tbody></table>' : emptyOwner('商家暂未发布本月折扣。', '去填写本月折扣')) + disclaimerBox() + '</div>';
+    }
+    var mn = x.menu || [];
+    return '<div class="card" id="secPrices"><div class="sec-h"><h2>🍽️ 菜单 / 价目表</h2><small>韩元，人民币为参考</small></div>' +
+      (mn.length ? '<ul class="menu-list">' + mn.map(function(it){
+          return '<li>' + (it.photo ? '<span class="ph"><img loading="lazy" alt="' + esc(it.item) + '" src="' + esc(it.photo) + '"></span>' : '') +
+            '<span class="nm">' + esc(it.item) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span>' +
+            '<span class="pr">' + fmtKrw(it.price_krw) + (it.price_cny ? '<small>约 ¥' + it.price_cny + '</small>' : '') + '</span></li>';
+        }).join('') + '</ul>' : emptyOwner('商家暂未上传菜单价目表。', '去上传菜单 / 价目表')) + legacyPrice() + disclaimerBox() + '</div>';
+  }
+  function infoStd(){
+    function row(k, v){ return '<li><span class="k">' + k + '</span><span class="v' + (v ? '' : ' empty') + '">' + (v || '商家暂未填写') + '</span></li>'; }
+    var addrV = info.address ? esc(info.address) + '<div class="maplinks"><button type="button" data-go="1">🧭 怎么走</button><button type="button" data-copy-addr="' + esc(info.address) + '">复制地址</button></div>' : '';
+    return '<div class="card" id="secInfo"><h2>店铺信息</h2><ul class="sinfo">' +
+      row('📍 地址', addrV) + (info.transit ? row('🚇 交通', esc(info.transit)) : '') + row('🕒 营业', esc(info.hours || '')) +
+      (x ? row('🀄 中文', info.cn_service ? esc(info.cn_service_name) : '') : '') +
+      (x ? row('💳 支付', (info.pay_names || []).map(function(p){ return '<span class="pay-chip">' + esc(p) + '</span>'; }).join('')) : '') +
+      '</ul></div>';
+  }
+  function couponsStd(){
+    if (!x) return '';
+    var cps = x.coupons || [];
+    return '<div class="card" id="secCoupons"><div class="sec-h"><h2>🎫 优惠券与旅韩积分</h2></div>' +
+      cps.map(function(c){ return '<div class="coupon"><b>' + esc(c.title) + '<small>' + esc(c.terms || '') + '</small></b><a class="btn sm ghost" href="/points">' + c.cost + ' 积分兑换</a></div>'; }).join('') +
+      (x.linked && x.points
+        ? '<div class="note-box">本店发放「旅韩积分」，只能在本店抵扣，不可转让或提现' + (x.points.expiry_months ? '，有效期 ' + x.points.expiry_months + ' 个月' : '') + '。' +
+          (x.points.balance != null ? '你在本店的积分：<b>' + x.points.balance + '</b>' : '<a href="/login">登录</a>后可查看本店积分。') + '</div>'
+        : '<div class="empty-mini">本店暂未开通优惠券和旅韩积分。</div>') + '</div>';
+  }
+  function bodyStd(){
+    var t = '';
+    if (s.services && st !== 'a') t += '<p style="margin:0 0 8px;line-height:1.75;white-space:pre-wrap">' + esc(s.services) + '</p>';
+    if (s.body) t += '<p style="margin:0;line-height:1.75;white-space:pre-wrap">' + esc(s.body) + '</p>';
+    return t ? '<div class="card"><h2>店铺介绍</h2>' + t + '</div>' : '';
+  }
+  function owner(){ return x && x.can_edit ? '<div class="owner-bar">🛠️ 这是你的店铺<a class="btn sm primary" href="' + esc(x.manage_url) + '">编辑活动 / 价目表</a></div>' : ''; }
+  function sample(){ return isSample ? '<div class="sample-banner">⚠️ 设计方案示例页：标「示例」的价格和活动不是商家真实信息</div>' : ''; }
+  function ctaBar(){
+    return '<div class="cta-bar"><button type="button" class="go" data-go="1">🧭 怎么走' + (info.transit ? '<small>' + esc(info.transit.slice(0, 14)) + '…</small>' : '') + '</button>' +
+      '<a class="ask" href="' + esc(cta.href) + '" data-cta="ask">💬 ' + esc(cta.label) + '<small>' + esc(cta.hint || '') + '</small></a></div>';
+  }
+  var dsheet = '<div class="dsheet" id="dsheet" hidden><div class="in"><h3>🧭 怎么走</h3>' +
+    '<p class="addr">' + esc((dir && dir.target) || info.address || '商家暂未填写地址') + (info.transit ? '<br>' + esc(info.transit) : '') + '</p>' +
+    (dir ? '<a class="opt" href="' + esc(dir.route) + '">🚇<span>站内地铁路线<small>输入出发地，算换乘和出口</small></span></a>' +
+      '<a class="opt" href="' + esc(dir.naver) + '" target="_blank" rel="noopener">🟢<span>Naver 地图<small>韩国本地最准，可看步行路线</small></span></a>' +
+      '<a class="opt" href="' + esc(dir.kakao) + '" target="_blank" rel="noopener">🟡<span>Kakao 地图</span></a>' +
+      '<a class="opt" href="' + esc(dir.amap) + '" target="_blank" rel="noopener">🔵<span>高德地图<small>韩国数据较少，仅供参考</small></span></a>' +
+      '<button class="opt" type="button" data-copy-addr="' + esc(dir.target) + '">📋<span>复制韩文地址<small>给出租车司机看</small></span></button>' : '') +
+    '<button class="btn gray block" type="button" id="dClose" style="margin-top:10px">关闭</button></div></div>';
+
+  // ---------- 三种布局 ----------
+  var html = '';
+  if (st === 'd'){
+    // 方案 D（简版）：只按顾客需要排 —— ①店头 ②本月活动 ③项目价格 ④医生/菜单 ⑤礼券（有才显示）⑥位置与怎么走；右下角常驻在线咨询。
+    var disc = x && x.price_mode === 'discount';
+    var ex = info.extra || {};
+    document.body.classList.add('th-' + (info.theme || (disc ? 'pearl' : 'crab-red')));
+    var TBD = '<span class="d-tbd">待商家提供</span>';
+    var isAI = cta.kind === 'ai';
+    function ask(q){ return isAI ? cta.href + (cta.href.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(q) : cta.href; }
+    function sec(t, sub, id){ return '<div class="d-sec"' + (id ? ' id="' + id + '"' : '') + '><h2>' + t + '</h2>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
+    // ① 店头
+    var pics = photos.length ? '<div class="d-hero s-ph" id="dhero"><div class="track">' + photos.map(function(u, i){ return '<div class="sl"><img alt="' + esc(s.name) + ' 照片' + (i+1) + '"' + (i ? ' loading="lazy"' : '') + ' src="' + esc(u) + '"></div>'; }).join('') + '</div>' +
+      (photos.length > 1 ? '<div class="dots">' + photos.map(function(_, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') + '<a class="s-back" href="' + esc(backHref) + '">‹</a></div>' : '<a class="s-back2" href="' + esc(backHref) + '">‹ 商家</a>';
+    var ugc = (x && x.ugc) || {enabled: false};
+    var rt = ugc.enabled && ugc.rating && ugc.rating.count ? ugc.rating : null;
+    var rating = rt ? '<a class="s-star" href="#secRev">★ ' + rt.avg.toFixed(1) + '<small>（' + rt.count + ' 条评价）</small></a>' : '';
+    var head = '<div class="card s-head">' + pics + '<div class="s-in"><h1>' + esc(s.name) + '</h1>' +
+      '<div class="s-meta">' + rating + '<span>' + esc(catLabel) + ' · ' + esc(s.area || '') + '</span>' + (info.cn_service_name && info.cn_service ? '<span>' + esc(info.cn_service_name) + '</span>' : '') + '</div>' +
+      (info.address ? '<a class="s-addr" href="#secLoc">📍 ' + esc(info.address) + '</a>' : '') + managedLine() +
+      '<a class="s-cta" href="' + esc(cta.href) + '" data-cta="ask">' + (disc ? '咨询预约' : '咨询 / 订位') + '</a></div></div>';
+    // ② 本月活动 / 折扣（到期自动下架；没有就不显示）
+    var actS = acts.length ? sec('本月活动', '到期自动下架') + '<div class="card">' + acts.map(function(a){
+        return '<div class="act"><h3>' + esc(a.title) + '</h3><div class="when">' + when(a) + '</div>' + (a.detail ? '<p>' + esc(a.detail) + '</p>' : '') + (a.conditions ? '<p class="cond">参与条件：' + esc(a.conditions) + '</p>' : '') + '</div>';
+      }).join('') + '</div>' : (x && x.can_edit ? '<div class="card">' + emptyOwner('本月还没有活动，顾客看不到这一栏。', '去发布本月活动') + '</div>' : '');
+    // ③ 项目价格：分类 + 价目表，每行「咨询预约」
+    var items = disc ? (x.discounts || []) : ((x && x.menu) || []);
+    var isSet = function(it){ return /双人|多人|[2-9两三四]人|세트|코스|\bset\b/i.test(it.item); };
+    items.forEach(function(it){ if (!disc){ it.cat = isSet(it) ? 'set' : 'single'; it.cat_label = isSet(it) ? '套餐' : '单点'; } });
+    var catKeys = []; items.forEach(function(it){ if (catKeys.indexOf(it.cat) < 0) catKeys.push(it.cat); });
+    function row(it){
+      var pr = disc ? '<b>' + fmtKrw(it.promo_krw) + '</b>' + (it.orig_krw ? '<s>' + fmtKrw(it.orig_krw) + '</s>' : '') + (it.off_pct ? '<i>-' + it.off_pct + '%</i>' : '')
+                    : '<b>' + fmtKrw(it.price_krw) + '</b>' + (it.price_cny ? '<s class="cny">约 ¥' + it.price_cny + '</s>' : '');
+      return '<li data-c="' + esc(it.cat) + '">' + (it.photo && !disc ? '<img class="pi" loading="lazy" alt="" src="' + esc(it.photo) + '">' : '') + '<span class="nm">' + esc(it.item) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span>' +
+        '<span class="pr">' + pr + '</span><a class="ask" href="' + esc(ask((disc ? '想咨询「' : '想订位/咨询「') + it.item + '」')) + '">咨询预约</a></li>';
+    }
+    var priceS = sec(disc ? '项目价格' : '价格', disc ? esc(ym(x.month)) + ' · 诊所发布' : '韩元 · 人民币为参考', 'secPrices') + '<div class="card s-price">' + (items.length
+      ? (catKeys.length > 1 ? '<div class="tabs2"><button type="button" class="on" data-pc="">全部</button>' + catKeys.map(function(k){ var l = items.filter(function(i){ return i.cat === k; })[0].cat_label; return '<button type="button" data-pc="' + esc(k) + '">' + esc(l) + '</button>'; }).join('') + '</div>' : '') +
+        '<ul>' + items.map(row).join('') + '</ul>'
+      : '<div style="font-size:13px">' + (disc ? '本月项目价 ' : '价目表 ') + TBD + '</div>') + (x ? '<div class="disclaim" style="margin:10px 0 0">' + esc(x.disclaimer) + '</div>' : '') + '</div>';
+    // ④ 医生（诊所）/ 菜单（饭店）
+    var fourth = '';
+    if (disc){
+      var docs = x.doctors || [];
+      fourth = sec('医生团队', docs.length > 3 ? '<a href="' + esc(x.doctors_url) + '">全部 ' + docs.length + ' 位 ›</a>' : '') + '<div class="s-docs2">' + (docs.length ? docs.slice(0, 3).map(function(d){
+          return '<div class="card dc"><a class="pp" href="' + esc(x.doctors_url + '/' + d.id) + '">' + (d.photo ? '<img alt="' + esc(d.name) + '" src="' + esc(d.photo) + '">' : '<span>' + esc(d.name.slice(0, 1)) + '</span>') + '</a>' +
+            '<div class="bd"><a href="' + esc(x.doctors_url + '/' + d.id) + '"><b>' + esc(d.name) + '</b><small>' + esc(d.title || '') + '</small></a>' +
+            ((d.specialties || []).length ? '<div class="tg">擅长 ' + d.specialties.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+            '</div><a class="ask" href="' + esc(ask('想咨询' + d.name + (d.title ? '（' + d.title + '）' : '') + '医生，预约面诊')) + '">咨询</a></div>'; }).join('')
+        : '<div class="card dc ph"><span class="pp"><span>?</span></span><div class="bd"><b>院长</b><small>照片与介绍 待商家提供</small></div></div>') + '</div>';
+    } else {
+      var withPh = items.filter(function(it){ return it.photo; });
+      fourth = sec('菜单', '') + (withPh.length ? '<div class="s-menu">' + withPh.map(function(it){ return '<div class="mm"><img loading="lazy" alt="' + esc(it.item) + '" src="' + esc(it.photo) + '"><b>' + esc(it.item) + '</b><span>' + fmtKrw(it.price_krw) + '</span></div>'; }).join('') + '</div>'
+        : '<div class="card" style="font-size:13px">菜单照片 ' + TBD + '</div>');
+    }
+    // 评价（只来自已核实到店的顾客，审核后显示）与案例分享（顾客自愿公开）
+    var revS = '', caseS = '';
+    if (ugc.enabled){
+      var rvs = ugc.reviews || [];
+      function pics(arr){ return arr.length ? '<div class="u-ph">' + arr.map(function(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img loading="lazy" alt="" src="' + esc(u) + '?t=1"></a>'; }).join('') + '</div>' : ''; }
+      var writeBtn = ugc.can_write ? '<a class="u-write" href="' + esc(ugc.write_url) + '">' + (ugc.service_only ? '写服务评价' : '写评价 / 分享案例') + '</a>' : '';
+      revS = sec(ugc.service_only ? '服务评价' : '顾客评价', rt ? '★ ' + rt.avg.toFixed(1) + ' · ' + rt.count + ' 条' : '', 'secRev') + '<div class="card u-rev">' + (rvs.length ? rvs.slice(0, 5).map(function(v){
+          return '<div class="u-it"><div class="h"><span class="st">' + '★★★★★'.slice(0, v.stars) + '<i>' + '★★★★★'.slice(v.stars) + '</i></span><b>' + esc(v.author) + '</b><span class="vf">✓ ' + esc(v.verified) + '</span><small>' + esc(v.time) + '</small></div>' +
+            (v.item ? '<div class="it">项目：' + esc(v.item) + '</div>' : '') + '<p>' + esc(v.body) + '</p>' + pics(v.photos) + '</div>'; }).join('')
+        : '<div class="u-empty">还没有评价。只有在本店完成预约到店的顾客可以' + (ugc.service_only ? '评价服务体验（沟通、翻译、环境、等待）。' : '评价。') + '</div>') + writeBtn + '<div class="disclaim" style="margin:10px 0 0">' + esc(ugc.note) + '</div></div>';
+      var cs = ugc.cases || [];
+      if (cs.length){
+        var cItems = []; cs.forEach(function(c){ if (cItems.indexOf(c.item) < 0) cItems.push(c.item); });
+        caseS = sec('案例分享', '顾客自愿公开', 'secCase') + '<div class="card u-case">' + (cItems.length > 1 ? '<div class="tabs2"><button type="button" class="on" data-cc="">全部</button>' + cItems.map(function(k){ return '<button type="button" data-cc="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
+          cs.map(function(c){ return '<div class="u-it" data-ci="' + esc(c.item) + '"><div class="h"><b>' + esc(c.author) + '</b><span class="tagi">' + esc(c.item) + '</span><small>' + esc(c.time) + '</small></div><p>' + esc(c.body) + '</p>' + pics(c.photos) + '</div>'; }).join('') + '</div>';
+      }
+    }
+    // ⑤ 礼券：只显示真实存在的
+    var cps = (x && x.coupons) || [];
+    var cpS = cps.length ? sec('礼券', '只限本店使用') + '<div class="m-tix">' + cps.map(function(k){
+        return '<div class="tk"><div class="l">' + (k.value_krw ? '<b>' + fmtKrw(k.value_krw) + '</b><span>券面值</span>' : '<b>' + k.cost + '</b><span>积分兑换</span>') + '</div><div class="r"><b>' + esc(k.title) + '</b><span>' + esc(k.terms || '') + '</span></div><a class="go" href="/points">领取</a></div>';
+      }).join('') + '</div>' : '';
+    // ⑥ 位置与怎么走
+    var mq = encodeURIComponent((dir && dir.target) || info.address || s.name);
+    var locS = sec('位置与交通', '', 'secLoc') + '<div class="card s-loc">' +
+      (dir ? '<a class="s-map" href="' + esc(dir.naver) + '" target="_blank" rel="noopener"><span class="pin">📍</span><b>' + esc(s.name) + '</b><small>在 Naver 地图中打开</small></a>' : '') +
+      '<div class="r"><span class="k">地址</span><span class="v">' + (esc(info.address) || TBD) + '</span></div>' +
+      (info.transit ? '<div class="r"><span class="k">交通</span><span class="v">' + esc(info.transit) + '</span></div>' : '') +
+      '<div class="r"><span class="k">营业</span><span class="v">' + (esc(info.hours) || TBD) + '</span></div>' +
+      '<div class="btns"><a class="pri" href="' + esc(ask('我现在在首尔，怎么去' + s.name + '？地址：' + (info.address || ''))) + '">问 AI 怎么走</a><button type="button" data-go="1">地图 / 地铁路线</button><button type="button" data-copy-addr="' + esc(info.address || '') + '">复制地址</button></div></div>';
+    var fab = '<a class="d-fab" href="' + esc(cta.href) + '" data-cta="ask"><i>💬</i>在线咨询</a>';
+    html = owner() + sample() + head + actS + priceS + fourth + revS + caseS + cpS + locS + fab;
+  } else if (st === 'a'){
+    html = owner() + sample() + '<div class="card shop-head">' + heroStd() +
+      '<h2>' + esc(s.name) + '</h2><div class="tags"><span class="tag">' + esc(catLabel) + '</span><span>' + esc(s.area || '') + '</span>' + actBadge() + '</div>' +
+      hlChips() + (s.services ? '<p style="margin:10px 0 0;line-height:1.7;white-space:pre-wrap">' + esc(s.services) + '</p>' : '') + managedLine() +
+      '<div class="quick"><button type="button" data-go="1"><i>🧭</i>怎么走</button><a href="' + esc(cta.href) + '"><i>💬</i>咨询/预约</a>' +
+      '<button type="button" data-copy-addr="' + esc(info.address || '') + '"><i>📋</i>复制地址</button><button type="button" id="shareBtn"><i>↗️</i>分享</button></div></div>' +
+      (x ? '<nav class="tabs"><a href="#secActs">活动</a><a href="#secPrices">' + (x.price_mode === 'discount' ? '折扣' : '菜单') + '</a><a href="#secInfo">信息</a><a href="#secCoupons">优惠</a></nav>' : '') +
+      (x ? actsStd() : '') + pricesStd() + infoStd() + couponsStd() + bodyStd() + ctaBar();
+  } else if (st === 'b'){
+    var bh = '<div class="bhero" id="hero"><div class="track">' + (photos.length ? photos.map(function(u, i){ return '<div class="slide"><img alt="' + esc(s.name) + ' 照片' + (i+1) + '"' + (i ? ' loading="lazy"' : '') + ' src="' + esc(u) + '"></div>'; }).join('') : '<div class="slide" style="background:#2b4b48"></div>') + '</div>' +
+      '<div class="shade"></div><a class="back" href="' + esc(backHref) + '">← 返回</a>' + (photos.length > 1 ? '<span class="cnt" id="heroCnt">1/' + photos.length + '</span>' : '') +
+      '<div class="ttl"><h2>' + esc(s.name) + '</h2><p>' + esc(catLabel) + ' · ' + esc(s.area || '') + (acts.length ? ' · 🔥 本月活动' : '') + '</p></div></div>';
+    var actsB = x ? (acts.length ? '<div class="sec-h" style="margin:4px 0 8px"><h2>🔥 本月活动</h2><small>到期自动下架</small></div><div class="acts-x">' + acts.map(function(a, i){
+        return '<div class="act-card' + (i % 2 ? ' c2' : '') + '"><div class="lab">本月活动</div><h3>' + esc(a.title) + '</h3>' + (a.detail ? '<p>' + esc(a.detail) + '</p>' : '') +
+          (a.conditions ? '<p style="margin-top:6px;opacity:.85">条件：' + esc(a.conditions) + '</p>' : '') + '<span class="when">' + when(a) + '</span></div>';
+      }).join('') + '</div>' : '<div class="card" id="secActs"><h2>🔥 本月活动</h2>' + emptyOwner('商家暂未发布本月活动。', '去发布本月活动') + '</div>') : '';
+    var pricesB = '';
+    if (x && x.price_mode !== 'discount'){
+      var mn = x.menu || [];
+      pricesB = '<div class="card" id="secPrices"><div class="sec-h"><h2>🍽️ 招牌菜单</h2><small>人民币为参考</small></div>' +
+        (mn.length ? '<div class="mgrid">' + mn.map(function(it){
+          return '<div class="mcard">' + (it.photo ? '<div class="ph"><img loading="lazy" alt="' + esc(it.item) + '" src="' + esc(it.photo) + '"></div>' : '<div class="ph none">🍽️</div>') +
+            '<div class="t">' + esc(it.item) + '<b>' + fmtKrw(it.price_krw) + '</b><small>' + (it.price_cny ? '约 ¥' + it.price_cny : '') + (it.note ? ' · ' + esc(it.note) : '') + '</small></div></div>';
+        }).join('') + '</div>' : emptyOwner('商家暂未上传菜单价目表。', '去上传菜单 / 价目表')) + legacyPrice() + disclaimerBox() + '</div>';
+    } else if (x){
+      var d = x.discounts || [];
+      pricesB = '<div class="card" id="secPrices"><div class="sec-h"><h2>💉 本月折扣</h2><small>' + esc(ym(x.month)) + '</small></div>' +
+        (d.length ? '<div class="disc-cards">' + d.map(function(it){
+          return '<div class="dc"><span>' + esc(it.item) + (it.note ? '<br><small style="color:var(--sub)">' + esc(it.note) + '</small>' : '') + '</span><span style="text-align:right;white-space:nowrap"><s style="color:#9AA4AE;font-size:12px">' + fmtKrw(it.orig_krw) + '</s><br><b>' + fmtKrw(it.promo_krw) + '</b>' + (it.off_pct ? ' <small style="color:#E8505B">-' + it.off_pct + '%</small>' : '') + '</span></div>';
+        }).join('') + '</div>' : emptyOwner('商家暂未发布本月折扣。', '去填写本月折扣')) + disclaimerBox() + '</div>';
+    } else pricesB = pricesStd();
+    html = bh + '<div class="sheet-top">' + sample() + owner() + hlChips() + managedLine() + '</div>' + actsB + pricesB + bodyStd() + infoStd() + couponsStd() +
+      '<div class="float-cta"><button type="button" class="go" data-go="1">🧭 怎么走</button><a class="ask" href="' + esc(cta.href) + '" data-cta="ask">💬 ' + esc(cta.label) + '</a></div>';
+  } else {
+    var head = '<div class="card"><div class="chead"><div class="thumb">' + (photos[0] ? '<img alt="" src="' + esc(photos[0]) + '">' : '') + '</div><div><h2>' + esc(s.name) + '</h2>' +
+      '<div class="tags" style="font-size:13px;color:var(--sub)"><span class="tag">' + esc(catLabel) + '</span> ' + esc(s.area || '') + ' ' + actBadge() + '</div></div></div>' +
+      (photos.length > 1 ? '<div class="strip">' + photos.slice(1).map(function(u, i){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img loading="lazy" alt="照片' + (i+2) + '" src="' + esc(u) + '"></a>'; }).join('') + '</div>' : '') +
+      managedLine() + '</div>';
+    var action = '<div class="action"><a class="ask" href="' + esc(cta.href) + '" data-cta="ask">💬 ' + esc(cta.label) + '<small>' + esc(cta.hint || '') + '</small></a>' +
+      '<div class="row2"><button type="button" data-go="1">🧭 怎么走</button><button type="button" data-copy-addr="' + esc(info.address || '') + '">📋 复制地址</button></div>' +
+      (info.transit ? '<div class="transit">🚇 ' + esc(info.transit) + '</div>' : '') + (info.hours ? '<div class="transit">🕒 ' + esc(info.hours) + '</div>' : '') + '</div>';
+    var trust = hls.length ? '<div class="trust">' + hls.map(function(h){ return '<span>✓ ' + esc(h) + '</span>'; }).join('') + '</div>' : '';
+    var actsC = x ? '<div class="card" id="secActs"><div class="sec-h"><h2>本月活动</h2><small>到期自动下架</small></div>' + (acts.length ? acts.map(function(a){
+        return '<div class="ticket"><div class="l"><b>' + esc(String(+a.ends_on.split('-')[2])) + '日</b>截止</div><div class="r"><h3>' + esc(a.title) + '</h3>' + (a.detail ? esc(a.detail) + '<br>' : '') +
+          (a.conditions ? '<span style="color:var(--sub)">条件：' + esc(a.conditions) + '</span><br>' : '') + '<span style="color:#B85A12;font-weight:700;font-size:12px">' + when(a) + '</span></div></div>';
+      }).join('') : emptyOwner('商家暂未发布本月活动。', '去发布本月活动')) + '</div>' : '';
+    var pricesC = '';
+    if (x){
+      var disc = x.price_mode === 'discount', arr = disc ? (x.discounts || []) : (x.menu || []);
+      pricesC = '<div class="card plist" id="secPrices"><div class="sec-h"><h2>' + (disc ? '本月折扣价目' : '菜单价目') + '</h2><small>' + (disc ? esc(ym(x.month)) : '人民币为参考') + '</small></div>' +
+        (arr.length ? arr.map(function(it){
+          return '<div class="pi"><span class="nm">' + esc(it.item) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span><span class="pr">' +
+            (disc ? '<s>' + fmtKrw(it.orig_krw) + '</s><b>' + fmtKrw(it.promo_krw) + '</b>' + (it.off_pct ? '<span class="tag2">-' + it.off_pct + '%</span>' : '')
+                  : '<b style="color:var(--ink)">' + fmtKrw(it.price_krw) + '</b>' + (it.price_cny ? '<small style="display:block;color:var(--sub);font-size:12px">约 ¥' + it.price_cny + '</small>' : '')) + '</span></div>';
+        }).join('') : emptyOwner(disc ? '商家暂未发布本月折扣。' : '商家暂未上传菜单价目表。', disc ? '去填写本月折扣' : '去上传菜单 / 价目表')) + legacyPrice() + disclaimerBox() + '</div>';
+    } else pricesC = pricesStd();
+    html = owner() + sample() + head + action + trust + actsC + pricesC + couponsStd() + bodyStd() + infoStd() + ctaBar();
+  }
+  box.innerHTML = html + dsheet;
+
+  // ---------- 交互 ----------
+  var ds = document.getElementById('dsheet');
+  box.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ ds.hidden = false; }; });
+  document.getElementById('dClose').onclick = function(){ ds.hidden = true; };
+  ds.addEventListener('click', function(ev){ if (ev.target === ds) ds.hidden = true; });
+  box.querySelectorAll('[data-copy-addr]').forEach(function(b){ b.onclick = function(){ var a = b.getAttribute('data-copy-addr'); if (a) LH.copyText(a, '地址已复制'); else LH.toast && LH.toast('商家暂未填写地址'); }; });
+  var sb = document.getElementById('shareBtn');
+  if (sb) sb.onclick = function(){ if (LH.share) LH.share({title: s.name, url: location.origin + location.pathname}); else LH.copyText(location.origin + location.pathname, '链接已复制'); };
+  var dtr = box.querySelector('#dhero .track');
+  if (dtr) dtr.addEventListener('scroll', function(){ var i = Math.round(dtr.scrollLeft / Math.max(1, dtr.clientWidth)); box.querySelectorAll('#dhero .dots i').forEach(function(d, k){ d.className = k === i ? 'on' : ''; }); }, {passive: true});
+  box.querySelectorAll('[data-pc]').forEach(function(b){ b.onclick = function(){ var k = b.getAttribute('data-pc');
+    box.querySelectorAll('[data-pc]').forEach(function(o){ o.className = o === b ? 'on' : ''; });
+    box.querySelectorAll('.s-price li').forEach(function(li){ li.hidden = !!k && li.getAttribute('data-c') !== k; }); }; });
+  box.querySelectorAll('[data-cc]').forEach(function(b){ b.onclick = function(){ var k = b.getAttribute('data-cc');
+    box.querySelectorAll('[data-cc]').forEach(function(o){ o.className = o === b ? 'on' : ''; });
+    box.querySelectorAll('[data-ci]').forEach(function(el){ el.hidden = !!k && el.getAttribute('data-ci') !== k; }); }; });
+  var tr = box.querySelector('#hero .track');
+  if (tr && photos.length > 1){
+    tr.addEventListener('scroll', function(){
+      var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+      var c = document.getElementById('heroCnt'); if (c) c.textContent = (i + 1) + '/' + photos.length;
+      box.querySelectorAll('#hero .dots i').forEach(function(d, k){ d.className = k === i ? 'on' : ''; });
+    }, {passive: true});
+  }
 })();
 </script>
 <script src="/static/pwa.js?v=105" defer></script>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>写评价 / 分享案例 · 旅韩助手</title>
+<meta name="description" content="旅韩助手韩国皮肤科专区：入驻诊所、本月项目价、礼券和中文咨询。">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/shop-v2.css?v=112">
+</head>
+<body class="sv sv-d th-pearl">
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var esc = LH.esc, box = document.getElementById('box');
+  var pid = +(location.pathname.match(/\/shops\/p\/(\d+)/) || [0, 0])[1];
+  var u, x;
+  try { u = await LH.api('GET', '/api/providers/' + pid + '/ugc'); x = await LH.api('GET', '/api/providers/' + pid + '/extras'); }
+  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div></div>'; return; }
+  var back = '/shops/p/' + pid;
+  var head = '<div class="m-head2"><div><h1>' + esc(u.name) + '</h1><span>评价与案例只来自已核实到店的顾客</span></div><a href="' + back + '">返回 ›</a></div>';
+  if (!u.enabled){ box.innerHTML = head + '<div class="card b-empty">评价功能暂未开放</div>'; return; }
+  if (!u.logged_in){ box.innerHTML = head + '<div class="card b-empty">请先登录<a class="btn primary block" style="margin-top:12px" href="/login?next=' + encodeURIComponent(location.pathname) + '">登录</a></div>'; return; }
+  if (!u.can_write){ box.innerHTML = head + '<div class="card b-empty">只有在本店完成预约并到店（或在店里扫过旅韩助手到店码）的顾客才能写评价和分享案例。<a class="btn primary block" style="margin-top:12px" href="' + back + '">回到店铺</a></div>'; return; }
+  var items = ((x.discounts || []).concat(x.menu || [])).map(function(i){ return i.item; });
+  var opts = '<option value="">选择项目</option>' + items.map(function(i){ return '<option>' + esc(i) + '</option>'; }).join('') + '<option value="__other">其他</option>';
+  var mode = 'rev', stars = 0, svc = !!u.service_only;
+  if (svc) head = head.replace('评价与案例只来自已核实到店的顾客', '只评价服务体验：沟通、翻译、环境、等待时间');
+  function paint(){
+    box.innerHTML = head + (svc ? '' : '<div class="w-tabs"><button type="button" data-m="rev"' + (mode === 'rev' ? ' class="on"' : '') + '>写评价</button><button type="button" data-m="case"' + (mode === 'case' ? ' class="on"' : '') + '>分享案例</button></div>') +
+      '<div class="card f">' + (mode === 'rev' ? '<label>评分</label><div class="w-stars">' + [1,2,3,4,5].map(function(n){ return '<button type="button" data-s="' + n + '"' + (n <= stars ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' : '') +
+      (svc ? '' : '<label>项目' + (mode === 'case' ? '（必填）' : '（选填）') + '</label><select id="wItem">' + opts + '</select><input type="text" id="wItemO" maxlength="40" placeholder="填写项目名称" hidden>') +
+      '<label>' + (mode === 'rev' ? '评价（10 字以上）' : '分享你的经历（20 字以上）') + '</label><textarea id="wBody" maxlength="' + (mode === 'rev' ? 500 : 1000) + '" placeholder="' + (mode === 'rev' ? (svc ? '预约沟通、中文翻译、接待态度、环境、等待时间…（不写治疗效果）' : '服务、沟通、环境、等待时间…') : '为什么选这家、点了什么、口味和分量、服务和排队情况…') + '"></textarea>' +
+      (svc ? '' : '<label>照片（最多 6 张，选填）</label><input type="file" id="wPh" accept="image/*" multiple>') +
+      (mode === 'case' ? '<p class="tip">照片请拍菜品和环境，不要拍到其他客人的脸。</p><label class="chk"><input type="checkbox" id="wOk"> 我是本人，同意在旅韩助手公开展示这条分享（可随时联系平台删除）</label>' : '') +
+      '<button class="btn primary block" id="wGo" type="button" style="margin-top:12px">提交审核</button><div class="err" id="wErr"></div></div><div class="disclaim">' + esc(u.note) + '</div>';
+    box.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ mode = b.getAttribute('data-m'); paint(); }; });
+    box.querySelectorAll('[data-s]').forEach(function(b){ b.onclick = function(){ stars = +b.getAttribute('data-s'); box.querySelectorAll('[data-s]').forEach(function(o){ o.classList.toggle('on', +o.getAttribute('data-s') <= stars); }); }; });
+    if (document.getElementById('wItem')) document.getElementById('wItem').onchange = function(){ document.getElementById('wItemO').hidden = this.value !== '__other'; };
+    document.getElementById('wGo').onclick = async function(){
+      var fd = new FormData(), it = svc ? '' : document.getElementById('wItem').value;
+      if (it === '__other') it = document.getElementById('wItemO').value;
+      var files = svc ? [] : Array.prototype.slice.call(document.getElementById('wPh').files || []);
+      if (files.length > 6){ LH.showErr(document.getElementById('wErr'), '最多 6 张照片'); return; }
+      fd.append('item', it); fd.append('body', document.getElementById('wBody').value);
+      if (mode === 'rev') fd.append('stars', stars); else fd.append('consent', document.getElementById('wOk').checked ? '1' : '');
+      for (var i = 0; i < files.length; i++) fd.append('photos', await LH.compress(files[i]));
+      try { var r = await LH.api('POST', '/api/providers/' + pid + (mode === 'rev' ? '/reviews' : '/cases'), fd); box.innerHTML = head + '<div class="card b-empty">' + esc(r.message) + '<a class="btn primary block" style="margin-top:12px" href="' + back + '">回到店铺</a></div>'; }
+      catch(e){ LH.showErr(document.getElementById('wErr'), e.message); }
+    };
+  }
+  paint();
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

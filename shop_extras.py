@@ -451,18 +451,19 @@ def p_shop_detail(sid: int):
 @router.get("/api/admin/shop-reviews")
 def api_admin_reviews(req: Request, kind: str = "", shop_id: int = 0, hidden: str = "", status: str = ""):
     kind_f = (kind or "").strip()
-    if kind_f and kind_f not in SHOP_KINDS:
+    if kind_f and kind_f not in SHOP_KINDS + ("provider",):
         raise HTTPException(400, "店铺类型不正确")
     status_f = (status or "").strip()
     if status_f and status_f not in REVIEW_STATUSES:
         raise HTTPException(400, "状态不正确")
     with db() as conn:
         need_admin(conn, req)
-        sql = f"""SELECT {REVIEW_COLS}, u.nickname, u.member_no, COALESCE(sr.name, ck.name) AS shop_name
+        sql = f"""SELECT {REVIEW_COLS}, u.nickname, u.member_no, COALESCE(sr.name, ck.name, pv.name) AS shop_name
                   FROM c_shop_reviews r
                   JOIN c_users u ON u.id=r.user_id
                   LEFT JOIN c_shop_recs sr ON r.shop_kind='rec' AND sr.id=r.shop_id
                   LEFT JOIN c_chicken_shops ck ON r.shop_kind='chicken' AND ck.id=r.shop_id
+                  LEFT JOIN c_providers pv ON r.shop_kind='provider' AND pv.id=r.shop_id
                   WHERE 1=1"""
         args = []
         if kind_f:

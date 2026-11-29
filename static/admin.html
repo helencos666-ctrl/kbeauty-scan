@@ -160,6 +160,7 @@
             <option value="">全部类型</option>
             <option value="rec">推荐店铺</option>
             <option value="chicken">炸鸡店铺</option>
+            <option value="provider">入驻商家（含皮肤科）</option>
           </select>
           <select class="f" id="revhid" style="flex:1;min-width:110px">
             <option value="all">显示/隐藏都看</option>
@@ -169,6 +170,9 @@
           <button class="btn primary" id="revgo">刷新</button>
         </div>
         <div id="revlist"></div>
+        <h3 style="font-size:15px;margin:16px 0 6px">案例分享审核 <span class="pill pending" id="casepend" style="display:none"></span></h3>
+        <p class="tip" style="margin:0 0 6px">顾客自愿公开的到店案例。拒绝：术前术后对比拼图、效果承诺、联系方式、非本人内容。</p>
+        <div id="caselist"></div>
       </div>
       <div class="card">
         <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">商家资料</h2><button class="btn sm primary" id="madd">＋ 新增商家</button></div>
@@ -691,7 +695,7 @@ async function loadReviews(){
   if(hid && hid!=='all') q+='hidden='+encodeURIComponent(hid);
   var d=await call('GET', q);
   var pe=document.getElementById('revpend'); pe.textContent=d.pending+' 条待审'; pe.style.display=d.pending?'inline-block':'none';
-  var KN={rec:'推荐店铺', chicken:'炸鸡'}, SN={pending:'待审核', approved:'已通过', rejected:'未通过'};
+  var KN={rec:'推荐店铺', chicken:'炸鸡', provider:'入驻商家'}, SN={pending:'待审核', approved:'已通过', rejected:'未通过'};
   document.getElementById('revlist').innerHTML = d.items.length ? d.items.map(function(x){
     var btns=[];
     if(x.status!=='approved') btns.push('<button class="btn sm primary" data-rvid="'+x.id+'" data-rvact="approve">通过</button>');
@@ -707,6 +711,27 @@ async function loadReviews(){
   document.querySelectorAll('#revlist [data-rvid]').forEach(function(b){ b.onclick=async function(){
     if(b.dataset.rvact==='delete' && !confirm('删除这条评价？删除后无法恢复。')) return;
     await call('POST','/api/admin/shop-reviews/'+b.dataset.rvid,{action:b.dataset.rvact}); loadReviews();
+  }; });
+  loadCases();
+}
+async function loadCases(){
+  var d=await call('GET','/api/admin/provider-cases?status=');
+  var pe=document.getElementById('casepend'); pe.textContent=d.pending+' 条待审'; pe.style.display=d.pending?'inline-block':'none';
+  var SN={pending:'待审核', approved:'已通过', rejected:'未通过'};
+  document.getElementById('caselist').innerHTML = d.items.length ? d.items.map(function(x){
+    var btns=[];
+    if(x.status!=='approved') btns.push('<button class="btn sm primary" data-csid="'+x.id+'" data-csact="approve">通过</button>');
+    if(x.status!=='rejected') btns.push('<button class="btn sm gray" data-csid="'+x.id+'" data-csact="reject">拒绝</button>');
+    if(x.status==='approved') btns.push('<button class="btn sm gray" data-csid="'+x.id+'" data-csact="'+(x.hidden?'unhide':'hide')+'">'+(x.hidden?'取消隐藏':'隐藏')+'</button>');
+    btns.push('<button class="btn sm gray" style="color:#c62828" data-csid="'+x.id+'" data-csact="delete">删除</button>');
+    return '<div class="rv"><div class="rvh"><span><span class="pill '+E(x.status)+'">'+E(SN[x.status]||x.status)+'</span> #'+x.id+' · '+E(x.shop_name)+' · 项目：'+E(x.item)+'</span><span>'+E(x.time||'')+'</span></div>'+
+      '<div class="tip">'+E(x.author||'')+'（编号 '+(x.member_no||'')+'） · 核实：'+E(x.verified_by==='booking'?'预约已到店':'到店扫码')+'</div><div class="rvb">'+E(x.body)+'</div>'+
+      x.photos.map(function(u){ return '<a href="'+E(u)+'" target="_blank" rel="noopener"><img alt="" src="'+E(u)+'?t=1"></a>'; }).join('')+
+      '<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">'+btns.join('')+'</div></div>';
+  }).join('') : '<div class="empty">暂无案例</div>';
+  document.querySelectorAll('#caselist [data-csid]').forEach(function(b){ b.onclick=async function(){
+    if(b.dataset.csact==='delete' && !confirm('删除这条案例？')) return;
+    await call('POST','/api/admin/provider-cases/'+b.dataset.csid,{action:b.dataset.csact}); loadCases();
   }; });
 }
 var M_AREAS=['明洞','弘大','江南','东大门','梨泰院','圣水','其他'], M_TYPES=['美食','美妆','购物','咖啡','避雷经验','其他'];

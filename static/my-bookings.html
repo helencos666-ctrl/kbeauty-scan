@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的预约 · 旅韩助手</title>
+<meta name="description" content="旅韩助手韩国皮肤科专区：入驻诊所、本月项目价、礼券和中文咨询。">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/shop-v2.css?v=112">
+</head>
+<body class="sv sv-d th-pearl">
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var esc = LH.esc, box = document.getElementById('box');
+  var r;
+  try { r = await LH.api('GET', '/api/me/bookings'); }
+  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div></div>'; return; }
+  var cur = r.tabs[0].key;
+  function paint(){
+    var t = r.tabs.filter(function(x){ return x.key === cur; })[0];
+    var body;
+    if (!r.ready) body = '<div class="card b-empty">' + esc(r.note) + '<a class="btn primary block" href="/medical" style="margin-top:12px">去看诊所</a></div>';
+    else if (!r.user) body = '<div class="card b-empty">登录后查看你的预约<a class="btn primary block" href="/login?next=/me/bookings" style="margin-top:12px">登录</a></div>';
+    else if (!t.items.length) body = '<div class="card b-empty">暂无' + esc(t.label) + '的预约</div>';
+    else body = t.items.map(function(b){
+      return '<div class="card b-it"><div class="h"><b>' + esc(b.shop) + '</b><span class="st st-' + esc(b.status) + '">' + esc(b.status_cn) + '</span></div>' +
+        '<div class="r">🕒 ' + esc(b.slot) + ' · ' + b.party + ' 人' + (b.item ? ' · ' + esc(b.item) : '') + '</div><div class="r no">预约号 ' + esc(b.no) + '</div>' +
+        '<div class="ft">' + (b.href ? '<a href="' + esc(b.href) + '">店铺 / 怎么走</a>' : '') + '<a class="pri" href="' + esc(b.chat) + '">在对话里改约</a></div></div>';
+    }).join('');
+    box.innerHTML = '<div class="m-head2"><div><h1>我的预约</h1></div><a href="/medical">皮肤科 ›</a></div>' +
+      '<div class="b-tabs">' + r.tabs.map(function(x){ return '<button type="button" data-t="' + x.key + '"' + (x.key === cur ? ' class="on"' : '') + '>' + esc(x.label) + (x.items.length ? '<em>' + x.items.length + '</em>' : '') + '</button>'; }).join('') + '</div>' + body;
+    box.querySelectorAll('[data-t]').forEach(function(b){ b.onclick = function(){ cur = b.getAttribute('data-t'); paint(); }; });
+  }
+  paint();
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

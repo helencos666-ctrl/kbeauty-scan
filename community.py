@@ -581,6 +581,10 @@ def db():
                         from providers import MIGRATE_PROVIDERS, MIGRATE_PROVIDER_PHOTOS
                         cur.execute(MIGRATE_PROVIDERS)
                         cur.execute(MIGRATE_PROVIDER_PHOTOS)
+                        from shop_promos import MIGRATE_SHOP_PROMOS
+                        cur.execute(MIGRATE_SHOP_PROMOS)
+                        from provider_reviews import MIGRATE_PROVIDER_REVIEWS
+                        cur.execute(MIGRATE_PROVIDER_REVIEWS)
                         from me import MIGRATE_ME
                         cur.execute(MIGRATE_ME)
                         from chat import MIGRATE_CHAT
@@ -3038,6 +3042,12 @@ from chicken_merchant import router as _chicken_merchant_router   # noqa: E402
 router.include_router(_chicken_merchant_router)
 from providers import router as _providers_router   # noqa: E402
 router.include_router(_providers_router)
+from shop_promos import router as _shop_promos_router   # noqa: E402
+router.include_router(_shop_promos_router)
+from medical_hub import router as _medical_hub_router   # noqa: E402
+router.include_router(_medical_hub_router)
+from provider_reviews import router as _provider_reviews_router   # noqa: E402
+router.include_router(_provider_reviews_router)
 from shop_examples import router as _shop_examples_router   # noqa: E402
 router.include_router(_shop_examples_router)
 from merch import router as _merch_router  # noqa: E402

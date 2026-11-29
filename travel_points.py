@@ -98,6 +98,7 @@ CREATE TABLE IF NOT EXISTS tp_offers (
   active BOOLEAN NOT NULL DEFAULT FALSE, funded_by TEXT NOT NULL DEFAULT 'merchant',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE tp_offers ADD COLUMN IF NOT EXISTS value_krw INT;
 CREATE TABLE IF NOT EXISTS tp_redemptions (
   id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES c_users(id) ON DELETE CASCADE,
   offer_id BIGINT NOT NULL REFERENCES tp_offers(id), merchant_id BIGINT NOT NULL REFERENCES tp_merchants(id),
@@ -894,7 +895,7 @@ def api_admin_tp_overview(req: Request):
             "daily_total_cap": DAILY_TOTAL_CAP,
             "merchants": [{k: v for k, v in r.items() if k not in ("pin_hash", "manager_pin_hash")} | {"has_pin": bool(r["pin_hash"]), "has_manager_pin": bool(r.get("manager_pin_hash"))}
                           for r in q(conn, "SELECT * FROM tp_merchants ORDER BY id")],
-            "offers": q(conn, "SELECT id,merchant_id,title,cost,stock,per_user_limit,valid_days,active FROM tp_offers ORDER BY id"),
+            "offers": q(conn, "SELECT id,merchant_id,title,cost,value_krw,stock,per_user_limit,valid_days,active FROM tp_offers ORDER BY id"),
             "flags": [dict(r, created_at=_ts(r["created_at"])) for r in
                       q(conn, "SELECT id,user_id,merchant_id,kind,detail,status,created_at FROM tp_flags WHERE status='open' ORDER BY id DESC LIMIT 100")],
             "frozen": [dict(r, updated_at=_ts(r["updated_at"])) for r in
@@ -1005,8 +1006,11 @@ async def api_admin_tp_offer(req: Request):
         per = int(d.get("per_user_limit") or 1)
         days = int(d.get("valid_days") or 14)
         stock = None if d.get("stock") in (None, "") else int(d.get("stock"))
+        value_krw = None if d.get("value_krw") in (None, "") else int(str(d.get("value_krw")).replace(",", ""))
     except Exception:
         raise HTTPException(400, "数字格式不对")
+    if value_krw is not None and not (1000 <= value_krw <= 10000000):
+        raise HTTPException(400, "券面值（韩元）超出范围")
     if not (1 <= cost <= 100000 and 1 <= per <= 50 and 1 <= days <= 365 and (stock is None or 0 <= stock <= 100000)):
         raise HTTPException(400, "数值超出范围")
     with db() as conn:
@@ -1020,6 +1024,7 @@ async def api_admin_tp_offer(req: Request):
             oid = q(conn, """INSERT INTO tp_offers(merchant_id,title,terms,cost,stock,per_user_limit,valid_days,active)
                              VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
                     (mid, title, terms, cost, stock, per, days, bool(d.get("active"))), one=True)["id"]
+        q(conn, "UPDATE tp_offers SET value_krw=%s WHERE id=%s", (value_krw, oid))
         q(conn, "INSERT INTO tp_admin_log(action,target,amount,reason) VALUES ('offer_upsert',%s,%s,%s)",
           ("offer:%d" % oid, cost, reason))
     return {"ok": True, "id": oid}
