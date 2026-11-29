@@ -1,5 +1,5 @@
 /* 旅韩助手 service worker: cache app shell, never cache API or POST. */
-const CACHE = 'lvhan-shell-v108';
+const CACHE = 'lvhan-shell-v109';
 const SHELL = [
   '/',
   '/attractions',
@@ -37,7 +37,7 @@ const SHELL = [
   '/static/community.css?v=105',
   '/static/chat.css?v=105',
   '/static/community.js?v=105',
-  '/static/shops.js?v=105',
+  '/static/shops.js?v=106',
   '/static/community.html',
   '/static/community-post.html',
   '/static/community-new.html',

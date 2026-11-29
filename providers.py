@@ -314,7 +314,8 @@ def api_mine(req: Request):
         o.update({"status": r["status"], "status_name": STATUS_CN.get(r["status"], r["status"]),
                   "reject_reason": r.get("reject_reason") or "", "time": _ts(r["created_at"]),
                   "reviewed": _ts(r.get("reviewed_at")),
-                  "href": ("/shops/p/%d" % r["id"]) if r["status"] == "approved" else ""})
+                  "href": ("/shops/p/%d" % r["id"]) if r["status"] == "approved" else "",
+                  "manage_href": ("/shops/p/%d/manage" % r["id"]) if r["status"] == "approved" else ""})
         items.append(o)
     return {"items": items}
 

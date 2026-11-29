@@ -98,7 +98,7 @@ check("我的页有开业活动入口且保留邀请有奖", 'id="openPromoRow"'
 check("邀请有奖仍在开业活动下方", me.index('id="openPromoRow"') < me.index('href="/invite"'))
 check("存在 /opening 路由与 SEO", 'p_opening' in read("me.py") and '"/opening"' in seo)
 check("sw.js 含活动页与配置", "'/opening'" in sw and "opening-promos.json?v=107" in sw)
-check("sw.js CACHE 为 v76", "lvhan-shell-v108" in sw)
+check("sw.js CACHE 为 v76", "lvhan-shell-v109" in sw)
 
 print("%s passed, %s failed" % (ok, fail))
 if fail:

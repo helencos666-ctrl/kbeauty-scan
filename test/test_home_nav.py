@@ -38,7 +38,7 @@ PAGES = {
 }
 
 # ---------- 1. 缓存版本 v63 ----------
-check("sw.js CACHE is lvhan-shell-v108", "'lvhan-shell-v108'" in sw or '"lvhan-shell-v108"' in sw)
+check("sw.js CACHE is lvhan-shell-v109", "'lvhan-shell-v109'" in sw or '"lvhan-shell-v109"' in sw)
 check("sw.js uses ?v=105", "?v=105" in sw)
 check("sw.js has no ?v=60", "?v=60" not in sw)
 for name, txt in PAGES.items():

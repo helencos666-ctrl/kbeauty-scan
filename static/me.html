@@ -69,7 +69,7 @@
     <a href="/dazi" id="daziRow"><span class="e">🙋</span>找搭子<span class="hint">首尔搭子·饭搭子·团签拼人·拼房</span><span class="ar">›</span></a>
     <a href="/opening" id="openPromoRow" class="promo-hot"><span class="e">🎉</span>开业活动<span class="hint">进行中</span><span class="ar">›</span></a>
     <a href="/invite" id="inviteRow" class="promo-hot"><span class="e">🎁</span>邀请有奖<span class="hint">双方得抵用券</span><span class="ar">›</span></a>
-    <a href="/shops/start" id="merchantStartRow"><span class="e">🏪</span>我是商家 · 入驻并发布服务<span class="hint">看教程，入驻后直接发布</span><span class="ar">›</span></a>
+    <span id="myShopRows"></span><a href="/shops/start" id="merchantStartRow"><span class="e">🏪</span>我是商家 · 入驻并发布服务<span class="hint">看教程，入驻后直接发布</span><span class="ar">›</span></a>
     <a href="#" id="mFb"><span class="e">📮</span>意见反馈<span class="ar">›</span></a>
     <a href="#" id="mSet"><span class="e">⚙️</span>设置<span class="ar">›</span></a>
     <a href="/faq"><span class="e">ℹ️</span>关于旅韩助手<span class="ar">›</span></a>
@@ -269,6 +269,18 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   });
 });
+</script>
+<script>
+(async function(){
+  // 已通过审核的商家：显示「管理我的店铺」（本月活动 / 价目表 / 折扣）
+  var box = document.getElementById('myShopRows'); if (!box) return;
+  var r; try { r = await LH.api('GET', '/api/providers/mine'); } catch(e){ return; }
+  var items = (r && r.items || []).filter(function(x){ return x.manage_href; });
+  box.innerHTML = items.map(function(x){
+    return '<a href="' + LH.esc(x.manage_href) + '" class="my-shop-row"><span class="e">🛠️</span>管理我的店铺 · ' + LH.esc(x.name) +
+      '<span class="hint">本月活动 · 价目表 · 折扣</span><span class="ar">›</span></a>';
+  }).join('');
+})();
 </script>
 <script src="/static/pwa.js?v=105" defer></script>
 </body>
