@@ -17,6 +17,15 @@ def check(name, cond, info=""):
         fail += 1; print("FAIL", name, str(info)[:400])
 
 
+def _append_only(C):
+    try:
+        with C.db() as conn:
+            C.q(conn, "UPDATE tp_settle_ledger SET amount=amount+1")
+        return False
+    except Exception:
+        return True
+
+
 def main():
     dbname = "lvhan_tp_krw_v1"
     dsn = "postgresql://postgres@127.0.0.1:54329/" + dbname
@@ -64,15 +73,15 @@ def main():
     try:
         adm = client(False)
         adm.post("/api/admin/login", json={"password": "test-admin-pw-1234"})
-        mid = adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "pin": "246810", "active": True, "reason": "本地测试"}).json()["id"]
-        mid2 = adm.post("/api/admin/tp/merchant", json={"slug": "shop-b", "name": "测试B店", "pin": "135790", "active": True, "amount_redeem": True, "reason": "本地测试"}).json()["id"]
+        mid = adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "pin": "246810", "active": True, "cashback_pct": 0, "reason": "本地测试"}).json()["id"]
+        mid2 = adm.post("/api/admin/tp/merchant", json={"slug": "shop-b", "name": "测试B店", "pin": "135790", "active": True, "amount_redeem": True, "cashback_pct": 0, "reason": "本地测试"}).json()["id"]
         r = adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "active": True, "amount_redeem": True, "per_tx_cap": 600000, "reason": "超上限"})
         check("单笔上限超范围被拒", r.status_code == 400, r.text)
 
         r = adm.post("/api/admin/tp/pay-rule", json={"step_krw": 10000, "step_points": 10000, "reason": "测试用宽松规则"})
         check("管理员可改全局满额规则", r.status_code == 200, r.text)
         u = client(); uid = register(u, "u")
-        check("0 积分不能生成付款码", u.post("/api/tp/pay-token").status_code == 400)
+        check("0 积分也能生成付款码（结账拿返现）", u.post("/api/tp/pay-token").status_code == 200)
         grant(uid, 70000, "u1")
         ms = client(False)
         r = ms.post("/api/tp/merchant/login", json={"m": "shop-a", "pin": "246810", "staff": "김민수<script>"})
@@ -326,9 +335,209 @@ def main():
         check("结算后改费率不影响已结算月份", b2["net_krw"] == 9500 and b2["promo_fee"]["rate_pct"] == 5 and b2["settled"], b2)
         check("店长对账单 == 后台对账单（已结算月）", b2 == a2, (b2, a2))
         csv3 = adm.get("/api/admin/tp/settlements.csv?month=" + lm).text
-        check("CSV 含对账行（推广费、净结算）", "推广费 5.0% = 10500" in csv3 and "净结算 9500" in csv3, csv3[-400:])
+        check("CSV 含对账行（推广费、净结算、账单状态）", "抵扣5.0%=10500" in csv3 and "净结算 9500" in csv3 and "账单 已收款" in csv3, csv3[-400:])
         mh2 = Path(ROOT, "static/tp-merchant.html").read_text(encoding="utf-8")
         check("店长对账卡韩中双语", all(w in mh2 for w in ("월 정산서", "本月对账单", "매장 지급 포인트", "本店发放积分", "홍보비", "推广费", "쿠폰 사용", "兑换券核销", "정산 상태", "结算状态")))
+
+        # ======== v4：消费返现 ========
+        with C.db() as conn:   # 清掉今天的额度影响（仅测试库）
+            C.q(conn, "UPDATE tp_payments SET created_at=created_at - interval '1 day' WHERE (created_at AT TIME ZONE 'Asia/Seoul')::date=%s", (TP.kst_today(),))
+        check("返现比例超过 20% 被拒", adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "active": True, "amount_redeem": True,
+              "cashback_pct": "25", "reason": "返现过高"}).status_code == 400)
+        r = adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "active": True, "amount_redeem": True, "per_tx_cap": 50000,
+                     "daily_cap_krw": 300000, "cashback_pct": "5", "reason": "开返现 5%（测试）"})
+        check("本店返现 5%", r.status_code == 200 and [x for x in adm.get("/api/admin/tp/overview").json()["merchants"] if x["slug"] == "shop-a"][0]["cashback_bp"] == 500)
+        with C.db() as conn:
+            dflt = C.q(conn, "SELECT column_default FROM information_schema.columns WHERE table_name='tp_merchants' AND column_name IN ('cashback_bp','cb_fee_bp') ORDER BY column_name", ())
+        check("新商家默认返现 5%、返现推广费 5%", [x["column_default"] for x in dflt] == ["500", "500"], dflt)
+        ms = client(False); ms.post("/api/tp/merchant/login", json={"m": "shop-a", "pin": "246810", "staff": "김민수"})
+        u7 = client(); uid7 = register(u7, "u7")
+        t7 = u7.post("/api/tp/pay-token").json()
+        pv7 = ms.post("/api/tp/merchant/pay/preview", json={"code": t7["code"], "bill": 80000}).json()
+        check("预览返现：₩80,000 × 5% = 4,000", pv7["cashback"] == 4000 and pv7["cashback_pct"] == 5 and pv7["max_amount"] == 0, pv7)
+        r = ms.post("/api/tp/merchant/pay", json={"code": t7["code"], "bill": 80000, "amount": 0, "idempotency_key": idem()})
+        check("只返现不抵扣（不满 10 万也能返现）", r.status_code == 200 and r.json()["cashback"] == 4000 and r.json()["amount"] == 0, r.text)
+        pcb = r.json()["payment_id"]
+        b7 = u7.get("/api/tp/me").json()
+        check("返现到账、不计入每日 200 上限", b7["balance"] == 4000 and b7["earned_today"] == 0, (b7["balance"], b7["earned_today"]))
+        check("用户付款码状态显示返现", u7.get("/api/tp/pay-token/%d" % t7["id"]).json()["cashback"] == 4000)
+        with C.db() as conn:
+            lr7 = C.q(conn, "SELECT counter_account, points, kind FROM c_points_ledger WHERE item_key=%s", ("cb:%d" % pcb,), one=True)
+            sl7 = C.q(conn, "SELECT count(*) AS n FROM tp_settle_ledger WHERE ref=%s", ("pay:%d" % pcb,), one=True)["n"]
+        check("返现流水：对方账户 sys:cashback:<店>", lr7["counter_account"] == "sys:cashback:%d" % mid and lr7["points"] == 4000, lr7)
+        check("只返现时商家应付不变（无 payable 记录）", sl7 == 0)
+        check("付款码只能用一次（返现也一样）", ms.post("/api/tp/merchant/pay", json={"code": t7["code"], "bill": 80000, "amount": 0, "idempotency_key": idem()}).status_code == 404)
+        grant(uid7, 20000, "u7b")
+        t8 = u7.post("/api/tp/pay-token").json()
+        r = ms.post("/api/tp/merchant/pay", json={"code": t8["code"], "bill": 200000, "amount": 20000, "idempotency_key": idem()})
+        check("同一笔既抵扣又返现：抵 20,000 + 返 10,000", r.status_code == 200 and r.json()["amount"] == 20000 and r.json()["cashback"] == 10000, r.text)
+        pboth = r.json()["payment_id"]
+        check("余额 = 4000 + 20000 − 20000 + 10000", u7.get("/api/tp/me").json()["balance"] == 14000)
+        t9 = u7.post("/api/tp/pay-token").json()
+        pv9 = ms.post("/api/tp/merchant/pay/preview", json={"code": t9["code"], "bill": 500000}).json()
+        check("用户每日返现上限 20,000（已得 14,000 → 再最多 6,000）", pv9["cashback"] == 6000 and pv9["cashback_raw"] == 25000, pv9)
+        r = ms.post("/api/tp/merchant/pay", json={"code": t9["code"], "bill": 500000, "amount": 0, "idempotency_key": idem()})
+        check("返现受每日上限裁剪", r.status_code == 200 and r.json()["cashback"] == 6000, r.text)
+        t10 = u7.post("/api/tp/pay-token").json()
+        r = ms.post("/api/tp/merchant/pay", json={"code": t10["code"], "bill": 100000, "amount": 0, "idempotency_key": idem()})
+        check("返现上限用完且不抵扣 → 拒绝", r.status_code == 400, r.text)
+        # 撤销：退回抵扣 + 收回返现
+        bal_before = u7.get("/api/tp/me").json()["balance"]
+        r = ms.post("/api/tp/merchant/pay/%d/void" % pboth, json={"reason": "金额输错"})
+        check("撤销抵扣+返现", r.status_code == 200, r.text)
+        check("撤销后余额 = +20000 −10000", u7.get("/api/tp/me").json()["balance"] == bal_before + 20000 - 10000)
+        with C.db() as conn:
+            pv_ = C.q(conn, "SELECT cashback_clawback FROM tp_payments WHERE id=%s", (pboth,), one=True)
+            pay_bal = C.q(conn, "SELECT COALESCE(SUM(amount),0) AS s FROM tp_settle_ledger WHERE ref=%s", ("pay:%d" % pboth,), one=True)["s"]
+        check("撤销记录返现收回量、商家应付冲回为 0", pv_["cashback_clawback"] == 10000 and pay_bal == 0, (pv_, pay_bal))
+        with C.db() as conn:
+            C.q(conn, "UPDATE tp_payments SET created_at=created_at - interval '11 minutes' WHERE id=%s", (pcb,))
+        check("返现交易超 10 分钟不能撤销", ms.post("/api/tp/merchant/pay/%d/void" % pcb, json={"reason": "太晚了"}).status_code == 400)
+        adm.post("/api/admin/tp/freeze", json={"user_id": uid7, "frozen": True, "reason": "测试冻结返现"})
+        check("冻结用户不能拿返现", u7.post("/api/tp/pay-token").status_code == 403)
+        adm.post("/api/admin/tp/freeze", json={"user_id": uid7, "frozen": False, "reason": "测试解冻返现"})
+        # 撤销时余额不足（返现已被花掉）→ 尽量收回并标记风控
+        u11 = client(); uid11 = register(u11, "u11"); grant(uid11, 1000, "u11")
+        t11 = u11.post("/api/tp/pay-token").json()
+        p11 = ms.post("/api/tp/merchant/pay", json={"code": t11["code"], "bill": 100000, "amount": 0, "idempotency_key": idem()}).json()["payment_id"]
+        with C.db() as conn:
+            TP.post_entry(conn, uid11, "redeem", -5500, counter="sys:redeem:test", note="测试：花掉积分")
+        r = ms.post("/api/tp/merchant/pay/%d/void" % p11, json={"reason": "测试余额不足"})
+        with C.db() as conn:
+            fl = C.q(conn, "SELECT count(*) AS n FROM tp_flags WHERE user_id=%s AND kind='cashback_short'", (uid11,), one=True)["n"]
+        check("返现已花掉：撤销不让余额变负，并标记风控", r.status_code == 200 and u11.get("/api/tp/me").json()["balance"] == 0 and fl == 1)
+
+        # ======== v4：推广费账单 待确认 → 已确认 → 已收款 ========
+        smA = mg2 = None
+        mg2 = client(False); mg2.post("/api/tp/merchant/login", json={"m": "shop-a", "pin": "975318", "staff": "점장"})
+        smA = mg2.get("/api/tp/merchant/statement").json()
+        saA = adm.get("/api/admin/tp/statement/%d" % mid).json()
+        check("本月对账（含返现、两种推广费）店长 == 后台", smA == saA, (smA, saA))
+        with C.db() as conn:
+            agg = C.q(conn, """SELECT COALESCE(SUM(cashback_points),0) AS cb, COALESCE(SUM(bill_krw) FILTER (WHERE cashback_points>0),0) AS cbb,
+                               count(*) FILTER (WHERE cashback_points>0) AS n
+                               FROM tp_payments WHERE merchant_id=%s AND status='done' AND month=date_trunc('month', (now() AT TIME ZONE 'Asia/Seoul'))::date""", (mid,), one=True)
+        check("发放积分含返现", smA["points_issued"]["cashback_points"] == agg["cb"] and smA["points_issued"]["cashback_tx"] == agg["n"] and
+              smA["points_issued"]["total_points"] == smA["points_issued"]["checkin_points"] + smA["points_issued"]["review_points"] + agg["cb"], smA["points_issued"])
+        check("返现推广费 = 返现交易消费额 × 5%", smA["cashback_fee"]["basis_krw"] == agg["cbb"] and smA["cashback_fee"]["fee_krw"] == agg["cbb"] * 500 // 10000, smA["cashback_fee"])
+        check("推广费账单合计 = 抵扣推广费 + 返现推广费", smA["fee_bill"]["total_krw"] == smA["promo_fee"]["fee_krw"] + smA["cashback_fee"]["fee_krw"] and smA["fee_bill"]["status"] == "none")
+        check("净结算 = 应付 − 推广费合计", smA["net_krw"] == smA["point_payments"]["owed_to_merchant_krw"] - smA["fee_bill"]["total_krw"])
+        check("兑换合计 = 抵扣 + 兑换券", smA["redeemed_total_points"] == smA["point_payments"]["points_used"] + smA["coupon_redemptions"]["points"])
+        check("当月不能出账", adm.post("/api/admin/tp/fee-bills", json={"merchant_id": mid, "month": cur.strftime("%Y-%m")}).status_code == 400)
+        # 上月 A 店：造一笔返现交易（测试库）
+        with C.db() as conn:
+            C.q(conn, """INSERT INTO tp_payments(user_id,merchant_id,staff_name,amount,bill_krw,cashback_points,cashback_bp,status,month,created_at)
+                         VALUES (%s,%s,'老店员',0,300000,15000,500,'done',%s,%s)""", (uid7, mid, last, datetime.datetime.combine(last, datetime.time(6), tzinfo=datetime.timezone.utc)))
+        # A 店上月已结算（早前测试），新建 C 店测试完整账单流转
+        mid3 = adm.post("/api/admin/tp/merchant", json={"slug": "shop-c", "name": "测试C店", "pin": "112233", "manager_pin": "445566", "active": True,
+                        "amount_redeem": True, "reason": "本地测试C店"}).json()["id"]
+        with C.db() as conn:
+            C.q(conn, """INSERT INTO tp_payments(user_id,merchant_id,staff_name,amount,bill_krw,cashback_points,cashback_bp,status,month,created_at)
+                         VALUES (%s,%s,'C店员',10000,150000,7500,500,'done',%s,%s),(%s,%s,'C店员',0,60000,3000,500,'done',%s,%s)""",
+                 (uid7, mid3, last, datetime.datetime.combine(last, datetime.time(6), tzinfo=datetime.timezone.utc),
+                  uid7, mid3, last, datetime.datetime.combine(last, datetime.time(7), tzinfo=datetime.timezone.utc)))
+        mgc = client(False); mgc.post("/api/tp/merchant/login", json={"m": "shop-c", "pin": "445566"})
+        lm = last.strftime("%Y-%m")
+        c0 = mgc.get("/api/tp/merchant/statement?month=" + lm).json()
+        check("C 店上月未出账：返现推广费 (150000+60000)×5%=10,500", c0["cashback_fee"]["fee_krw"] == 10500 and c0["fee_bill"]["status"] == "none" and c0["net_krw"] == 10000 - 10500, c0)
+        r = adm.post("/api/admin/tp/fee-bills", json={"merchant_id": mid3, "month": lm})
+        check("出账 → 待确认", r.status_code == 200 and r.json()["fee_bill"]["status"] == "pending" and r.json()["fee_bill"]["status_zh"] == "待确认", r.text)
+        check("不能重复出账", adm.post("/api/admin/tp/fee-bills", json={"merchant_id": mid3, "month": lm}).status_code == 400)
+        bid = r.json()["fee_bill"]["id"]
+        adm.post("/api/admin/tp/merchant", json={"slug": "shop-c", "name": "测试C店", "active": True, "amount_redeem": True, "cb_fee_pct": "8", "reason": "改费率测试"})
+        mgc = client(False); mgc.post("/api/tp/merchant/login", json={"m": "shop-c", "pin": "445566"})
+        check("出账后改费率不影响账单", mgc.get("/api/tp/merchant/statement?month=" + lm).json()["cashback_fee"]["fee_krw"] == 10500)
+        check("未确认不能标记已收款", adm.post("/api/admin/tp/fee-bills/%d" % bid, json={"action": "paid", "paid_on": str(cur)}).status_code == 400)
+        msc = client(False); msc.post("/api/tp/merchant/login", json={"m": "shop-c", "pin": "112233"})
+        check("店员不能确认账单", msc.post("/api/tp/merchant/fee-bill/confirm", json={"month": lm}).status_code == 403)
+        r = mgc.post("/api/tp/merchant/fee-bill/confirm", json={"month": lm})
+        check("店长确认 → 已确认", r.status_code == 200 and r.json()["fee_bill"]["status"] == "confirmed", r.text)
+        check("不能重复确认", mgc.post("/api/tp/merchant/fee-bill/confirm", json={"month": lm}).status_code == 400)
+        r = adm.post("/api/admin/tp/fee-bills/%d" % bid, json={"action": "paid", "paid_on": str(cur), "note": "现金收款"})
+        check("后台标记 → 已收款", r.status_code == 200, r.text)
+        c3 = mgc.get("/api/tp/merchant/statement?month=" + lm).json(); a3 = adm.get("/api/admin/tp/statement/%d?month=%s" % (mid3, lm)).json()
+        check("已收款（单独收款）后净结算不再冲抵推广费", c3["fee_bill"]["status"] == "paid" and c3["fee_bill"]["status_zh"] == "已收款" and c3["net_krw"] == 10000 and c3 == a3, c3)
+        r = adm.post("/api/admin/tp/settlements", json={"merchant_id": mid3, "month": lm, "settled_on": str(cur), "note": "付抵扣面值"})
+        check("结算 C 店：净额 10,000", r.status_code == 200 and r.json()["net_krw"] == 10000, r.text)
+        # 未单独收款的月份：结算时自动出账并冲抵
+        mid4 = adm.post("/api/admin/tp/merchant", json={"slug": "shop-d", "name": "测试D店", "pin": "778899", "active": True, "amount_redeem": True, "reason": "本地测试D店"}).json()["id"]
+        with C.db() as conn:
+            C.q(conn, """INSERT INTO tp_payments(user_id,merchant_id,staff_name,amount,bill_krw,cashback_points,cashback_bp,status,month,created_at)
+                         VALUES (%s,%s,'D店员',20000,200000,10000,500,'done',%s,%s)""", (uid7, mid4, last, datetime.datetime.combine(last, datetime.time(6), tzinfo=datetime.timezone.utc)))
+        r = adm.post("/api/admin/tp/settlements", json={"merchant_id": mid4, "month": lm, "settled_on": str(cur), "note": "净额"})
+        d4 = adm.get("/api/admin/tp/statement/%d?month=%s" % (mid4, lm)).json()
+        check("结算自动出账并冲抵：净额 20000 − 10000", r.status_code == 200 and d4["net_krw"] == 10000 and d4["fee_bill"]["paid_via"] == "netted" and d4["fee_bill"]["status"] == "paid", d4)
+        # 延迟结算账本
+        lg = adm.get("/api/admin/tp/ledger?month=" + lm).json()
+        bals = {x["account"]: x["balance"] for x in lg["settle_balances"]}
+        check("账本：C 店推广费已收清（fee_recv=0）", bals.get("fee_recv:%d" % mid3, 0) == 0, bals)
+        check("账本：D 店推广费冲抵后为 0", bals.get("fee_recv:%d" % mid4, 0) == 0, bals)
+        lgc = adm.get("/api/admin/tp/ledger").json()
+        bals2 = {x["account"]: x["balance"] for x in lgc["settle_balances"]}
+        with C.db() as conn:
+            unpaid = C.q(conn, "SELECT COALESCE(SUM(amount),0) AS s FROM tp_payments WHERE merchant_id=%s AND status='done' AND settlement_id IS NULL AND ledger_id IS NOT NULL", (mid,), one=True)["s"]
+            unpaid -= C.q(conn, "SELECT COALESCE(SUM(amount),0) AS s FROM tp_payments WHERE merchant_id=%s AND status='done' AND settlement_id IS NOT NULL AND ledger_id IS NULL", (mid,), one=True)["s"]   # 测试里直接插入的历史单
+        check("账本：A 店平台应付余额 = 未结算的真实抵扣", bals2.get("payable:%d" % mid, 0) == unpaid, (bals2, unpaid))
+        check("账本：积分负债期初+发放−消耗−释放=期末", lgc["points_liability"]["balanced"], lgc["points_liability"])
+        with C.db() as conn:
+            all_bal = C.q(conn, "SELECT COALESCE(SUM(points),0) AS s FROM c_points_ledger", one=True)["s"]
+        check("账本：积分负债期末 = 全部用户余额", lgc["points_liability"]["closing"] == all_bal)
+        check("账本只追加（不能改删）", _append_only(C))
+
+        # ======== v4：过期（默认 1 年）+ 持有上限（FIFO）+ 30 天提醒 + 过期收益 ========
+        st0 = adm.get("/api/admin/tp/settings").json()
+        check("默认：有效期 365 天、持有上限 100,000", st0["expiry_days"] == 365 and st0["hold_cap"] == 100000, st0)
+        check("设置越界被拒", adm.post("/api/admin/tp/settings", json={"hold_cap": 10, "reason": "越界测试"}).status_code == 400)
+        check("非管理员不能改设置", u.post("/api/admin/tp/settings", json={"hold_cap": 5000, "reason": "试试看的"}).status_code == 401)
+        u12 = client(); uid12 = register(u12, "u12")
+        with C.db() as conn:
+            for i, (age, pts) in enumerate(((400, 300), (350, 200), (10, 500))):
+                lid = TP.post_entry(conn, uid12, "admin_adjust", pts, counter="sys:adjust", idem="lot%d" % i, note="测试批次")
+                C.q(conn, "ALTER TABLE c_points_ledger DISABLE TRIGGER USER")
+                C.q(conn, "UPDATE c_points_ledger SET created_at=now() - (%s || ' days')::interval WHERE id=%s", (str(age), lid))
+                C.q(conn, "ALTER TABLE c_points_ledger ENABLE TRIGGER USER")
+            TP.post_entry(conn, uid12, "redeem", -100, counter="sys:redeem:test", note="先用掉 100（FIFO 扣最早批次）")
+        p12 = u12.get("/api/tp/me").json()
+        check("满 1 年的批次过期：300−100 = 200 过期（FIFO 先扣最早）", p12["balance"] == 700, p12["balance"])
+        h12 = [x for x in p12["history"] if x["kind"] == "expire"]
+        check("过期流水", len(h12) == 1 and h12[0]["points"] == -200, h12)
+        check("30 天内到期提醒（韩中双语）", p12["expiry"]["reminder"] and p12["expiry"]["reminder"]["points"] == 200 and
+              "소멸" in p12["expiry"]["reminder"]["ko"] and "过期" in p12["expiry"]["reminder"]["zh"], p12["expiry"])
+        check("到期日列表", p12["expiry"]["next"][0]["points"] == 200 and len(p12["expiry"]["next"]) == 2, p12["expiry"]["next"])
+        check("再看一次不重复过期（幂等）", u12.get("/api/tp/me").json()["balance"] == 700)
+        u13 = client(); uid13 = register(u13, "u13"); grant(uid13, 300, "u13")
+        check("没有快到期的积分就不提醒", u13.get("/api/tp/me").json()["expiry"]["reminder"] is None)
+        lgb = adm.get("/api/admin/tp/ledger").json()
+        check("过期释放负债并记过期积分收益（两边一致）", lgb["breakage_income"]["expired"] >= 200 and lgb["breakage_income"]["total"] == lgb["breakage_income"]["ledger_total"] and lgb["points_liability"]["balanced"], lgb["breakage_income"])
+        sett = adm.get("/api/admin/tp/settlements").json()
+        check("后台月度视图显示过期积分收益", sett["breakage"]["total"] == lgb["breakage_income"]["total"])
+        # 持有上限
+        adm.post("/api/admin/tp/settings", json={"hold_cap": 5000, "reason": "测试持有上限"})
+        u14 = client(); uid14 = register(u14, "u14")
+        grant(uid14, 1000, "u14a"); grant(uid14, 1000, "u14b")
+        with C.db() as conn:
+            TP.post_entry(conn, uid14, "admin_adjust", 4000, counter="sys:adjust", idem="u14c", note="测试大额")
+        p14 = u14.get("/api/tp/me").json()
+        check("超过持有上限 5,000 → 余额裁到 5,000", p14["balance"] == 5000, p14["balance"])
+        check("超上限流水 cap_trim −1000", [x["points"] for x in p14["history"] if x["kind"] == "cap_trim"] == [-1000])
+        with C.db() as conn:
+            import tp_lots
+            lots = tp_lots._lots(conn, uid14)
+        check("FIFO：被挤掉的是最早的批次", [x[3] for x in lots] == [0, 1000, 4000], [x[3] for x in lots])
+        t14 = u14.post("/api/tp/pay-token").json()
+        r = ms.post("/api/tp/merchant/pay", json={"code": t14["code"], "bill": 100000, "amount": 0, "idempotency_key": idem()})
+        check("返现后也受持有上限（5000 + 5000 返现 → 仍 5000）", r.status_code == 200 and u14.get("/api/tp/me").json()["balance"] == 5000, r.text)
+        adm.post("/api/admin/tp/settings", json={"hold_cap": 100000, "expiry_days": 365, "reason": "恢复默认"})
+        r = adm.post("/api/admin/tp/expire-run", json={})
+        check("后台批量执行过期", r.status_code == 200 and "users" in r.json(), r.text)
+        lgz = adm.get("/api/admin/tp/ledger").json()
+        check("超上限也记过期积分收益", lgz["breakage_income"]["cap_trim"] >= 6000 and lgz["points_liability"]["balanced"], lgz["breakage_income"])
+        ph2 = Path(ROOT, "static/points.html").read_text(encoding="utf-8")
+        check("积分页有效期/提醒韩中双语", all(w in ph2 for w in ("유효기간", "有效期", "소멸 예정", "即将过期", "보유 한도", "持有上限")))
+        mh3 = Path(ROOT, "static/tp-merchant.html").read_text(encoding="utf-8")
+        check("店员页返现韩中双语", all(w in mh3 for w in ("적립", "返现", "포인트 사용 안 함", "不用积分")) and "fee-bill/confirm" in mh3)
+        rl = Path(ROOT, "static/tp-rules.html").read_text(encoding="utf-8")
+        check("规则页说明返现/有效期/持有上限（中韩英）", all(w in rl for w in ("消费返现", "5%", "有效期 1 年", "持有上限", "적립", "1년", "cashback", "expire")))
 
         # ---- 柜台卡 ----
         with C.db() as conn:
@@ -352,7 +561,7 @@ def main():
         rules = Path(ROOT, "static/tp-rules.html").read_text(encoding="utf-8")
         check("规则页说明满额规则（中韩英）", "每消费满 10 万韩元，可用 1 万积分" in rules and "10만원마다 최대 1만 포인트" in rules and "every full ₩100,000" in rules)
         mh = Path(ROOT, "static/tp-merchant.html").read_text(encoding="utf-8")
-        check("店员页韩中双语", all(w in mh for w in ("결제 총액", "消费总额", "사용 확정", "确认抵扣", "직원 로그인", "店员登录", "최대 사용 가능", "最多可抵")))
+        check("店员页韩中双语", all(w in mh for w in ("결제 총액", "消费总额", "결제 확정", "确认（返现 / 抵扣）", "직원 로그인", "店员登录", "최대 사용 가능", "最多可抵")))
         ph = Path(ROOT, "static/points.html").read_text(encoding="utf-8")
         check("用户抵扣卡韩中双语+满额说明", "10만원 결제마다 1만 포인트" in ph and "消费满 10 万韩元可用 1 万积分" in ph)
         cdh = Path(ROOT, "static/tp-card.html").read_text(encoding="utf-8")

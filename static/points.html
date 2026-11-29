@@ -26,11 +26,17 @@
   <div class="err" id="err"></div>
   <div class="ok" id="ok"></div>
   <div id="hero"><div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div></div><div class="tp-bal">…</div></div></div>
+  <div class="card" id="exp">
+    <h2>포인트 유효기간 · 보유 한도<br><span style="font-size:.85em">积分有效期 · 持有上限</span></h2>
+    <div id="expRemind"></div>
+    <div id="expBody" class="tip" style="margin-top:0">…</div>
+  </div>
   <div class="card" id="pay">
-    <h2>매장 포인트 사용 (1P = ₩1)<br><span style="font-size:.85em">到店抵扣（1 积分 = 1 韩元）</span></h2>
+    <h2>매장 결제: 적립 · 사용 (1P = ₩1)<br><span style="font-size:.85em">到店结账：消费返现 · 积分抵扣（1 积分 = 1 韩元）</span></h2>
+    <div class="tp-coupon" id="cbRule" style="margin:0 0 10px;font-size:14px;line-height:1.6"><b>제휴 매장 결제 시 결제 금액의 5% 적립</b><br><b>在合作店消费，按消费额返 5% 积分</b><br><span class="tip">포인트를 쓰지 않아도 적립됩니다 · 不用积分也能返现（매장별 비율 다를 수 있음 · 各店比例可能不同）</span></div>
     <div class="tp-coupon" id="payRule" style="margin:0 0 10px;font-size:14px;line-height:1.6"><b>10만원 결제마다 1만 포인트 사용 가능</b><br><b>消费满 10 万韩元可用 1 万积分</b><br><span class="tip">예: 19.9만원 → 최대 1만P · 20만원 → 최대 2만P · 10만원 미만 사용 불가<br>例：消费 19.9 万最多抵 1 万，20 万可抵 2 万，不满 10 万不能用</span></div>
-    <div id="payBox"><p class="tip" style="margin-top:0">① 결제할 때 아래 버튼으로 결제 QR 생성 ② 직원에게 보여주기 ③ 직원이 결제 총액 입력 후 확정<br>① 结账时点下面按钮生成付款码 ② 给店员扫码 ③ 店员输入消费总额，确认后从积分里扣</p></div>
-    <button class="btn primary block" type="button" id="payBtn">결제 QR 생성 · 生成付款码</button>
+    <div id="payBox"><p class="tip" style="margin-top:0">① 결제할 때 아래 버튼으로 결제 QR 생성 ② 직원에게 보여주기 ③ 직원이 결제 총액 입력 → 적립(·사용) 확정<br>① 结账时点下面按钮生成付款码 ② 给店员扫码 ③ 店员输入消费总额，确认返现（和抵扣）</p></div>
+    <button class="btn primary block" type="button" id="payBtn">결제 QR 생성 (적립·사용) · 生成付款码（返现 / 抵扣）</button>
     <p class="tip">QR은 2분간 유효, 1회만 사용 가능. 할인 금액은 운영사(旅韩助手)가 매장과 정산하며 추가 비용은 없습니다.<br>付款码 2 分钟内有效，只能用一次。抵扣的钱由旅韩助手按月和商家结算，你不需要额外付钱。<span id="payShops"></span></p>
     <div id="payHist"></div>
   </div>
@@ -150,9 +156,14 @@
     if (p.pay_rule){ var R = p.pay_rule, sk = R.step_krw, sp = R.step_points, wan = function(n){ return (n % 1000 === 0 && n >= 10000) ? (n / 10000) + '만' : Number(n).toLocaleString(); }, cw = function(n){ return (n % 1000 === 0 && n >= 10000) ? (n / 10000) + ' 万' : Number(n).toLocaleString(); };
       document.getElementById('payRule').innerHTML = '<b>' + wan(sk) + '원 결제마다 ' + wan(sp) + ' 포인트 사용 가능</b><br><b>消费满 ' + cw(sk) + '韩元可用 ' + cw(sp) + '积分</b><br><span class="tip">예: ' + wan(sk * 2 - 1000) + '원 → 최대 ' + wan(sp) + 'P · ' + wan(sk * 2) + '원 → 최대 ' + wan(sp * 2) + 'P · ' + wan(sk) + '원 미만 사용 불가<br>例：消费 ' + cw(sk * 2 - 1000) + '最多抵 ' + cw(sp) + '，' + cw(sk * 2) + '可抵 ' + cw(sp * 2) + '，不满 ' + cw(sk) + '不能用</span>'; }
     document.getElementById('payShops').textContent = (p.pay_merchants && p.pay_merchants.length) ? ' 已开通的店：' + p.pay_merchants.join('、') + '。' : ' 合作店正在开通中。';
-    document.getElementById('payBtn').disabled = !!p.frozen || p.balance <= 0;
+    document.getElementById('payBtn').disabled = !!p.frozen;
+    if (p.expiry){ var X = p.expiry, rm = X.reminder;
+      document.getElementById('expRemind').innerHTML = rm ? '<div class="err" style="display:block;background:#fff4e5;color:#8a5300;border-color:#f0c27a;font-size:14px;line-height:1.6">⏰ <b>소멸 예정 · 即将过期</b><br>' + E(rm.ko) + '<br>' + E(rm.zh) + '</div>' : '';
+      document.getElementById('expBody').innerHTML = '포인트는 적립일로부터 ' + Math.round(X.expiry_days / 365 * 10) / 10 + '년(' + X.expiry_days + '일) 후 소멸, 보유 한도 ' + Number(X.hold_cap).toLocaleString() + 'P (초과 시 가장 오래된 포인트부터 소멸)<br>积分自入账起 ' + X.expiry_days + ' 天后过期；持有上限 ' + Number(X.hold_cap).toLocaleString() + ' 积分，超出时最早的积分先作废（先进先出）。' +
+        (X.next.length ? '<div style="margin-top:6px">' + X.next.map(function(n){ return '<div class="tp-hist"><div>' + E(n.date) + '<div class="d">소멸일 · 到期日</div></div><span class="p neg">' + Number(n.points).toLocaleString() + 'P</span></div>'; }).join('') + '</div>' : '');
+    }
     document.getElementById('payHist').innerHTML = (p.payments || []).length ? '<h3 style="font-size:14px;margin:12px 0 4px">抵扣记录</h3>' + p.payments.map(function(x){
-      return '<div class="tp-hist"><div>' + E(x.merchant) + '<div class="d">' + E(x.time || '') + (x.bill ? ' · 消费 ₩' + Number(x.bill).toLocaleString() : '') + (x.status === 'void' ? ' · 已撤销，积分已退回' : '') + '</div></div><span class="p neg">' + (x.status === 'void' ? '<s>' : '') + '-₩' + Number(x.amount).toLocaleString() + (x.status === 'void' ? '</s>' : '') + '</span></div>';
+      return '<div class="tp-hist"><div>' + E(x.merchant) + '<div class="d">' + E(x.time || '') + (x.bill ? ' · 消费 ₩' + Number(x.bill).toLocaleString() : '') + (x.cashback ? ' · 返现 +' + Number(x.cashback).toLocaleString() : '') + (x.status === 'void' ? ' · 已撤销，积分已退回' : '') + '</div></div><span class="p neg">' + (x.status === 'void' ? '<s>' : '') + '-₩' + Number(x.amount).toLocaleString() + (x.status === 'void' ? '</s>' : '') + '</span></div>';
     }).join('') : '';
     document.querySelectorAll('[data-cancel]').forEach(function(b){ b.onclick = function(){ cancel(+b.getAttribute('data-cancel')); }; });
     document.getElementById('hist').innerHTML = (p.history || []).length ? p.history.map(function(h){
@@ -176,7 +187,7 @@
         var st; try { st = await LH.api('GET', '/api/tp/pay-token/' + t.id); } catch(e){ return; }
         if (st.status === 'used'){
           clearInterval(payTimer);
-          box.innerHTML = '<div class="ok" style="display:block;font-size:16px;text-align:center">✅ ' + E(st.merchant) + ' · 사용 완료 · 已抵扣 <b>₩' + Number(st.amount).toLocaleString() + '</b>' + (st.bill ? '<br><span style="font-size:13px">결제 총액 · 消费 ₩' + Number(st.bill).toLocaleString() + ' → 실결제 · 实付 ₩' + Number(st.bill - st.amount).toLocaleString() + '</span>' : '') + '<br><span style="font-size:13px">' + E(st.time || '') + ' · 剩余 ' + Number(st.balance).toLocaleString() + ' 积分</span></div>';
+          box.innerHTML = '<div class="ok" style="display:block;font-size:16px;text-align:center">✅ ' + E(st.merchant) + ' · 완료 · 完成<br>사용 · 抵扣 <b>₩' + Number(st.amount).toLocaleString() + '</b> · 적립 · 返现 <b>+' + Number(st.cashback || 0).toLocaleString() + 'P</b>' + (st.bill ? '<br><span style="font-size:13px">결제 총액 · 消费 ₩' + Number(st.bill).toLocaleString() + ' → 실결제 · 实付 ₩' + Number(st.bill - st.amount).toLocaleString() + '</span>' : '') + '<br><span style="font-size:13px">' + E(st.time || '') + ' · 剩余 ' + Number(st.balance).toLocaleString() + ' 积分</span></div>';
           b.disabled = false; load();
         } else if (st.status !== 'active' || st.expires_in <= 0){
           clearInterval(payTimer);

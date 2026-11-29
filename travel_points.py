@@ -44,7 +44,8 @@ DEFAULT_RULES = [
     ("invite", "邀请好友（好友首次到店扫码后）", 100, 0, 10, True),
 ]
 EARN_KINDS = {r[0] for r in DEFAULT_RULES}
-NO_CAP_KINDS = ("admin_adjust", "redeem", "redeem_refund", "merchant_pay", "merchant_pay_void")
+NO_CAP_KINDS = ("admin_adjust", "redeem", "redeem_refund", "merchant_pay", "merchant_pay_void",
+                "cashback", "cashback_void", "expire", "cap_trim")   # 返现另有每日上限（tp_lots 设置）
 
 MIGRATE_TP = """
 ALTER TABLE c_points_ledger ADD COLUMN IF NOT EXISTS counter_account TEXT;
@@ -176,6 +177,37 @@ ALTER TABLE tp_merchant_sessions ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEF
 ALTER TABLE tp_settlements ADD COLUMN IF NOT EXISTS promo_fee_krw BIGINT;
 ALTER TABLE tp_settlements ADD COLUMN IF NOT EXISTS net_krw BIGINT;
 ALTER TABLE tp_settlements ADD COLUMN IF NOT EXISTS promo_fee_bp INT;
+-- v4：消费返现（按消费额给积分）+ 返现推广费账单 + 延迟结算账本 + 积分批次过期/持有上限
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS cashback_bp INT NOT NULL DEFAULT 500;
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS cb_fee_bp INT NOT NULL DEFAULT 500;
+ALTER TABLE tp_payments ADD COLUMN IF NOT EXISTS cashback_points INT NOT NULL DEFAULT 0;
+ALTER TABLE tp_payments ADD COLUMN IF NOT EXISTS cashback_bp INT;
+ALTER TABLE tp_payments ADD COLUMN IF NOT EXISTS cashback_ledger_id BIGINT;
+ALTER TABLE tp_payments ADD COLUMN IF NOT EXISTS cashback_clawback INT;
+ALTER TABLE tp_payments DROP CONSTRAINT IF EXISTS tp_payments_amount_check;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='tp_payments_amount_nonneg') THEN
+    ALTER TABLE tp_payments ADD CONSTRAINT tp_payments_amount_nonneg CHECK (amount >= 0);
+  END IF;
+END $$;
+CREATE UNIQUE INDEX IF NOT EXISTS c_points_cb_uidx ON c_points_ledger(item_key) WHERE kind IN ('cashback', 'cashback_void');
+CREATE TABLE IF NOT EXISTS tp_fee_bills (
+  id BIGSERIAL PRIMARY KEY, merchant_id BIGINT NOT NULL REFERENCES tp_merchants(id), month DATE NOT NULL,
+  cb_basis_krw BIGINT NOT NULL, cb_fee_bp INT NOT NULL, cb_fee_krw BIGINT NOT NULL,
+  rd_basis_krw BIGINT NOT NULL, rd_fee_bp INT NOT NULL, rd_fee_krw BIGINT NOT NULL, total_krw BIGINT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending', paid_via TEXT, confirmed_by TEXT, confirmed_at TIMESTAMPTZ,
+  paid_on DATE, note TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (merchant_id, month)
+);
+CREATE TABLE IF NOT EXISTS tp_settle_ledger (
+  id BIGSERIAL PRIMARY KEY, account TEXT NOT NULL, merchant_id BIGINT, kind TEXT NOT NULL, amount BIGINT NOT NULL,
+  ref TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS tp_settle_ledger_acct_idx ON tp_settle_ledger(account, created_at);
+CREATE OR REPLACE FUNCTION tp_settle_ledger_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN RAISE EXCEPTION 'tp_settle_ledger is append-only'; END $$;
+DROP TRIGGER IF EXISTS tp_settle_ledger_guard_trg ON tp_settle_ledger;
+CREATE TRIGGER tp_settle_ledger_guard_trg BEFORE UPDATE OR DELETE ON tp_settle_ledger
+  FOR EACH ROW EXECUTE FUNCTION tp_settle_ledger_guard();
 
 CREATE OR REPLACE FUNCTION tp_admin_log_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN RAISE EXCEPTION 'tp_admin_log is append-only'; END $$;
@@ -402,6 +434,7 @@ LABELS = {
     "checkin": "每日签到", "scan": "到店扫码打卡", "review": "点评通过审核", "invite": "邀请好友",
     "redeem": "兑换商家优惠", "redeem_refund": "兑换券退回", "admin_adjust": "人工调整",
     "merchant_pay": "到店抵扣", "merchant_pay_void": "抵扣撤销退回",
+    "cashback": "消费返现", "cashback_void": "返现撤销", "expire": "积分过期", "cap_trim": "超过持有上限",
 }
 
 
@@ -452,6 +485,9 @@ def rules_out(conn):
 
 def payload(conn, uid):
     expire_redemptions(conn, uid)
+    import tp_lots
+    q(conn, "SELECT id FROM c_users WHERE id=%s FOR UPDATE", (uid,))
+    tp_lots.enforce(conn, uid)
     fz, why = is_frozen(conn, uid)
     hist = q(conn, """SELECT id,kind,points,note,created_at FROM c_points_ledger WHERE user_id=%s
                       ORDER BY id DESC LIMIT 50""", (uid,))
@@ -469,6 +505,7 @@ def payload(conn, uid):
         "payments": __import__("travel_points_krw").my_payments(conn, uid),
         "pay_merchants": [r["name"] for r in q(conn, "SELECT name FROM tp_merchants WHERE active AND amount_redeem ORDER BY id")],
         "pay_rule": __import__("travel_points_krw").global_rule(conn),
+        "expiry": tp_lots.expiry_info(conn, uid),
         "history": [{"id": r["id"], "kind": r["kind"],
                      "label": LABELS.get(r["kind"]) or POINT_RULES.get(r["kind"], {}).get("label", r["kind"]),
                      "points": r["points"], "note": r["note"], "time": _ts(r["created_at"])} for r in hist],
@@ -570,6 +607,7 @@ async def api_tp_redeem(req: Request):
         limit("tpredd:" + str(u["id"]), 20, 86400, "今天兑换次数太多，请明天再试")
         q(conn, "SELECT id FROM c_users WHERE id=%s FOR UPDATE", (u["id"],))
         need_not_frozen(conn, u["id"])
+        __import__("tp_lots").enforce(conn, u["id"])
         prev = q(conn, "SELECT id FROM tp_redemptions WHERE user_id=%s AND idempotency_key=%s", (u["id"], idem), one=True)
         if prev:
             return {"ok": True, "already": True, "redemption_id": prev["id"], **payload(conn, u["id"])}
@@ -870,12 +908,19 @@ async def api_admin_tp_merchant(req: Request):
         raise HTTPException(400, "店长 PIN 需为 6–12 位数字")
     if mpin and pin and mpin == pin:
         raise HTTPException(400, "店长 PIN 不能和店员 PIN 相同")
-    try:
-        fee_bp = int(round(float(str(d.get("promo_fee_pct") or "0").strip()) * 100))
-    except Exception:
-        raise HTTPException(400, "推广费比例格式不对")
-    if not (0 <= fee_bp <= 3000):
-        raise HTTPException(400, "推广费比例 0–30%")
+    def _pct(key, hi, label):
+        if key not in d or d.get(key) in (None, ""):
+            return None
+        try:
+            v = int(round(float(str(d.get(key)).strip()) * 100))
+        except Exception:
+            raise HTTPException(400, label + "格式不对")
+        if not (0 <= v <= hi):
+            raise HTTPException(400, "%s 0–%d%%" % (label, hi // 100))
+        return v
+    fee_bp = _pct("promo_fee_pct", 3000, "抵扣推广费比例")
+    cb_bp = _pct("cashback_pct", 2000, "返现比例")
+    cbfee_bp = _pct("cb_fee_pct", 3000, "返现推广费比例")
     reason = _reason(d)
     try:
         per_tx = int(d.get("per_tx_cap") or 50000)
@@ -899,7 +944,9 @@ async def api_admin_tp_merchant(req: Request):
             bad_pin = True
         else:
             bad_pin = False
-            q(conn, "UPDATE tp_merchants SET promo_fee_bp=%s WHERE id=%s", (fee_bp, row["id"]))
+            for col, v in (("promo_fee_bp", fee_bp), ("cashback_bp", cb_bp), ("cb_fee_bp", cbfee_bp)):
+                if v is not None:
+                    q(conn, "UPDATE tp_merchants SET " + col + "=%s WHERE id=%s", (v, row["id"]))
             if pin:
                 q(conn, "UPDATE tp_merchants SET pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
                   (hash_pw(pin), row["id"]))
@@ -909,7 +956,7 @@ async def api_admin_tp_merchant(req: Request):
         q(conn, "INSERT INTO tp_admin_log(action,target,reason) VALUES ('merchant_upsert',%s,%s)",
           ("merchant:%s%s amount_redeem=%s cap=%d/%d tier=%s" % (slug, " +pin" if pin else "", bool(d.get("amount_redeem")), per_tx, day_cap,
                                                                  "%d/%d" % (t_krw, t_pts) if t_krw else "global")
-           + (" +manager_pin" if mpin else "") + " fee=%dbp" % fee_bp, reason))
+           + (" +manager_pin" if mpin else "") + " fee=%s cb=%s cbfee=%s" % (fee_bp, cb_bp, cbfee_bp), reason))
     if bad_pin:
         raise HTTPException(400, "店长 PIN 不能和店员 PIN 相同（其他设置已保存，PIN 未改）")
     return {"ok": True, "id": row["id"]}
