@@ -733,6 +733,15 @@ def healthz_deep():
         except Exception:  # noqa: BLE001
             out["checks"][name] = {"ok": False}
             out["ok"] = False
+    # 功能开关状态（只给是/否，不输出任何密钥或地址）
+    try:
+        from feature_flags import skin_section_enabled
+        import ai_shop_chat as _asc
+        ch = "webhook" if os.environ.get("AI_CHAT_OWNER_WEBHOOK_URL", "").strip() else (
+            "telegram" if (os.environ.get("AI_CHAT_OWNER_TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("AI_CHAT_OWNER_TELEGRAM_CHAT_ID", "").strip()) else "none")
+        out["features"] = {"skin_section": skin_section_enabled(), "shop_chat_llm": bool(_asc.llm_enabled()), "owner_alert_channel": ch}
+    except Exception:  # noqa: BLE001
+        out["features"] = {}
     ka = keepalive.STATE
     out["keepalive"] = {"on": ka["started_at"] is not None, "pings": ka["pings"], "fail": ka["ping_fail"],
                         "last_ok": ka["last_ping_ok"]}

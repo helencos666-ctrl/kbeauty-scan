@@ -15,7 +15,7 @@ import re
 ALL_CATS = ["guide", "clinic", "food", "airport", "hotel", "interp", "kpop", "car", "sim", "logistics", "daigou", "other"]
 HIDDEN_CATS = {"clinic"}
 CATS = [c for c in ALL_CATS if c not in HIDDEN_CATS]
-CAT_NAMES = {"guide": "地陪向导", "clinic": "医美", "food": "美食代点外卖", "airport": "接送机", "hotel": "住宿",
+CAT_NAMES = {"guide": "地陪向导", "clinic": "皮肤科", "food": "美食代点外卖", "airport": "接送机", "hotel": "住宿",
              "interp": "翻译", "kpop": "追星活动", "car": "租车", "sim": "通讯电话卡", "logistics": "物流快递",
              "daigou": "代购", "other": "其它"}
 # 用户点名：点炸鸡 2 家、通讯电话卡 1 家

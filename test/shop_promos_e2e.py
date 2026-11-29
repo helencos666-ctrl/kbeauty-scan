@@ -114,9 +114,18 @@ def run_local(check, shot_dir):
             # 1) 空状态
             page.goto(base + "/shops/p/%d" % food, wait_until="networkidle")
             txt = page.inner_text("#box")
-            check("e2e 空状态：活动引导", "商家暂未发布本月活动" in txt and "去发布本月活动" in txt, txt[:300])
-            check("e2e 空状态：菜单引导", "暂未上传菜单价目表" in txt, txt[:300])
-            check("e2e 轮播 6 张", page.locator("#hero .slide").count() == 6)
+            # 默认方案 D（品牌小程序式）
+            check("e2e 默认方案 D", page.locator(".s-head").count() == 1 and page.locator(".d-fab").count() == 1)
+            check("e2e 空状态：活动引导（D）", "本月还没有活动" in txt and "去发布本月活动" in txt, txt[:300])
+            check("e2e 空状态：价目表待商家提供（D）", "价目表" in txt and "待商家提供" in txt, txt[:300])
+            check("e2e 轮播 6 张（D）", page.locator("#dhero .sl").count() == 6)
+            check("e2e 店铺页无「问 AI」", "问 AI" not in txt and "问问怎么走" in txt)
+            # 方案 A 仍可用 ?style=a 打开
+            page.goto(base + "/shops/p/%d?style=a" % food, wait_until="networkidle")
+            txta = page.inner_text("#box")
+            check("e2e 方案 A 空状态：活动引导", "商家暂未发布本月活动" in txta and "去发布本月活动" in txta, txta[:300])
+            check("e2e 方案 A 轮播 6 张", page.locator("#hero .slide").count() == 6)
+            page.goto(base + "/shops/p/%d" % food, wait_until="networkidle")
             check("e2e 店主条", page.locator(".owner-bar a").count() == 1)
 
             # 2) 店主在管理页发布活动 + 菜单
@@ -149,7 +158,14 @@ def run_local(check, shot_dir):
                            (food, today - datetime.timedelta(days=10), today - datetime.timedelta(days=1)))
 
             # 4) 店铺页展示
+            # 方案 D（默认）：活动与菜单
             page.goto(base + "/shops/p/%d" % food, wait_until="networkidle")
+            page.wait_for_selector(".s-head")
+            txtd = page.inner_text("#box")
+            check("e2e 方案D 显示本月活动与菜单", "晚餐到店满 5 万韩元送饮料" in txtd and "示例过期活动" not in txtd and "示例·五花肉" in txtd, txtd[:400])
+            _full_shot(page, str(shot_dir / "shop-restaurant-d-390.png"))
+            # 以下按方案 A 的结构核对（?style=a 仍可用）
+            page.goto(base + "/shops/p/%d?style=a" % food, wait_until="networkidle")
             page.wait_for_selector("#secActs .act")
             txt = page.inner_text("#box")
             check("e2e 店铺页显示本月活动", "晚餐到店满 5 万韩元送饮料" in txt and "参与条件" in txt, txt[:300])
@@ -188,7 +204,7 @@ def run_local(check, shot_dir):
                                   data={"title": "示例：本月站内预约到店", "starts_on": today.isoformat(), "ends_on": last.isoformat(),
                                         "detail": "示例：本月可先通过站内咨询预约到店时间，是否适合做项目由医生面诊决定。", "conditions": "示例：需提前站内预约"})
             check("e2e 皮肤科活动", r.ok, r.text()[:200])
-            page.goto(base + "/shops/p/%d" % clinic, wait_until="networkidle")
+            page.goto(base + "/shops/p/%d?style=a" % clinic, wait_until="networkidle")
             page.wait_for_selector("#secPrices table.disc-t")
             txt = page.inner_text("#box")
             check("e2e 本月折扣表", page.locator("#secPrices tbody tr").count() == 3 and "₩90,000" in txt and "-25%" in txt, txt[:400])
@@ -283,11 +299,13 @@ def run_live(base, check, shot_dir=None):
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
         page.goto(base + "/shops/p/%d" % pid, wait_until="networkidle", timeout=60000)
-        page.wait_for_selector("#secActs", timeout=20000)
+        page.wait_for_selector(".s-head", timeout=20000)
         txt = page.inner_text("#box")
-        check("线上：店铺页有本月活动区块", "本月活动" in txt)
+        check("线上：店铺页默认方案 D（店头 + 右下角在线咨询）", page.locator(".s-head").count() == 1 and page.locator(".d-fab").count() == 1)
         check("线上：店铺页有价目区块", page.locator("#secPrices").count() == 1)
-        check("线上：店铺页有店铺信息与券积分区块", "店铺信息" in txt and "优惠券与旅韩积分" in txt)
+        check("线上：店铺页有位置与交通区块", page.locator("#secLoc").count() == 1 and "位置与交通" in txt)
+        check("线上：店铺页无「问 AI」/「医美」字样", "问 AI" not in txt and "医美" not in txt)
+        check("线上：店铺页无医生团队区块（皮肤科专区未开）", "医生团队" not in txt)
         check("线上：店铺页无脚本报错", not errs, errs[:3])
         if shot_dir:
             Path(shot_dir).mkdir(parents=True, exist_ok=True)

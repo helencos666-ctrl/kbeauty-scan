@@ -89,7 +89,7 @@ check("shops 有「商家服务」", "商家服务" in shops and "feedTitle" in 
 for key in ("guide", "clinic", "food", "airport", "hotel", "interp",
             "kpop", "car", "sim", "logistics", "daigou", "other"):
     check("shops 分类 key：%s" % key, ('data-cat="%s"' % key) in shops)
-for label in ("地陪向导", "医美", "美食代点外卖", "接送机", "住宿", "翻译",
+for label in ("地陪向导", "皮肤科", "美食代点外卖", "接送机", "住宿", "翻译",
               "追星活动", "租车", "通讯电话卡", "物流快递", "代购", "其它"):
     check("shops 分类文案：%s" % label, label in shops)
 check("shops 无「留学签证」分类且韩国生活仍有签证留学",

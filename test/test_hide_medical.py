@@ -76,16 +76,18 @@ def main():
 
     # 恢复开关后分类重新出现（不改代码、不删数据）
     os.environ["HIDE_MEDICAL_AESTHETIC"] = "false"
+    os.environ["SKIN_SECTION_ENABLED"] = "true"   # 商家页「皮肤科」入口同时受皮肤科专区开关控制
     try:
         r = c.get("/api/providers/meta")
         keys = [x["key"] for x in r.json().get("cats") or []]
         check("开关关闭后 clinic 重新出现", "clinic" in keys and len(keys) == 12, keys)
         r = c.get("/shops")
-        check("开关关闭后商家页恢复医美入口", 'data-cat="clinic"' in r.text and "医美" in r.text)
+        check("开关关闭后商家页恢复皮肤科入口", 'data-cat="clinic"' in r.text and "皮肤科" in r.text)
         r = c.get("/api/site-flags")
         check("开关关闭后 flags 为 false", r.json().get("hide_medical_aesthetic") is False, r.text[:200])
     finally:
         os.environ.pop("HIDE_MEDICAL_AESTHETIC", None)
+        os.environ.pop("SKIN_SECTION_ENABLED", None)
 
     print("%s passed, %s failed" % (ok, fail))
     if fail:
