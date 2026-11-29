@@ -2,10 +2,14 @@
 
 - 账号沿用现有注册/登录（手机号或邮箱 + 密码，手机号非必填）。
 - 等级只按真实累计获得的旅行币积分计算，不编造。
-- 邀请有奖：好友经邀请链接注册并完成首次使用（查一次地铁路线 / 收藏一条优惠）后：
-    好友得 10 元代订抵用券（满 50 可用）；邀请人第 1/3/5 位有效好友时分别得 15/40/80 元券。
-  只计一级；单人奖励上限 150 元；总额度 3000 元；试运行 90 天；券 60 天有效、不可折现；
-  同设备互邀不计入；1 小时内 ≥3 人或同 IP 批量注册 → 冻结人工复核；分享动作本身没有奖励。
+- 邀请有奖：好友经邀请链接注册、账号已填写唯一手机号，并完成第一笔代订或接送机订单
+    （订单已完成且过退款期）后：好友得 10 元代订抵用券（满 80 可用，30 天有效）；
+    邀请人第 1/3/5 位有效好友时分别得 10 / 再加 15 / 再加 25 元券，累计 50 元。
+  查地铁、收藏优惠不再计入。只计一级；每人每月最多 10 个有效邀请；
+  同设备、同一手机号只计一次；1 小时内 ≥3 人或同 IP 批量注册 → 冻结人工复核。
+  站内暂无独立的门店代订/接送机订单完成状态时，用后台将代点订单标为已送达作为可核实条件；
+  退款期按现有规则，没有则按 7 天。手机验证码尚未上线，不以 OTP 作为条件，也不启用该开关。
+  已按旧规则生效的邀请记录和已发券保持原样，不删除、不收回。
 - 设备/IP 只存加盐哈希，不存原始值。
 """
 from __future__ import annotations
@@ -153,7 +157,7 @@ def p_festival():
 @router.get("/invite")
 def p_invite():
     return _page("invite.html", "/invite", extra={"title": "邀请有奖 · 旅韩助手",
-                                                   "description": "邀请同行一起用旅韩助手，好友完成首次使用后双方都可获得站内抵用券。"})
+                                                   "description": "邀请同行一起用旅韩助手，好友完成代订或接送机订单后双方都可获得站内抵用券。"})
 
 @router.get("/opening")
 def p_opening():
@@ -347,13 +351,32 @@ async def api_admin_splash_save(req: Request, link: str = Form(""), title: str =
     return {"ok": True}
 
 # ---------------- 邀请有奖 ----------------
-REF_TIERS = [(1, "ref_inviter_15", 1500, "邀请奖励抵用券 ¥15（代订满50 / 接送机满200可用）"),
-             (3, "ref_inviter_40", 4000, "邀请奖励抵用券 ¥40（满150可用）"),
-             (5, "ref_inviter_80", 8000, "邀请奖励·免费代订券（抵扣上限 ¥80）")]
-INVITEE_KIND, INVITEE_CENTS, INVITEE_TITLE = "ref_invitee_10", 1000, "新客代订抵用券 ¥10（满50可用）"
+# 新档位用新 kind，避免与旧规则已发的 ref_inviter_15/40/80 冲突；旧券不收回。
+REF_TIERS = [(1, "ref_inviter_10", 1000, "邀请奖励抵用券 ¥10（代订/接送机可用）"),
+             (3, "ref_inviter_p15", 1500, "邀请奖励抵用券 ¥15（代订/接送机可用）"),
+             (5, "ref_inviter_p25", 2500, "邀请奖励抵用券 ¥25（代订/接送机可用）")]
+OLD_INVITER_KINDS = ("ref_inviter_15", "ref_inviter_40", "ref_inviter_80")
+INVITEE_KIND, INVITEE_CENTS, INVITEE_TITLE = "ref_invitee_10", 1000, "新客代订抵用券 ¥10（满80可用，30天有效）"
 SCOPE = "用于旅韩助手站内门店代订/接送机服务费抵扣（服务陆续上线）；每单限 1 张，不可折现、不可转让、不找零，过期作废。"
 COUPON_DAYS = 60
+INVITEE_COUPON_DAYS = 30
+REFUND_DAYS = 7
+MONTHLY_VALID_CAP = 10
+INVITER_PROGRAM_CAP_CENTS = 5000
+QUALIFYING_ORDER_KINDS = ("chicken", "booking", "airport", "transfer")
 CODE_ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
+REF_TIERS_PUBLIC = [{"need": 1, "amount": 10, "label": "¥10"},
+                    {"need": 3, "amount": 15, "label": "+¥15"},
+                    {"need": 5, "amount": 25, "label": "+¥25"}]
+REF_REWARDS_PUBLIC = {"invitee": 10, "invitee_min": 80, "invitee_days": INVITEE_COUPON_DAYS,
+                      "inviter_total": 50, "monthly_cap": MONTHLY_VALID_CAP, "refund_days": REFUND_DAYS}
+REF_QUALIFY_PUBLIC = {
+    "need_phone": True,
+    "phone_otp_live": False,
+    "order": "admin_confirmed_delivered_chicken",
+    "refund_days": REFUND_DAYS,
+    "order_note": "站内暂无独立的门店代订/接送机订单完成状态，现用后台将代点订单标为已送达作为可核实条件；手机验证码尚未上线，以账号已填写唯一手机号为准（同一手机号只计一次）。退款期按 7 天计。",
+}
 
 def _cfg(conn):
     return q(conn, "SELECT * FROM c_ref_config WHERE id=1", one=True)
@@ -369,24 +392,117 @@ def _user_ref_total(conn, uid):
     return int(q(conn, "SELECT COALESCE(sum(amount_cents),0) AS s FROM c_coupons WHERE user_id=%s AND kind LIKE 'ref_inviter_%%' AND status<>'revoked'",
                  (uid,), one=True)["s"])
 
-def _issue(conn, c, uid, kind, cents, title, staff):
+def _issue(conn, c, uid, kind, cents, title, staff, days=None):
     if _issued_total(conn) + cents > c["total_cap_cents"]:
         return False
-    exp = datetime.datetime.now(UTC) + datetime.timedelta(days=COUPON_DAYS)
+    exp = datetime.datetime.now(UTC) + datetime.timedelta(days=COUPON_DAYS if days is None else days)
     r = q(conn, """INSERT INTO c_coupons(user_id,kind,title,amount_cents,status,scope_note,staff_note,expires_at)
                    VALUES (%s,%s,%s,%s,'available',%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id""",
           (uid, kind, title, cents, SCOPE, staff, exp), one=True)
     return bool(r)
 
+def _has_old_inviter_coupons(conn, uid):
+    return bool(q(conn, """SELECT 1 AS x FROM c_coupons WHERE user_id=%s AND kind = ANY(%s) AND status<>'revoked'""",
+                    (uid, list(OLD_INVITER_KINDS)), one=True))
+
 def _reward(conn, inv):
-    """有效邀请后发券（总额度、单人上限都满足才发）。"""
+    """有效邀请后发券（总额度、单人上限都满足才发）。已有旧档位券的邀请人不再发新档位，旧券不收回。"""
     c = _cfg(conn)
     q(conn, "SELECT pg_advisory_xact_lock(424242)")
-    _issue(conn, c, inv["invitee_id"], INVITEE_KIND, INVITEE_CENTS, INVITEE_TITLE, "邀请活动·新客券（邀请记录 #%d）" % inv["id"])
+    _issue(conn, c, inv["invitee_id"], INVITEE_KIND, INVITEE_CENTS, INVITEE_TITLE,
+           "邀请活动·新客券（邀请记录 #%d）" % inv["id"], days=INVITEE_COUPON_DAYS)
+    if _has_old_inviter_coupons(conn, inv["inviter_id"]):
+        return
     n = q(conn, "SELECT count(*) AS n FROM c_ref_invites WHERE inviter_id=%s AND status='valid'", (inv["inviter_id"],), one=True)["n"]
+    cap = min(int(c["person_cap_cents"]), INVITER_PROGRAM_CAP_CENTS)
     for need, kind, cents, title in REF_TIERS:
-        if n >= need and _user_ref_total(conn, inv["inviter_id"]) + cents <= c["person_cap_cents"]:
-            _issue(conn, c, inv["inviter_id"], kind, cents, title, "邀请活动·第 %d 位有效好友" % need)
+        if n >= need and _user_ref_total(conn, inv["inviter_id"]) + cents <= cap:
+            _issue(conn, c, inv["inviter_id"], kind, cents, title, "邀请活动·第 %d 位有效好友" % need, days=COUPON_DAYS)
+
+def _user_phone(conn, uid):
+    r = q(conn, "SELECT phone FROM c_users WHERE id=%s", (uid,), one=True)
+    return (r["phone"] or "").strip() if r and r["phone"] else ""
+
+def _same_phone(conn, uid_a, uid_b):
+    pa, pb = _user_phone(conn, uid_a), _user_phone(conn, uid_b)
+    return bool(pa and pb and pa == pb)
+
+def _month_valid_count(conn, inviter_id):
+    return int(q(conn, """SELECT count(*) AS n FROM c_ref_invites
+                          WHERE inviter_id=%s AND status='valid'
+                            AND validated_at IS NOT NULL
+                            AND (validated_at AT TIME ZONE 'Asia/Seoul') >= date_trunc('month', timezone('Asia/Seoul', now()))
+                            AND (validated_at AT TIME ZONE 'Asia/Seoul') < date_trunc('month', timezone('Asia/Seoul', now())) + interval '1 month'""",
+                 (inviter_id,), one=True)["n"])
+
+def _qualifying_order(conn, uid):
+    """现有最接近的可核实完成订单：后台将代点订单标为已送达。尚无独立的门店代订/接送机完成状态。"""
+    try:
+        return q(conn, """SELECT id, updated_at FROM c_chicken_orders
+                          WHERE user_id=%s AND status='delivered'
+                          ORDER BY updated_at ASC, id ASC LIMIT 1""", (uid,), one=True)
+    except Exception:
+        return None
+
+def _maybe_mark_first_use(conn, inv):
+    kind = inv.get("first_use_kind") or ""
+    if inv.get("first_use_at") is not None and kind in QUALIFYING_ORDER_KINDS:
+        return
+    order = _qualifying_order(conn, inv["invitee_id"])
+    if not order:
+        return
+    q(conn, """UPDATE c_ref_invites SET first_use_at=%s, first_use_kind='chicken'
+               WHERE id=%s AND (first_use_at IS NULL OR COALESCE(first_use_kind,'') <> ALL(%s))""",
+      (order["updated_at"], inv["id"], list(QUALIFYING_ORDER_KINDS)))
+
+def settle_invitee(conn, uid):
+    """好友满足新规则且过退款期后，把 pending 标为 valid 并发券。不改 already valid/invalid/excluded，不收回已发券。"""
+    inv = q(conn, "SELECT * FROM c_ref_invites WHERE invitee_id=%s FOR UPDATE", (uid,), one=True)
+    if not inv:
+        return None
+    if inv["status"] not in ("pending", "frozen"):
+        return inv["status"]
+    _maybe_mark_first_use(conn, inv)
+    inv = q(conn, "SELECT * FROM c_ref_invites WHERE id=%s", (inv["id"],), one=True)
+    if inv["status"] == "frozen":
+        return "frozen"
+    if _same_phone(conn, inv["inviter_id"], uid):
+        q(conn, "UPDATE c_ref_invites SET status='excluded', reason='与邀请人同一手机号，不计入' WHERE id=%s AND status='pending'",
+          (inv["id"],))
+        return "excluded"
+    if not _user_phone(conn, uid):
+        return inv["status"]
+    if inv["first_use_at"] is None or (inv.get("first_use_kind") or "") not in QUALIFYING_ORDER_KINDS:
+        return inv["status"]
+    ready_at = inv["first_use_at"]
+    if ready_at.tzinfo is None:
+        ready_at = ready_at.replace(tzinfo=UTC)
+    if datetime.datetime.now(UTC) < ready_at + datetime.timedelta(days=REFUND_DAYS):
+        q(conn, "UPDATE c_ref_invites SET reason='待过退款期（完成后 7 天）' WHERE id=%s AND status='pending'", (inv["id"],))
+        return "pending"
+    if not _active(_cfg(conn)):
+        return inv["status"]
+    if _month_valid_count(conn, inv["inviter_id"]) >= MONTHLY_VALID_CAP:
+        q(conn, "UPDATE c_ref_invites SET reason='本月有效邀请已达 10 人上限，下月再计' WHERE id=%s AND status='pending'", (inv["id"],))
+        return "pending"
+    q(conn, "UPDATE c_ref_invites SET status='valid', validated_at=now(), reason='' WHERE id=%s", (inv["id"],))
+    inv = q(conn, "SELECT * FROM c_ref_invites WHERE id=%s", (inv["id"],), one=True)
+    _reward(conn, inv)
+    return "valid"
+
+def settle_inviter_pending(conn, inviter_id):
+    rows = q(conn, "SELECT invitee_id FROM c_ref_invites WHERE inviter_id=%s AND status='pending' ORDER BY id",
+             (inviter_id,))
+    for r in rows:
+        settle_invitee(conn, r["invitee_id"])
+
+def _invite_label(status, reason=""):
+    if status == "pending" and "待过退款期" in (reason or ""):
+        return "待过退款期"
+    if status == "pending" and "本月有效邀请已达" in (reason or ""):
+        return "待下月计入"
+    label = {"pending": "待完成订单", "valid": "有效", "frozen": "复核中", "excluded": "不计入", "invalid": "无效"}
+    return label.get(status, status)
 
 def _code(conn, uid):
     r = q(conn, "SELECT invite_code FROM c_users WHERE id=%s", (uid,), one=True)
@@ -426,7 +542,9 @@ def _bind(conn, req, u, code):
         return "not_new"
     dh, ih = _touch_device(conn, u["id"], req), _ip_h(req)
     status, reason, flags = "pending", "", []
-    if dh and q(conn, "SELECT 1 AS x FROM c_ref_devices WHERE user_id=%s AND dev_hash=%s", (inviter["id"], dh), one=True):
+    if _same_phone(conn, inviter["id"], u["id"]):
+        status, reason = "excluded", "与邀请人同一手机号，不计入"
+    elif dh and q(conn, "SELECT 1 AS x FROM c_ref_devices WHERE user_id=%s AND dev_hash=%s", (inviter["id"], dh), one=True):
         status, reason = "excluded", "与邀请人同一设备，不计入"
     elif dh and q(conn, """SELECT 1 AS x FROM c_ref_invites WHERE dev_hash=%s AND invitee_id<>%s""", (dh, u["id"]), one=True):
         status, reason = "excluded", "该设备已被其他邀请使用，不计入"
@@ -450,26 +568,32 @@ def _bind(conn, req, u, code):
 def api_ref_me(req: Request):
     with db() as conn:
         c = _cfg(conn)
-        prog = {"active": _active(c), "ends": _ts(c["ends_at"])[:10], "starts": _ts(c["starts_at"])[:10],
-                "budget_left": max(0, c["total_cap_cents"] - _issued_total(conn)) > 0}
+        def _prog():
+            return {"active": _active(c), "ends": _ts(c["ends_at"])[:10], "starts": _ts(c["starts_at"])[:10],
+                    "budget_left": max(0, c["total_cap_cents"] - _issued_total(conn)) > 0}
         u = current_user(conn, req)
         if not u:
-            return {"user": None, "program": prog}
+            return {"user": None, "program": _prog(), "tiers": REF_TIERS_PUBLIC,
+                    "rewards": REF_REWARDS_PUBLIC, "qualify": REF_QUALIFY_PUBLIC}
         _touch_device(conn, u["id"], req)
+        settle_invitee(conn, u["id"])
+        settle_inviter_pending(conn, u["id"])
+        prog = _prog()
         code = _code(conn, u["id"])
-        rows = q(conn, """SELECT i.status,i.created_at,i.first_use_at,u.nickname FROM c_ref_invites i JOIN c_users u ON u.id=i.invitee_id
+        rows = q(conn, """SELECT i.status,i.reason,i.created_at,i.first_use_at,u.nickname FROM c_ref_invites i JOIN c_users u ON u.id=i.invitee_id
                           WHERE i.inviter_id=%s ORDER BY i.id DESC LIMIT 50""", (u["id"],))
         valid = sum(1 for r in rows if r["status"] == "valid")
         cps = q(conn, """SELECT kind,title,amount_cents,status,expires_at FROM c_coupons WHERE user_id=%s AND kind LIKE 'ref_%%'
                          ORDER BY id""", (u["id"],))
-        mine = q(conn, "SELECT status FROM c_ref_invites WHERE invitee_id=%s", (u["id"],), one=True)
-    label = {"pending": "待首次使用", "valid": "有效", "frozen": "复核中", "excluded": "不计入", "invalid": "无效"}
+        mine = q(conn, "SELECT status,reason FROM c_ref_invites WHERE invitee_id=%s", (u["id"],), one=True)
     return {"user": {"id": u["id"]}, "program": prog, "code": code, "link": "/invite?inv=" + code, "valid": valid,
+            "tiers": REF_TIERS_PUBLIC, "rewards": REF_REWARDS_PUBLIC, "qualify": REF_QUALIFY_PUBLIC,
             "invites": [{"name": _mask(r["nickname"]), "joined": _ts(r["created_at"])[:10], "status": r["status"],
-                         "label": label.get(r["status"], r["status"])} for r in rows],
+                         "label": _invite_label(r["status"], r.get("reason") or "")} for r in rows],
             "coupons": [{"kind": r["kind"], "title": r["title"], "amount": r["amount_cents"] // 100, "status": r["status"],
                          "expires": _ts(r["expires_at"])[:10]} for r in cps],
-            "invited_status": mine["status"] if mine else None}
+            "invited_status": mine["status"] if mine else None,
+            "invited_label": _invite_label(mine["status"], mine.get("reason") or "") if mine else None}
 
 @router.post("/api/ref/bind")
 async def api_ref_bind(req: Request):
@@ -488,7 +612,8 @@ async def api_ref_bind(req: Request):
 
 @router.post("/api/ref/use")
 async def api_ref_use(req: Request):
-    """首次使用（查地铁路线 / 收藏一条优惠）。可顺带绑定邀请码。"""
+    """兼容旧客户端：查地铁 / 收藏优惠仍可上报，但不再算作有效邀请，也不发券。
+    若好友已满足新规则（手机号 + 已完成代点/代订订单且过退款期），这里也会结算。"""
     csrf(req)
     d = await _json(req)
     kind = d.get("kind") if d.get("kind") in ("subway", "deal") else None
@@ -501,16 +626,10 @@ async def api_ref_use(req: Request):
         limit("refu:" + str(u["id"]), 30, 3600)
         if d.get("code"):
             _bind(conn, req, u, d.get("code"))
-        inv = q(conn, "SELECT * FROM c_ref_invites WHERE invitee_id=%s FOR UPDATE", (u["id"],), one=True)
-        if not inv:
-            return {"ok": True, "status": "none"}
-        if inv["first_use_at"] is None:
-            q(conn, "UPDATE c_ref_invites SET first_use_at=now(), first_use_kind=%s WHERE id=%s", (kind, inv["id"]))
-            if inv["status"] == "pending" and _active(_cfg(conn)):
-                q(conn, "UPDATE c_ref_invites SET status='valid', validated_at=now() WHERE id=%s", (inv["id"],))
-                _reward(conn, inv)
-                return {"ok": True, "status": "valid", "reward": INVITEE_TITLE}
-        return {"ok": True, "status": inv["status"]}
+        st = settle_invitee(conn, u["id"])
+        if st:
+            return {"ok": True, "status": st, "counted": st == "valid"}
+        return {"ok": True, "status": "none"}
 
 # ---------------- 补录漏绑的邀请（有审计记录） ----------------
 BACKFILL_WINDOW = (datetime.timedelta(seconds=6), datetime.timedelta(seconds=2))   # 日志时间前 6 秒 ~ 后 2 秒内创建的账号
@@ -637,7 +756,7 @@ async def api_admin_referral_invite(iid: int, req: Request):
             raise HTTPException(404, "记录不存在")
         if act == "valid":
             if inv["first_use_at"] is None:
-                q(conn, "UPDATE c_ref_invites SET status='pending', reason='人工放行，待首次使用', reviewed_at=now() WHERE id=%s", (iid,))
+                q(conn, "UPDATE c_ref_invites SET status='pending', reason='人工放行，待完成订单', reviewed_at=now() WHERE id=%s", (iid,))
             else:
                 q(conn, "UPDATE c_ref_invites SET status='valid', validated_at=COALESCE(validated_at,now()), reason='人工判为有效', reviewed_at=now() WHERE id=%s", (iid,))
                 _reward(conn, inv)

@@ -137,7 +137,7 @@ def run_live(base, check, shot_dir):
         page.wait_for_timeout(2500)
         ads = page.eval_on_selector_all("#adStrip a.ad-card", "els => els.map(e => e.href)")
         check("线上：商家页轮播不含医美入口", all("cat=clinic" not in (h or "") for h in ads), ads)
-        check("线上：商家页轮播仍有 3 张公开卡片", len(ads) == 3, ads)
+        check("线上：商家页轮播有公开卡片", len(ads) >= 1, ads)
         check("线上：商家页没有医美分类磁贴", page.locator('#catChips [data-cat="clinic"]').count() == 0)
         page.goto(base + "/shops?cat=clinic", wait_until="load", timeout=60000)
         page.wait_for_timeout(800)

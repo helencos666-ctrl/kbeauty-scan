@@ -35,7 +35,7 @@ def static_checks():
     check("sitemap 不再列活动页", "/event/seoul-movie-awards" not in rd("seo.py").split("SITEMAP_PATHS = [")[1].split("]")[0])
     ended = rd("static", "event-ended.html")
     check("已结束页：回首页、noindex、不提活动名", "回首页" in ended and "noindex" in ended and "电影" not in ended.replace("🎬", ""))
-    check("缓存版本 v105", "lvhan-shell-v106" in rd("static", "sw.js"))
+    check("缓存版本 v105", "lvhan-shell-v107" in rd("static", "sw.js"))
 
 
 def main():

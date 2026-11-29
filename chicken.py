@@ -376,6 +376,9 @@ async def api_admin_chicken_review(req: Request, oid: int):
             raise HTTPException(400, "当前状态不能做这个操作")
         row = q(conn, """UPDATE c_chicken_orders SET status=%s, admin_note=COALESCE(%s, admin_note), updated_at=now()
                          WHERE id=%s RETURNING *""", (new_status, note, oid), one=True)
+        if new_status == "delivered" and row.get("user_id"):
+            from me import settle_invitee
+            settle_invitee(conn, row["user_id"])
     return {"ok": True, "order": _order_out(row, admin=True)}
 
 

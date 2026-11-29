@@ -38,8 +38,8 @@ for key in ("invite", "lanjing-sim", "hamcho-10", "daega-10", "merchant-free", "
 
 inv = by_id.get("invite") or {}
 inv_text = (inv.get("body") or "") + (inv.get("summary") or "")
-check("邀请规则含 10/15/40/80 与上限 150", all(x in inv_text for x in ("10 元", "15 元", "40 元", "80 元", "150 元")))
-check("邀请只计一级且需首次使用", "只计一级" in inv_text and "首次使用" in inv_text)
+check("邀请规则含 10/15/25 与累计 50、满 80", all(x in inv_text for x in ("10 元", "15 元", "25 元", "50 元", "80 元")))
+check("邀请只计一级且需完成订单", "只计一级" in inv_text and "代订或接送机订单" in inv_text and "查地铁、收藏优惠不再计入" in inv_text)
 check("邀请不奖励分享动作", "分享这个动作本身没有奖励" in inv_text)
 check("邀请券不可提现", "不可提现" in inv_text)
 check("邀请链到 /invite", inv.get("href") == "/invite")
@@ -97,8 +97,8 @@ check("pwa.css 有「开」角标", "tab-hot" in pwa_css)
 check("我的页有开业活动入口且保留邀请有奖", 'id="openPromoRow"' in me and 'href="/opening"' in me and 'href="/invite"' in me)
 check("邀请有奖仍在开业活动下方", me.index('id="openPromoRow"') < me.index('href="/invite"'))
 check("存在 /opening 路由与 SEO", 'p_opening' in read("me.py") and '"/opening"' in seo)
-check("sw.js 含活动页与配置", "'/opening'" in sw and "opening-promos.json?v=105" in sw)
-check("sw.js CACHE 为 v76", "lvhan-shell-v106" in sw)
+check("sw.js 含活动页与配置", "'/opening'" in sw and "opening-promos.json?v=107" in sw)
+check("sw.js CACHE 为 v76", "lvhan-shell-v107" in sw)
 
 print("%s passed, %s failed" % (ok, fail))
 if fail:
