@@ -80,12 +80,21 @@ check("api/weather unknown city 404", r.status_code == 404)
 r = c.get("/concerts")
 check("concerts page 200 with official-ticket warning", r.status_code == 200 and "谨防黄牛" in r.text
       and 'id="list"' in r.text and "/api/concerts" in r.text)
+check("concerts page loads ticket helper and copy fallback", r.status_code == 200
+      and "/static/concert-tix.js" in r.text and "LHConcerts.revealHash" in r.text
+      and "复制链接" in r.text and "tix-copy" in r.text, r.text[:200])
 r = c.get("/weather")
 check("weather page 200 with source note", r.status_code == 200 and "远期预报仅供参考" in r.text
       and "/api/weather" in r.text and "釜山" in r.text)
 r = c.get("/")
 check("homepage wires weather and concert UI", r.status_code == 200 and 'href="/weather"' in r.text
       and "briefConcerts" in r.text and "购票信息" in r.text)
+check("homepage concert cards link to /concerts#id and copy ticket urls", r.status_code == 200
+      and "/static/concert-tix.js" in r.text and "brief-con-link" in r.text
+      and "/concerts#" in r.text and "tix-copy" in r.text and "复制链接" in r.text, r.text[r.text.find("briefConcerts"):r.text.find("briefConcerts")+400] if "briefConcerts" in r.text else r.text[:200])
+r = c.get("/static/concert-tix.js")
+check("concert-tix helper is served", r.status_code == 200 and "openOfficial" in r.text
+      and "MicroMessenger" in r.text and "channelsHTML" in r.text)
 
 # fallback path: Open-Meteo fails, MET daily used
 def boom(city):

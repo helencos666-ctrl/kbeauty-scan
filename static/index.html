@@ -388,12 +388,20 @@ body.is-home .disclaimer{display:none}
 .brief-cell.wxlink{text-decoration:none;color:#234}
 .brief-cell.wxlink .more{display:block;margin-top:2px;font-size:11px;color:#146E68}
 .brief-ev i.concert{background:#F3E8FF;color:#6b3fa0}
-.brief-tix{margin:4px 0 2px;background:#F2F8F7;border-radius:10px;padding:6px 8px}
-.brief-tix summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#146E68;list-style:none}
+.brief-con{padding:8px 0}
+.brief-con-link{display:block;color:#234;text-decoration:none}
+.brief-con-link small{display:block;color:#888;font-size:12px}
+.brief-tix{margin:6px 0 2px;background:#F2F8F7;border-radius:10px;padding:0 8px 6px}
+.brief-tix summary{cursor:pointer;display:block;min-height:44px;padding:12px 4px;box-sizing:border-box;font-size:13px;line-height:20px;font-weight:700;color:#146E68;list-style:none}
 .brief-tix summary::-webkit-details-marker{display:none}
+.brief-tix summary:after{content:" ▾";font-weight:400}
+.brief-tix[open] summary:after{content:" ▴"}
 .brief-tix p{margin:6px 0 0;font-size:12px;line-height:1.6;color:#456}
-.brief-tix a{color:#146E68;font-weight:700}
-.brief-more{display:block;padding:8px 0 2px;font-size:13px;font-weight:700;color:#146E68;text-decoration:none}
+.brief-tix a{color:#146E68;font-weight:700;word-break:break-all}
+.tix-ch{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 12px 6px 0;vertical-align:middle}
+.tix-copy{margin:0;border:1px solid #B7D4D1;background:#fff;color:#146E68;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;cursor:pointer}
+.tix-wxhint{font-size:11px;color:#888}
+.brief-more{display:flex;align-items:center;min-height:44px;padding:8px 0 2px;font-size:13px;font-weight:700;color:#146E68;text-decoration:none}
 </style>
 </head>
 <body class="is-home">
@@ -1803,6 +1811,7 @@ drawScenes();
   (window.requestIdleCallback||function(cb){setTimeout(cb,1)})(function(){ if(window.LHSub) LHSub.load(); });
 })();
 </script>
+<script src="/static/concert-tix.js?v=108"></script>
 <script>
 (function(){
   var blk = document.getElementById('briefBlk'); if (!blk || !window.fetch) return;
@@ -1834,23 +1843,30 @@ drawScenes();
     var cons = d.concerts || [];
     if (cons.length) {
       var more = d.concerts_url || '/concerts';
-      document.getElementById('briefConcerts').innerHTML = '<div class="brief-sec">🎤 近期演唱会</div>' + cons.slice(0, 3).map(function(e){
+      var box = document.getElementById('briefConcerts');
+      box.innerHTML = '<div class="brief-sec">🎤 近期演唱会</div>' + cons.slice(0, 3).map(function(e){
         var t = e.ticket || {};
         var tag = e.status === 'ongoing' ? '<i class="on">进行中</i>' : '<i>' + (e.days_to_start === 1 ? '明天开始' : (e.days_to_start === 0 ? '今天开始' : e.days_to_start + '天后')) + '</i>';
-        var links = (t.channels || []).map(function(c){
-          return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>';
-        }).join('　');
-        return '<div class="brief-ev"><i class="concert">🎤 演唱会</i>' + tag + esc(e.title) +
-          '<small>' + md(e.start) + (e.start !== e.end ? '–' + md(e.end) : '') + ' · ' + esc(e.place || '') + (e.fee ? ' · ' + esc(e.fee) : '') + '</small>' +
+        var links = window.LHConcerts
+          ? LHConcerts.channelsHTML(t.channels || [], esc)
+          : (t.channels || []).map(function(c){
+              return '<a class="tix-ext" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.name) + '</a>';
+            }).join('　');
+        var href = '/concerts#' + encodeURIComponent(e.id || '');
+        return '<article class="brief-ev brief-con">' +
+          '<a class="brief-con-link" href="' + esc(href) + '"><i class="concert">🎤 演唱会</i>' + tag + esc(e.title) +
+          '<small>' + md(e.start) + (e.start !== e.end ? '–' + md(e.end) : '') + ' · ' + esc(e.place || '') + (e.fee ? ' · ' + esc(e.fee) : '') + '</small></a>' +
           '<details class="brief-tix"><summary>购票信息</summary>' +
             (t.sale ? '<p>开票时间：' + esc(t.sale) + '</p>' : '') +
             (t.price ? '<p>票价：' + esc(t.price) + '</p>' : '') +
             (links ? '<p>官方渠道：' + links + '</p>' : '') +
             (t.foreigners ? '<p>外国人购票：' + esc(t.foreigners) + '</p>' : '') +
             (t.sold_out_note ? '<p>' + esc(t.sold_out_note) + '</p>' : '') +
+            '<p class="tix-wxhint">微信里如果打不开购票页，请点「复制链接」，再在右上角选「在浏览器中打开」。</p>' +
             '<p>谨防黄牛与诈骗，只在官方渠道购票，转卖实名票可能无法入场。</p>' +
-          '</details></div>';
+          '</details></article>';
       }).join('') + '<a class="brief-more" href="' + esc(more) + '">查看全部演唱会 ›</a>';
+      if (window.LHConcerts) LHConcerts.bind(box);
       document.getElementById('briefEvWrap').hidden = false;
     }
     var ex = d.exhibitions || [];

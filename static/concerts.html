@@ -19,19 +19,23 @@
 .hero h1{margin:4px 0 6px;font-size:22px}
 .hero p{margin:0;font-size:13.5px;line-height:1.65;opacity:.96}
 .warn{background:#FFF6E8;border:1px solid #F0D9A8;color:#6a4a10;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.65;margin:0 0 14px}
-.card{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 4px 16px rgba(20,110,104,.08)}
+.card{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 4px 16px rgba(20,110,104,.08);scroll-margin-top:64px}
 .card h2{margin:0 0 6px;font-size:17px;line-height:1.4}
 .meta{margin:0 0 8px;font-size:13px;color:#555;line-height:1.65}
 .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin:0 6px 6px 0;background:#FFE9C7;color:#8a5a00}
 .tag.on{background:#D8F3EC;color:#0f6b55}
 .tag.concert{background:#F3E8FF;color:#6b3fa0}
-details.tix{margin-top:8px;background:#F2F8F7;border-radius:10px;padding:8px 10px}
-details.tix summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#146E68;list-style:none}
+details.tix{margin-top:8px;background:#F2F8F7;border-radius:10px;padding:0 10px 8px}
+details.tix summary{cursor:pointer;display:block;min-height:44px;padding:12px 2px;box-sizing:border-box;font-weight:700;font-size:13.5px;line-height:20px;color:#146E68;list-style:none}
 details.tix summary::-webkit-details-marker{display:none}
 details.tix summary:after{content:" ▾";font-weight:400}
 details.tix[open] summary:after{content:" ▴"}
 details.tix p{margin:8px 0 0;font-size:13px;line-height:1.65;color:#234}
 details.tix a{color:#146E68;font-weight:700;word-break:break-all}
+.tix-ch{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 12px 6px 0;vertical-align:middle}
+.tix-copy{margin:0;border:1px solid #B7D4D1;background:#fff;color:#146E68;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;cursor:pointer}
+.tix-wxhint{font-size:12px;color:#888}
+
 .note{font-size:12px;color:#888;line-height:1.65;margin:8px 0 20px}
 </style>
 </head>
@@ -56,6 +60,7 @@ details.tix a{color:#146E68;font-weight:700;word-break:break-all}
   <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
   <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
 </nav>
+<script src="/static/concert-tix.js?v=108"></script>
 <script>
 (function(){
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -63,8 +68,9 @@ details.tix a{color:#146E68;font-weight:700;word-break:break-all}
   function chans(t){
     var list = (t && t.channels) || [];
     if (!list.length) return '';
+    if (window.LHConcerts) return LHConcerts.channelsHTML(list, esc);
     return list.map(function(c){
-      return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>';
+      return '<a class="tix-ext" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.name) + '</a>';
     }).join('　');
   }
   fetch('/api/concerts', {credentials:'same-origin'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
@@ -92,14 +98,18 @@ details.tix a{color:#146E68;font-weight:700;word-break:break-all}
           (t.foreigners ? '<p>外国人购票：' + esc(t.foreigners) + '</p>' : '') +
           (t.sold_out_note ? '<p>' + esc(t.sold_out_note) + '</p>' : '') +
           (e.tip ? '<p>' + esc(e.tip) + '</p>' : '') +
+          '<p class="tix-wxhint">微信里如果打不开购票页，请点「复制链接」，再在右上角选「在浏览器中打开」。</p>' +
           '<p>来源：' + esc(e.source || '') + (t.checked ? '（查阅 ' + esc(t.checked) + '）' : '') +
-            (e.source_url ? ' · <a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">查看来源页</a>' : '') + '</p>' +
+            (e.source_url ? ' · <a class="tix-ext" href="' + esc(e.source_url) + '" target="_blank" rel="noopener noreferrer">查看来源页</a>' +
+              '<button type="button" class="tix-copy" data-url="' + esc(e.source_url) + '">复制链接</button>' : '') + '</p>' +
         '</details></article>';
     }).join('');
     document.getElementById('src').textContent = (d.warning || '') + (d.disclaimer ? ' ' + d.disclaimer : '');
+    if (window.LHConcerts){ LHConcerts.bind(box); LHConcerts.revealHash(); }
   }).catch(function(){
     document.getElementById('list').textContent = '读取失败，请稍后重试。';
   });
+  window.addEventListener('hashchange', function(){ if (window.LHConcerts) LHConcerts.revealHash(); });
 })();
 </script>
 <script src="/static/pwa.js?v=106" defer></script>

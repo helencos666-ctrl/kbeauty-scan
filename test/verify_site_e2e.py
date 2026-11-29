@@ -352,6 +352,67 @@ def run_playwright(base, img_paths, shot_dir: Path):
         check("入驻申请可选 6 张图并显示预览", nprev == 6, "preview=%s" % nprev)
         page.screenshot(path=str(shot_dir / "partner-6photos.png"), full_page=True)
 
+        # --- concerts: 卡片进详情、购票信息展开、查看全部（含微信 UA） ---
+        def _dismiss_home_overlays(p):
+            p.add_init_script("""
+              try {
+                var d = new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+                localStorage.setItem('lh_opening_popup_day', d);
+                sessionStorage.setItem('lh_splash_seen','1');
+              } catch (e) {}
+            """)
+        def _close_promo(p):
+            sheet = p.locator("#openPromoSheet:not([hidden]) #opSheetX")
+            if sheet.count():
+                try:
+                    sheet.first.click(timeout=1500)
+                    p.wait_for_timeout(200)
+                except Exception:
+                    p.evaluate("var s=document.getElementById('openPromoSheet'); if(s) s.hidden=true; document.body.classList.remove('lh-overlay-open');")
+
+        wx_ctx = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.50(0x1800323d) NetType/WIFI Language/zh_CN",
+            is_mobile=True,
+            has_touch=True,
+            service_workers="block",
+        )
+        _dismiss_home_overlays(wx_ctx)
+        wx = wx_ctx.new_page()
+        wx.goto(base + "/", wait_until="domcontentloaded", timeout=20000)
+        wx.wait_for_selector("#briefConcerts a.brief-con-link", timeout=15000)
+        _close_promo(wx)
+        first = wx.locator("#briefConcerts a.brief-con-link").first
+        href = first.get_attribute("href") or ""
+        check("首页演唱会卡片链到详情锚点", href.startswith("/concerts#") and len(href) > 11, href)
+        wx.locator("#briefConcerts").scroll_into_view_if_needed()
+        wx.wait_for_timeout(200)
+        wx.screenshot(path=str(shot_dir / "home-concerts.png"), full_page=True)
+        wx.locator("#briefConcerts details.brief-tix summary").first.click()
+        wx.wait_for_timeout(300)
+        open_tix = wx.locator("#briefConcerts details.brief-tix[open]")
+        check("点击购票信息后展开官方渠道和复制按钮", open_tix.count() >= 1 and open_tix.locator("a.tix-ext").count() >= 1 and open_tix.locator("button.tix-copy").count() >= 1,
+              "open=%s links=%s copy=%s" % (open_tix.count(), open_tix.locator("a.tix-ext").count() if open_tix.count() else 0, open_tix.locator("button.tix-copy").count() if open_tix.count() else 0))
+        wx.screenshot(path=str(shot_dir / "home-concert-tix.png"), full_page=True)
+        first.click()
+        wx.wait_for_url("**/concerts**", timeout=10000)
+        wx.wait_for_selector("#list article.card, #list .card", timeout=12000)
+        n_cards = wx.locator("#list article.card, #list .card").count()
+        check("点击卡片进入全部演唱会详情", "/concerts" in wx.url and n_cards >= 3, "url=%s n=%s" % (wx.url, n_cards))
+        wx.wait_for_timeout(400)
+        check("详情页打开对应场次并展开购票信息", ("#" in (wx.url or "")) and wx.locator("details.tix[open]").count() >= 1, wx.url)
+        wx.screenshot(path=str(shot_dir / "concerts-detail.png"), full_page=True)
+        wx.goto(base + "/", wait_until="domcontentloaded", timeout=20000)
+        wx.wait_for_selector("#briefConcerts a.brief-more", timeout=15000)
+        _close_promo(wx)
+        wx.locator("#briefConcerts a.brief-more").click()
+        wx.wait_for_url("**/concerts", timeout=10000)
+        wx.wait_for_selector("#list article.card, #list .card", timeout=12000)
+        all_n = wx.locator("#list article.card, #list .card").count()
+        check("查看全部演唱会页正常列出场次", all_n >= 3 and "谨防黄牛" in wx.content(), "n=%s" % all_n)
+        wx.screenshot(path=str(shot_dir / "concerts-all.png"), full_page=True)
+        wx_ctx.close()
+
         # 本地无数据库时，依赖社区库的接口会 503，这不代表页面脚本出错。
         # 生产环境核验仍应要求 0 个 503 / JS 异常。
         def _ignore_console(e):
