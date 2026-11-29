@@ -72,7 +72,7 @@ pre.ko{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:8px;fo
 </head>
 <body>
 <header class="hd">
-  <a class="back" href="javascript:history.back()" aria-label="返回">‹</a>
+  <a class="back" href="/" aria-label="返回">‹</a>
   <div class="av" id="av">韩</div>
   <div class="who"><div class="nm" id="nm">在线咨询</div><div class="st"><i></i>在线</div></div>
 </header>
@@ -84,6 +84,7 @@ pre.ko{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:8px;fo
 </div>
 <script src="/static/subway.js?v=105"></script>
 <script>
+(function(){ var bk = document.querySelector("a.back"); if (bk) bk.onclick = function(e){ if (history.length > 1){ e.preventDefault(); history.back(); } }; })();
 (function(){
 var slug = location.pathname.split('/').filter(Boolean).pop();
 var M = null, busy = false, sid = null, lastId = 0, seen = {}, BK = null;

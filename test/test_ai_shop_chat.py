@@ -170,4 +170,13 @@ try:
 finally:
     A._CLOCK["offset"] = A.datetime.timedelta(0)
 
+# 线上全站 CSP 只放行带 nonce 的脚本：客服页、店家确认页、设置页的内联脚本都要带 nonce
+import re as _re
+for _path in ("/ai/hamcho", "/ai/dayone", "/ai/hamcho/settings"):
+    _r = c.get(_path)
+    _csp = _r.headers.get("content-security-policy", "")
+    _m = _re.search(r"'nonce-([^']+)'", _csp)
+    _tags = _re.findall(r"<script[^>]*>", _r.text)
+    check(f"{_path} 带 CSP nonce，内联脚本可运行", _r.status_code == 200 and bool(_m) and bool(_tags) and all(('nonce="%s"' % _m.group(1)) in t for t in _tags))
+    check(f"{_path} 不用 javascript: 链接", "javascript:" not in _r.text)
 print("FAILS", fails); sys.exit(1 if fails else 0)

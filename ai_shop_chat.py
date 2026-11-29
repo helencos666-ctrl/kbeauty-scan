@@ -852,21 +852,31 @@ def _shop(slug):
     return s
 
 
+def _nonce_page(name, cache):
+    """线上全站 CSP 只允许带 nonce 的脚本：页面内联脚本加 nonce 后再返回（和站内其它页面一致）。"""
+    from fastapi.responses import HTMLResponse
+    from security import add_nonce, csp, new_nonce
+    with open(os.path.join(BASE, "static", name), encoding="utf-8") as f:
+        html_text = f.read()
+    nonce = new_nonce()
+    return HTMLResponse(add_nonce(html_text, nonce), headers={"Cache-Control": cache, "Content-Security-Policy": csp(nonce)})
+
+
 @router.get("/ai/shop/{token}")
 def p_shop_confirm(token: str):
-    return FileResponse(os.path.join(BASE, "static", "ai-shop-confirm.html"), headers={"Cache-Control": "no-store"})
+    return _nonce_page("ai-shop-confirm.html", "no-store")
 
 
 @router.get("/ai/{slug}/settings")
 def p_ai_settings(slug: str):
     _shop(slug)
-    return FileResponse(os.path.join(BASE, "static", "ai-shop-settings.html"), headers={"Cache-Control": "no-store"})
+    return _nonce_page("ai-shop-settings.html", "no-store")
 
 
 @router.get("/ai/{slug}")
 def p_ai_chat(slug: str):
     _shop(slug)
-    return FileResponse(os.path.join(BASE, "static", "ai-chat.html"), headers={"Cache-Control": "no-cache"})
+    return _nonce_page("ai-chat.html", "no-cache")
 
 
 @router.get("/api/ai-chat/{slug}/meta")
