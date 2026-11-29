@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#146E68">
+<title>店铺智能客服 · 旅韩助手</title>
+<style>
+:root{--primary:#146E68;--ink:#1A2330;--sub:#4A5560;--bg:#F3F7F6;--line:#D5E4E1;--me:#E6F3F1;--kb:0px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.hd{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:5}
+.hd .back{font-size:22px;color:inherit;text-decoration:none;width:28px;text-align:center}
+.hd .av{width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.hd .who{flex:1;min-width:0}
+.hd .nm{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .st{font-size:11px;color:var(--primary);display:flex;align-items:center;gap:5px}
+.hd .st i{width:7px;height:7px;border-radius:50%;background:#1FB36B;display:inline-block}
+.hbtn{border:1px solid var(--primary);color:var(--primary);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
+.chipsbar{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chipsbar::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#F6FBFA;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px}
+.chip:active{background:var(--me)}
+.msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.note{align-self:center;font-size:11px;color:#7b8494;background:#fff;border-radius:999px;padding:3px 10px;text-align:center;max-width:92%}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+.row.me{flex-direction:row-reverse}
+.row .mini{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.bub{max-width:80%;display:flex;flex-direction:column;gap:4px}
+.msg{padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.6;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.05);white-space:pre-wrap;word-break:break-word}
+.row.me .msg{background:var(--me);border-bottom-right-radius:6px}
+.row:not(.me) .msg{border-bottom-left-radius:6px}
+.ai-tag{font-size:10px;color:#7b8494;padding-left:4px}
+.mt{display:flex;gap:8px;align-items:center;padding:0 4px}
+.tr{border:0;background:#fff;color:var(--primary);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;box-shadow:0 1px 4px rgba(20,110,104,.14)}
+.trbox{background:#f4f7ff;color:#345;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.typing{display:inline-flex;gap:4px;padding:14px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9AB7B3;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-4px);opacity:1}}
+.cursor::after{content:"▍";color:var(--primary);animation:bl 1s steps(1) infinite;margin-left:1px}
+@keyframes bl{50%{opacity:0}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;max-width:92%;align-self:flex-start;margin-left:36px;box-shadow:0 2px 10px rgba(0,0,0,.04);font-size:14px}
+.card h4{margin:0 0 8px;font-size:15px}
+.card label{display:block;font-size:12px;color:var(--sub);margin:8px 0 4px}
+.card input,.card select,.card textarea{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.card .two{display:flex;gap:8px}.card .two>div{flex:1;min-width:0}
+.card .ck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:10px}
+.card .ck input{width:auto}
+.btn{display:block;width:100%;margin-top:12px;border:0;background:var(--primary);color:#fff;font-size:15px;font-weight:700;border-radius:12px;padding:11px}
+.btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+.small{font-size:12px;color:var(--sub);line-height:1.55;margin-top:8px}
+.ok{color:#1B7A45;font-weight:800}
+.leg{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.leg:last-child{border:0}
+.leg .ln{flex:none;min-width:44px;text-align:center;color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:3px 6px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links a{flex:1 1 30%;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:13px;color:var(--ink);background:#F6FBFA}
+.addr{margin-top:10px;background:#FFF8EC;border:1px solid #F3D9A8;border-radius:12px;padding:10px;font-size:15px;line-height:1.5}
+.addr b{display:block;font-size:12px;color:#8a5300;margin-bottom:3px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+pre.ko{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:8px;font-size:12px;margin:8px 0 0}
+.bar{flex:none;display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(calc(-1 * var(--kb)));transition:transform .12s}
+.bar textarea{flex:1;resize:none;max-height:110px;min-height:40px;font-size:16px;line-height:1.4;padding:9px 12px;border:1px solid var(--line);border-radius:20px;font-family:inherit;outline:none}
+.bar textarea:focus{border-color:var(--primary)}
+.send{flex:none;height:40px;min-width:56px;border:0;border-radius:20px;background:var(--primary);color:#fff;font-weight:800;font-size:15px}
+.send:disabled{opacity:.45}
+.full{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.full .big{font-size:28px;font-weight:800;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="back" href="javascript:history.back()" aria-label="返回">‹</a>
+  <div class="av" id="av">AI</div>
+  <div class="who"><div class="nm" id="nm">店铺智能客服</div><div class="st"><i></i>AI 智能助手 · 即时回复</div></div>
+  <button class="hbtn" id="human">转人工</button>
+</header>
+<div class="chipsbar" id="chips"></div>
+<main class="msgs" id="msgs" aria-live="polite"></main>
+<div class="bar" id="bar">
+  <textarea id="inp" rows="1" placeholder="问价格、活动、预约或怎么走…" enterkeyhint="send"></textarea>
+  <button class="send" id="send">发送</button>
+</div>
+<script src="/static/subway.js?v=105"></script>
+<script>
+(function(){
+var slug = location.pathname.split('/').filter(Boolean).pop();
+var M = null, state = {}, busy = false;
+var box = document.getElementById('msgs'), inp = document.getElementById('inp'), sendBtn = document.getElementById('send');
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function el(h){ var d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstChild; }
+function bottom(){ requestAnimationFrame(function(){ box.scrollTop = box.scrollHeight; }); }
+function note(t){ box.appendChild(el('<div class="note">'+esc(t)+'</div>')); }
+function addMe(t){ box.appendChild(el('<div class="row me"><div class="bub"><div class="msg">'+esc(t)+'</div></div></div>')); bottom(); }
+function addAi(text){
+  var r = el('<div class="row"><div class="mini">AI</div><div class="bub"><div class="msg"></div><div class="mt"><span class="ai-tag">AI 生成 · 仅供参考</span><button class="tr">译</button></div></div></div>');
+  var m = r.querySelector('.msg'); m.textContent = text||'';
+  r.querySelector('.tr').onclick = function(){ translate(r, m.textContent); };
+  box.appendChild(r); bottom(); return m;
+}
+function typing(){ var r = el('<div class="row" id="typing"><div class="mini">AI</div><div class="bub"><div class="msg typing"><i></i><i></i><i></i></div></div></div>'); box.appendChild(r); bottom(); return r; }
+function translate(row, text){
+  var b = row.querySelector('.tr'); if (b.disabled) return; b.disabled = true; b.textContent = '翻译中';
+  fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,300),dir:'zh2ko'})})
+   .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail||'翻译失败'); return j; }); })
+   .then(function(j){ row.querySelector('.bub').appendChild(el('<div class="trbox">'+esc(j.ko)+'</div>')); b.textContent='已译'; bottom(); })
+   .catch(function(e){ b.disabled=false; b.textContent='译'; alert(e.message); });
+}
+function card(c){
+  var h = '';
+  if (c.type==='booking') return bookingCard();
+  if (c.type==='handoff') h = '<div class="card"><h4>需要真人帮忙？</h4><div class="small">'+(c.reason==='medical'?'医疗问题会转给诊所医护在面诊时说明。':'人工客服会接手这段对话。')+'</div><button class="btn ghost" data-act="human">转人工客服</button></div>';
+  else if (c.type==='ask_shop') h = '<div class="card"><div class="small" style="margin:0">已记下：向店里确认「'+esc(c.topic)+'」，确认后在这里回复您。</div><button class="btn ghost" data-act="human">急的话，转人工更快</button></div>';
+  else if (c.type==='origin_ask'){
+    h = '<div class="card"><h4>您从哪里出发？</h4><div class="chips2">'+['明洞站','弘大入口站','江南站','首尔站','东大门历史文化公园站'].map(function(x){return '<button class="chip" data-origin="'+x+'">'+x+'</button>';}).join('')+
+        '<button class="chip" data-act="geo">📍 用我的位置</button></div><div class="small">也可以直接输入酒店名或地址。</div></div>';
+  } else if (c.type==='route') { routeCard(c.origin); return; }
+  if (!h) return;
+  var n = el(h); bind(n); box.appendChild(n); bottom();
+}
+function bind(n){
+  n.querySelectorAll('[data-act="human"]').forEach(function(b){ b.onclick = human; });
+  n.querySelectorAll('[data-origin]').forEach(function(b){ b.onclick = function(){ send(b.getAttribute('data-origin')); }; });
+  n.querySelectorAll('[data-act="geo"]').forEach(function(b){ b.onclick = geo; });
+}
+function geo(){
+  if (!navigator.geolocation) return alert('当前浏览器不能定位，请输入出发地');
+  navigator.geolocation.getCurrentPosition(function(p){
+    LHSub.load().then(function(D){
+      var best=null, bd=1e9; D.st.forEach(function(s){ var d=Math.pow(s.p[0]-p.coords.longitude,2)+Math.pow(s.p[1]-p.coords.latitude,2); if(d<bd){bd=d;best=s;} });
+      if (best) send(LHSub.label(best));
+    });
+  }, function(){ alert('没拿到位置，请输入出发地'); }, {timeout:8000});
+}
+function today(o){ var d=new Date(Date.now()+9*3600e3+(o||0)*864e5); return d.toISOString().slice(0,10); }
+function slots(){ var a=[]; for(var h=10;h<=21;h++){ ['00','30'].forEach(function(m){ var t=(h<10?'0':'')+h+':'+m; if(M.kind!=='clinic'||(t>='10:30'&&t<='20:30')) a.push(t); }); } return a; }
+function bookingCard(){
+  var clinic = M.kind==='clinic';
+  var h = '<div class="card"><h4>'+(clinic?'预约面诊':'预约订位')+'</h4>'+
+    '<div class="two"><div><label>日期</label><input type="date" name="date" min="'+today()+'" value="'+today(1)+'"></div>'+
+    '<div><label>时间</label><select name="time">'+slots().map(function(t){return '<option'+(t===(clinic?'15:00':'19:00')?' selected':'')+'>'+t+'</option>';}).join('')+'</select></div></div>'+
+    '<div class="two"><div><label>人数</label><select name="party">'+[1,2,3,4,5,6,8,10].map(function(n){return '<option'+(n===(clinic?1:2)?' selected':'')+'>'+n+'</option>';}).join('')+'</select></div>'+
+    '<div><label>姓名（拼音）</label><input name="name" placeholder="如 WANG"></div></div>'+
+    (clinic ? '<label>想了解的项目</label><select name="item"><option>面诊后决定</option>'+M.items.map(function(i){return '<option>'+esc(i)+'</option>';}).join('')+'</select>'+
+              '<label class="ck"><input type="checkbox" name="interp" checked> 需要中文翻译</label>'
+            : '<label class="ck"><input type="checkbox" name="room"> 想要包间</label>')+
+    '<label>备注（可不填）</label><input name="note" placeholder="'+(clinic?'想咨询的问题':'忌口、儿童座椅等')+'">'+
+    (clinic?'<div class="small">过敏史、用药等健康信息不在这里填写，提交后会单独请您同意再填写，只给医生参考。</div>':'')+
+    '<button class="btn" data-act="book">提交预约申请</button></div>';
+  var n = el(h); box.appendChild(n); bottom();
+  n.querySelector('[data-act="book"]').onclick = function(){
+    var f = {}; n.querySelectorAll('input,select').forEach(function(x){ f[x.name] = x.type==='checkbox'? x.checked : x.value; });
+    this.disabled = true; this.textContent = '提交中…'; var btn = this;
+    fetch('/api/ai-chat/'+slug+'/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)})
+     .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail||'提交失败'); return j; }); })
+     .then(function(j){
+       n.innerHTML = '<h4><span class="ok">✓ 已提交</span> 预约申请 '+esc(j.booking_no)+'</h4>'+
+        '<div>'+esc(f.date)+' '+esc(f.time)+' · '+esc(f.party)+' 位'+(clinic?' · '+esc(f.item):'')+'</div>'+
+        '<div class="small">状态：等待'+(clinic?'诊所室长':'店里')+'确认（已为您保留 '+j.hold_minutes+' 分钟）。确认后会在这里和消息里通知您，前一天和到店前 2 小时提醒。</div>'+
+        '<details class="small"><summary>发给店方的韩文消息（预览）</summary><pre class="ko">'+esc(j.shop_message_ko)+'</pre></details>';
+       bottom();
+     }).catch(function(e){ btn.disabled=false; btn.textContent='提交预约申请'; alert(e.message); });
+  };
+}
+function linksHtml(){
+  return '<div class="links"><a target="_blank" rel="noopener" href="'+M.maps.naver+'">Naver 地图</a><a target="_blank" rel="noopener" href="'+M.maps.kakao+'">Kakao 地图</a><a target="_blank" rel="noopener" href="'+M.maps.amap+'">高德（韩国覆盖有限）</a></div>'+
+    '<div class="addr"><b>打车：把这个地址给司机看</b>'+esc(M.address_ko)+'<button class="btn ghost" data-act="show">全屏给司机看</button></div>';
+}
+function finishRoute(n){
+  var s = n.querySelector('[data-act="show"]');
+  if (s) s.onclick = function(){ var f = el('<div class="full"><div class="small">기사님, 여기로 가 주세요.</div><div class="big">'+esc(M.address_ko)+'</div><button class="btn" style="max-width:240px">关闭</button></div>'); f.querySelector('button').onclick=function(){ f.remove(); }; document.body.appendChild(f); };
+  box.appendChild(n); bottom();
+}
+function routeCard(origin){
+  var n = el('<div class="card"><h4>路线：'+esc(origin)+' → '+esc(M.short)+'</h4><div class="small">查询中…</div></div>');
+  box.appendChild(n); bottom();
+  kakaoRoute(origin).then(function(html){ n.innerHTML = html + linksHtml(); finishRoute(n); })
+   .catch(function(){ return subwayRoute(origin).then(function(html){ n.innerHTML = html + linksHtml(); finishRoute(n); }); })
+   .catch(function(){ n.innerHTML = '<h4>没查到从「'+esc(origin)+'」出发的路线</h4><div class="small">我不乱编路线。可以用下面的地图链接导航，或者打车把韩文地址给司机看。</div>' + linksHtml(); finishRoute(n); });
+}
+function getJ(u,o){ return fetch(u,o).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+function kakaoRoute(origin){   // 线上：复用网站现有 Kakao 地点搜索 + 大众交通路线
+  return Promise.all([getJ('/api/place/search?q='+encodeURIComponent(origin)), getJ('/api/place/search?q='+encodeURIComponent(M.map_query))]).then(function(a){
+    var s = a[0].places && a[0].places[0], e = a[1].places && a[1].places[0]; if(!s||!e) throw new Error('place');
+    return getJ('/api/route/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:{x:s.x,y:s.y,name:s.name},e:{x:e.x,y:e.y,name:e.name}})}).then(function(j){
+      var r = j.routes && j.routes[0]; if(!r) throw new Error('none');
+      var legs = r.steps.map(function(st){
+        var mins = Math.max(1,Math.round(st.sec/60)), nm = st.t==='walk'||st.t==='walking' ? '步行' : (st.veh[0]&&st.veh[0].n||st.t);
+        return '<div class="leg"><span class="ln" style="background:'+(nm==='步行'?'#9aa0ad':'#146E68')+'">'+esc(nm)+'</span><div>'+esc(st.g||(nm==='步行'?'步行 '+st.m+' 米':'乘坐 '+(st.stops.length||'')+' 站'))+'<div class="small" style="margin:2px 0 0">约 '+mins+' 分钟</div></div></div>';
+      }).join('');
+      var kk = 'https://map.kakao.com/link/from/'+encodeURIComponent(s.name)+','+s.y+','+s.x+'/to/'+encodeURIComponent(e.name)+','+e.y+','+e.x;
+      return '<h4>路线：'+esc(origin)+' → '+esc(M.short)+'</h4><div class="small" style="margin-top:0">全程约 '+r.min+' 分钟 · 换乘 '+r.xf+' 次'+(r.fare?' · 交通卡约 ₩'+r.fare:'')+'（Kakao 实时路线）</div>'+legs+
+             '<div class="links"><a target="_blank" rel="noopener" href="'+kk+'">Kakao 从这里导航</a>'+(j.link?'<a target="_blank" rel="noopener" href="'+j.link+'">Kakao 详细路线</a>':'')+'</div>';
+    });
+  });
+}
+function subwayRoute(origin){  // 本地 / Kakao 不可用时：复用网站离线地铁数据（OSM），时间为站距估算
+  return LHSub.load().then(function(D){
+    var a = LHSub.search(origin,1)[0], b = LHSub.byKo(M.dest_station_ko);
+    if (!a || !b) throw new Error('nostation');
+    var dest = '<div class="leg"><span class="ln" style="background:#9aa0ad">步行</span><div>'+esc(M.walk_from_station)+'</div></div>';
+    if (a.i===b.i) return '<h4>路线：'+esc(LHSub.label(a))+' → '+esc(M.short)+'</h4><div class="small" style="margin-top:0">您就在附近，步行即可。</div>'+dest;
+    var r = LHSub.route(a.i,b.i); if(!r) throw new Error('noroute');
+    var legs = r.legs.map(function(lg){
+      var L = D.lines[lg.line], term = lg.term>=0 ? '（往 '+LHSub.label(D.st[lg.term])+' 方向）' : '';
+      return '<div class="leg"><span class="ln" style="background:'+L.color+'">'+esc(L.zh)+'</span><div>'+esc(LHSub.label(D.st[lg.from]))+' → '+esc(LHSub.label(D.st[lg.to]))+term+
+             '<div class="small" style="margin:2px 0 0">'+lg.stops.length+' 站 · 约 '+Math.round(lg.min)+' 分钟</div></div></div>';
+    }).join('');
+    var f = LHSub.fare(r);
+    return '<h4>路线：'+esc(LHSub.label(a))+' → '+esc(M.short)+'</h4><div class="small" style="margin-top:0">地铁约 '+r.min+' 分钟 · 换乘 '+(r.legs.length-1)+' 次'+(f?' · 交通卡约 ₩'+f.toLocaleString():'')+
+           '<br>按站间距离估算（数据：OpenStreetMap），实际以地图 App 为准。</div>'+legs+dest;
+  });
+}
+function human(){
+  fetch('/api/ai-chat/'+slug+'/handoff',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"reason":"user"}'})
+   .then(function(r){ return r.json(); }).then(function(j){ note('人工客服已接入排队'); addAi(j.message); });
+}
+function send(text){
+  text = (text||inp.value).trim(); if(!text || busy) return;
+  busy = true; sendBtn.disabled = true; inp.value=''; autosize();
+  addMe(text);
+  var t = typing(), m = null, buf = '';
+  fetch('/api/ai-chat/'+slug+'/stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,state:state})})
+   .then(function(r){
+     if(!r.ok || !r.body) throw new Error('网络不稳定，请重试');
+     var rd = r.body.getReader(), dec = new TextDecoder(), pend = '', cards = [];
+     function pump(){ return rd.read().then(function(x){
+       if (x.done) return;
+       pend += dec.decode(x.value,{stream:true});
+       var parts = pend.split('\n\n'); pend = parts.pop();
+       parts.forEach(function(p){
+         var ev = (p.match(/^event: (.*)$/m)||[])[1], data = JSON.parse((p.match(/^data: (.*)$/m)||[])[1]||'{}');
+         if (ev==='delta'){ if(!m){ t.remove(); m = addAi(''); m.classList.add('cursor'); } buf += data.t; m.textContent = buf; bottom(); }
+         else if (ev==='card') cards.push(data);
+         else if (ev==='done'){ state = data.state||{}; if(m) m.classList.remove('cursor'); cards.forEach(card); }
+       });
+       return pump(); }); }
+     return pump();
+   })
+   .catch(function(e){ t.remove(); addAi('抱歉，'+e.message); })
+   .then(function(){ busy=false; sendBtn.disabled=false; });
+}
+function autosize(){ inp.style.height='auto'; inp.style.height=Math.min(110,inp.scrollHeight)+'px'; }
+inp.addEventListener('input', autosize);
+inp.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); } });
+sendBtn.onclick = function(){ send(); };
+document.getElementById('human').onclick = human;
+// 键盘弹起时输入栏保持在键盘上方（iOS Safari / 微信内置浏览器）
+if (window.visualViewport){
+  var vv = window.visualViewport;
+  var fit = function(){ var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); document.documentElement.style.setProperty('--kb', kb+'px'); bottom(); };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+}
+inp.addEventListener('focus', function(){ setTimeout(bottom, 250); });
+fetch('/api/ai-chat/'+slug+'/meta').then(function(r){ return r.json(); }).then(function(j){
+  M = j; document.title = j.short + ' · 智能客服';
+  document.getElementById('nm').textContent = j.short;
+  document.getElementById('chips').innerHTML = j.chips.map(function(c){ return '<button class="chip">'+esc(c)+'</button>'; }).join('');
+  document.querySelectorAll('#chips .chip').forEach(function(b){ b.onclick = function(){ send(b.textContent); }; });
+  note('本对话由 AI 智能助手即时回复，内容仅供参考；可随时转人工');
+  addAi(j.greeting);
+  LHSub.load();
+});
+})();
+</script>
+</body>
+</html>
