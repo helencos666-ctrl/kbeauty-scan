@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>店铺客服设置</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;margin:0;background:#F3F7F6;color:#1A2330}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;margin:0 0 6px}
+.tip{color:#4A5560;font-size:13px;margin:0 0 16px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input[type=text],select{width:100%;box-sizing:border-box;border:1px solid #D5E4E1;border-radius:10px;padding:10px 12px;font-size:15px}
+.row{display:grid;grid-template-columns:80px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.row span{font-size:13px;color:#4A5560}
+.check{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px}
+button{background:#146E68;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;margin-top:16px}
+.ok{background:#e6f6ea;color:#146E68;padding:8px 12px;border-radius:10px;display:none;margin-top:12px}
+.preview{font-size:16px;font-weight:800;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>客服设置</h1>
+  <p class="tip" id="tip">给这家店起一个和店名相关的昵称。客人看到的是「店名·昵称」，比如 咸草酱蟹·小蟹。</p>
+  <div class="preview" id="preview"></div>
+  <label>客服昵称</label>
+  <input id="nick" type="text" maxlength="12" placeholder="例如 小蟹">
+  <label>每周营业时间</label>
+  <div id="hours"></div>
+  <label class="check"><input id="weekend" type="checkbox"> 周末店里也能回复、确认预约</label>
+  <p class="tip">关掉时，客人在周末问预约进度，会听到「周末店里休息，周一上班确认」。店里已经确认过的，仍把店里的答复告诉客人。</p>
+  <button type="button" id="save">保存</button>
+  <div class="ok" id="ok">已保存</div>
+</div>
+<script>
+(function(){
+var parts = location.pathname.split('/').filter(Boolean);
+var slug = parts[1];
+var key = new URLSearchParams(location.search).get('key') || '';
+var DOW = [['mon','周一'],['tue','周二'],['wed','周三'],['thu','周四'],['fri','周五'],['sat','周六'],['sun','周日']];
+var box = document.getElementById('hours');
+DOW.forEach(function(d){
+  box.insertAdjacentHTML('beforeend','<div class="row" data-d="'+d[0]+'"><span>'+d[1]+'</span><input placeholder="开始 10:30"><input placeholder="结束 21:00"></div>');
+});
+function headers(){ var h={'Content-Type':'application/json'}; if(key) h['X-Shop-Key']=key; return h; }
+function q(d){ return '.row[data-d="'+d+'"] input'; }
+function show(j){
+  document.getElementById('nick').value = j.assistant_nickname || '';
+  document.getElementById('weekend').checked = !!j.weekend_can_reply;
+  document.getElementById('preview').textContent = '客人看到：'+(j.host_name||'');
+  document.getElementById('tip').textContent = '正在设置「'+(j.short||j.name)+'」的客服。';
+  var h=j.open_hours||{};
+  DOW.forEach(function(d){
+    var v=h[d[0]], ins=document.querySelectorAll(q(d[0]));
+    if(v && v[0]){ ins[0].value=v[0]; ins[1].value=v[1]||''; } else { ins[0].value=''; ins[1].value=''; }
+  });
+}
+function collectHours(){
+  var o={};
+  DOW.forEach(function(d){
+    var ins=document.querySelectorAll(q(d[0]));
+    var a=(ins[0].value||'').trim(), b=(ins[1].value||'').trim();
+    o[d[0]] = (a && b) ? [a,b] : null;
+  });
+  return o;
+}
+function load(){
+  fetch('/api/ai-chat/'+slug+'/settings'+(key?'?key='+encodeURIComponent(key):''), {headers:headers()})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail||'无法读取设置'); return j; }); })
+    .then(show).catch(function(e){ alert(e.message); });
+}
+document.getElementById('save').onclick=function(){
+  var body={assistant_nickname:document.getElementById('nick').value.trim(), weekend_can_reply:document.getElementById('weekend').checked, hours:collectHours()};
+  fetch('/api/ai-chat/'+slug+'/settings',{method:'POST',headers:headers(),body:JSON.stringify(body)})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail||'保存失败'); return j; }); })
+    .then(function(j){ show(j); var ok=document.getElementById('ok'); ok.style.display='block'; setTimeout(function(){ ok.style.display='none'; }, 1600); })
+    .catch(function(e){ alert(e.message); });
+};
+document.getElementById('nick').addEventListener('input', function(){
+  var n=this.value.trim(); var prev=document.getElementById('preview');
+  if(prev.dataset.brand) prev.textContent='客人看到：'+prev.dataset.brand+'·'+(n||'…');
+});
+load();
+})();
+</script>
+</body>
+</html>

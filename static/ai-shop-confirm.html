@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>예약 확인 · 여한도우미</title>
+<style>
+:root{--p:#146E68;--ink:#1A2330;--sub:#5A6570;--line:#D5E4E1}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#F3F7F6;color:var(--ink)}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:19px;margin:6px 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border:0}.row b{color:var(--sub);font-weight:600;flex:none}
+.big{font-size:24px;font-weight:800;margin:4px 0 10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;margin-top:10px}
+.ok{background:var(--p);color:#fff}.alt{background:#fff;color:var(--p);border:1.5px solid var(--p)}.no{background:#fff;color:#B3261E;border:1.5px solid #E6B8B4}
+input{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.small{font-size:13px;color:var(--sub);line-height:1.6}.done{text-align:center;font-size:18px;font-weight:800;color:var(--p);padding:20px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="small">여한도우미 AI 예약 · 매장 확인</div>
+  <h1 id="shop">예약 요청</h1>
+  <div class="card" id="info"><div class="small">불러오는 중…</div></div>
+  <div id="acts">
+    <button class="btn ok" id="bConfirm">확정</button>
+    <button class="btn alt" id="bAlt">시간 변경 제안</button>
+    <div class="card hide" id="altBox">
+      <div class="small">가능한 시간을 최대 3개 입력해 주세요. 고객이 하나를 고르면 바로 확정됩니다.</div>
+      <input type="datetime-local" class="alt-t"><input type="datetime-local" class="alt-t"><input type="datetime-local" class="alt-t">
+      <button class="btn alt" id="bAltSend">제안 보내기</button>
+    </div>
+    <button class="btn no" id="bNo">불가</button>
+  </div>
+  <div class="card done hide" id="done"></div>
+  <div class="small">확정 후 고객 안내, 전날·2시간 전 리마인드, 길안내, 도착 체크인은 모두 AI가 처리합니다. 고객이 도착하면 알림을 드립니다.</div>
+</div>
+<script>
+(function(){
+var tok = location.pathname.split('/').filter(Boolean).pop(), api = '/api/ai-chat/shop/'+tok;
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+var ST = {requested:'확인 대기', reschedule_proposed:'시간 변경 제안함', confirmed:'확정됨', declined:'불가 처리됨', arrived:'고객 도착', cancelled:'고객 취소', no_show:'노쇼'};
+function show(d){
+  document.getElementById('shop').textContent = d.shop + ' 예약 요청 #' + d.no;
+  var kind = {activity:'이벤트', regular:'일반'}[d.item_kind] || '상담 후 결정';
+  document.getElementById('info').innerHTML = '<div class="big">'+esc(d.date)+' '+esc(d.time)+' · '+esc(d.party)+'명</div>'+
+    '<div class="row"><b>고객</b><span>'+esc(d.name||'미기재')+' (중국 관광객)</span></div>'+
+    (d.kind==='clinic' ? '<div class="row"><b>희망 항목</b><span>'+esc(d.item||'상담 후 결정')+' ['+kind+']</span></div><div class="row"><b>중국어 통역</b><span>'+(d.interp?'필요':'불필요')+'</span></div>'
+                       : '<div class="row"><b>룸</b><span>'+(d.room?'희망':'무관')+'</span></div>')+
+    (d.note ? '<div class="row"><b>메모</b><span>'+esc(d.note)+'</span></div>' : '')+
+    '<div class="row"><b>상태</b><span id="st">'+esc(ST[d.status]||d.status)+'</span></div>';
+  if (['requested','reschedule_proposed'].indexOf(d.status) < 0) finish(ST[d.status]||d.status);
+}
+function finish(t){ document.getElementById('acts').classList.add('hide'); var e = document.getElementById('done'); e.textContent = t; e.classList.remove('hide'); }
+function act(body, label){
+  fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail||'오류'); return j; }); })
+   .then(function(j){ finish(j.already ? '이미 처리된 예약입니다 ('+(ST[j.status]||j.status)+')' : label); var st = document.getElementById('st'); if (st) st.textContent = ST[j.status]||j.status; })
+   .catch(function(e){ alert(e.message); });
+}
+document.getElementById('bConfirm').onclick = function(){ act({action:'confirm'}, '✓ 확정되었습니다. 고객에게 바로 안내됩니다.'); };
+document.getElementById('bAlt').onclick = function(){ document.getElementById('altBox').classList.toggle('hide'); };
+document.getElementById('bAltSend').onclick = function(){
+  var times = [].slice.call(document.querySelectorAll('.alt-t')).map(function(i){ return i.value.replace('T',' ').slice(0,16); }).filter(Boolean);
+  if (!times.length) return alert('시간을 1개 이상 입력해 주세요');
+  act({action:'reschedule', times:times}, '변경 시간을 고객에게 보냈습니다. 고객이 고르면 알림을 드립니다.');
+};
+document.getElementById('bNo').onclick = function(){ var r = prompt('불가 사유 (선택)') ; if (r===null) return; act({action:'decline', reason:r}, '불가 처리되었습니다. AI가 고객에게 다른 시간을 안내합니다.'); };
+fetch(api).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail||'오류'); return j; }); }).then(show)
+ .catch(function(e){ document.getElementById('info').innerHTML = '<div class="small">'+esc(e.message)+'</div>'; document.getElementById('acts').classList.add('hide'); });
+})();
+</script>
+</body>
+</html>

@@ -665,6 +665,8 @@ from daily_brief import router as daily_brief_router  # noqa: E402
 app.include_router(daily_brief_router)
 from mp_api import router as mp_api_router  # noqa: E402
 app.include_router(mp_api_router)
+from ai_shop_chat import router as ai_shop_chat_router  # noqa: E402
+app.include_router(ai_shop_chat_router)
 _BOOT_T = time.time()
 _SEED_STATE = {"done": False, "error": None}
 
