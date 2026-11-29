@@ -1,0 +1,11 @@
+/* 商家页语言切换与韩→中预览：不改变原有卡片结构 */
+header.has-lang-switch{position:relative}
+.lang-switch{position:absolute;top:10px;right:12px;z-index:2;display:inline-flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font-size:12px;line-height:1;background:rgba(20,110,104,.25)}
+.lang-switch button{appearance:none;margin:0;border:0;background:transparent;color:#fff;padding:5px 9px;font:inherit;cursor:pointer}
+.lang-switch button.on{background:#fff;color:#146E68;font-weight:700}
+.zh-preview{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:12px;color:#5b6b68}
+.zh-preview span{white-space:nowrap;font-weight:700;color:#146E68}
+.zh-preview em{font-style:normal;color:#8a8f99;white-space:nowrap}
+.zh-preview input{flex:1;min-width:0;border:1px dashed #c5d4d2;border-radius:8px;padding:5px 8px;font-size:13px;font-family:inherit;background:#f7fbfa}
+
+header.has-lang-switch h1,header.has-lang-switch>p{padding-right:92px}

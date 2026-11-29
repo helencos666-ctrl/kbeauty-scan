@@ -3048,6 +3048,8 @@ from medical_hub import router as _medical_hub_router   # noqa: E402
 router.include_router(_medical_hub_router)
 from provider_reviews import router as _provider_reviews_router   # noqa: E402
 router.include_router(_provider_reviews_router)
+from merchant_ko import router as _merchant_ko_router  # noqa: E402
+router.include_router(_merchant_ko_router)
 from shop_examples import router as _shop_examples_router   # noqa: E402
 router.include_router(_shop_examples_router)
 from merch import router as _merch_router  # noqa: E402

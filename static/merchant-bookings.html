@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>预约确认 · 旅韩助手</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/merchant-i18n.css?v=1">
+<style>
+.li{border-top:1px solid #EDF3F2;padding:10px 0;font-size:14px}
+.li:first-child{border-top:0}
+.li .ops{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <p style="margin:0 0 6px"><a href="#" id="backManage">← </a></p>
+  <h1 data-i18n="bookTitle">预约确认</h1>
+</header>
+<main>
+  <div class="card" id="box"><div class="loading" data-i18n="loading">加载中…</div></div>
+</main>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/merchant-i18n.js?v=1"></script>
+<script>
+(async function(){
+  var pid = +(location.pathname.match(/\/shops\/p\/(\d+)/) || [0, 0])[1];
+  document.getElementById('backManage').href = '/shops/p/' + pid + '/manage';
+  document.getElementById('backManage').appendChild(document.createTextNode(MH.t('manageTitle')));
+  var box = document.getElementById('box');
+  async function load(){
+    try {
+      var d = await LH.api('GET', '/api/providers/' + pid + '/bookings');
+    } catch (e) {
+      box.innerHTML = '<div class="empty">' + LH.esc(e.message) + '</div><a class="btn primary block" href="/login?next=' + encodeURIComponent(location.pathname) + '">' + MH.t('loginMerch') + '</a>';
+      return;
+    }
+    if (!d.ready){ box.innerHTML = '<div class="empty">' + MH.t('bookNotReady') + '</div>'; return; }
+    if (!d.items || !d.items.length){ box.innerHTML = '<div class="empty">' + MH.t('bookEmpty') + '</div>'; return; }
+    box.innerHTML = d.items.map(function(x){
+      var st = MH.lang() === 'ko' ? x.status_name_ko : x.status_name;
+      var when = (x.slot_at || '').replace('T', ' ').slice(0, 16);
+      var ops = x.can_confirm ? ('<div class="ops"><button class="btn sm primary" data-act="confirm" data-id="' + x.id + '">' + MH.t('bookConfirm') + '</button>' +
+        '<button class="btn sm gray" data-act="decline" data-id="' + x.id + '">' + MH.t('bookDecline') + '</button></div>') : '';
+      return '<div class="li"><b>' + LH.esc(x.item || x.no) + '</b> · ' + LH.esc(st) +
+        '<div class="tip" style="margin:2px 0 0">' + LH.esc(when) + (x.party ? ' · ' + x.party + '인' : '') + (x.no ? ' · #' + LH.esc(x.no) : '') + '</div>' + ops + '</div>';
+    }).join('');
+    box.querySelectorAll('[data-act]').forEach(function(b){
+      b.onclick = async function(){
+        try { await LH.api('POST', '/api/providers/' + pid + '/bookings/' + b.getAttribute('data-id'), {action: b.getAttribute('data-act')}); load(); }
+        catch (e) { alert(e.message); }
+      };
+    });
+  }
+  document.addEventListener('merchant-lang', load);
+  load();
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

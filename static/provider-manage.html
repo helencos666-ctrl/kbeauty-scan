@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>管理我的店铺 · 旅韩助手</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/shop-v2.css?v=112">
+<link rel="stylesheet" href="/static/merchant-i18n.css?v=1">
+<style>
+.f label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+.f input[type=text],.f input[type=date],.f input[type=month],.f input[type=number],.f textarea,.f select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;font-family:inherit;background:#fff}
+.f textarea{min-height:64px}
+.f .two{display:flex;gap:8px}.f .two>div{flex:1;min-width:0}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:inline-flex;align-items:center;gap:4px;margin:0;border:1px solid var(--line);border-radius:10px;padding:4px 9px;color:var(--ink);font-size:13px}
+.li{border-top:1px solid #EDF3F2;padding:10px 0;font-size:14px}
+.li:first-child{border-top:0}
+.li .st{font-size:12px;border-radius:8px;padding:0 6px;margin-left:4px;background:#EEF5F4;color:var(--primary)}
+.li .st.expired,.li .st.hidden{background:#F2F2F2;color:#888}
+.li .ops{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.err{color:#B42318;font-size:13px;margin-top:8px;min-height:1em}
+.subnav{margin:6px 0 0;font-size:13px}
+.subnav a{margin-right:12px}
+</style>
+</head>
+<body>
+<header>
+  <p style="margin:0 0 6px"><a href="/me" id="back" data-i18n="backMe">← 我的</a></p>
+  <h1 id="hname">管理我的店铺</h1>
+  <p id="hsub">本月活动 · 价目表 · 本月折扣（到期自动下架）</p>
+  <p class="subnav" id="subnav"></p>
+</header>
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/merchant-i18n.js?v=1"></script>
+<script>
+(function(){
+  var esc = LH.esc, pid = +(location.pathname.match(/\/shops\/p\/(\d+)/) || [0, 0])[1];
+  var box = document.getElementById('box'), D = null, book = null, plan = null;
+  function $(id){ return document.getElementById(id); }
+  function t(k){ return (window.MH && MH.t) ? MH.t(k) : k; }
+  function zhOr(id){ return (window.MH && MH.zhOr) ? MH.zhOr(id) : ($(id) ? $(id).value : ''); }
+  function fmtKrw(n){ return n == null ? '' : '₩' + Number(n).toLocaleString('en-US'); }
+  function monthBounds(){ var t0 = D.today.split('-'), y = +t0[0], m = +t0[1]; var last = new Date(y, m, 0).getDate(); return [D.today, y + '-' + String(m).padStart(2, '0') + '-' + String(last).padStart(2, '0')]; }
+  async function load(){
+    try { D = await LH.api('GET', '/api/providers/' + pid + '/manage'); }
+    catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div><a class="btn primary block" href="/login?next=' + encodeURIComponent(location.pathname) + '">' + t('loginMerch') + '</a></div>'; return; }
+    try { book = await LH.api('GET', '/api/providers/' + pid + '/bookings'); } catch(e){ book = null; }
+    try { plan = await LH.api('GET', '/api/merchant/plan'); } catch(e){ plan = null; }
+    render();
+  }
+  function stTag(o){ return '<span class="st ' + esc(o.state) + '">' + esc(o.state_name || '') + '</span>'; }
+  function render(){
+    $('hname').textContent = t('manageTitle').replace('管理我的店铺','管理 · ').replace('가게 관리','관리 · ') + D.name;
+    if (MH.lang() === 'ko') $('hname').textContent = '관리 · ' + D.name;
+    else $('hname').textContent = '管理 · ' + D.name;
+    $('hsub').textContent = t('manageSub');
+    var links = '<a href="/shops/p/' + pid + '">' + t('viewShop') + '</a>' +
+      '<a href="/shops/ads">' + t('adsLink') + '</a>';
+    if (book && book.pending) links += '<a href="/shops/p/' + pid + '/bookings">' + t('bookingsLink') + ' ' + book.pending + '</a>';
+    else links += '<a href="/shops/p/' + pid + '/bookings">' + t('bookingsLink') + '</a>';
+    if (D.coupons && D.coupons.length) links += '<a href="/tp/merchant">' + t('coupons') + ' ' + D.coupons.length + '</a>';
+    $('subnav').innerHTML = links;
+    var mb = monthBounds();
+    var pays = D.info.pay_methods || [];
+    var mode = D.price_mode;
+    var html = '<div class="card"><a class="btn ghost block" href="/shops/p/' + pid + '">' + t('viewShop') + '</a>' +
+      '<div class="note-box">请只填写真实的价格和活动。不要写电话、微信、二维码或站外链接；医疗/美容项目不得写效果承诺。到期的活动和折扣会自动下架。</div></div>';
+    html += '<div class="card f" id="modeCard"><h2>' + t('mode') + '</h2>' +
+      '<p style="margin:0 0 6px"><b>' + esc(D.managed_name || '商家自己维护') + '</b>' + (D.managed_since ? '<span class="tip">（' + esc(D.managed_since) + ' 起）</span>' : '') + '</p>' +
+      '<p class="tip" style="margin:0">' + (D.managed_by === 'platform' ? '旅韩助手正在代你维护店铺信息和活动，你也可以随时自己修改。每次修改都会记录是谁改的。' : '你自己维护店铺信息。需要旅韩助手代管时，在「我的 → 意见反馈」或站内咨询告诉我们。') + '</p>' +
+      (D.admin ? '<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px"><b style="font-size:13px">管理员操作</b>' +
+        '<label>代管授权说明（开启时必填）</label><input type="text" id="mNoteA" maxlength="120" value="' + esc(D.managed_note || '') + '" placeholder="例如：店长 11/30 站内咨询同意代管" data-no-zh="1">' +
+        '<label>AI 咨询入口（/ai/ 后面的店铺代码，可留空）</label><input type="text" id="aiSlug" maxlength="31" value="' + esc(D.ai_chat_slug || '') + '" placeholder="例如 hamcho / daega / dayone" data-no-zh="1">' +
+        '<div class="two" style="margin-top:8px"><div><button class="btn sm primary block" type="button" id="mOn">开启代管 / 保存</button></div><div><button class="btn sm gray block" type="button" id="mOff">关闭代管</button></div></div><div class="err" id="mErrA"></div></div>' : '') +
+      '<details style="margin-top:10px"><summary style="font-size:13px;color:var(--primary)">' + t('audit') + '（' + (D.audit || []).length + '）</summary>' +
+      ((D.audit || []).map(function(x){ return '<div class="li" style="font-size:13px"><b>' + esc(x.action_name) + '</b> ' + esc(x.target || '') + '<div class="tip" style="margin:0">' + esc(x.time) + ' · ' + esc(x.who) + '</div></div>'; }).join('') || '<div class="tip">暂无</div>') +
+      '</details></div>';
+    html += '<div class="card f"><h2>' + t('info') + '</h2>' +
+      '<label>' + t('cnService') + '</label><select id="cn">' + Object.keys(D.cn_options).map(function(k){ return '<option value="' + esc(k) + '"' + (k === (D.info.cn_service || '') ? ' selected' : '') + '>' + esc(D.cn_options[k]) + '</option>'; }).join('') + '</select>' +
+      '<label>' + t('pay') + '</label><div class="chk">' + Object.keys(D.pay_options).map(function(k){ return '<label><input type="checkbox" name="pay" value="' + esc(k) + '"' + (pays.indexOf(k) >= 0 ? ' checked' : '') + '>' + esc(D.pay_options[k]) + '</label>'; }).join('') + '</div>' +
+      '<label>' + t('priceMode') + '</label><select id="pmode"><option value="">自动（' + (D.default_mode === 'discount' ? '本月折扣' : '菜单价目表') + '）</option><option value="menu"' + (D.price_mode === 'menu' && D.default_mode !== 'menu' ? ' selected' : '') + '>菜单 / 价目表</option><option value="discount"' + (D.price_mode === 'discount' && D.default_mode !== 'discount' ? ' selected' : '') + '>本月折扣（美容/皮肤管理）</option></select>' +
+      '<label>' + t('transit') + '</label><input type="text" id="transit" maxlength="120" value="' + esc(D.info.transit || '') + '" placeholder="例如：4号线明洞站 6 号出口步行约 3 分钟">' +
+      '<label>' + t('highlights') + '</label><textarea id="hl" maxlength="130" placeholder="例如：中文菜单&#10;可接待团体">' + esc((D.info.highlights || []).join('\n')) + '</textarea>' +
+      '<label>' + t('theme') + '</label><select id="theme"><option value="">自动</option>' + Object.keys(D.theme_options || {}).map(function(k){ return '<option value="' + esc(k) + '"' + (k === D.info.theme ? ' selected' : '') + '>' + esc(D.theme_options[k]) + '</option>'; }).join('') + '</select>' +
+      Object.keys(D.extra_fields || {}).map(function(k){ return '<label>' + esc(D.extra_fields[k]) + '（选填，空着显示「待商家提供」）</label><textarea data-extra="' + esc(k) + '">' + esc((D.info.extra || {})[k] || '') + '</textarea>'; }).join('') +
+      '<p class="tip">地址、营业时间、照片在入驻资料里，如需修改请联系平台。</p>' +
+      '<button class="btn primary block" id="saveInfo" type="button" style="margin-top:10px">' + t('saveInfo') + '</button><div class="err" id="infoErr"></div></div>';
+    if (D.medical || mode === 'discount'){
+      html += '<div class="card f" id="docCard"><h2>👩‍⚕️ ' + t('doctors') + '</h2><p class="tip" style="margin:0 0 6px">店铺首页显示头像行，点进去是医生列表和详情页。只填写诊所同意公开的医生；不写「最好/第一/保证效果」等说法。</p>' +
+        ((D.doctors || []).map(function(d, i){
+          return '<div class="li"><b>' + esc(d.name) + '</b> ' + esc(d.title || '') + (d.hidden ? ' <span class="tip">' + t('hidden') + '</span>' : '') + (d.photo ? ' · ' + t('photoOn') : ' · <span class="tip">' + t('photoOff') + '</span>') +
+            '<div class="tip" style="margin:2px 0 0">授权：' + esc(d.consent_note) + '</div><div class="ops">' +
+            '<label class="btn sm ghost" style="margin:0">' + (d.photo ? t('chgPhoto') : t('upPhoto')) + '<input type="file" accept="image/*" hidden data-dphoto="' + d.id + '"></label>' +
+            '<button class="btn sm ghost" data-doc="edit" data-id="' + d.id + '">' + t('edit') + '</button>' +
+            (i ? '<button class="btn sm gray" data-doc="up" data-id="' + d.id + '">' + t('up') + '</button>' : '') +
+            '<button class="btn sm gray" data-doc="' + (d.hidden ? 'show' : 'hide') + '" data-id="' + d.id + '">' + (d.hidden ? t('show') : t('hide')) + '</button></div></div>';
+        }).join('') || '<div class="empty-mini">还没有医生资料，店铺页暂时显示「待商家提供」。</div>') +
+        '<h3 style="font-size:15px;margin:14px 0 0" id="docFormH">' + t('addDoc') + '</h3><input type="hidden" id="docId">' +
+        '<div class="two"><div><label>' + t('docName') + '</label><input type="text" id="docName" maxlength="20" placeholder="例如：金○○"></div><div><label>' + t('docTitle') + '</label><input type="text" id="docTitle" maxlength="40" placeholder="예를 들어：원장"></div></div>' +
+        '<label>' + t('docSpec') + '</label><input type="text" id="docSpec" maxlength="80" placeholder="例如：埋线提升、皮肤诊疗">' +
+        '<label>' + t('docBio') + '</label><textarea id="docBio" maxlength="600"></textarea>' +
+        '<label>' + t('docConsent') + '</label><input type="text" id="docConsent" maxlength="120" placeholder="例如：DAYONE 院方 11/30 同意展示照片与介绍" data-no-zh="1">' +
+        '<button class="btn primary block" id="docGo" type="button" style="margin-top:10px">' + t('saveDoc') + '</button><div class="err" id="docErr"></div></div>';
+    }
+    html += '<div class="card f" id="actCard"><h2>🔥 ' + t('acts') + '</h2>' +
+      (D.activities.length ? D.activities.map(function(a){
+        return '<div class="li"><b>' + esc(a.title) + '</b>' + stTag(a) + '<div class="tip" style="margin:2px 0 0">' + esc(a.starts_on) + ' ~ ' + esc(a.ends_on) + (a.conditions ? ' · ' + t('cond') + '：' + esc(a.conditions) : '') + '</div>' +
+          '<div class="ops">' + (a.state === 'hidden' ? (a.state !== 'expired' ? '<button class="btn sm ghost" data-act="show" data-id="' + a.id + '">' + t('showAct') + '</button>' : '') :
+            (a.state !== 'expired' ? '<button class="btn sm gray" data-act="hide" data-id="' + a.id + '">' + t('hide') + '</button>' : '')) + '</div></div>';
+      }).join('') : '<div class="empty-mini">还没有活动。发布后会在店铺页和商家列表显示「本月活动」角标。</div>') +
+      '<h3 style="font-size:15px;margin:14px 0 0">' + t('newAct') + '</h3>' +
+      '<label>' + t('actTitle') + '</label><input type="text" id="aTitle" maxlength="40" placeholder="例如：12 月到店消费满额赠饮品">' +
+      '<div class="two"><div><label>' + t('startDate') + '</label><input type="date" id="aStart" value="' + mb[0] + '"></div><div><label>' + t('endDate') + '</label><input type="date" id="aEnd" value="' + mb[1] + '"></div></div>' +
+      '<label>' + t('actDetail') + '</label><textarea id="aDetail" maxlength="300" placeholder="写清楚优惠内容"></textarea>' +
+      '<label>' + t('actCond') + '</label><input type="text" id="aCond" maxlength="200" placeholder="例如：出示旅韩助手店铺页，每人限一次">' +
+      '<button class="btn primary block" id="aGo" type="button" style="margin-top:10px">' + t('publishAct') + '</button><div class="err" id="aErr"></div></div>';
+    if (mode === 'discount'){
+      html += '<div class="card f" id="discCard"><h2>💉 ' + t('discount') + '</h2>' + listPrices(D.discounts, true) +
+        '<h3 style="font-size:15px;margin:14px 0 0">' + t('addDisc') + '</h3>' +
+        '<label>' + t('projName') + '</label><input type="text" id="dItem" maxlength="40" placeholder="写项目名称，不写效果">' +
+        '<div class="two"><div><label>' + t('orig') + '</label><input type="number" id="dOrig" min="1" inputmode="numeric"></div><div><label>' + t('promo') + '</label><input type="number" id="dPromo" min="1" inputmode="numeric"></div></div>' +
+        '<div class="two"><div><label>' + t('month') + '</label><input type="month" id="dMonth" value="' + esc(D.month) + '"></div><div><label>' + t('note') + '</label><input type="text" id="dNote" maxlength="80" placeholder="例如：首次到店"></div></div>' +
+        '<div class="note-box warn">' + esc(D.disclaimer) + '</div>' +
+        '<button class="btn primary block" id="dGo" type="button" style="margin-top:10px">' + t('addDiscBtn') + '</button><div class="err" id="dErr"></div></div>';
+    } else {
+      html += '<div class="card f" id="menuCard"><h2>🍽️ ' + t('menu') + '</h2>' + listPrices(D.menu, false) +
+        '<h3 style="font-size:15px;margin:14px 0 0">' + t('addItem') + '</h3>' +
+        '<div class="two"><div><label>' + t('itemName') + '</label><input type="text" id="mItem" maxlength="40"></div><div><label>' + t('priceKrw') + '</label><input type="number" id="mPrice" min="1" inputmode="numeric"></div></div>' +
+        '<div class="two"><div><label>' + t('note') + '</label><input type="text" id="mNote" maxlength="80" placeholder="例如：2 人份"></div><div><label>' + t('validTo') + '</label><input type="date" id="mTo"></div></div>' +
+        '<p class="tip">人民币价格会按参考汇率自动估算。添加后可以给每道菜上传一张照片。</p>' +
+        '<button class="btn primary block" id="mGo" type="button" style="margin-top:10px">' + t('add') + '</button><div class="err" id="mErr"></div></div>';
+    }
+    box.innerHTML = html;
+    bind();
+    if (window.MH && MH.bindAll) MH.bindAll(box);
+  }
+  function listPrices(arr, disc){
+    if (!arr.length) return '<div class="empty-mini">还没有' + (disc ? '本月折扣' : '菜单价目') + '。</div>';
+    return arr.map(function(it){
+      return '<div class="li"><b>' + esc(it.item) + '</b>' + stTag(it) + '<div class="tip" style="margin:2px 0 0">' +
+        (disc ? t('origPrice') + ' ' + fmtKrw(it.orig_krw) + ' → ' + t('promoPrice') + ' ' + fmtKrw(it.promo_krw) + ' · ' + esc(it.valid_month) : fmtKrw(it.price_krw) + (it.price_cny ? '（约 ¥' + it.price_cny + '）' : '') + (it.valid_to ? ' · ' + t('until') + ' ' + esc(it.valid_to) : '')) +
+        (it.note ? ' · ' + esc(it.note) : '') + (it.photo ? ' · ' + t('photoOn') : '') + '</div><div class="ops">' +
+        (it.state === 'hidden' ? '<button class="btn sm ghost" data-price="show" data-id="' + it.id + '">' + t('show') + '</button>' : '<button class="btn sm gray" data-price="hide" data-id="' + it.id + '">' + t('hide') + '</button>') +
+        (!disc ? '<label class="btn sm ghost" style="margin:0">' + (it.photo ? t('chgPhoto') : t('upPhoto')) + '<input type="file" accept="image/*" hidden data-photo="' + it.id + '"></label>' : '') +
+        '</div></div>';
+    }).join('');
+  }
+  function bind(){
+    async function setMode(on){
+      try { await LH.api('POST', '/api/admin/providers/' + pid + '/managed', {managed: on, note: $('mNoteA').value, ai_chat_slug: $('aiSlug').value}); load(); }
+      catch(e){ LH.showErr($('mErrA'), e.message); }
+    }
+    if ($('mOn')) $('mOn').onclick = function(){ setMode(true); };
+    if ($('mOff')) $('mOff').onclick = function(){ setMode(false); };
+    $('saveInfo').onclick = async function(){
+      var pays = [].slice.call(document.querySelectorAll('input[name=pay]:checked')).map(function(i){ return i.value; });
+      var body = {cn_service: $('cn').value, pay_methods: pays, price_mode: $('pmode').value, transit: zhOr('transit'), highlights: zhOr('hl') || $('hl').value, theme: $('theme').value};
+      document.querySelectorAll('[data-extra]').forEach(function(ta){ body[ta.getAttribute('data-extra')] = ta.value; });
+      try { await LH.api('POST', '/api/providers/' + pid + '/info', body); LH.toast && LH.toast(t('saved')); load(); }
+      catch(e){ LH.showErr($('infoErr'), e.message); }
+    };
+    $('aGo').onclick = async function(){
+      try { await LH.api('POST', '/api/providers/' + pid + '/activities', {title: zhOr('aTitle'), starts_on: $('aStart').value, ends_on: $('aEnd').value, detail: zhOr('aDetail'), conditions: zhOr('aCond')}); LH.toast && LH.toast(t('publishAct')); load(); }
+      catch(e){ LH.showErr($('aErr'), e.message); }
+    };
+    if ($('dGo')) $('dGo').onclick = async function(){
+      try { await LH.api('POST', '/api/providers/' + pid + '/prices', {kind: 'discount', item: zhOr('dItem'), orig_krw: $('dOrig').value, promo_krw: $('dPromo').value, valid_month: $('dMonth').value, note: zhOr('dNote') || $('dNote').value}); load(); }
+      catch(e){ LH.showErr($('dErr'), e.message); }
+    };
+    if ($('mGo')) $('mGo').onclick = async function(){
+      try { await LH.api('POST', '/api/providers/' + pid + '/prices', {kind: 'menu', item: zhOr('mItem'), price_krw: $('mPrice').value, note: zhOr('mNote') || $('mNote').value, valid_to: $('mTo').value}); load(); }
+      catch(e){ LH.showErr($('mErr'), e.message); }
+    };
+    box.querySelectorAll('[data-act]').forEach(function(b){ b.onclick = async function(){
+      try { await LH.api('POST', '/api/providers/' + pid + '/activities/' + b.getAttribute('data-id'), {action: b.getAttribute('data-act')}); load(); } catch(e){ alert(e.message); }
+    }; });
+    box.querySelectorAll('[data-price]').forEach(function(b){ b.onclick = async function(){
+      try { await LH.api('POST', '/api/providers/' + pid + '/prices/' + b.getAttribute('data-id'), {action: b.getAttribute('data-price')}); load(); } catch(e){ alert(e.message); }
+    }; });
+    if ($('docGo')) $('docGo').onclick = async function(){
+      var id = $('docId').value, body = {name: zhOr('docName') || $('docName').value, title: zhOr('docTitle') || $('docTitle').value, specialties: zhOr('docSpec') || $('docSpec').value, bio: zhOr('docBio') || $('docBio').value, consent_note: $('docConsent').value};
+      try { await LH.api('POST', '/api/providers/' + pid + '/doctors' + (id ? '/' + id : ''), body); LH.toast && LH.toast(t('saved')); load(); }
+      catch(e){ LH.showErr($('docErr'), e.message); }
+    };
+    box.querySelectorAll('[data-doc]').forEach(function(b){ b.onclick = async function(){
+      var a = b.getAttribute('data-doc'), id = +b.getAttribute('data-id');
+      if (a === 'edit'){
+        var d = (D.doctors || []).filter(function(x){ return x.id === id; })[0]; if (!d) return;
+        $('docId').value = d.id; $('docName').value = d.name; $('docTitle').value = d.title || ''; $('docSpec').value = (d.specialties || []).join('、'); $('docBio').value = d.bio || ''; $('docConsent').value = d.consent_note || '';
+        $('docFormH').textContent = t('edit') + '：' + d.name; $('docFormH').scrollIntoView({behavior: 'smooth'}); return;
+      }
+      try { await LH.api('POST', '/api/providers/' + pid + '/doctors/' + id, {action: a}); load(); } catch(e){ alert(e.message); }
+    }; });
+    box.querySelectorAll('[data-dphoto]').forEach(function(inp){ inp.onchange = async function(){
+      var f = inp.files && inp.files[0]; if (!f) return;
+      try { var fd = new FormData(); fd.append('photo', await LH.compress(f)); await LH.api('POST', '/api/providers/' + pid + '/doctors/' + inp.getAttribute('data-dphoto') + '/photo', fd); load(); }
+      catch(e){ alert(e.message); }
+    }; });
+    box.querySelectorAll('[data-photo]').forEach(function(inp){ inp.onchange = async function(){
+      var f = inp.files && inp.files[0]; if (!f) return;
+      try { var fd = new FormData(); fd.append('photo', await LH.compress(f)); await LH.api('POST', '/api/providers/' + pid + '/prices/' + inp.getAttribute('data-photo') + '/photo', fd); load(); }
+      catch(e){ alert(e.message); }
+    }; });
+  }
+  document.addEventListener('merchant-lang', function(){ if (D) render(); });
+  load();
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

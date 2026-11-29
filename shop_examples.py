@@ -228,7 +228,7 @@ def p_shops_cat(cat: str):
 def p_shops_cat_alias(cat: str):
     from providers import CANON_CATS, canon
     key = canon(cat)
-    if key in CANON_CATS and cat not in ("start", "join-guide", "examples", "p", "cat"):
+    if key in CANON_CATS and cat not in ("start", "join-guide", "examples", "p", "cat", "ads", "pricing"):
         return RedirectResponse("/shops?cat=" + key, status_code=302)
     raise HTTPException(404, "页面不存在")
 

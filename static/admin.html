@@ -254,6 +254,15 @@
       <div id="setlist"></div>
       <button class="btn primary block" id="setsave" style="margin-top:12px">保存</button>
       <p class="tip">修改后会员页、社区约定页和提示文字立即使用新价格。已开通的会员不受影响。关闭「AI 自动回复」后，旅韩小助手不再对新帖或评论自动回复。</p>
+      <div id="merchantPlan" style="margin-top:18px;border-top:1px dashed #ddd;padding-top:12px">
+        <h3>商家端广告/月费（店铺「광고/요금」页）</h3>
+        <p class="tip">现在入驻免费。两栏默认留空，商家端显示「추후 안내 예정」。没有确定前请不要填价格。</p>
+        <label class="f">月费（留空则显示 추후 안내 예정）</label>
+        <input class="f" id="mpMonthly" maxlength="40" placeholder="留空">
+        <label class="f">滚屏广告（留空则显示 추후 안내 예정）</label>
+        <input class="f" id="mpBanner" maxlength="40" placeholder="留空">
+        <button class="btn ghost" type="button" id="mpSave" style="margin-top:8px">保存广告/月费</button>
+      </div>
     </div>
     <div id="t-promo" style="display:none">
       <div class="card">
@@ -894,6 +903,23 @@ async function settings(){
     return '<label class="f">' + E(x.label) + '</label><input class="f" type="number" step="0.01" min="0" data-k="' + E(x.key) + '" value="' + E(x.value) + '">';
   }).join('');
 }
+
+(function(){
+  async function loadPlan(){
+    try {
+      var d = await call('GET','/api/admin/merchant-plan');
+      document.getElementById('mpMonthly').value = d.monthly_fee || '';
+      document.getElementById('mpBanner').value = d.banner_fee || '';
+    } catch(e){}
+  }
+  var _settings = settings;
+  settings = async function(){ await _settings(); loadPlan(); };
+  document.getElementById('mpSave').onclick = async function(){
+    await call('POST','/api/admin/merchant-plan',{monthly_fee: document.getElementById('mpMonthly').value, banner_fee: document.getElementById('mpBanner').value});
+    msg('广告/月费已保存', false); loadPlan();
+  };
+})();
+
 document.getElementById('setsave').onclick = async function(){
   var body = {}; document.querySelectorAll('#setlist [data-k]').forEach(function(i){ body[i.dataset.k] = i.dataset.bool ? (i.checked ? '1' : '0') : i.value; });
   await call('POST', '/api/admin/settings', body); msg('设置已保存', false); settings();

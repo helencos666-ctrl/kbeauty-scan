@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
 <link rel="stylesheet" href="/static/pwa.css?v=105">
 <link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/merchant-i18n.css?v=1">
 <style>
 .ko{color:#8a8f99;font-size:12px;font-weight:400;margin-left:4px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -28,44 +29,44 @@
 </head>
 <body>
 <header>
-  <h1>🤝 商家/服务商入驻 <span class="ko" style="color:#fff;opacity:.85">입점 신청</span></h1>
-  <p>提交资料 → 平台审核 → 通过后在对应分类展示，访客通过站内咨询联系</p>
-  <p style="margin:8px 0 0"><a class="btn ghost" href="/shops/join-guide" style="display:inline-block">先看入驻教程（3 步）</a>　<a href="/shops" style="color:#fff;opacity:.9">看示范案例</a></p>
+  <h1>🤝 <span data-i18n="signupTitle">商家/服务商入驻</span> <span class="ko ko-hint" style="color:#fff;opacity:.85">입점 신청</span></h1>
+  <p data-i18n="signupSub">提交资料 → 平台审核 → 通过后在对应分类展示，访客通过站内咨询联系</p>
+  <p style="margin:8px 0 0"><a class="btn ghost" href="/shops/join-guide" style="display:inline-block" data-i18n="seeGuide">先看入驻教程（3 步）</a>　<a href="/shops" style="color:#fff;opacity:.9" data-i18n="seeExamples">看示范案例</a></p>
 </header>
 <main>
   <div class="err" id="err" style="display:none"></div>
   <div class="ok" id="ok" style="display:none"></div>
   <div class="card">
-    <h2>可入驻的服务 <span class="ko">입점 가능 업종</span></h2>
+    <h2><span data-i18n="catsTitle">可入驻的服务</span> <span class="ko ko-hint">입점 가능 업종</span></h2>
     <div id="catinfo" class="terms"></div>
     <div class="no"><b>不接受：</b>医美/医院中介或陪诊、代办签证、打包一日游、加价代抢票。<!-- feature:medical-aesthetic -->医美分类仅限合法医疗机构自行入驻，须填写资质。<!-- /feature:medical-aesthetic --></div>
   </div>
   <div class="card" id="formcard">
-    <h2>入驻申请 <span class="ko">입점 신청서</span></h2>
-    <label class="f">服务类别 <span class="ko">업종</span></label>
+    <h2><span data-i18n="applyTitle">入驻申请</span> <span class="ko ko-hint">입점 신청서</span></h2>
+    <label class="f" data-i18n="cat">服务类别 <span class="ko ko-hint">업종</span></label>
     <div class="cats" id="f_cat"></div>
-    <label class="f">店名/服务名称（中文）<span class="ko">상호명(중국어)</span></label><input class="f" id="f_name" maxlength="40" placeholder="例如：弘大某某写真馆">
-    <label class="f">韩文店名（选填）<span class="ko">상호명(한국어, 선택)</span></label><input class="f" id="f_name_ko" maxlength="60" lang="ko">
-    <label class="f">区域 <span class="ko">지역</span></label><select class="f" id="f_area"></select>
-    <label class="f">地址<span class="ko">주소</span> <span id="addrReq" class="ko">住宿和美食代点请填写</span></label><input class="f" id="f_addr" maxlength="120" placeholder="韩文道路名地址，没有门店可留空">
-    <label class="f">服务内容 <span class="ko">서비스 내용</span></label><textarea class="f" id="f_services" rows="4" maxlength="600" placeholder="分点写：提供什么服务、适合谁、不包含什么。不要写电话或微信。"></textarea>
+    <label class="f" data-i18n="nameZh">店名/服务名称（中文）<span class="ko ko-hint">상호명(중국어)</span></label><input class="f" id="f_name" maxlength="40" placeholder="例如：弘大某某写真馆">
+    <label class="f" data-i18n="nameKo">韩文店名（选填）<span class="ko ko-hint">상호명(한국어, 선택)</span></label><input class="f" id="f_name_ko" maxlength="60" lang="ko">
+    <label class="f" data-i18n="area">区域 <span class="ko ko-hint">지역</span></label><select class="f" id="f_area"></select>
+    <label class="f"><span data-i18n="addr">地址</span><span class="ko ko-hint">주소</span> <span id="addrReq" class="ko ko-hint">住宿和美食代点请填写</span></label><input class="f" id="f_addr" maxlength="120" placeholder="韩文道路名地址，没有门店可留空">
+    <label class="f" data-i18n="services">服务内容 <span class="ko ko-hint">서비스 내용</span></label><textarea class="f" id="f_services" rows="4" maxlength="600" placeholder="分点写：提供什么服务、适合谁、不包含什么。不要写电话或微信。"></textarea>
     <p class="tip" id="exLink" style="margin:4px 0 10px"></p>
-    <label class="f">价格 <span class="ko">가격</span></label><textarea class="f" id="f_price" rows="2" maxlength="300" placeholder="例如：半日陪同 请填写价格（韩元）；加项如何计费"></textarea>
-    <label class="f">营业时间（选填）<span class="ko">영업시간(선택)</span></label><input class="f" id="f_hours" maxlength="80" placeholder="例如：每天 10:00–20:00">
+    <label class="f" data-i18n="price">价格 <span class="ko ko-hint">가격</span></label><textarea class="f" id="f_price" rows="2" maxlength="300" placeholder="例如：半日陪同 请填写价格（韩元）；加项如何计费"></textarea>
+    <label class="f" data-i18n="hours">营业时间（选填）<span class="ko ko-hint">영업시간(선택)</span></label><input class="f" id="f_hours" maxlength="80" placeholder="例如：每天 10:00–20:00">
     <div id="licbox" style="display:none">
       <label class="f" id="liclab">营业执照号 / 营运资质（必填）</label>
       <input class="f" id="f_license" maxlength="80" autocomplete="off" placeholder="如：사업자등록번호，或相应营运许可编号">
       <p class="tip" id="lictip" style="margin-top:4px">接送机、租车须有合法营运资质；医美仅限合法医疗机构自行入驻。</p>
     </div>
-    <h3 style="font-size:15px;margin:16px 0 4px">联系方式（加密保存，仅管理员审核时可见）<span class="ko">연락처(암호화 보관, 관리자만 열람)</span></h3>
-    <label class="f">联系人 <span class="ko">담당자</span></label><input class="f" id="f_cname" maxlength="30" autocomplete="name">
-    <label class="f">电话 <span class="ko">전화</span></label><input class="f" id="f_phone" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="+82 10-0000-0000">
-    <label class="f">邮箱 <span class="ko">이메일</span></label><input class="f" id="f_email" maxlength="120" inputmode="email" autocomplete="email">
+    <h3 style="font-size:15px;margin:16px 0 4px"><span data-i18n="contact">联系方式（加密保存，仅管理员审核时可见）</span><span class="ko ko-hint">연락처(암호화 보관, 관리자만 열람)</span></h3>
+    <label class="f" data-i18n="contactName">联系人 <span class="ko ko-hint">담당자</span></label><input class="f" id="f_cname" maxlength="30" autocomplete="name">
+    <label class="f" data-i18n="phone">电话 <span class="ko ko-hint">전화</span></label><input class="f" id="f_phone" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="+82 10-0000-0000">
+    <label class="f" data-i18n="email">邮箱 <span class="ko ko-hint">이메일</span></label><input class="f" id="f_email" maxlength="120" inputmode="email" autocomplete="email">
     <label class="f">KakaoTalk ID</label><input class="f" id="f_kakao" maxlength="40" autocomplete="off">
     <p class="tip" style="margin-top:4px">三项至少填一项。· 셋 중 하나 이상 입력해 주세요.</p>
-    <label class="f">店铺展示照片（最多 6 张，选填）<span class="ko">사진(최대 6장, 선택)</span></label><input type="file" id="f_photos" accept="image/jpeg,image/png,image/webp" multiple><p class="tip" id="phn" style="margin-top:4px">建议上传门头/形象、服务场景和价目，最多 6 张。不要放二维码或联系方式。</p><div id="phprev" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+    <label class="f" data-i18n="photos">店铺展示照片（最多 6 张，选填）<span class="ko ko-hint">사진(최대 6장, 선택)</span></label><input type="file" id="f_photos" accept="image/jpeg,image/png,image/webp" multiple><p class="tip" id="phn" style="margin-top:4px">建议上传门头/形象、服务场景和价目，最多 6 张。不要放二维码或联系方式。</p><div id="phprev" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
     <div class="hp" aria-hidden="true"><label>Website<input id="f_website" tabindex="-1" autocomplete="off"></label></div>
-    <details style="margin-top:14px" open><summary style="cursor:pointer;font-weight:700;font-size:14px">入驻须知 · 입점 안내</summary>
+    <details style="margin-top:14px" open><summary style="cursor:pointer;font-weight:700;font-size:14px"><span data-i18n="termsTitle">入驻须知</span> · 입점 안내</summary>
       <ul class="terms">
         <li>提交的信息由平台人工审核，通过后才会公开展示；资料不实、超出上述类别或收到有效投诉时，平台可随时下架。· 모든 정보는 심사 후 게시되며, 허위·업종 외·민원 시 게시 중단될 수 있습니다.</li>
         <li>目前不收取入驻费（暂定，如有调整会提前告知，不会自动扣费）。· 현재 입점비 없음(변경 시 사전 안내, 자동 결제 없음).</li>
@@ -78,7 +79,7 @@
     <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--sub);margin-top:10px;line-height:1.6">
       <input type="checkbox" id="f_agree" style="margin-top:3px"> 我已阅读并同意入驻须知和<a href="/privacy" target="_blank" style="color:#2c7be5">隐私政策</a>，确认所填信息真实。· 안내와 개인정보 처리방침에 동의하며 정보가 사실임을 확인합니다.
     </label>
-    <button class="btn primary block" type="button" id="fsend" style="margin-top:12px">提交申请 · 신청하기</button>
+    <button class="btn primary block" type="button" id="fsend" style="margin-top:12px" data-i18n="submit">提交申请 · 신청하기</button>
   </div>
   <p style="font-size:12px;color:#888;text-align:center;margin:10px 0 16px;line-height:1.7">旅韩助手为个人运营的信息网站，仅作信息展示，不是旅行社，不代办签证。<br><a href="/shops" style="color:#2c7be5">去商家页看看</a> · <a href="/terms" style="color:#2c7be5">用户协议</a> · <a href="/privacy" style="color:#2c7be5">隐私政策</a></p>
 </main>
@@ -91,6 +92,7 @@
   <a href="/me"><i>👤</i>我的</a>
 </nav>
 <script src="/static/community.js?v=105"></script>
+<script src="/static/merchant-i18n.js?v=1"></script>
 <script>
 (async function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -113,24 +115,40 @@
     show(err, (window.LH_FLAGS && LH_FLAGS.unavailable_detail) || (window.LH_FLAGS && LH_FLAGS.unavailable_message) || '该项目暂未开放');
     pre = '';
   }
-  $('catinfo').innerHTML = '<ol style="padding-left:18px;margin:0">' + meta.cats.map(function(c){ return '<li><b>' + LH.esc(c.name) + '</b> <span class="ko">' + LH.esc(c.name_ko) + '</span><br>' + LH.esc(c.desc) + '</li>'; }).join('') + '</ol>';
-  $('f_cat').innerHTML = meta.cats.map(function(c, i){
-    var chk = (pre && c.key === pre) || (!pre && i === 0);
-    return '<label><input type="radio" name="cat" value="' + c.key + '"' + (chk ? ' checked' : '') + '><span><b>' + LH.esc(c.name) + '</b><span class="ko" style="margin:0">' + LH.esc(c.name_ko) + '</span></span></label>';
-  }).join('');
+  function isKo(){ return window.MH && MH.lang() === 'ko'; }
+  function catName(c){ return isKo() && c.name_ko ? c.name_ko : c.name; }
+  function renderCats(){
+    $('catinfo').innerHTML = '<ol style="padding-left:18px;margin:0">' + meta.cats.map(function(c){
+      return '<li><b>' + LH.esc(catName(c)) + '</b>' + (isKo() ? '' : ' <span class="ko ko-hint">' + LH.esc(c.name_ko) + '</span>') + '<br>' + LH.esc(c.desc) + '</li>';
+    }).join('') + '</ol>';
+    var cur = cat();
+    $('f_cat').innerHTML = meta.cats.map(function(c, i){
+      var chk = (cur && c.key === cur) || (!cur && ((pre && c.key === pre) || (!pre && i === 0)));
+      return '<label><input type="radio" name="cat" value="' + c.key + '"' + (chk ? ' checked' : '') + '><span><b>' + LH.esc(catName(c)) + '</b>' + (isKo() ? '' : '<span class="ko ko-hint" style="margin:0">' + LH.esc(c.name_ko) + '</span>') + '</span></label>';
+    }).join('');
+    document.querySelectorAll('input[name=cat]').forEach(function(r){ r.onchange = syncCat; });
+  }
   $('f_area').innerHTML = meta.areas.map(function(a){ return '<option>' + LH.esc(a) + '</option>'; }).join('');
   function cat(){ var r = document.querySelector('input[name=cat]:checked'); return r ? r.value : ''; }
   function syncCat(){
     var c = cat();
     var needLic = licenseCats.indexOf(c) >= 0;
     $('licbox').style.display = needLic ? 'block' : 'none';
-    $('addrReq').textContent = addressCats.indexOf(c) >= 0 ? '（此类请填写地址）' : '（没有门店可留空）';
+    $('addrReq').textContent = addressCats.indexOf(c) >= 0
+      ? (isKo() ? '(이 업종은 주소 필요)' : '（此类请填写地址）')
+      : (isKo() ? '(매장 없으면 비워도 됩니다)' : '（没有门店可留空）');
     var tips = {airport:'接送机仅限单程交通（机场↔酒店），须有合法营运资质，不接受包车游览。', car:'租车须有合法营运资质。', clinic:'医美仅限合法医疗机构自行入驻，请填写执照或诊疗资质；不接受中介或陪诊。'};
-    $('lictip').textContent = tips[c] || '请填写合法经营资质。';
+    var tipsKo = {airport:'공항↔호텔 단거리만, 합법 운행 자격 필요.', car:'합법 운행 자격이 필요합니다.', clinic:'합법 의료기관만 직접 입점. 중개·동행 진료는 안 됩니다.'};
+    $('lictip').textContent = isKo() ? (tipsKo[c] || '합법 자격 정보를 적어 주세요.') : (tips[c] || '请填写合法经营资质。');
     var ex = $('exLink');
-    ex.innerHTML = '不确定怎么写？先看「<a href="/shops/examples/' + encodeURIComponent(c) + '" style="color:#146E68">本分类示范案例（仅供参考，非真实商家）</a>」。';
+    ex.innerHTML = isKo()
+      ? '작성 예시는 「<a href="/shops/examples/' + encodeURIComponent(c) + '" style="color:#146E68">이 업종 예시(실제 가게 아님)</a>」를 보세요.'
+      : '不确定怎么写？先看「<a href="/shops/examples/' + encodeURIComponent(c) + '" style="color:#146E68">本分类示范案例（仅供参考，非真实商家）</a>」。';
   }
-  document.querySelectorAll('input[name=cat]').forEach(function(r){ r.onchange = syncCat; }); syncCat();
+  renderCats();
+  syncCat();
+  document.addEventListener('merchant-lang', function(){ renderCats(); syncCat(); if (window.MH) MH.apply(document.getElementById('formcard')); });
+  if (window.MH && MH.bindAll) MH.bindAll(document.getElementById('formcard'));
   if (!meta.open){ show(err, '入驻申请暂未开放，请稍后再来。'); $('fsend').disabled = true; }
   if (!me || !me.user){
     var hint = document.createElement('p');
@@ -161,6 +179,13 @@
     var fd = new FormData();
     fd.append('category', cat());
     [['name','f_name'],['name_ko','f_name_ko'],['area','f_area'],['address','f_addr'],['services','f_services'],['price','f_price'],['hours','f_hours'],['license','f_license'],['contact_name','f_cname'],['phone','f_phone'],['email','f_email'],['kakao','f_kakao'],['website','f_website']].forEach(function(p){ fd.append(p[0], $(p[1]).value); });
+    if (window.MH){
+      var nameZh = MH.zhOr('f_name'), svcZh = MH.zhOr('f_services'), priceZh = MH.zhOr('f_price'), hoursZh = MH.zhOr('f_hours');
+      if (nameZh && nameZh !== $('f_name').value){ fd.set('name', nameZh); if (!$('f_name_ko').value.trim() && MH.hasHangul($('f_name').value)) fd.set('name_ko', $('f_name').value.trim()); }
+      if (svcZh) fd.set('services', svcZh);
+      if (priceZh) fd.set('price', priceZh);
+      if (hoursZh) fd.set('hours', hoursZh);
+    }
     fd.append('agree', '1'); fd.append('t', String(T0));
     var files = Array.prototype.slice.call(phInput.files || [], 0, 6);
     for (var i=0;i<files.length;i++){
