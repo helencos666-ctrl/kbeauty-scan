@@ -627,3 +627,11 @@
 - 会话页去掉底栏，前台约 3 秒轮询；每条消息可按需中韩翻译（Cloudflare Workers AI 免费额度，失败不阻塞）
 - 后台举报增加「用户」类型；图片仅会话双方（及管理员）可查看
 - sw v50 → v51
+
+## 旅行币积分 第 1 阶段（分支 feat/travel-points，未上线）
+- 「旅行豆」更名「旅行币积分 / 여행포인트 / Travel Points」，余额和明细 1:1 保留。
+- 新模块 travel_points.py：到店扫码（商家员工页动态码，30 秒一换、HMAC 签名、60 秒内有效）、点评审核得分、邀请好友首次到店得分、商家出资优惠券兑换 + 员工 PIN 登录核销、过期/取消自动退回积分。
+- 账本 c_points_ledger 只追加（触发器禁止 UPDATE，DELETE 仅注销账号时放行），每笔带 counter_account 对方账户，可对账。
+- 风控：每日总上限 200、同设备多账号拦截、同网络多账号标记/到店拦截、商家扫码异常标记、24 小时 3 次异常自动冻结；管理员冻结/调整必须写理由并写入只追加日志 tp_admin_log。
+- 页面：/points（重做）、/points/rules、/tp/scan、/tp/merchant；「我的」页积分卡。缓存 v105。
+- 测试：test/test_travel_points.py。

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>到店打卡 · 旅韩助手</title>
+<meta name="description" content="旅韩助手旅行币积分到店打卡。">
+<meta name="theme-color" content="#0f1f3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅韩助手">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/travel-points/tp.css?v=105">
+</head>
+<body>
+<header class="tp-head">
+  <h1>到店打卡</h1>
+  <p>旅行币积分 · 여행포인트</p>
+</header>
+<main>
+  <div class="card" style="text-align:center" id="box">
+    <img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="96" height="96" style="width:96px;height:96px;border-radius:50%">
+    <p id="msg" style="font-size:16px;line-height:1.7">正在打卡…</p>
+    <div id="act"></div>
+  </div>
+  <div class="tp-disc">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。</div>
+</main>
+<nav>
+  <a href="/"><i>🏠</i>首页</a>
+  <a href="/?tab=sub"><i>🚇</i>地铁</a>
+  <a href="/?tab=card"><i>💬</i>翻译</a>
+  <a href="/community"><i>🧭</i>韩友圈</a>
+  <a href="/?tab=more"><i>☰</i>全部</a>
+  <a href="/me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var E = LH.esc, p = new URLSearchParams(location.search), m = (p.get('m') || '').toLowerCase(), t = p.get('t') || '';
+  var msg = document.getElementById('msg'), act = document.getElementById('act');
+  if (!/^[a-z0-9-]{2,40}$/.test(m) || !/^\d{6}$/.test(t)){ msg.textContent = '二维码不完整，请重新扫描店员手机上的二维码。'; return; }
+  var d = await LH.userbar();
+  if (!d || !d.user){
+    msg.textContent = '登录后才能打卡领积分。登录后回到这里，请再扫一次店员手机上的二维码（30 秒更新一次）。';
+    act.innerHTML = '<a class="btn primary block" href="/login?next=' + encodeURIComponent('/points') + '">免费注册 / 登录</a>';
+    return;
+  }
+  try {
+    var r = await LH.api('POST', '/api/tp/scan', {m: m, t: t});
+    msg.innerHTML = (r.awarded ? '<b style="font-size:28px;color:#b8862b">+' + r.awarded + '</b><br>' : '') + E(r.reason) + '<br><span class="tip">当前积分 ' + r.balance + '</span>';
+  } catch(e){ msg.textContent = e.message; }
+  act.innerHTML = '<a class="btn primary block" href="/points">查看我的积分</a>';
+  history.replaceState(null, '', '/tp/scan');
+})();
+</script>
+</body>
+</html>

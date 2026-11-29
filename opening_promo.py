@@ -1,4 +1,4 @@
-"""开业活动：可开关与起止日期、签到双倍、前 100 名注册 +50 旅行豆（原子名额）、地铁攻略卡。"""
+"""开业活动：可开关与起止日期、签到双倍、前 100 名注册 +50 旅行币积分（原子名额）、地铁攻略卡。"""
 from __future__ import annotations
 
 import csv
@@ -100,7 +100,7 @@ def public_state(conn):
         "checkin_points": (CHECKIN_BASE * CHECKIN_MULT) if active else CHECKIN_BASE,
         "checkin_base": CHECKIN_BASE,
         "badge": "开业双倍" if active else None,
-        "rules": "活动期间每日签到可获 %d 旅行豆（开业双倍）。活动期内前 %d 名新注册用户额外获得 %d 旅行豆（名额有限，以系统记录为准，封禁或重复账号不计入）。每位新用户获赠「地铁攻略卡」，可打开首尔地铁攻略。" % (
+        "rules": "活动期间每日签到可获 %d 旅行币积分（开业双倍）。活动期内前 %d 名新注册用户额外获得 %d 旅行币积分（名额有限，以系统记录为准，封禁或重复账号不计入）。每位新用户获赠「地铁攻略卡」，可打开首尔地铁攻略。" % (
             CHECKIN_BASE * CHECKIN_MULT, CAP, BONUS_POINTS),
     }
 

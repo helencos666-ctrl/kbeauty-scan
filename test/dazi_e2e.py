@@ -75,10 +75,10 @@ def _api_checks(base, check, tag, live):
     # 分享不再加豆
     r = c.post("/api/points/event", json={"kind": "share", "target_type": "post", "target_id": "1"}, headers=H)
     check(f"[{tag}] 分享不再加豆（接口 awarded=0）", r.status_code == 200 and r.json().get("awarded") == 0 and "不再" in (r.json().get("reason") or ""), r.text[:200])
-    js = c.get("/static/community.js?v=104").text
-    check(f"[{tag}] 前端分享不再请求加豆", "kind: 'share'" not in js and "旅行豆 +" not in js)
+    js = c.get("/static/community.js?v=105").text
+    check(f"[{tag}] 前端分享不再请求加豆", "kind: 'share'" not in js and "旅行币积分 +" not in js)
     pts = c.get("/points").text
-    check(f"[{tag}] 旅行豆说明不再写分享奖励", "分享奖励" not in pts and "分享同一条内容" not in pts and "签到、分享" not in pts)
+    check(f"[{tag}] 旅行币积分说明不再写分享奖励", "分享奖励" not in pts and "分享同一条内容" not in pts and "签到、分享" not in pts)
     if live:
         for qs in ["", "?city=seoul", "?kind=food", "?tab=merchant", "?city=jeju&kind=day", "?gender=female", "?date=2026-12-01", "?kw=首尔搭子"]:
             r = c.get("/api/dazi/posts" + qs)

@@ -1,9 +1,9 @@
-"""旅韩助手 · 旅行豆、新人券、推荐店铺（本地功能，不涉及真实支付）
+"""旅韩助手 · 旅行币积分（原「旅行豆」，余额 1:1 沿用）、新人券、推荐店铺（本地功能，不涉及真实支付）
 
-- 旅行豆：签到、查地铁、用沟通卡、完善资料；兑换项仅占位
-- 分享不再发放旅行豆（微信规范把积分视为利益，分享给豆属诱导分享）；分享功能保留，历史记录与已发放的豆不动
+- 旅行币积分：签到、查地铁、用沟通卡、完善资料；兑换项仅占位
+- 分享不再发放旅行币积分（微信规范把积分视为利益，分享给豆属诱导分享）；分享功能保留，历史记录与已发放的豆不动
 - 新人券：注册时发放一张立减 ¥9.9，仅展示，人工开通时由管理员核对抵扣
-- 推荐店铺：用户提交后待审核，通过后才公开，并通过后发放旅行豆
+- 推荐店铺：用户提交后待审核，通过后才公开，并通过后发放旅行币积分
 密钥、数据库地址只从环境变量读取，不写入日志或前端。
 """
 import datetime, re
@@ -15,7 +15,7 @@ from community import (
 
 router = APIRouter()
 
-POINTS_NAME = "旅行豆"
+POINTS_NAME = "旅行币积分"
 WELCOME_KIND = "welcome_99"
 WELCOME_TITLE = "新人券 立减¥9.9"
 WELCOME_CENTS = 990
@@ -39,7 +39,7 @@ POINT_RULES = {
     "streak_bonus": {"points": 0, "daily_cap": 0, "label": "连续签到奖励"},
 }
 USER_EVENT_KINDS = ("share", "subway", "card", "profile")
-SHARE_NO_REWARD = "分享不再发放旅行豆，分享功能照常使用"
+SHARE_NO_REWARD = "分享不再发放旅行币积分，分享功能照常使用"
 SHARE_TARGET_TYPES = ("post", "shop", "merchant", "trip", "card", "subway", "chicken")
 
 REDEEM_CATALOG = [
@@ -283,12 +283,15 @@ def _rules_out(counts):
     return out
 
 
-def _award(conn, uid, kind, *, item_key=None, idempotency_key=None, note=None, require_profile=False):
+def _award(conn, uid, kind, *, item_key=None, idempotency_key=None, note=None, require_profile=False, req=None):
     rule = POINT_RULES[kind]
     if rule.get("retired"):
         return {"ok": True, "awarded": 0, "reason": SHARE_NO_REWARD}
     day = kst_today()
     q(conn, "SELECT id FROM c_users WHERE id=%s FOR UPDATE", (uid,), one=True)
+    import travel_points as TP
+    if TP.is_frozen(conn, uid)[0]:
+        return {"ok": True, "awarded": 0, "already": False, "reason": "积分账户正在人工复核，暂不发放", "balance": _balance(conn, uid)}
 
     if idempotency_key:
         prev = q(conn, "SELECT id,points FROM c_points_ledger WHERE user_id=%s AND idempotency_key=%s",
@@ -331,9 +334,18 @@ def _award(conn, uid, kind, *, item_key=None, idempotency_key=None, note=None, r
         pts, badge = checkin_points(conn)
         if badge and not note:
             note = "每日签到（" + badge + "）"
-    row = q(conn, """INSERT INTO c_points_ledger(user_id,kind,points,day,item_key,idempotency_key,note)
-                     VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id""",
-            (uid, kind, pts, day, item_key, idempotency_key, note or rule["label"]), one=True)
+    if req is not None and kind == "checkin":
+        why = TP.risk_check(conn, uid, req, kind)
+        if why:
+            return {"ok": True, "awarded": 0, "already": False, "reason": why, "balance": _balance(conn, uid)}
+    pts = TP.cap_points(conn, uid, pts)      # 每日总上限（所有途径合计）
+    if pts <= 0:
+        return {"ok": True, "awarded": 0, "already": False, "balance": _balance(conn, uid),
+                "reason": "今天获得的积分已达上限（%d），明天再来" % TP.DAILY_TOTAL_CAP}
+    row = q(conn, """INSERT INTO c_points_ledger(user_id,kind,points,day,item_key,idempotency_key,note,ip_hash,dev_hash)
+                     VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id""",
+            (uid, kind, pts, day, item_key, idempotency_key, note or rule["label"],
+             TP.ip_hash(req) if req is not None else None, TP.dev_hash(req) if req is not None else None), one=True)
     if not row:
         return {"ok": True, "awarded": 0, "already": True, "reason": "已经领取过了", "balance": _balance(conn, uid)}
     out = {"ok": True, "awarded": pts, "already": False, "reason": None, "ledger_id": row["id"],
@@ -388,7 +400,7 @@ def api_points_checkin(req: Request):
         u = need_user(conn, req)
         limit("ptck:" + str(u["id"]), 10, 60, "操作太频繁，请稍后再试")
         limit("ptckip:" + ip_of(req), 30, 60, "操作太频繁，请稍后再试")
-        result = _award(conn, u["id"], "checkin", item_key="checkin", note="每日签到")
+        result = _award(conn, u["id"], "checkin", item_key="checkin", note="每日签到", req=req)
         streak = _streak(conn, u["id"], kst_today())
         if result["awarded"]:
             result["reason"] = "签到成功，获得 %d %s" % (result["awarded"], POINTS_NAME)
@@ -422,7 +434,7 @@ async def api_points_event(req: Request):
         limit("ptev:" + str(u["id"]), 20, 60, "操作太频繁，请稍后再试")
         limit("ptevip:" + ip_of(req), 60, 60, "操作太频繁，请稍后再试")
         limit("ptevd:" + str(u["id"]), 200, 86400, "今天操作次数太多，请明天再试")
-        result = _award(conn, u["id"], kind, item_key=item_key, idempotency_key=idem)
+        result = _award(conn, u["id"], kind, item_key=item_key, idempotency_key=idem, req=req)
         return _points_payload(conn, u["id"], result)
 
 
@@ -542,7 +554,7 @@ async def api_shops_submit(req: Request):
                          VALUES (%s,%s,%s,%s,%s,'pending',%s::jsonb,%s)
                          RETURNING id,name,area,shop_type,description,status,created_at,review_note,points_awarded,menu,address""",
                 (u["id"], name, area, shop_type, desc, _jsonlib.dumps(menu, ensure_ascii=False), address or None), one=True)
-    return {"ok": True, "item": _shop_out(row, mine=True), "message": "已提交，审核通过后会公开，并通过后发放 10 旅行豆。避雷经验同样需要审核。"}
+    return {"ok": True, "item": _shop_out(row, mine=True), "message": "已提交，审核通过后会公开，并通过后发放 10 旅行币积分。避雷经验同样需要审核。"}
 
 
 @router.get("/api/admin/shop-recs")

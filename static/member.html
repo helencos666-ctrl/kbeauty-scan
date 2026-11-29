@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="旅韩助手">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=104">
-<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=104">
-<link rel="stylesheet" href="/static/pwa.css?v=104">
-<link rel="stylesheet" href="/static/community.css?v=104">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
 <style>
 .paybox{display:flex;gap:12px;margin-top:12px}
 .payq{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:stretch}
@@ -128,7 +128,7 @@ a.paylink{color:#2c7be5}
   <a href="/?tab=more"><i>☰</i>全部</a>
   <a href="/me"><i>👤</i>我的</a>
 </nav>
-<script src="/static/community.js?v=104"></script>
+<script src="/static/community.js?v=105"></script>
 <script>
 (async function(){
   LH.prices();
@@ -160,7 +160,7 @@ a.paylink{color:#2c7be5}
   html += '</p><div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="setAv">' + (u.has_avatar ? '更换头像' : '设置头像') + '</button>' +
     (u.has_avatar ? '<button class="btn sm gray" type="button" id="delAv">删除头像</button>' : '') + '</div></div></div>';
   html += '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
-    '<a class="btn ghost" href="/points">🫘 旅行豆 ' + (u.points_balance != null ? u.points_balance : 0) + (u.points_streak ? ' · 连续签到' + u.points_streak + '天' : '') + '</a>' +
+    '<a class="btn ghost" href="/points">旅行币积分 ' + (u.points_balance != null ? u.points_balance : 0) + (u.points_streak ? ' · 连续签到' + u.points_streak + '天' : '') + '</a>' +
     '<a class="btn ghost" href="/coupons">🎫 卡券' + (u.coupon_available ? ' · ' + u.coupon_available + '张可用' : '') + '</a>' +
     '<a class="btn ghost" href="/promo">📣 推广中心</a></div>';
   if (u.tier >= 1) html += '<a class="btn primary block" style="margin-top:12px" href="/community/new">去发帖</a>';
@@ -260,6 +260,6 @@ a.paylink{color:#2c7be5}
   load();
 })();
 </script>
-<script src="/static/pwa.js?v=104" defer></script>
+<script src="/static/pwa.js?v=105" defer></script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>旅行币积分规则 · 旅韩助手</title>
+<meta name="description" content="旅行币积分规则：怎么赚、怎么兑换、有效期与防作弊说明。积分不可购买、不可转让、不可兑换现金。">
+<meta name="theme-color" content="#0f1f3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅韩助手">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/travel-points/tp.css?v=105">
+</head>
+<body>
+<header class="tp-head">
+  <h1>旅行币积分规则</h1>
+  <p>여행포인트 · Travel Points</p>
+</header>
+<main>
+  <div class="card" style="text-align:center">
+    <img src="/static/travel-points/logo-final-512.jpg" alt="旅行币积分标志" width="160" height="160" style="width:160px;height:160px;border-radius:50%">
+    <p class="tip" style="margin-top:6px">图为旅韩助手积分标志</p>
+  </div>
+  <div class="tp-disc"><b>重要说明</b><br>积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。<br>积分不是虚拟货币、不是电子钱包余额，没有现金面值，也不承诺将来兑换任何代币或升值。</div>
+  <div class="card">
+    <h2>一、怎么赚</h2>
+    <div id="rules"><p class="tip">加载中…</p></div>
+    <p class="tip">每天按韩国时间（UTC+9）计算，所有途径合计每天最多 200 积分。新注册 7 天内，到店打卡、点评、邀请奖励减半。具体分值可能调整，以本页为准。</p>
+  </div>
+  <div class="card">
+    <h2>二、到店打卡</h2>
+    <p style="line-height:1.8;margin:0;font-size:14px">在合作店里扫店员手机上的二维码（30 秒自动更换），或输入店铺码和 6 位数字。同一家店每人每天 1 次，每天最多 3 家。截图转发的码很快失效。</p>
+  </div>
+  <div class="card">
+    <h2>三、兑换与使用</h2>
+    <ul style="line-height:1.8;margin:0;padding-left:20px;font-size:14px">
+      <li>积分只能兑换合作商家出资提供的优惠券，例如饮品买一送一。</li>
+      <li>兑换后生成 8 位兑换码和二维码，到店出示，由店员核销，一码一次。</li>
+      <li>兑换券有有效期，过期未用会自动退回积分；没用之前也可以自己取消，积分退回。</li>
+      <li>优惠内容、库存和使用条件以商家说明为准。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>四、公平与安全</h2>
+    <ul style="line-height:1.8;margin:0;padding-left:20px;font-size:14px">
+      <li>一台设备只算一个账号；同一设备换账号领取不发放。</li>
+      <li>异常集中领取（同一网络大量账号、短时间大量打卡等）会转人工复核，复核期间暂停领取和兑换。</li>
+      <li>作弊获得的积分会被扣回；人工调整都有记录和理由。</li>
+      <li>积分记录只追加不改写，每一笔都能在「积分明细」里查到。</li>
+      <li>账号注销后积分一并清除，不能转给他人。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>五、其他</h2>
+    <p style="line-height:1.8;margin:0;font-size:14px">原「旅行豆」已更名为「旅行币积分」，余额和明细原样保留。积分规则调整会提前在本页公告。有疑问请到「我的 → 意见反馈」联系我们。</p>
+  </div>
+  <div class="footlinks"><a href="/points">我的积分</a>·<a href="/terms">用户协议</a>·<a href="/privacy">隐私政策</a></div>
+</main>
+<nav>
+  <a href="/"><i>🏠</i>首页</a>
+  <a href="/?tab=sub"><i>🚇</i>地铁</a>
+  <a href="/?tab=card"><i>💬</i>翻译</a>
+  <a href="/community"><i>🧭</i>韩友圈</a>
+  <a href="/?tab=more"><i>☰</i>全部</a>
+  <a href="/me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var E = LH.esc;
+  var rows = [['每日签到', '每天 1 次', 10], ['到店扫码打卡', '每天 3 次', 50], ['点评通过审核', '每天 2 次', 20], ['邀请好友（好友首次到店扫码后）', '每月 10 次', 100]];
+  try {
+    var r = await fetch('/api/tp/offers').then(function(x){ return x.json(); });
+    if (r && r.rules && r.rules.length) rows = r.rules.map(function(x){ return [x.label, x.cap || '', x.points]; });
+  } catch(e){}
+  document.getElementById('rules').innerHTML = rows.map(function(r){ return '<div class="tp-rule"><div>' + E(r[0]) + '<span class="c">' + E(r[1]) + '</span></div><b>+' + r[2] + '</b></div>'; }).join('');
+})();
+</script>
+</body>
+</html>

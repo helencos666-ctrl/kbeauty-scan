@@ -1,5 +1,5 @@
 """纯静态检查：各页顶部已登录个人卡片（LH.userbar 渲染的 #ub）已整块移除，
-且「我的」页仍保留头像、旅行豆、通知、咨询、私信、退出和未登录入口。
+且「我的」页仍保留头像、旅行币积分、通知、咨询、私信、退出和未登录入口。
 
 不需要启服务，直接 python test/test_no_userbar.py 即可。
 测试读取仓库根目录下的 static/ 文件；拷到仓库 test/ 目录后运行。
@@ -93,7 +93,7 @@ check("userbar 对 el 做了空值保护或完全不依赖 el",
 # ---------- 3. 「我的」页入口完整 ----------
 me = read("me.html")
 for path, label in [
-    ("/points", "旅行豆统计"),
+    ("/points", "旅行币积分统计"),
     ("/community/notices", "通知"),
     ("/consult", "咨询"),
     ("/community/messages", "私信"),

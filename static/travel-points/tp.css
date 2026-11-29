@@ -1,0 +1,40 @@
+/* 旅行币积分 · 午夜蓝金 */
+.tp-hero{background:linear-gradient(140deg,#0f1f3d 0%,#1b2f57 60%,#24396a 100%);color:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(15,31,61,.25);margin-bottom:14px;position:relative;overflow:hidden}
+.tp-hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,95,.25),transparent 70%)}
+.tp-top{display:flex;align-items:center;gap:12px}
+.tp-top img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px #d4af5f;flex:none;background:#0f1f3d}
+.tp-name{font-size:14px;color:#e9d9ae;font-weight:700;letter-spacing:.5px}
+.tp-sub{font-size:11px;color:#b9c3d8;margin-top:2px}
+.tp-bal{font-size:36px;font-weight:800;color:#f3dfa6;margin:12px 0 2px;line-height:1.1}
+.tp-bal small{font-size:14px;font-weight:600;color:#e9d9ae;margin-left:4px}
+.tp-meta{font-size:12px;color:#c9d2e3}
+.tp-bar{height:6px;background:rgba(255,255,255,.15);border-radius:6px;margin:8px 0 12px;overflow:hidden}
+.tp-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af5f,#f3dfa6);border-radius:6px}
+.tp-actions{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.tp-btn{flex:1;min-width:0;border:0;border-radius:12px;padding:11px 10px;font-size:15px;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}
+.tp-btn.gold{background:linear-gradient(135deg,#d4af5f,#f0d68f);color:#0f1f3d}
+.tp-btn.line{background:rgba(255,255,255,.1);color:#f3dfa6;border:1px solid rgba(243,223,166,.5)}
+.tp-btn:disabled{opacity:.6}
+.tp-note{font-size:11px;color:#b9c3d8;margin:10px 0 0;line-height:1.6;position:relative;z-index:1}
+.tp-rule{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tp-rule:last-child{border-bottom:0}
+.tp-rule b{color:#b8862b;white-space:nowrap}
+.tp-rule span.c{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.tp-offer{border:1px solid #ecdcb4;background:linear-gradient(180deg,#fffdf6,#fff);border-radius:14px;padding:12px;margin-bottom:10px}
+.tp-offer h3{margin:0 0 4px;font-size:16px;color:#0f1f3d}
+.tp-offer .m{font-size:12px;color:var(--sub)}
+.tp-offer .t{font-size:12px;color:var(--sub);margin:6px 0 10px;line-height:1.6}
+.tp-offer .row2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tp-cost{font-size:18px;font-weight:800;color:#b8862b}
+.tp-cost small{font-size:12px;font-weight:600}
+.tp-coupon{border:1px dashed #b8862b;border-radius:14px;padding:12px;margin-bottom:10px;background:#fffaf0}
+.tp-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:800;letter-spacing:4px;color:#0f1f3d;text-align:center;margin:8px 0}
+.tp-qr{display:block;width:180px;height:180px;margin:6px auto;image-rendering:pixelated;background:#fff}
+.tp-st{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef0f4;color:#444}
+.tp-st.issued{background:#fff3cd;color:#8a5300}.tp-st.redeemed{background:#e8f7ee;color:#1B7A45}
+.tp-hist{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tp-hist:last-child{border-bottom:0}
+.tp-hist .p{font-weight:700;color:#1B7A45}.tp-hist .p.neg{color:#c62828}
+.tp-hist .d{font-size:12px;color:var(--sub)}
+.tp-disc{background:#f6f1e3;border:1px solid #ecdcb4;color:#6b5521;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:14px}
+header.tp-head{background:linear-gradient(135deg,#0f1f3d,#24396a)}

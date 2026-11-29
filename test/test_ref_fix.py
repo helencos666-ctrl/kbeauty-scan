@@ -39,7 +39,7 @@ def static_checks():
     check("登录页加载 ref.js 并随注册提交 inv", "/static/ref.js" in login and "body.inv = LHRef.code()" in login and "LHRef.post('/api/community/register'" in login)
     check("pwa.js：有邀请码时任何页面都加载 ref.js", "lh_invc" in pwa and "/static/ref.js" in pwa)
     check("我的页：邀请码/推广码大字 + 复制按钮，链接 ≥ 14px", "mpCopyCode" in me and "font-size:14px;line-height:1.5" in me and "font-size:13px;color:#4A5560;margin:6px 0 10px" not in me)
-    check("缓存版本 v102", "lvhan-shell-v104" in rd("static", "sw.js") and "?v=100" not in login)
+    check("缓存版本 v102", "lvhan-shell-v105" in rd("static", "sw.js") and "?v=100" not in login)
     fonts = Path(ROOT, "fonts")
     check("字体子集和 OFL 许可随仓库", (fonts / "NotoSansCJKsc-Regular-subset.otf").is_file() and (fonts / "NotoSansCJKsc-Bold-subset.otf").is_file() and "SIL OPEN FONT LICENSE" in (fonts / "OFL.txt").read_text())
     import community  # noqa: F401  (先于 promo，避免循环导入)

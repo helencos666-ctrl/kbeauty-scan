@@ -1,4 +1,4 @@
-"""商家活动/横幅/站内咨询/联系方式拦截 + 韩友圈留存（通知、旅行豆、加精置顶话题、官方号、徽章、个人主页）
+"""商家活动/横幅/站内咨询/联系方式拦截 + 韩友圈留存（通知、旅行币积分、加精置顶话题、官方号、徽章、个人主页）
 python test/test_merch_retention.py"""
 import os, sys, io
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -163,7 +163,7 @@ hits = adm.get("/api/admin/contact-hits").json()["hits"]
 check("contact hits logged", any(h["place"] == "咨询消息" for h in hits) and any(h["place"] == "咨询图片" for h in hits) and any(h["place"] == "横幅" for h in hits), hits[:5])
 check("consult page 200", g.get("/consult").status_code == 200 and g.get(f"/consult/{tid}").status_code == 200 and g.get("/consult/new").status_code == 200)
 
-# ---------- 留存：会员发帖、通知、旅行豆、徽章 ----------
+# ---------- 留存：会员发帖、通知、旅行币积分、徽章 ----------
 m1 = user("日常阿米", tier=1)
 m2 = user("热心老张", tier=1)
 r = m1.post("/api/community/posts", data={"board": "daily", "title": "汉江", "body": "今天在汉江吃了炸鸡。"}, headers=H)

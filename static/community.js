@@ -10,8 +10,17 @@ document.addEventListener('error', function(ev){
 }, true);
 var LH = (function(){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function devId(){   // 本机随机设备标识（与 ref.js 同一个），服务器只存加盐哈希，用于「一台设备一个账号」
+    var d = '';
+    try { d = localStorage.getItem('lh_dev') || ''; } catch(e){}
+    if (!/^[a-f0-9]{32}$/.test(d)){
+      try { var a = new Uint8Array(16); crypto.getRandomValues(a); d = Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); localStorage.setItem('lh_dev', d); } catch(e){ d = ''; }
+    }
+    return d;
+  }
   async function api(method, url, body){
     var opt = {method: method, headers: {'X-LH': '1'}, credentials: 'same-origin'};
+    var dv = devId(); if (dv) opt.headers['X-LH-Dev'] = dv;
     if (body instanceof FormData) opt.body = body;
     else if (body !== undefined){ opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     var r, j = {};
@@ -319,7 +328,7 @@ var LH = (function(){
       var r = await api('GET', '/api/consult/unread'), n = r.n || 0;
       document.querySelectorAll('[data-consult-dot]').forEach(function(el){ el.textContent = n > 99 ? '99+' : n; el.style.display = n ? '' : 'none'; });
       if (_cn >= 0 && n > _cn && document.hidden && window.Notification && Notification.permission === 'granted' && !/^\/consult\/\d/.test(location.pathname)){
-        var opt = {body: '你有 ' + n + ' 条未读咨询消息', icon: '/static/icons/icon-192.png?v=104', tag: 'lh-consult', data: {url: '/consult'}};
+        var opt = {body: '你有 ' + n + ' 条未读咨询消息', icon: '/static/icons/icon-192.png?v=105', tag: 'lh-consult', data: {url: '/consult'}};
         try { var reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) reg.showNotification('旅韩助手 · 站内咨询', opt); else new Notification('旅韩助手 · 站内咨询', opt); } catch(e){}
       }
       _cn = n;
@@ -374,7 +383,7 @@ var LH = (function(){
         else { prompt('复制链接发给朋友', url); }
       } catch(e){ prompt('复制链接发给朋友', url); }
     }
-    // 分享不再发放旅行豆（不再请求 /api/points/event），分享功能本身不变
+    // 分享不再发放旅行币积分（不再请求 /api/points/event），分享功能本身不变
     return {ok: true};
   }
   function mapLinks(address){
@@ -449,7 +458,7 @@ var LH = (function(){
       });
     }
   }
-  return {prices: prices, esc: esc, api: api, me: me, badge: badge, showErr: showErr, qs: qs, compress: compress, asMemoryFile: asMemoryFile, userbar: userbar, report: report, toast: toast, relTime: relTime,
+  return {prices: prices, esc: esc, api: api, devId: devId, me: me, badge: badge, showErr: showErr, qs: qs, compress: compress, asMemoryFile: asMemoryFile, userbar: userbar, report: report, toast: toast, relTime: relTime,
           vb: vb, avatar: avatar, pickAvatar: pickAvatar, postItem: postItem, waterItem: waterItem, appendWater: appendWater, bindWaterLazy: bindWaterLazy, bizItem: bizItem, ubadges: ubadges, BADGES: BADGES, postFlags: postFlags, consultHref: consultHref, consultBtn: consultBtn, newCid: newCid, keepFocus: keepFocus, skel: skel, startConsultPoll: startConsultPoll, friendCard: friendCard, lockedPrompt: lockedPrompt, ANTISCAM: ANTISCAM, share: share,
           mapLinks: mapLinks, copyText: copyText, krwCny: krwCny, menuHtml: menuHtml, locHtml: locHtml, ratingText: ratingText, bindShopExtras: bindShopExtras, starsHtml: starsHtml, priceLine: priceLine};
 })();

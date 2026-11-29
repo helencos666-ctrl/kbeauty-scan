@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>商家店员页 · 旅韩助手</title>
+<meta name="description" content="旅行币积分合作商家店员页：显示打卡二维码、核销兑换码。">
+<meta name="theme-color" content="#0f1f3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅韩助手">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/travel-points/tp.css?v=105">
+</head>
+<body>
+<header class="tp-head">
+  <h1>商家店员页</h1>
+  <p>旅行币积分 · 打卡二维码与核销</p>
+</header>
+<main>
+  <div class="err" id="err"></div>
+  <div class="ok" id="ok"></div>
+  <div class="card" id="login" style="display:none">
+    <h2>店员登录</h2>
+    <p class="tip" style="margin-top:0">输入旅韩助手发给本店的店铺码和 PIN。PIN 只给店员，不要告诉顾客。</p>
+    <input id="lm" placeholder="店铺码" autocomplete="username" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
+    <input id="lp" type="password" inputmode="numeric" placeholder="PIN（6–12 位数字）" autocomplete="current-password" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
+    <button class="btn primary block" id="lb" type="button">登录</button>
+  </div>
+  <div id="panel" style="display:none">
+    <div class="card" style="text-align:center">
+      <h2 id="mname">本店</h2>
+      <p class="tip" style="margin-top:0">让顾客用手机扫下面的二维码打卡（30 秒自动更换）</p>
+      <img id="qr" class="tp-qr" alt="打卡二维码" style="width:220px;height:220px">
+      <div class="tp-code" id="tok">------</div>
+      <p class="tip" id="cnt"></p>
+    </div>
+    <div class="card">
+      <h2>核销兑换码</h2>
+      <input id="code" placeholder="顾客出示的 8 位兑换码" maxlength="12" autocapitalize="characters" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:20px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">
+      <button class="btn primary block" id="rb" type="button">确认核销</button>
+      <p class="tip">一码只能核销一次；只能核销本店的券。</p>
+    </div>
+    <button class="btn gray block" id="out" type="button">退出登录</button>
+  </div>
+</main>
+<script src="/static/community.js?v=105"></script>
+<script>
+(async function(){
+  var err = document.getElementById('err'), ok = document.getElementById('ok'), timer = null;
+  function show(el, t){ el.textContent = t || ''; el.style.display = t ? 'block' : 'none'; }
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('code')) document.getElementById('code').value = qs.get('code').toUpperCase().slice(0, 12);
+  async function refresh(){
+    try {
+      var q = await LH.api('GET', '/api/tp/merchant/qr');
+      document.getElementById('qr').src = q.qr; document.getElementById('tok').textContent = q.token;
+      clearTimeout(timer); timer = setTimeout(refresh, Math.max(3, q.expires_in) * 1000);
+    } catch(e){ if (e.status === 401) start(); else timer = setTimeout(refresh, 10000); }
+  }
+  async function start(){
+    try {
+      var me = await LH.api('GET', '/api/tp/merchant/me');
+      document.getElementById('login').style.display = 'none'; document.getElementById('panel').style.display = 'block';
+      document.getElementById('mname').textContent = me.merchant;
+      document.getElementById('cnt').textContent = '今日打卡 ' + me.scans_today + ' 人 · 今日核销 ' + me.redeemed_today + ' 张';
+      refresh();
+    } catch(e){ clearTimeout(timer); document.getElementById('panel').style.display = 'none'; document.getElementById('login').style.display = 'block'; }
+  }
+  document.getElementById('lb').onclick = async function(){
+    try { await LH.api('POST', '/api/tp/merchant/login', {m: document.getElementById('lm').value.trim().toLowerCase(), pin: document.getElementById('lp').value}); document.getElementById('lp').value = ''; show(err, ''); start(); }
+    catch(e){ show(err, e.message); }
+  };
+  document.getElementById('rb').onclick = async function(){
+    var c = document.getElementById('code').value.trim();
+    if (!c){ show(err, '请输入兑换码'); return; }
+    if (!confirm('确认核销兑换码 ' + c.toUpperCase() + '？核销后不能撤销。')) return;
+    try { var r = await LH.api('POST', '/api/tp/merchant/redeem', {code: c}); show(ok, r.message); show(err, ''); document.getElementById('code').value = ''; start(); }
+    catch(e){ show(err, e.message); show(ok, ''); }
+  };
+  document.getElementById('out').onclick = async function(){ try { await LH.api('POST', '/api/tp/merchant/logout', {}); } catch(e){} location.replace('/tp/merchant'); };
+  start();
+})();
+</script>
+</body>
+</html>

@@ -163,7 +163,7 @@
     var body = {}; body[b.dataset.k] = b.dataset.v === '1';
     try {
       var r = await call('POST', '/api/admin/posts/' + b.dataset.pf + '/flags', body);
-      msg('已更新 #' + b.dataset.pf + (r.awarded ? '，作者获得 ' + r.awarded + ' 旅行豆' : ''), false);
+      msg('已更新 #' + b.dataset.pf + (r.awarded ? '，作者获得 ' + r.awarded + ' 旅行币积分' : ''), false);
       var p = {id: b.dataset.pf, pinned: r.pinned, featured: r.featured, topic: r.topic};
       var holder = b.closest('[data-pfh]'); if (holder) holder.innerHTML = postFlagButtons(p);
     } catch(e){}

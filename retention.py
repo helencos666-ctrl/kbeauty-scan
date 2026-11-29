@@ -1,4 +1,4 @@
-"""韩友圈留存：站内通知、官方号（置顶/加精/每周话题/官方回复）、发帖评论奖励旅行豆、连续签到加成、用户徽章、个人主页
+"""韩友圈留存：站内通知、官方号（置顶/加精/每周话题/官方回复）、发帖评论奖励旅行币积分、连续签到加成、用户徽章、个人主页
 
 数据库只做加法。
 """
@@ -358,7 +358,7 @@ def api_user_profile(req: Request, uid: int):
 # ---------------- 管理员 ----------------
 @router.post("/api/admin/posts/{pid}/flags")
 async def api_admin_post_flags(req: Request, pid: int):
-    """置顶 / 加精 / 每周话题。加精第一次时奖励作者旅行豆、发通知、授予「精选作者」徽章"""
+    """置顶 / 加精 / 每周话题。加精第一次时奖励作者旅行币积分、发通知、授予「精选作者」徽章"""
     csrf(req)
     d = await _json(req)
     with db() as conn:
@@ -383,7 +383,7 @@ async def api_admin_post_flags(req: Request, pid: int):
                 if not is_official_uid(conn, p["user_id"]):
                     aw = _award(conn, p["user_id"], "featured", item_key="post:%d" % pid, note="帖子被加精")
                 notify(conn, p["user_id"], "featured", None, pid,
-                       "你的帖子「%s」被加精%s" % (_short(p["title"]), ("，获得 %d 旅行豆" % aw["awarded"]) if aw.get("awarded") else ""),
+                       "你的帖子「%s」被加精%s" % (_short(p["title"]), ("，获得 %d 旅行币积分" % aw["awarded"]) if aw.get("awarded") else ""),
                        "/community/post/%d" % pid)
                 grant_badge(conn, p["user_id"], "featured_author")
                 out["awarded"] = aw.get("awarded", 0)

@@ -577,7 +577,7 @@ def api_admin_merchants(req: Request, status: str = "approved"):
 
 @router.post("/api/admin/merchants")
 async def api_admin_merchant_create(req: Request):
-    """管理员直接新增商家（直接公开，归属系统账号，不发旅行豆）。"""
+    """管理员直接新增商家（直接公开，归属系统账号，不发旅行币积分）。"""
     csrf(req)
     from community import _json, bot_id
     d = await _json(req)

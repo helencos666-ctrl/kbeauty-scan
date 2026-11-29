@@ -550,6 +550,8 @@ def db():
                         cur.execute(MIGRATE12)
                         from points import MIGRATE_POINTS
                         cur.execute(MIGRATE_POINTS)
+                        from travel_points import MIGRATE_TP
+                        cur.execute(MIGRATE_TP)
                         from chicken import MIGRATE_CHICKEN
                         cur.execute(MIGRATE_CHICKEN)
                         from shop_extras import MIGRATE_SHOP_EXTRAS
@@ -592,6 +594,8 @@ def db():
                     ensure_chicken_shops(conn)
                     from chicken_merchant import hide_example_shops_once
                     hide_example_shops_once(conn)
+                    from travel_points import seed_rules
+                    seed_rules(conn)
                     conn.commit()
                     _schema_ready = True
         yield conn
@@ -1298,7 +1302,9 @@ def delete_user_data(conn, uid):
     举报和推广佣金记录里的用户 ID 置空，只保留不含个人信息的统计。"""
     pids = q(conn, "SELECT DISTINCT post_id FROM c_comments WHERE user_id=%s", (uid,))
     liked = q(conn, "SELECT DISTINCT post_id FROM c_likes WHERE user_id=%s", (uid,))
+    q(conn, "SELECT set_config('lvhan.ledger_purge', '1', true)")   # 积分流水只追加；仅注销账号时放行级联删除
     q(conn, "DELETE FROM c_users WHERE id=%s", (uid,))
+    q(conn, "SELECT set_config('lvhan.ledger_purge', '', true)")
     for p in pids:
         _recount(conn, p["post_id"])
     for p in liked:
@@ -3004,6 +3010,8 @@ from friends import router as _friends_router   # noqa: E402
 router.include_router(_friends_router)
 from points import router as _points_router   # noqa: E402
 router.include_router(_points_router)
+from travel_points import router as _travel_points_router   # noqa: E402
+router.include_router(_travel_points_router)
 from chicken import router as _chicken_router   # noqa: E402
 router.include_router(_chicken_router)
 from guides import router as _guides_router   # noqa: E402

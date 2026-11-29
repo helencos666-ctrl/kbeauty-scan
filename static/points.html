@@ -3,43 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>旅行豆 · 旅韩助手</title>
-<meta name="description" content="旅韩助手旅行豆：每日签到和常用功能可累积，兑换权益即将上线。">
-<meta name="theme-color" content="#146E68">
+<title>旅行币积分 · 旅韩助手</title>
+<meta name="description" content="旅韩助手旅行币积分：签到、到店打卡可累积，可兑换合作商家出资的优惠。积分不可购买、不可转让、不可兑换现金。">
+<meta name="theme-color" content="#0f1f3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="旅韩助手">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=104">
-<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=104">
-<link rel="stylesheet" href="/static/pwa.css?v=104">
-<link rel="stylesheet" href="/static/community.css?v=104">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/travel-points/tp.css?v=105">
 </head>
 <body>
-<header>
-  <h1>🫘 旅行豆</h1>
-  <p>完成日常任务即可累积，兑换权益即将上线</p>
+<header class="tp-head">
+  <h1>旅行币积分</h1>
+  <p>签到、到店打卡赚积分，换合作商家的优惠</p>
 </header>
 <main>
   <div class="card" id="openPromo" style="display:none;background:#fff8f0"></div>
-  <div class="err" id="err" style="display:none"></div>
-  <div class="ok" id="ok" style="display:none"></div>
-  <div class="card" id="bal">加载中…</div>
+  <div class="err" id="err"></div>
+  <div class="ok" id="ok"></div>
+  <div id="hero"><div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div></div><div class="tp-bal">…</div></div></div>
+  <div class="card" id="mine" style="display:none">
+    <h2>我的兑换券</h2>
+    <div id="coupons"></div>
+  </div>
   <div class="card">
-    <h2>怎么得旅行豆</h2>
+    <h2>积分换优惠</h2>
+    <div id="offers"><p class="tip">加载中…</p></div>
+    <p class="tip">优惠由合作商家出资提供，兑换后到店出示兑换码，由店员核销。过期未用的券会自动退回积分。</p>
+  </div>
+  <div class="card">
+    <h2>怎么赚积分</h2>
     <div id="rules"></div>
-    <p class="tip">每天按韩国时间（UTC+9）计算次数。</p>
+    <p class="tip">每天按韩国时间（UTC+9）计算。到店打卡：扫店员手机上的二维码，或在下面输入店铺码和 6 位数字。<a href="/points/rules">完整规则</a></p>
+    <div class="row" style="margin-top:8px"><input id="mslug" placeholder="店铺码（如 beansbins-myeongdong）" style="flex:2;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px"><input id="mtok" inputmode="numeric" maxlength="6" placeholder="6 位数字" style="flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px"></div>
+    <button class="btn ghost block" type="button" id="scanBtn" style="margin-top:8px">手动输入打卡</button>
   </div>
   <div class="card">
-    <h2>兑换（即将上线）</h2>
-    <div id="catalog"></div>
-    <p class="tip">以下项目目前不能兑换，上线后另行通知。</p>
-  </div>
-  <div class="card">
-    <h2>明细</h2>
+    <h2>积分明细</h2>
     <div id="hist"></div>
   </div>
-  <div class="footlinks"><a href="/points">旅行豆</a>·<a href="/coupons">卡券</a>·<a href="/shops">推荐店铺</a>·<a href="/member">会员</a>·<a href="/community">社区</a></div>
+  <div class="tp-disc" id="disc">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。积分不是虚拟货币，也不承诺将来兑换任何代币。</div>
+  <div class="footlinks"><a href="/points/rules">积分规则</a>·<a href="/coupons">卡券</a>·<a href="/shops">推荐店铺</a>·<a href="/member">会员</a>·<a href="/community">社区</a></div>
   <p style="font-size:12px;color:#888;text-align:center;margin:10px 0 16px;line-height:1.7">旅韩助手为个人运营的免费信息网站，内容仅供参考，不是旅行社，不代办签证。<br><a href="/terms" style="color:#2c7be5">用户协议与免责声明</a> · <a href="/privacy" style="color:#2c7be5">隐私政策</a> · <a href="/rules" style="color:#2c7be5">社区约定</a></p>
 </main>
 <nav>
@@ -50,72 +58,102 @@
   <a href="/?tab=more"><i>☰</i>全部</a>
   <a href="/me"><i>👤</i>我的</a>
 </nav>
-<script src="/static/community.js?v=104"></script>
-
+<script src="/static/community.js?v=105"></script>
 <script>
 (async function(){
-  function paintPromo(d){
-    if (!d || !d.enabled) return;
-    var el = document.getElementById('openPromo'); if (!el) return;
-    var dates = (d.starts_at ? d.starts_at : '') + (d.ends_at ? (' 至 ' + d.ends_at) : '');
-    var slots = '还剩 ' + d.remaining + ' 个名额';
-    el.style.display = 'block';
-    el.innerHTML = '<h2>🎉 开业活动</h2><p style="margin:0;line-height:1.7">' +
-      (d.active ? '<b>活动进行中。</b> ' : '') + (dates ? ('时间：' + dates + '。') : '') +
-      (d.active ? ('每日签到 <b>' + d.checkin_points + ' 旅行豆</b><span class="tag">开业双倍</span>。前 ' + d.cap + ' 名新注册额外 +' + d.bonus_points + ' 旅行豆，' + slots + '。') : ('活动未开始或已结束。' + slots)) +
-      '</p><p class="tip" style="margin:8px 0 0">' + LH.esc(d.rules||'') + '</p>';
-  }
-  var d = await LH.userbar();
+  var E = LH.esc;
   var err = document.getElementById('err'), ok = document.getElementById('ok');
-  try { var pub = await fetch('/api/opening-promo').then(function(r){ return r.json(); }); paintPromo(pub); } catch(e){}
   function show(el, t){ el.textContent = t || ''; el.style.display = t ? 'block' : 'none'; }
+  function idem(){ var a = new Uint8Array(12); crypto.getRandomValues(a); return 'r' + Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function paintPromo(d){
+    if (!d || !d.enabled || !d.active) return;
+    var el = document.getElementById('openPromo');
+    el.style.display = 'block';
+    el.innerHTML = '<h2>🎉 开业活动</h2><p style="margin:0;line-height:1.7"><b>活动进行中。</b> 每日签到 <b>' + d.checkin_points + ' 积分</b><span class="tag">开业双倍</span>。</p><p class="tip" style="margin:8px 0 0">' + E(d.rules || '') + '</p>';
+  }
+  try { paintPromo(await fetch('/api/opening-promo').then(function(r){ return r.json(); })); } catch(e){}
+  var d = await LH.userbar();
+  var hero = document.getElementById('hero');
   if (!d || !d.user){
-    document.getElementById('bal').innerHTML = '<h2>我的旅行豆</h2><p>登录后即可签到、查看余额和明细。</p><a class="btn primary block" href="/login?next=/points">免费注册 / 登录</a>';
+    hero.innerHTML = '<div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div></div>' +
+      '<p class="tp-note" style="font-size:14px;color:#e9d9ae">登录后即可签到、到店打卡、兑换优惠。</p><div class="tp-actions" style="margin-top:10px"><a class="tp-btn gold" href="/login?next=/points">免费注册 / 登录</a></div></div>';
+    try { var pub = await fetch('/api/tp/offers').then(function(r){ return r.json(); }); paintOffers(pub.offers || [], 0, false); } catch(e){}
+    document.getElementById('rules').innerHTML = '<p class="tip">登录后查看。</p>';
+    document.getElementById('hist').innerHTML = '<p class="tip">登录后查看。</p>';
     return;
   }
-  async function render(){
-    var p;
-    try { p = await LH.api('GET', '/api/points'); } catch(e){ document.getElementById('bal').innerHTML = '<p>' + LH.esc(e.message) + '</p>'; return p; }
-    document.getElementById('bal').innerHTML = '<h2>我的旅行豆</h2><p style="margin:0 0 12px;font-size:32px;font-weight:800;color:var(--primary)">' + p.balance +
-      ' <span style="font-size:16px;font-weight:600">旅行豆</span></p>' +
-      '<p class="tip" style="margin-top:0">连续签到 ' + (p.streak || 0) + ' 天</p>' +
-      '<div class="row" style="gap:8px;flex-wrap:wrap">' +
-      ((function(){ var pts=(p.promo&&p.promo.active)?p.promo.checkin_points:10; var bd=(p.promo&&p.promo.active)?' <span class="tag">开业双倍</span>':''; return '<button class="btn primary" type="button" id="ck"' + (p.checked_in_today ? ' disabled' : '') + '>' + (p.checked_in_today ? '今天已签到' : ('今日签到 +'+pts)) + '</button>' + bd; })()) +
-      '<a class="btn ghost" href="/coupons">卡券' + (function(){ var n=(p.coupons||[]).filter(function(c){ return c.status==='available'; }).length; return n? ' · '+n : ''; })() + '</a>' +
-      '<a class="btn ghost" href="/shops">推荐店铺</a></div>';
+  function paintOffers(list, bal, authed){
+    var el = document.getElementById('offers');
+    if (!list.length){ el.innerHTML = '<p class="tip">合作商家正在接入，敬请期待。</p>'; return; }
+    el.innerHTML = list.map(function(o){
+      var enough = bal >= o.cost, dis = !authed || !o.can_redeem || !enough;
+      var why = !authed ? '登录后兑换' : (!o.can_redeem ? (o.stock_left === 0 ? '已兑完' : '已兑换') : (!enough ? ('还差 ' + (o.cost - bal)) : '兑换'));
+      return '<div class="tp-offer"><h3>' + E(o.title) + '</h3><div class="m">' + E(o.merchant) + (o.area ? ' · ' + E(o.area) : '') +
+        (o.link ? ' · <a href="' + E(o.link) + '">看店铺</a>' : '') + '</div>' +
+        (o.terms ? '<div class="t">' + E(o.terms) + '</div>' : '<div class="t"></div>') +
+        '<div class="row2"><div class="tp-cost">' + o.cost + ' <small>积分</small>' + (o.stock_left != null ? ' <span class="tag">剩 ' + o.stock_left + '</span>' : '') + '</div>' +
+        '<button class="btn primary sm" type="button" data-offer="' + o.id + '"' + (dis ? ' disabled' : '') + '>' + why + '</button></div>' +
+        '<div class="tip" style="margin-top:6px">兑换后 ' + o.valid_days + ' 天内有效，每人限 ' + o.per_user_limit + ' 次</div></div>';
+    }).join('');
+    el.querySelectorAll('[data-offer]').forEach(function(b){ b.onclick = function(){ redeem(+b.getAttribute('data-offer'), b); }; });
+  }
+  async function redeem(id, b){
+    var o = (state.offers || []).filter(function(x){ return x.id === id; })[0];
+    if (!o || !confirm('用 ' + o.cost + ' 积分兑换「' + o.title + '」？\n兑换后到店出示兑换码使用，' + o.valid_days + ' 天内有效。')) return;
+    b.disabled = true;
+    try { var r = await LH.api('POST', '/api/tp/redeem', {offer_id: id, idempotency_key: idem()}); show(ok, '兑换成功，兑换码 ' + r.code + '，到店出示给店员即可'); show(err, ''); paint(r); window.scrollTo({top: document.getElementById('mine').offsetTop - 10, behavior: 'smooth'}); }
+    catch(e){ show(err, e.message); show(ok, ''); b.disabled = false; }
+  }
+  async function cancel(id){
+    if (!confirm('取消这张券？积分会退回。')) return;
+    try { paint(await LH.api('POST', '/api/tp/redemptions/' + id + '/cancel', {})); show(ok, '已取消，积分已退回'); } catch(e){ show(err, e.message); }
+  }
+  var state = {};
+  function paint(p){
+    state = p;
+    var pct = Math.min(100, Math.round(100 * p.earned_today / (p.daily_cap || 200)));
+    var ckPts = (p.rules[0] || {}).points || 10;
+    hero.innerHTML = '<div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div></div>' +
+      '<div class="tp-bal">' + p.balance + '<small>积分</small></div>' +
+      '<div class="tp-meta">今天已得 ' + p.earned_today + ' / ' + p.daily_cap + '</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div>' +
+      (p.frozen ? '<div class="warn" style="margin:0 0 10px;position:relative;z-index:1">积分账户正在人工复核，暂时不能领取或兑换。</div>' : '') +
+      '<div class="tp-actions"><button class="tp-btn gold" type="button" id="ck"' + (p.checked_in_today || p.frozen ? ' disabled' : '') + '>' + (p.checked_in_today ? '今天已签到' : '签到 +' + ckPts) + '</button>' +
+      '<a class="tp-btn line" href="#offers">去兑换</a></div>' +
+      '<p class="tp-note">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。</p></div>';
     var ck = document.getElementById('ck');
-    if (ck && !p.checked_in_today) ck.onclick = async function(){
+    if (ck && !ck.disabled) ck.onclick = async function(){
       ck.disabled = true;
-      try {
-        var r = await LH.api('POST', '/api/points/checkin', {}); show(ok, r.reason || ('签到成功，余额 ' + r.balance)); show(err, ''); await render();
-        if (r.next_actions && r.next_actions.length){
-          ok.insertAdjacentHTML('beforeend', '<div class="row" style="gap:8px;margin-top:8px">' + r.next_actions.map(function(a, i){ return '<a class="btn sm ' + (i ? 'primary' : 'ghost') + '" href="' + LH.esc(a.href) + '">' + LH.esc(a.label) + '</a>'; }).join('') + '</div>');
-        }
-      }
+      try { var r = await LH.api('POST', '/api/points/checkin', {}); show(r.awarded ? ok : err, r.reason || (r.awarded ? '签到成功' : '')); show(r.awarded ? err : ok, ''); await load(); }
       catch(e){ show(err, e.message); ck.disabled = false; }
     };
-    document.getElementById('rules').innerHTML = '<table class="tiers"><tr><th>任务</th><th>奖励</th><th>今日</th></tr>' + (p.rules||[]).map(function(r){
-      var today = r.once ? (r.used_today ? '已领' : '未领（仅一次）') : ((r.used_today||0) + ' / ' + (r.daily_cap||0));
-      return '<tr><td>' + LH.esc(r.label) + (r.badge ? ' <span class="tag">'+LH.esc(r.badge)+'</span>' : '') + '</td><td class="price">+' + r.points + '</td><td>' + today + '</td></tr>';
-    }).join('') + '</table>';
-    document.getElementById('catalog').innerHTML = (p.catalog||[]).map(function(c){
-      return '<div class="cmt"><div class="who">' + LH.esc(c.title) + ' · ' + c.cost + ' 旅行豆</div><div class="meta"><span class="tag">' + LH.esc(c.status) + '</span><span>' + LH.esc(c.note||'') + '</span></div>' +
-        '<button class="btn sm gray" type="button" data-rd="' + LH.esc(c.id) + '" style="margin-top:8px">兑换</button></div>';
-    }).join('') || '<div class="empty">暂无</div>';
-    document.querySelectorAll('[data-rd]').forEach(function(b){ b.onclick = async function(){
-      try { await LH.api('POST', '/api/points/redeem', {id: b.dataset.rd}); }
-      catch(e){ alert(e.message); }
-    }; });
-    document.getElementById('hist').innerHTML = (p.history&&p.history.length) ? p.history.map(function(h){
-      var sign = h.points > 0 ? '+' : '';
-      return '<div class="cmt"><div class="who">' + LH.esc(h.label) + ' <b style="color:var(--primary)">' + sign + h.points + '</b></div><div class="meta"><span>' + LH.esc(h.time) + '</span></div></div>';
-    }).join('') : '<div class="empty">还没有明细</div>';
-    return p;
+    document.getElementById('rules').innerHTML = p.rules.map(function(r){
+      return '<div class="tp-rule"><div>' + E(r.label) + '<span class="c">' + E(r.cap || '') + (r.half_for_new ? ' · 新账号前 7 天减半' : '') + '</span></div><b>+' + r.points + '</b></div>';
+    }).join('') + '<div class="tp-rule"><div>每日合计上限</div><b>' + p.daily_cap + '</b></div>';
+    paintOffers(p.offers, p.balance, !p.frozen);
+    var mine = (p.redemptions || []);
+    document.getElementById('mine').style.display = mine.length ? 'block' : 'none';
+    document.getElementById('coupons').innerHTML = mine.map(function(c){
+      var live = c.status === 'issued';
+      return '<div class="tp-coupon"><div class="row" style="justify-content:space-between"><b>' + E(c.title) + '</b><span class="tp-st ' + E(c.status) + '">' + E(c.status_label) + '</span></div>' +
+        '<div class="tip" style="margin-top:4px">' + E(c.merchant) + ' · 有效期至 ' + E(c.expires_at || '') + '</div>' +
+        (live ? '<div class="tp-code">' + E(c.code) + '</div><img class="tp-qr" alt="兑换码二维码" src="/api/tp/redemptions/' + c.id + '/qr.svg"><p class="tip" style="text-align:center;margin-top:0">到店出示给店员扫码或输入兑换码</p><button class="btn gray sm" type="button" data-cancel="' + c.id + '">取消并退回积分</button>' :
+          (c.redeemed_at ? '<div class="tip">核销时间 ' + E(c.redeemed_at) + '</div>' : '')) + '</div>';
+    }).join('');
+    document.querySelectorAll('[data-cancel]').forEach(function(b){ b.onclick = function(){ cancel(+b.getAttribute('data-cancel')); }; });
+    document.getElementById('hist').innerHTML = (p.history || []).length ? p.history.map(function(h){
+      return '<div class="tp-hist"><div>' + E(h.note || h.label) + '<div class="d">' + E(h.time || '') + '</div></div><span class="p' + (h.points < 0 ? ' neg' : '') + '">' + (h.points > 0 ? '+' : '') + h.points + '</span></div>';
+    }).join('') : '<p class="tip">还没有记录，先签到试试。</p>';
   }
-  await render();
+  async function load(){
+    try { paint(await LH.api('GET', '/api/tp/me')); } catch(e){ show(err, e.message); }
+  }
+  document.getElementById('scanBtn').onclick = async function(){
+    var m = document.getElementById('mslug').value.trim().toLowerCase(), t = document.getElementById('mtok').value.trim();
+    if (!m || !/^\d{6}$/.test(t)){ show(err, '请填店铺码和店员手机上的 6 位数字'); return; }
+    try { var r = await LH.api('POST', '/api/tp/scan', {m: m, t: t}); show(r.awarded ? ok : err, r.reason); show(r.awarded ? err : ok, ''); paint(r); } catch(e){ show(err, e.message); }
+  };
+  await load();
 })();
 </script>
-
-<script src="/static/pwa.js?v=104" defer></script>
 </body>
 </html>

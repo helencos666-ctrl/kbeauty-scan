@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>我的 · 旅韩助手</title>
-<meta name="description" content="我的旅行豆、卡券、帖子与常用工具。">
+<meta name="description" content="我的旅行币积分、卡券、帖子与常用工具。">
 <meta name="theme-color" content="#146E68">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="旅韩助手">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=104">
-<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=104">
-<link rel="stylesheet" href="/static/pwa.css?v=104">
-<link rel="stylesheet" href="/static/community.css?v=104">
-<link rel="stylesheet" href="/static/me.css?v=104">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/me.css?v=105">
+<link rel="stylesheet" href="/static/travel-points/tp.css?v=105">
 </head>
 <body class="mepage">
 <div class="metop">我的<a class="bell" href="/community/notices" aria-label="通知">🔔<span class="dot" id="bellDot" hidden></span></a></div>
@@ -21,6 +22,7 @@
 <div class="stats" id="stats" hidden></div>
 <main class="mewrap">
   <div class="err" id="err"></div>
+  <div id="tpCard" hidden></div>
   <style>
     #myPromo .promo-policy{margin:8px 0 0;padding:0 0 0 18px}
     #myPromo .promo-policy li{font-size:14px;line-height:1.7;margin:0 0 4px;color:#1A2330}
@@ -43,7 +45,7 @@
   <div class="card mecard" id="myPromo" hidden></div>
   <div class="card mecard" id="guest" hidden>
     <b style="font-size:16px">免费注册 / 登录</b>
-    <p class="tip" style="margin:4px 0 12px">可用邮箱或手机号注册，手机号不是必填。登录后可保存卡券、旅行豆和帖子。</p>
+    <p class="tip" style="margin:4px 0 12px">可用邮箱或手机号注册，手机号不是必填。登录后可保存卡券、旅行币积分和帖子。</p>
     <p class="promo-note" id="guestPromo" hidden></p>
     <a class="btn primary block" href="/login?mode=reg&next=/me">注册新账号</a>
     <a class="btn ghost block" style="margin-top:8px" href="/login?next=/me">已有账号，去登录</a>
@@ -56,7 +58,7 @@
     <a href="/?tab=cos"><span class="ic" style="background:#fdeef4">📷</span>拍照识妆</a>
     <a href="/coupons"><span class="ic" style="background:#fff1e0">🎫</span>我的卡券</a>
     <a href="/member#mine"><span class="ic" style="background:#f3ecff">📝</span>我的帖子</a>
-    <a href="/points"><span class="ic" style="background:#fff7d6">🫘</span>签到领豆</a>
+    <a href="/points"><span class="ic" style="background:#0f1f3d"><img src="/static/travel-points/mark-256.jpg" alt="" style="width:100%;height:100%;border-radius:50%"></span>签到领积分</a>
     <a href="/consult"><span class="ic" style="background:#EAF6F4">💬</span>咨询<span class="new" id="consultDot" hidden></span></a>
     <a href="/community/messages"><span class="ic" style="background:#e6f7f7">✉️</span>私信<span class="new" id="msgDot" hidden></span></a>
     <a href="/deals"><span class="ic" style="background:#EAF6F4">🛍️</span>购物优惠</a>
@@ -86,9 +88,27 @@
   <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
   <a href="/me" data-nav="me" class="me on" aria-current="page"><i>👤</i>我的</a>
 </nav>
-<script src="/static/community.js?v=104"></script>
-<script src="/static/ref.js?v=104"></script>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/ref.js?v=105"></script>
 <script>
+  async function paintTp(){
+    var el = document.getElementById('tpCard'); if (!el) return;
+    var p; try { p = await LH.api('GET', '/api/tp/me'); } catch(e){ return; }
+    var ck = (p.rules[0] || {}).points || 10, n = (p.redemptions || []).filter(function(c){ return c.status === 'issued'; }).length;
+    el.innerHTML = '<div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div style="flex:1;min-width:0"><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div><a href="/points/rules" style="color:#e9d9ae;font-size:12px;position:relative;z-index:1">规则 ›</a></div>' +
+      '<div class="tp-bal">' + p.balance + '<small>积分</small></div><div class="tp-meta">今天已得 ' + p.earned_today + ' / ' + p.daily_cap + (n ? ' · 待使用兑换券 ' + n + ' 张' : '') + '</div>' +
+      '<div class="tp-actions" style="margin-top:12px"><button class="tp-btn gold" type="button" id="tpCk"' + (p.checked_in_today || p.frozen ? ' disabled' : '') + '>' + (p.checked_in_today ? '今天已签到' : '签到 +' + ck) + '</button><a class="tp-btn line" href="/points#offers">兑换优惠</a><a class="tp-btn line" href="/points#hist">明细</a></div>' +
+      '<p class="tp-note">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。</p></div>';
+    el.hidden = false;
+    var sb = document.querySelector('#stats a[href="/points"] b'); if (sb) sb.textContent = p.balance;
+    var b = document.getElementById('tpCk');
+    if (b && !b.disabled) b.onclick = async function(){
+      b.disabled = true;
+      try { var r = await LH.api('POST', '/api/points/checkin', {}); if (LH.toast) LH.toast(r.reason || '签到成功', r.awarded ? 'ok' : ''); } catch(e){ if (LH.toast) LH.toast(e.message); }
+      paintTp();
+    };
+  }
+
 (function(){
   var $ = function(id){ return document.getElementById(id); }, E = LH.esc, ME = null;
   function err(m){ LH.showErr($('err'), m); }
@@ -155,7 +175,7 @@
     var d; try { d = await fetch('/api/me/summary', {credentials: 'same-origin', headers: {'X-LH-Dev': LHRef.dev()}}).then(function(r){ return r.json(); }); } catch(e){ err('网络不太好，请稍后再试'); return; }
     var u = ME = d.user;
     if (!u){
-      $('prof').innerHTML = '<div class="avbox"><span class="av av-xl guest"><span class="av-letter">👤</span></span></div><div><div class="nm">游客</div><div class="bio">登录后可保存卡券、旅行豆和帖子</div></div>';
+      $('prof').innerHTML = '<div class="avbox"><span class="av av-xl guest"><span class="av-letter">👤</span></span></div><div><div class="nm">游客</div><div class="bio">登录后可保存卡券、旅行币积分和帖子</div></div>';
       $('guest').hidden = false; $('stats').hidden = true;
       var gp = $('guestPromo'), pub = d.premium_promo;
       if (gp && pub && pub.enabled && pub.notice){ gp.hidden = false; gp.textContent = pub.notice; }
@@ -165,7 +185,7 @@
     var lv = u.level;
     var badge = (typeof LH.badge === 'function') ? LH.badge(u.display_tier) : '';
     $('prof').innerHTML = '<button class="avbox" type="button" id="avBtn" aria-label="更换头像">' + avHTML(u) + '<span class="cam">📷</span></button>' +
-      '<div style="min-width:0;flex:1"><div class="nm"><span class="nmt">' + E(u.nickname) + '</span>' + badge + '<span class="lv" title="按累计获得的旅行豆计算">LV.' + lv.lv + '</span></div>' +
+      '<div style="min-width:0;flex:1"><div class="nm"><span class="nmt">' + E(u.nickname) + '</span>' + badge + '<span class="lv" title="按累计获得的旅行币积分计算">LV.' + lv.lv + '</span></div>' +
       '<div class="bio">' + (u.bio ? E(u.bio) : '<span style="opacity:.7">还没有简介，点「编辑资料」写一句</span>') + '</div></div>' +
       '<button class="edit" type="button" id="edBtn">编辑资料</button>';
     var oldN = $('promoNote');
@@ -175,11 +195,12 @@
       n.id = 'promoNote'; n.className = 'promo-note'; n.textContent = u.promo_notice;
       $('prof').insertAdjacentElement('afterend', n);
     }
-    $('stats').innerHTML = '<a href="/points"><b>' + u.points + '</b><span>' + E(u.points_name || '旅行豆') + '</span></a>' +
+    $('stats').innerHTML = '<a href="/points"><b>' + u.points + '</b><span>' + E(u.points_name || '旅行币积分') + '</span></a>' +
       '<a href="#" id="lvBtn"><b>LV.' + lv.lv + '</b><span>等级</span></a>' +
       '<a href="/coupons"><b>' + u.coupons + '</b><span>卡券</span></a>' +
       '<a href="/member#mine"><b>' + u.posts + '</b><span>帖子</span></a>';
     $('stats').hidden = false;
+    paintTp();
     $('bellDot').hidden = !u.notif_unread;
     if (u.consult_unread){ $('consultDot').hidden = false; $('consultDot').textContent = u.consult_unread > 99 ? '99+' : u.consult_unread; }
     if (u.msg_unread){ $('msgDot').hidden = false; $('msgDot').textContent = u.msg_unread > 99 ? '99+' : u.msg_unread; }
@@ -187,9 +208,9 @@
     $('edBtn').onclick = editProfile;
     loadMyPromo();
     $('lvBtn').onclick = function(e){ e.preventDefault();
-      openSheet('等级说明', '<p class="tip" style="font-size:14px">等级按<b>累计获得</b>的旅行豆计算（花掉不降级）。你已累计 ' + lv.earned + ' 豆' + (lv.next ? '，再得 ' + (lv.next - lv.earned) + ' 豆升到 LV.' + (lv.lv + 1) : '，已满级') + '。</p>' +
-        '<table class="lvt"><tr><th>等级</th><th>累计旅行豆</th></tr><tr><td>LV.1</td><td>0</td></tr><tr><td>LV.2</td><td>100</td></tr><tr><td>LV.3</td><td>300</td></tr><tr><td>LV.4</td><td>800</td></tr><tr><td>LV.5</td><td>2000</td></tr><tr><td>LV.6</td><td>5000</td></tr></table>' +
-        '<a class="btn primary block" href="/points" style="margin-top:12px">去签到领豆</a>'); };
+      openSheet('等级说明', '<p class="tip" style="font-size:14px">等级按<b>累计获得</b>的旅行币积分计算（花掉不降级）。你已累计 ' + lv.earned + ' 积分' + (lv.next ? '，再得 ' + (lv.next - lv.earned) + ' 积分升到 LV.' + (lv.lv + 1) : '，已满级') + '。</p>' +
+        '<table class="lvt"><tr><th>等级</th><th>累计旅行币积分</th></tr><tr><td>LV.1</td><td>0</td></tr><tr><td>LV.2</td><td>100</td></tr><tr><td>LV.3</td><td>300</td></tr><tr><td>LV.4</td><td>800</td></tr><tr><td>LV.5</td><td>2000</td></tr><tr><td>LV.6</td><td>5000</td></tr></table>' +
+        '<a class="btn primary block" href="/points" style="margin-top:12px">去签到领积分</a>'); };
   }
   function editProfile(){
     openSheet('编辑资料', '<label class="f" for="pNick">昵称（2–16 字）</label><input class="f" type="text" id="pNick" maxlength="16" autocomplete="off" value="' + E(ME.nickname) + '">' +
@@ -230,7 +251,7 @@
 })();
 </script>
 
-<script src="/static/opening-promos.js?v=104" data-lh-opening="1"></script>
+<script src="/static/opening-promos.js?v=105" data-lh-opening="1"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
   if (!window.LHOpening) return;
@@ -244,6 +265,6 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 </script>
-<script src="/static/pwa.js?v=104" defer></script>
+<script src="/static/pwa.js?v=105" defer></script>
 </body>
 </html>
