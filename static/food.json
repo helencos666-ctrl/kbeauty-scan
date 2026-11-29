@@ -196,24 +196,25 @@
     },
     {
       "id": "beansbins-myeongdong",
-      "name_zh": "BEANSBINS COFFEE（明洞萨沃伊酒店店）",
-      "name_ko": "빈스빈스 명동사보이호텔점",
+      "name_zh": "BEANSBINS 明洞Savoy酒店店",
+      "name_ko": "빈스빈스 명동 사보이호텔점",
       "city": "seoul",
       "city_zh": "首尔",
       "area": "中区 明洞",
       "area_id": "myeongdong",
       "category": "cafe",
       "cuisine": "咖啡 / 华夫 / 鲜榨果汁",
-      "desc": "BEANSBINS COFFEE 在사보이호텔（萨沃伊酒店）二楼，一楼是 GS25 사보이호텔점，从便利店旁的楼梯上去。遮阳篷上写着 The Specialty Coffee Roastery。除了咖啡，门口还能看到冰淇淋华夫、蜂蜜水果华夫、比利时华夫等，以及新鲜果汁。立牌上写着店内有卫生间、无线网、吸烟室和团体座位。",
+      "desc": "来韩国旅游累了，可以来这里休息。店里休息空间很大，这是旅韩助手给粉丝的休息点，不买东西也可以坐。BEANSBINS COFFEE 在사보이호텔（Savoy酒店）二楼，一楼是 GS25 사보이호텔점，从便利店旁的楼梯上去。遮阳篷上写着 The Specialty Coffee Roastery。除了咖啡，还有华夫和鲜榨果汁。店内菜单举例（价格以当日公示为准）：美式 아메리카노 4,700원，拿铁 카페라떼 5,100원，草莓冰沙（大）스트로베리 스무디 6,800원。华夫有冰淇淋华夫、冰巧克力华夫等；草莓华夫季为 12 月至 4 月。",
       "transport": "地铁4号线明洞站（명동역）出站步行约数分钟，按 GS25 사보이호텔점 和二楼的绿色 BEANSBINS COFFEE 招牌上楼。",
       "tips": [
         "店在二楼，入口是 GS25 사보이호텔점 旁边的楼梯。",
-        "华夫和果汁的种类以店内当日菜单为准。",
-        "立牌写有卫生间、Wi-Fi、吸烟室和团体座位，具体以店内为准。"
+        "旅韩助手粉丝可以在这里休息，不消费也可以坐，请照常尊重店内秩序。",
+        "到店出示本页优惠券：购买任意制作饮品，免费送一杯美式。每人限用 1 张，不可兑换现金，不可与其他优惠叠加。有效期长期有效。",
+        "饮品和华夫种类、价格以店内当日菜单为准。门口立牌写有卫生间、Wi-Fi、吸烟室和团体座位，具体以店内为准。"
       ],
       "station": "명동역",
-      "hours": "门口立牌写着 Open / Closed 8:00–21:00，最后点餐 20:30。部分较旧的资料写成更晚打烊，请以店内当日公示为准。",
-      "address": "서울 중구 명동8나길 10 사보이호텔 2층 (충무로1가 23-1)",
+      "hours": "每天 08:00–23:00。门口立牌曾写 8:00–21:00、最后点餐 20:30，请以店内当日公示为准。",
+      "address": "서울 중구 명동8나길 10 사보이호텔 2층",
       "map_query": "빈스빈스 명동사보이호텔점",
       "cover": "/static/food-photos/beansbins-myeongdong-cover.jpg",
       "photos": [
@@ -221,8 +222,18 @@
         "/static/food-photos/beansbins-myeongdong-entrance.jpg",
         "/static/food-photos/beansbins-myeongdong-waffles.jpg"
       ],
-      "source_note": "店门口立牌与门面招牌（查阅 2026-11-16）；道路名地址见公开地图资料 명동8나길 10 사보이호텔 2층。",
-      "source_url": "https://beansbins.com/"
+      "source_note": "店门口立牌与门面招牌（查阅 2026-11-16）；地址、电话与营业时间 08:00–23:00、VIP 1+1 券规则见店家优惠券（2026-11-29）。部分饮品价格来自店内菜单牌实拍，请以当日公示为准。",
+      "source_url": "https://beansbins.com/",
+      "phone": "02-3789-7023",
+      "offer_title": "专门为旅韩游客准备的福利",
+      "offer": "VIP 1+1：购买任意制作饮品，免费送一杯美式（제조 음료 구매 시 아메리카노 1잔 무료）。每人限用 1 张；不可兑换现金；不可与其他优惠叠加。有效期：长期有效。",
+      "coupon": "/static/food-photos/beansbins-myeongdong-coupon.jpg",
+      "rest_spot": true,
+      "rest_badge": "旅韩助手粉丝免费休息点",
+      "pinned": 3,
+      "tags": [
+        "fan_rest"
+      ]
     },
     {
       "id": "ungteori-myeongdong",

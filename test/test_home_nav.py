@@ -1,4 +1,4 @@
-"""纯静态检查：首页七格底部导航、?v=103 缓存版本、新页面（trips）与禁词。
+"""纯静态检查：首页七格底部导航、?v=104 缓存版本、新页面（trips）与禁词。
 不需要启服务，直接 python test/test_home_nav.py 即可。"""
 import os, re
 
@@ -38,13 +38,13 @@ PAGES = {
 }
 
 # ---------- 1. 缓存版本 v63 ----------
-check("sw.js CACHE is lvhan-shell-v103", "'lvhan-shell-v103'" in sw or '"lvhan-shell-v103"' in sw)
-check("sw.js uses ?v=103", "?v=103" in sw)
+check("sw.js CACHE is lvhan-shell-v104", "'lvhan-shell-v104'" in sw or '"lvhan-shell-v104"' in sw)
+check("sw.js uses ?v=104", "?v=104" in sw)
 check("sw.js has no ?v=60", "?v=60" not in sw)
 for name, txt in PAGES.items():
-    check("%s uses ?v=103 (or tabbar)" % name, ("?v=103" in txt) or ("tabbar" in txt))
+    check("%s uses ?v=104 (or tabbar)" % name, ("?v=104" in txt) or ("tabbar" in txt))
     check("%s has no ?v=60" % name, "?v=60" not in txt)
-check("sw.js SHELL has four home ads", all("/static/home-ads/ad-%d.jpg?v=103" % i in sw for i in (1, 2, 3, 4)))
+check("sw.js SHELL has five home ads", all("/static/home-ads/ad-%d.jpg?v=104" % i in sw for i in (1, 2, 3, 4, 5)))
 check("sw.js SHELL has /trips", "'/trips'" in sw and "'/local'" not in sw)
 check("sw.js SHELL has trips.html", "/static/trips.html" in sw and "/static/local.html" not in sw)
 
@@ -122,7 +122,7 @@ check("trips can add/edit/delete/reorder", all(w in trips for w in ("添加地�
 check("trips links subway planner", "/?tab=sub" in trips)
 check("trips links /itineraries", "/itineraries" in trips)
 check("trips has back and me", 'href="/"' in trips and 'href="/me"' in trips)
-check("trips loads pwa.js?v=103", "/static/pwa.js?v=103" in trips)
+check("trips loads pwa.js?v=104", "/static/pwa.js?v=104" in trips)
 
 
 # ---------- 5b. festival.html 韩国购物节 ----------
@@ -216,18 +216,18 @@ check("community.css .preview-mask 高于 tabbar", bool(_pm) and int(_pm.group(1
       _pm.group(1) if _pm else "missing")
 
 
-# ---------- 首页广告轮播：字幕与四张指示点 ----------
+# ---------- 首页广告轮播：字幕与五张指示点 ----------
 _ads = index.split('id="homeAds"')[1].split('id="playBlk"')[0] if 'id="homeAds"' in index else ""
 check("home 广告字幕容器 #adsCap", 'class="ads-cap" id="adsCap"' in _ads)
-check("home 广告四张字幕",
-      all(x in _ads for x in ("咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯")))
+check("home 广告五张字幕",
+      all(x in _ads for x in ("专门为旅韩游客准备的福利", "咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯")))
 check("home 第 4 张推荐好友领手机卡文案",
       "推荐2位好友注册 免费领韩国手机卡" in _ads)
-check("home 广告 4 个指示点且首个点亮",
-      re.search(r'id="adsDots"[^>]*>\s*<i class="on"></i>\s*<i></i>\s*<i></i>\s*<i></i>\s*</div>', index) is not None)
-check("home 广告四张 img 不再 lazy",
+check("home 广告 5 个指示点且首个点亮",
+      re.search(r'id="adsDots"[^>]*>\s*<i class="on"></i>\s*<i></i>\s*<i></i>\s*<i></i>\s*<i></i>\s*</div>', index) is not None)
+check("home 广告五张 img 不再 lazy",
       all('loading="lazy"' not in m
-          for m in re.findall(r'<img[^>]*ad-[1-4]\.jpg[^>]*>', _ads)))
+          for m in re.findall(r'<img[^>]*ad-[1-5]\.jpg[^>]*>', _ads)))
 check("home 广告切换 0.4s transform",
       re.search(r"transition\s*:\s*transform\s+0?\.4s\s+ease", index) is not None)
 check("home 广告停留 3000ms 且有无缝克隆",

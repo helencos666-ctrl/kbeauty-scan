@@ -1,4 +1,4 @@
-"""纯静态检查：品牌开屏（3 秒 / 三张轮换 / 1.5 秒超时）、首页四张广告轮播（字幕 / 3 秒 / 0.4s / 手势 / 无缝循环）。
+"""纯静态检查：品牌开屏（3 秒 / 三张轮换 / 1.5 秒超时）、首页五张广告轮播（字幕 / 3 秒 / 0.4s / 手势 / 无缝循环）。
 不需要启服务，直接 python test/test_splash.py 即可。"""
 import os, re
 
@@ -54,7 +54,7 @@ check("splash.js 广告分支有 show / skip / click 事件",
       "ev('show')" in splash and "ev('skip')" in splash and "ev('click')" in splash)
 check("splash.js 后台广告仍显示广告标与底部品牌条",
       "sp-lbl" in splash and "sp-strip" in splash
-      and "/static/icons/icon-192.png?v=103" in splash and "地铁 · 翻译 · 吃喝玩买" in splash)
+      and "/static/icons/icon-192.png?v=104" in splash and "地铁 · 翻译 · 吃喝玩买" in splash)
 check("splash.js 后台广告有 d.link 跳转", "location.href = d.link" in splash)
 
 # ---------- 3. splash.js：3 秒倒计时 / 1.5 秒图片超时 ----------
@@ -70,10 +70,10 @@ check("splash.js 超时放弃时不记已显示（成功后才写 storage）",
 
 # ---------- 4. splash.js：品牌开屏三张轮换 ----------
 for i in (1, 2, 3):
-    check("splash.js 品牌图 %d 用 webp?v=103" % i,
-          ("/static/splash/splash-%d.webp?v=103" % i) in splash)
+    check("splash.js 品牌图 %d 用 webp?v=104" % i,
+          ("/static/splash/splash-%d.webp?v=104" % i) in splash)
     check("splash.js 品牌图 %d 有 jpg 兜底" % i,
-          ("/static/splash/splash-%d.jpg?v=103" % i) in splash)
+          ("/static/splash/splash-%d.jpg?v=104" % i) in splash)
 check("splash.js 用 localStorage 键 lh_brand_splash_i", "lh_brand_splash_i" in splash)
 check("splash.js 读取后取模并写回下一张",
       "i % 3" in splash and "(cur + 1) % 3" in splash)
@@ -110,7 +110,7 @@ for i in (1, 2, 3):
           os.path.getsize(j) if os.path.exists(j) else "optional")
 
 # ---------- 7. index.html：开屏样式与脚本 ----------
-check("index.html 引用 /static/splash.js?v=103", "/static/splash.js?v=103" in index)
+check("index.html 引用 /static/splash.js?v=104", "/static/splash.js?v=104" in index)
 check("index.html 有品牌开屏 .sp-brand", "sp-brand" in index)
 check("index.html 品牌图 background-size:contain",
       re.search(r"background-size\s*:\s*contain", index) is not None)
@@ -127,32 +127,33 @@ ads_js = ads_js_m.group(0) if ads_js_m else ""
 ads_text = ads_html + "\n" + ads_js
 
 check("首页广告区域存在 #homeAds/#adsTrack", 'id="homeAds"' in index and 'id="adsTrack"' in index)
-for i in (1, 2, 3, 4):
+for i in (1, 2, 3, 4, 5):
     img_m = re.search(r"<img[^>]*ad-%d\.jpg[^>]*>" % i, ads_html or index)
     img_tag = img_m.group(0) if img_m else ""
-    check("首页第 %d 张广告用 ad-%d.jpg?v=103" % (i, i),
-          ("/static/home-ads/ad-%d.jpg?v=103" % i) in (ads_html or home))
+    check("首页第 %d 张广告用 ad-%d.jpg?v=104" % (i, i),
+          ("/static/home-ads/ad-%d.jpg?v=104" % i) in (ads_html or home))
     check("首页第 %d 张广告不再 loading=lazy" % i,
           bool(img_m) and 'loading="lazy"' not in img_tag, img_tag)
 check("第 4 张广告保留 data-ad=lanjing", 'data-ad="lanjing"' in (ads_html or home))
 check("第 4 张广告链接 /ads/lanjing", 'href="/ads/lanjing"' in (ads_html or home))
-check("四张链接完整",
+check("五张链接完整",
       all(h in (ads_html or home) for h in (
-          'href="/food#hamcho-myeongdong"', 'href="/food#daega-myeongdong"',
+          'href="/food#beansbins-myeongdong"', 'href="/food#hamcho-myeongdong"', 'href="/food#daega-myeongdong"',
           'href="/shops"', 'href="/ads/lanjing"')))
 check("第 4 张含「蓝憬通讯」", "蓝憬通讯" in (ads_html or home))
 check("第 4 张含推荐好友领手机卡文案",
       "推荐2位好友注册 免费领韩国手机卡" in (ads_html or home))
 check("字幕容器 ads-cap / id=adsCap",
       'class="ads-cap"' in index and 'id="adsCap"' in index)
-check("字幕首屏默认文案", re.search(r'<div class="ads-cap" id="adsCap"><b>咸草酱蟹</b><span>点击查看</span></div>', index) is not None)
-check("四张字幕数据都在轮播 JS 里",
-      all(t in ads_js for t in ("咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯"))
-      and "推荐2位好友注册 免费领韩国手机卡" in ads_js)
+check("字幕首屏默认文案", re.search(r'<div class="ads-cap" id="adsCap"><b>专门为旅韩游客准备的福利</b><span>BEANSBINS 明洞店 1\+1 · 粉丝免费休息点</span></div>', index) is not None)
+check("五张字幕数据都在轮播 JS 里",
+      all(t in ads_js for t in ("专门为旅韩游客准备的福利", "咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯"))
+      and "推荐2位好友注册 免费领韩国手机卡" in ads_js
+      and "粉丝免费休息点" in ads_js)
 dots_m = re.search(r'id="adsDots"[^>]*>([\s\S]*?)</div>', index)
 dots_inner = dots_m.group(1) if dots_m else ""
-check("adsDots 有 4 个指示点且第一个 .on",
-      dots_inner.count("<i") == 4 and 'class="on"' in dots_inner)
+check("adsDots 有 5 个指示点且第一个 .on",
+      dots_inner.count("<i") == 5 and 'class="on"' in dots_inner)
 check("轮播 JS 按真实张数生成指示点并高亮",
       "dots.innerHTML" in ads_js and "classList.toggle('on'" in ads_js)
 check("轮播视口比例接近原图（padding-bottom:38%）",
@@ -187,7 +188,7 @@ check("首页广告片段无绝对化宣传语",
       not re.search(r"唯一|第一名|第一品牌|销量第一|排名第一|最(好|佳|优|强|低|便宜|值得|欢|专业|靠谱|出名)|顶级|极致|国家级", ads_text))
 
 # ---------- 10. Service Worker 缓存版本 ----------
-check("sw.js CACHE 为 lvhan-shell-v103", "lvhan-shell-v103" in sw)
+check("sw.js CACHE 为 lvhan-shell-v104", "lvhan-shell-v104" in sw)
 check("sw.js 不含旧缓存名", OLD_CACHE not in sw)
 # 不要求 SHELL 预缓存开屏图片
 

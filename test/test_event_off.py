@@ -32,11 +32,10 @@ def static_checks():
     for w in ("电影大奖", "电影节", "入场名额", "seoul-movie", "event/gma", "event-gma", "Movie Awards", "myGma"):
         check("站点页面/配置里没有「%s」" % w, w not in served, w)
     check("电影大奖信息卡图片已删除", not Path(ROOT, "static", "official-daily", "2026-11-28-seoul-movie-awards.jpg").exists())
-    check("咖啡优惠券图片已删除", not Path(ROOT, "static", "food-photos", "beansbins-myeongdong-coupon.jpg").exists())
     check("sitemap 不再列活动页", "/event/seoul-movie-awards" not in rd("seo.py").split("SITEMAP_PATHS = [")[1].split("]")[0])
     ended = rd("static", "event-ended.html")
     check("已结束页：回首页、noindex、不提活动名", "回首页" in ended and "noindex" in ended and "电影" not in ended.replace("🎬", ""))
-    check("缓存版本 v103", "lvhan-shell-v103" in rd("static", "sw.js"))
+    check("缓存版本 v104", "lvhan-shell-v104" in rd("static", "sw.js"))
 
 
 def main():

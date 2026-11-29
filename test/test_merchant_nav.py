@@ -51,8 +51,8 @@ check("home 美妆识别副标题用拍照", "拍照查成分" in coreblk and "�
 check("home 吃喝玩乐五格", "吃喝玩乐" in home and all(
     u in home for u in ["/food", "/dazi", "/shopping", "/attractions", "/places?category=hotel"]))
 check("home 五格文案", all(w in home for w in [">美食<", ">找搭子<", ">购物<", ">景点<", ">酒店<"]))
-check("home 广告轮播四张", all("/static/home-ads/ad-%d.jpg?v=103" % i in home for i in (1, 2, 3, 4)) and "蓝憬通讯" in home and 'data-ad="lanjing"' in home
-      and 'class="ads' in home and "adsDots" in home)
+check("home 广告轮播五张", all("/static/home-ads/ad-%d.jpg?v=104" % i in home for i in (1, 2, 3, 4, 5)) and "蓝憬通讯" in home and 'data-ad="lanjing"' in home
+      and "专门为旅韩游客准备的福利" in home and 'class="ads' in home and "adsDots" in home)
 check("home 无附近推荐板块", "附近推荐" not in home and "nearBlk" not in index and "按距离" not in home)
 check("home 吃喝玩乐瀑布流紧跟广告", "playBlk" in home and "playGrid" in home
       and "/api/community/feed?tab=latest&has_image=1&show_cat=home" in index
@@ -78,15 +78,15 @@ check("TTS 保留", "/api/tts" in index and "speak(" in index)
 # ---- 商家 hub ----
 check("shops is 商家 hub", "<h1>商家</h1>" in shops or "<h1>🏪 商家</h1>" in shops or "<title>商家" in shops)
 check("shops 有商家服务、无精选商家标题", "商家服务" in shops and "精选商家" not in shops)
-check("shops 有四张已有广告", all(x in shops for x in ("咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯", "/ads/lanjing")))
+check("shops 有五张已有广告", all(x in shops for x in ("专门为旅韩游客准备的福利", "咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯", "/ads/lanjing", "/food#beansbins-myeongdong")))
 check("shops 不再是旧三 tab", "shoptabs" not in shops and "推荐店铺" not in shops)
 check("/services 301 in providers.py", "RedirectResponse(\"/shops" in prov and "status_code=301" in prov)
 check("services.html fallback redirect", "/shops" in svc and "商家" in svc)
 check("me 有全部功能/识妆入口", "/?tab=more" in me and "/?tab=cos" in me)
 
 
-check("home 广告字幕 #adsCap 且四张齐全",
-      'id="adsCap"' in home and all(x in home for x in ("咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯")))
+check("home 广告字幕 #adsCap 且五张齐全",
+      'id="adsCap"' in home and all(x in home for x in ("专门为旅韩游客准备的福利", "咸草酱蟹", "大家烤肉", "DAYONE", "蓝憬通讯")))
 check("home 第 4 张副标题：推荐好友领手机卡",
       "推荐2位好友注册 免费领韩国手机卡" in home)
 

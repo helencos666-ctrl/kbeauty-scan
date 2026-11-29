@@ -31,10 +31,10 @@ seo = read("seo.py")
 lanjing = read("lanjing_seed.py")
 
 # ---------- Service Worker ----------
-check("sw.js CACHE is lvhan-shell-v103", "lvhan-shell-v103" in sw)
+check("sw.js CACHE is lvhan-shell-v104", "lvhan-shell-v104" in sw)
 check("sw.js 无旧缓存名 v63", "lvhan-shell-v63" not in sw)
-check("sw.js 使用 ?v=103", "?v=103" in sw)
-check("sw.js SHELL 含 pwa.js?v=103", "/static/pwa.js?v=103" in sw)
+check("sw.js 使用 ?v=104", "?v=104" in sw)
+check("sw.js SHELL 含 pwa.js?v=104", "/static/pwa.js?v=104" in sw)
 
 # 不应再把任意导航回退到首页文档
 fb = re.search(
