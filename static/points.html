@@ -26,6 +26,13 @@
   <div class="err" id="err"></div>
   <div class="ok" id="ok"></div>
   <div id="hero"><div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div></div><div class="tp-bal">…</div></div></div>
+  <div class="card" id="pay">
+    <h2>到店抵扣（1 积分 = 1 韩元）</h2>
+    <div id="payBox"><p class="tip" style="margin-top:0">在开通抵扣的合作店结账时，点下面按钮生成付款码，给店员扫码，店员输入金额后从积分里扣。</p></div>
+    <button class="btn primary block" type="button" id="payBtn">生成付款码</button>
+    <p class="tip">付款码 2 分钟内有效，只能用一次。抵扣的钱由旅韩助手按月和商家结算，你不需要额外付钱。<span id="payShops"></span></p>
+    <div id="payHist"></div>
+  </div>
   <div class="card" id="mine" style="display:none">
     <h2>我的兑换券</h2>
     <div id="coupons"></div>
@@ -33,7 +40,7 @@
   <div class="card">
     <h2>积分换优惠</h2>
     <div id="offers"><p class="tip">加载中…</p></div>
-    <p class="tip">优惠由合作商家出资提供，兑换后到店出示兑换码，由店员核销。过期未用的券会自动退回积分。</p>
+    <p class="tip">兑换券由合作商家出资提供，兑换后到店出示兑换码，由店员核销。过期未用的券会自动退回积分。</p>
   </div>
   <div class="card">
     <h2>怎么赚积分</h2>
@@ -46,7 +53,7 @@
     <h2>积分明细</h2>
     <div id="hist"></div>
   </div>
-  <div class="tp-disc" id="disc">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。积分不是虚拟货币，也不承诺将来兑换任何代币。</div>
+  <div class="tp-disc" id="disc">积分不可购买、不可转让、不可兑换现金，仅用于在合作商家兑换优惠或抵扣消费。积分不是虚拟货币，也不承诺将来兑换任何代币。</div>
   <div class="footlinks"><a href="/points/rules">积分规则</a>·<a href="/coupons">卡券</a>·<a href="/shops">推荐店铺</a>·<a href="/member">会员</a>·<a href="/community">社区</a></div>
   <p style="font-size:12px;color:#888;text-align:center;margin:10px 0 16px;line-height:1.7">旅韩助手为个人运营的免费信息网站，内容仅供参考，不是旅行社，不代办签证。<br><a href="/terms" style="color:#2c7be5">用户协议与免责声明</a> · <a href="/privacy" style="color:#2c7be5">隐私政策</a> · <a href="/rules" style="color:#2c7be5">社区约定</a></p>
 </main>
@@ -118,8 +125,8 @@
       '<div class="tp-meta">今天已得 ' + p.earned_today + ' / ' + p.daily_cap + '</div><div class="tp-bar"><i style="width:' + pct + '%"></i></div>' +
       (p.frozen ? '<div class="warn" style="margin:0 0 10px;position:relative;z-index:1">积分账户正在人工复核，暂时不能领取或兑换。</div>' : '') +
       '<div class="tp-actions"><button class="tp-btn gold" type="button" id="ck"' + (p.checked_in_today || p.frozen ? ' disabled' : '') + '>' + (p.checked_in_today ? '今天已签到' : '签到 +' + ckPts) + '</button>' +
-      '<a class="tp-btn line" href="#offers">去兑换</a></div>' +
-      '<p class="tp-note">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。</p></div>';
+      '<a class="tp-btn line" href="#pay">到店抵扣</a><a class="tp-btn line" href="#offers">兑换券</a></div>' +
+      '<p class="tp-note">积分不可购买、不可转让、不可兑换现金，仅用于在合作商家兑换优惠或抵扣消费。</p></div>';
     var ck = document.getElementById('ck');
     if (ck && !ck.disabled) ck.onclick = async function(){
       ck.disabled = true;
@@ -139,6 +146,11 @@
         (live ? '<div class="tp-code">' + E(c.code) + '</div><img class="tp-qr" alt="兑换码二维码" src="/api/tp/redemptions/' + c.id + '/qr.svg"><p class="tip" style="text-align:center;margin-top:0">到店出示给店员扫码或输入兑换码</p><button class="btn gray sm" type="button" data-cancel="' + c.id + '">取消并退回积分</button>' :
           (c.redeemed_at ? '<div class="tip">核销时间 ' + E(c.redeemed_at) + '</div>' : '')) + '</div>';
     }).join('');
+    document.getElementById('payShops').textContent = (p.pay_merchants && p.pay_merchants.length) ? ' 已开通的店：' + p.pay_merchants.join('、') + '。' : ' 合作店正在开通中。';
+    document.getElementById('payBtn').disabled = !!p.frozen || p.balance <= 0;
+    document.getElementById('payHist').innerHTML = (p.payments || []).length ? '<h3 style="font-size:14px;margin:12px 0 4px">抵扣记录</h3>' + p.payments.map(function(x){
+      return '<div class="tp-hist"><div>' + E(x.merchant) + '<div class="d">' + E(x.time || '') + (x.status === 'void' ? ' · 已撤销，积分已退回' : '') + '</div></div><span class="p neg">' + (x.status === 'void' ? '<s>' : '') + '-₩' + Number(x.amount).toLocaleString() + (x.status === 'void' ? '</s>' : '') + '</span></div>';
+    }).join('') : '';
     document.querySelectorAll('[data-cancel]').forEach(function(b){ b.onclick = function(){ cancel(+b.getAttribute('data-cancel')); }; });
     document.getElementById('hist').innerHTML = (p.history || []).length ? p.history.map(function(h){
       return '<div class="tp-hist"><div>' + E(h.note || h.label) + '<div class="d">' + E(h.time || '') + '</div></div><span class="p' + (h.points < 0 ? ' neg' : '') + '">' + (h.points > 0 ? '+' : '') + h.points + '</span></div>';
@@ -147,6 +159,30 @@
   async function load(){
     try { paint(await LH.api('GET', '/api/tp/me')); } catch(e){ show(err, e.message); }
   }
+  var payTimer = null;
+  document.getElementById('payBtn').onclick = async function(){
+    var b = this; b.disabled = true; clearInterval(payTimer);
+    var box = document.getElementById('payBox');
+    try {
+      var t = await LH.api('POST', '/api/tp/pay-token', {});
+      var left = t.expires_in;
+      box.innerHTML = '<div class="tp-coupon" style="text-align:center"><b>给店员扫码</b><img class="tp-qr" alt="付款码" src="' + t.qr + '"><div class="tp-code">' + E(t.code) + '</div>' +
+        '<div class="tip" id="payLeft">剩 ' + left + ' 秒 · 当前可用 ' + Number(t.balance).toLocaleString() + ' 积分（=₩' + Number(t.balance).toLocaleString() + '）</div></div>';
+      payTimer = setInterval(async function(){
+        left -= 2;
+        var st; try { st = await LH.api('GET', '/api/tp/pay-token/' + t.id); } catch(e){ return; }
+        if (st.status === 'used'){
+          clearInterval(payTimer);
+          box.innerHTML = '<div class="ok" style="display:block;font-size:16px;text-align:center">✅ 已在 ' + E(st.merchant) + ' 抵扣 <b>₩' + Number(st.amount).toLocaleString() + '</b><br><span style="font-size:13px">' + E(st.time || '') + ' · 剩余 ' + Number(st.balance).toLocaleString() + ' 积分</span></div>';
+          b.disabled = false; load();
+        } else if (st.status !== 'active' || st.expires_in <= 0){
+          clearInterval(payTimer);
+          box.innerHTML = '<p class="tip" style="margin-top:0">付款码已失效，请重新生成。</p>'; b.disabled = false;
+        } else { var el = document.getElementById('payLeft'); if (el) el.textContent = '剩 ' + st.expires_in + ' 秒 · 当前可用 ' + Number(st.balance).toLocaleString() + ' 积分'; }
+      }, 2000);
+      setTimeout(function(){ b.disabled = false; }, 5000);
+    } catch(e){ show(err, e.message); b.disabled = false; }
+  };
   document.getElementById('scanBtn').onclick = async function(){
     var m = document.getElementById('mslug').value.trim().toLowerCase(), t = document.getElementById('mtok').value.trim();
     if (!m || !/^\d{6}$/.test(t)){ show(err, '请填店铺码和店员手机上的 6 位数字'); return; }

@@ -25,7 +25,7 @@ from community import (KST, _json, _page, _ts, check_pw, clean_text, csrf, curre
 router = APIRouter()
 
 POINTS_NAME = "旅行币积分"
-DISCLAIMER = "积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。"
+DISCLAIMER = "积分不可购买、不可转让、不可兑换现金，仅用于在合作商家兑换优惠或抵扣消费。"
 DAILY_TOTAL_CAP = 200          # 每人每天最多获得的积分（所有途径合计，不含管理员调整与退回）
 NEW_USER_DAYS = 7              # 新账号前 7 天：到店/点评/邀请奖励减半（防批量注册）
 IP_USERS_FLAG = 3              # 同一 IP 当天 ≥3 个账号领奖 → 标记
@@ -44,7 +44,7 @@ DEFAULT_RULES = [
     ("invite", "邀请好友（好友首次到店扫码后）", 100, 0, 10, True),
 ]
 EARN_KINDS = {r[0] for r in DEFAULT_RULES}
-NO_CAP_KINDS = ("admin_adjust", "redeem", "redeem_refund")
+NO_CAP_KINDS = ("admin_adjust", "redeem", "redeem_refund", "merchant_pay", "merchant_pay_void")
 
 MIGRATE_TP = """
 ALTER TABLE c_points_ledger ADD COLUMN IF NOT EXISTS counter_account TEXT;
@@ -133,6 +133,39 @@ CREATE TABLE IF NOT EXISTS tp_admin_log (
   id BIGSERIAL PRIMARY KEY, action TEXT NOT NULL, user_id BIGINT, target TEXT NOT NULL DEFAULT '',
   amount INT, reason TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- 第 1.5 阶段：到店按金额抵扣（1 积分 = 1 韩元，由运营方月底与商家结算）
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS amount_redeem BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS per_tx_cap INT NOT NULL DEFAULT 50000;
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS daily_cap_krw INT NOT NULL DEFAULT 300000;
+CREATE TABLE IF NOT EXISTS tp_merchant_sessions (
+  id BIGSERIAL PRIMARY KEY, merchant_id BIGINT NOT NULL REFERENCES tp_merchants(id),
+  staff_name TEXT NOT NULL DEFAULT '', ip_hash TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS tp_pay_tokens (
+  id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES c_users(id) ON DELETE CASCADE,
+  code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', expires_at TIMESTAMPTZ NOT NULL,
+  used_at TIMESTAMPTZ, payment_id BIGINT, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS tp_pay_tokens_active_code_uidx ON tp_pay_tokens(code) WHERE status = 'active';
+CREATE INDEX IF NOT EXISTS tp_pay_tokens_user_idx ON tp_pay_tokens(user_id, id DESC);
+CREATE TABLE IF NOT EXISTS tp_settlements (
+  id BIGSERIAL PRIMARY KEY, merchant_id BIGINT NOT NULL REFERENCES tp_merchants(id), month DATE NOT NULL,
+  total_krw BIGINT NOT NULL, tx_count INT NOT NULL, settled_on DATE NOT NULL, note TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (merchant_id, month)
+);
+CREATE TABLE IF NOT EXISTS tp_payments (
+  id BIGSERIAL PRIMARY KEY, user_id BIGINT REFERENCES c_users(id) ON DELETE SET NULL,
+  merchant_id BIGINT NOT NULL REFERENCES tp_merchants(id), session_id BIGINT REFERENCES tp_merchant_sessions(id),
+  staff_name TEXT NOT NULL DEFAULT '', amount INT NOT NULL CHECK (amount > 0), token_id BIGINT,
+  status TEXT NOT NULL DEFAULT 'done', idempotency_key TEXT, ledger_id BIGINT, void_ledger_id BIGINT,
+  void_reason TEXT, voided_at TIMESTAMPTZ, month DATE NOT NULL, settlement_id BIGINT REFERENCES tp_settlements(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS tp_payments_idem_uidx ON tp_payments(merchant_id, idempotency_key) WHERE idempotency_key IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS tp_payments_token_uidx ON tp_payments(token_id) WHERE token_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS tp_payments_m_month_idx ON tp_payments(merchant_id, month, id);
+CREATE UNIQUE INDEX IF NOT EXISTS c_points_mpay_uidx ON c_points_ledger(item_key) WHERE kind IN ('merchant_pay', 'merchant_pay_void');
+
 CREATE OR REPLACE FUNCTION tp_admin_log_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN RAISE EXCEPTION 'tp_admin_log is append-only'; END $$;
 DROP TRIGGER IF EXISTS tp_admin_log_guard_trg ON tp_admin_log;
@@ -356,6 +389,7 @@ def expire_redemptions(conn, uid=None):
 LABELS = {
     "checkin": "每日签到", "scan": "到店扫码打卡", "review": "点评通过审核", "invite": "邀请好友",
     "redeem": "兑换商家优惠", "redeem_refund": "兑换券退回", "admin_adjust": "人工调整",
+    "merchant_pay": "到店抵扣", "merchant_pay_void": "抵扣撤销退回",
 }
 
 
@@ -420,6 +454,8 @@ def payload(conn, uid):
         "rules": rules_out(conn),
         "offers": offers_list(conn, uid),
         "redemptions": my_redemptions(conn, uid),
+        "payments": __import__("travel_points_krw").my_payments(conn, uid),
+        "pay_merchants": [r["name"] for r in q(conn, "SELECT name FROM tp_merchants WHERE active AND amount_redeem ORDER BY id")],
         "history": [{"id": r["id"], "kind": r["kind"],
                      "label": LABELS.get(r["kind"]) or POINT_RULES.get(r["kind"], {}).get("label", r["kind"]),
                      "points": r["points"], "note": r["note"], "time": _ts(r["created_at"])} for r in hist],
@@ -638,23 +674,27 @@ MCOOKIE = "lh_tpm"
 MSESSION_HOURS = 12
 
 
-def _m_cookie_value(conn, mid, ver):
+def _m_cookie_value(conn, mid, ver, sid):
     exp = int(time.time()) + MSESSION_HOURS * 3600
-    body = "%d.%d.%d" % (mid, ver, exp)
+    body = "%d.%d.%d.%d" % (sid, mid, ver, exp)
     return body + "." + _mac(conn, "msess|" + body)[:32]
 
 
 def need_merchant(conn, req):
     raw = req.cookies.get(MCOOKIE) or ""
     p = raw.split(".")
-    if len(p) != 4 or not all(x.isdigit() for x in p[:3]):
+    if len(p) != 5 or not all(x.isdigit() for x in p[:4]):
         raise HTTPException(401, "请先用店铺 PIN 登录")
-    body = ".".join(p[:3])
-    if not hmac.compare_digest(_mac(conn, "msess|" + body)[:32], p[3]) or int(p[2]) < time.time():
+    body = ".".join(p[:4])
+    if not hmac.compare_digest(_mac(conn, "msess|" + body)[:32], p[4]) or int(p[3]) < time.time():
         raise HTTPException(401, "登录已过期，请重新输入 PIN")
-    m = q(conn, "SELECT * FROM tp_merchants WHERE id=%s AND active", (int(p[0]),), one=True)
-    if not m or m["qr_version"] != int(p[1]):
+    m = q(conn, "SELECT * FROM tp_merchants WHERE id=%s AND active", (int(p[1]),), one=True)
+    if not m or m["qr_version"] != int(p[2]):
         raise HTTPException(401, "请重新登录")
+    sess = q(conn, "SELECT id, staff_name FROM tp_merchant_sessions WHERE id=%s AND merchant_id=%s", (int(p[0]), m["id"]), one=True)
+    if not sess:
+        raise HTTPException(401, "请重新登录")
+    m["_sid"], m["_staff"] = sess["id"], sess["staff_name"]
     return m
 
 
@@ -664,6 +704,7 @@ async def api_tp_m_login(req: Request, resp: Response):
     d = await _json(req)
     slug = str(d.get("m") or "").strip().lower()[:40]
     pin = str(d.get("pin") or "")[:32]
+    staff = re.sub(r"[\x00-\x1f<>]", "", str(d.get("staff") or "")).strip()[:20]
     limit("tpmlog:" + ip_of(req), 10, 600, "尝试太多，请 10 分钟后再试")
     with db() as conn:
         m = q(conn, "SELECT * FROM tp_merchants WHERE slug=%s AND active FOR UPDATE", (slug,), one=True)
@@ -682,7 +723,9 @@ async def api_tp_m_login(req: Request, resp: Response):
             val = None          # 先提交失败计数，再返回错误（在事务里抛异常会回滚计数）
         else:
             q(conn, "UPDATE tp_merchants SET pin_fail=0, locked_until=NULL WHERE id=%s", (m["id"],))
-            val = _m_cookie_value(conn, m["id"], m["qr_version"])
+            sid = q(conn, "INSERT INTO tp_merchant_sessions(merchant_id,staff_name,ip_hash) VALUES (%s,%s,%s) RETURNING id",
+                    (m["id"], staff, ip_hash(req)), one=True)["id"]
+            val = _m_cookie_value(conn, m["id"], m["qr_version"], sid)
     if val is None:
         raise HTTPException(400, "店铺码或 PIN 不对")
     from community import _secure
@@ -706,7 +749,8 @@ def api_tp_m_me(req: Request):
         n = q(conn, "SELECT count(*) AS n FROM tp_scans WHERE merchant_id=%s AND day=%s", (m["id"], day), one=True)["n"]
         r = q(conn, """SELECT count(*) AS n FROM tp_redemptions WHERE merchant_id=%s AND status='redeemed'
                        AND (redeemed_at AT TIME ZONE 'Asia/Seoul')::date=%s""", (m["id"], day), one=True)["n"]
-        return {"merchant": m["name"], "slug": m["slug"], "scans_today": n, "redeemed_today": r}
+        return {"merchant": m["name"], "slug": m["slug"], "scans_today": n, "redeemed_today": r,
+                "staff": m["_staff"], "amount_redeem": m["amount_redeem"], "per_tx_cap": m["per_tx_cap"]}
 
 
 @router.get("/api/tp/merchant/qr")
@@ -805,16 +849,25 @@ async def api_admin_tp_merchant(req: Request):
     if pin and not re.fullmatch(r"\d{6,12}", pin):
         raise HTTPException(400, "PIN 需为 6–12 位数字")
     reason = _reason(d)
+    try:
+        per_tx = int(d.get("per_tx_cap") or 50000)
+        day_cap = int(d.get("daily_cap_krw") or 300000)
+    except Exception:
+        raise HTTPException(400, "金额格式不对")
+    if not (1000 <= per_tx <= 500000 and 1000 <= day_cap <= 5000000 and per_tx <= day_cap):
+        raise HTTPException(400, "单笔上限 1,000–500,000 韩元，每日上限 1,000–5,000,000 韩元，且单笔不超过每日")
     with db() as conn:
         need_admin(conn, req)
         row = q(conn, """INSERT INTO tp_merchants(slug,name,area,link,active) VALUES (%s,%s,%s,%s,%s)
                          ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name, area=EXCLUDED.area, link=EXCLUDED.link,
                          active=EXCLUDED.active RETURNING id""", (slug, name, area, link, bool(d.get("active"))), one=True)
+        q(conn, "UPDATE tp_merchants SET amount_redeem=%s, per_tx_cap=%s, daily_cap_krw=%s WHERE id=%s",
+          (bool(d.get("amount_redeem")), per_tx, day_cap, row["id"]))
         if pin:
             q(conn, "UPDATE tp_merchants SET pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
               (hash_pw(pin), row["id"]))
         q(conn, "INSERT INTO tp_admin_log(action,target,reason) VALUES ('merchant_upsert',%s,%s)",
-          ("merchant:%s%s" % (slug, " +pin" if pin else ""), reason))
+          ("merchant:%s%s amount_redeem=%s cap=%d/%d" % (slug, " +pin" if pin else "", bool(d.get("amount_redeem")), per_tx, day_cap), reason))
     return {"ok": True, "id": row["id"]}
 
 
@@ -984,3 +1037,12 @@ def p_tp_scan():
 @router.get("/tp/merchant")
 def p_tp_merchant():
     return _page("tp-merchant.html", "/tp/merchant")
+
+
+@router.get("/admin/tp")
+def p_tp_admin():
+    return _page("tp-admin.html", "/admin/tp")
+
+
+from travel_points_krw import router as _krw_router   # noqa: E402
+router.include_router(_krw_router)

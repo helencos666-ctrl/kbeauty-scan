@@ -113,6 +113,30 @@ PAGES = {
         "旅行币积分,旅韩助手",
         False,
     ),
+    "/tp/scan": (
+        "到店打卡 · 旅行币积分 · 旅韩助手",
+        "旅韩助手旅行币积分到店打卡页。",
+        "旅行币积分,到店打卡,旅韩助手",
+        False,
+    ),
+    "/tp/merchant": (
+        "商家店员页 · 旅行币积分 · 旅韩助手",
+        "旅行币积分合作商家店员页：打卡二维码、兑换券核销与积分抵扣。",
+        "旅行币积分,商家,旅韩助手",
+        False,
+    ),
+    "/points/rules": (
+        "旅行币积分规则 · 旅韩助手",
+        "旅行币积分规则：怎么赚、到店抵扣 1 积分 = 1 韩元、兑换券、防作弊说明。积分不可购买、不可转让、不可提现。",
+        "旅行币积分,积分规则,旅韩助手",
+        False,
+    ),
+    "/admin/tp": (
+        "旅行币积分后台 · 旅韩助手",
+        "旅行币积分后台。",
+        "旅韩助手",
+        False,
+    ),
     "/coupons": (
         "卡券 · 旅韩助手",
         "查看旅韩助手卡券。新人券仅作展示，人工开通时由管理员核对抵扣。",
@@ -322,6 +346,7 @@ FILE_PATHS = {
     "tp-rules.html": "/points/rules",
     "tp-scan.html": "/tp/scan",
     "tp-merchant.html": "/tp/merchant",
+    "tp-admin.html": "/admin/tp",
     "coupons.html": "/coupons",
     "shops.html": "/shops",
     "pay.html": "/pay",

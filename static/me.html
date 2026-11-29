@@ -98,7 +98,7 @@
     el.innerHTML = '<div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/mark-256.jpg" alt="旅行币积分标志" width="58" height="58"><div style="flex:1;min-width:0"><div class="tp-name">旅行币积分</div><div class="tp-sub">여행포인트 · Travel Points</div></div><a href="/points/rules" style="color:#e9d9ae;font-size:12px;position:relative;z-index:1">规则 ›</a></div>' +
       '<div class="tp-bal">' + p.balance + '<small>积分</small></div><div class="tp-meta">今天已得 ' + p.earned_today + ' / ' + p.daily_cap + (n ? ' · 待使用兑换券 ' + n + ' 张' : '') + '</div>' +
       '<div class="tp-actions" style="margin-top:12px"><button class="tp-btn gold" type="button" id="tpCk"' + (p.checked_in_today || p.frozen ? ' disabled' : '') + '>' + (p.checked_in_today ? '今天已签到' : '签到 +' + ck) + '</button><a class="tp-btn line" href="/points#offers">兑换优惠</a><a class="tp-btn line" href="/points#hist">明细</a></div>' +
-      '<p class="tp-note">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。</p></div>';
+      '<p class="tp-note">积分不可购买、不可转让、不可兑换现金，仅用于在合作商家兑换优惠或抵扣消费。</p></div>';
     el.hidden = false;
     var sb = document.querySelector('#stats a[href="/points"] b'); if (sb) sb.textContent = p.balance;
     var b = document.getElementById('tpCk');

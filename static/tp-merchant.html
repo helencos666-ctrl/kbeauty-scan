@@ -19,7 +19,7 @@
 <body>
 <header class="tp-head">
   <h1>商家店员页</h1>
-  <p>旅行币积分 · 打卡二维码与核销</p>
+  <p>旅行币积分 · 打卡、核销与积分抵扣</p>
 </header>
 <main>
   <div class="err" id="err"></div>
@@ -28,10 +28,21 @@
     <h2>店员登录</h2>
     <p class="tip" style="margin-top:0">输入旅韩助手发给本店的店铺码和 PIN。PIN 只给店员，不要告诉顾客。</p>
     <input id="lm" placeholder="店铺码" autocomplete="username" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
+    <input id="ls" placeholder="店员名字（记录谁操作，可选）" maxlength="20" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
     <input id="lp" type="password" inputmode="numeric" placeholder="PIN（6–12 位数字）" autocomplete="current-password" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:8px">
     <button class="btn primary block" id="lb" type="button">登录</button>
   </div>
   <div id="panel" style="display:none">
+    <div class="card" id="payCard" style="display:none;border:2px solid #d4af5f">
+      <h2>积分抵扣（1 积分 = ₩1）</h2>
+      <div id="payInfo"><p class="tip" style="margin-top:0">扫顾客「到店抵扣」付款码，或输入 8 位付款码。</p></div>
+      <div class="row" id="payCodeRow"><input id="payCode" placeholder="顾客付款码（8 位）" maxlength="12" autocapitalize="characters" style="flex:1;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:17px;letter-spacing:2px;text-transform:uppercase"><button class="btn ghost" id="payLook" type="button">查询</button></div>
+      <div id="payAmt" style="display:none;margin-top:10px">
+        <input id="amt" inputmode="numeric" placeholder="抵扣金额（韩元）" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:22px;margin-bottom:8px">
+        <button class="btn primary block" id="payGo" type="button">确认抵扣</button>
+      </div>
+      <div id="payDone"></div>
+    </div>
     <div class="card" style="text-align:center">
       <h2 id="mname">本店</h2>
       <p class="tip" style="margin-top:0">让顾客用手机扫下面的二维码打卡（30 秒自动更换）</p>
@@ -45,6 +56,13 @@
       <button class="btn primary block" id="rb" type="button">确认核销</button>
       <p class="tip">一码只能核销一次；只能核销本店的券。</p>
     </div>
+    <div class="card" id="sumCard" style="display:none">
+      <h2>积分抵扣账单</h2>
+      <div class="row"><input id="mon" type="month" style="padding:8px;border:1px solid var(--line);border-radius:10px;font-size:15px"><button class="btn ghost sm" id="monGo" type="button">查看</button></div>
+      <div id="sum" style="margin-top:8px"></div>
+      <div id="sumList"></div>
+      <p class="tip">抵扣金额由旅韩助手每月用韩元和本店结算。10 分钟内输错可撤销。</p>
+    </div>
     <button class="btn gray block" id="out" type="button">退出登录</button>
   </div>
 </main>
@@ -55,6 +73,52 @@
   function show(el, t){ el.textContent = t || ''; el.style.display = t ? 'block' : 'none'; }
   var qs = new URLSearchParams(location.search);
   if (qs.get('code')) document.getElementById('code').value = qs.get('code').toUpperCase().slice(0, 12);
+  var payCode = (qs.get('pay') || '').toUpperCase().slice(0, 12), me = null, payIdem = '';
+  function idem(){ var a = new Uint8Array(12); crypto.getRandomValues(a); return 'p' + Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function won(n){ return '₩' + Number(n || 0).toLocaleString(); }
+  async function lookPay(code){
+    document.getElementById('payDone').innerHTML = '';
+    try {
+      var pv = await LH.api('POST', '/api/tp/merchant/pay/preview', {code: code});
+      payCode = code; payIdem = idem();
+      document.getElementById('payInfo').innerHTML = '<p style="margin:0;font-size:15px;line-height:1.7">顾客：<b>' + LH.esc(pv.customer) + '</b><br>本次最多可抵：<b style="color:#b8862b;font-size:20px">' + won(pv.max_amount) + '</b><br><span class="tip">付款码剩 ' + pv.expires_in + ' 秒 · 单笔上限 ' + won(pv.per_tx_cap) + '</span></p>';
+      document.getElementById('payAmt').style.display = pv.max_amount > 0 ? 'block' : 'none';
+      document.getElementById('amt').value = ''; document.getElementById('amt').focus();
+    } catch(e){ show(err, e.message); document.getElementById('payAmt').style.display = 'none'; }
+  }
+  document.getElementById('payLook').onclick = function(){ var c = document.getElementById('payCode').value.trim().toUpperCase(); if (c) lookPay(c); };
+  document.getElementById('payGo').onclick = async function(){
+    var a = parseInt(String(document.getElementById('amt').value).replace(/[^0-9]/g, ''), 10);
+    if (!a || a <= 0){ show(err, '请输入金额'); return; }
+    if (!confirm('确认从顾客积分抵扣 ' + won(a) + '？')) return;
+    var b = this; b.disabled = true;
+    try {
+      var r = await LH.api('POST', '/api/tp/merchant/pay', {code: payCode, amount: a, idempotency_key: payIdem});
+      document.getElementById('payAmt').style.display = 'none';
+      document.getElementById('payInfo').innerHTML = '';
+      document.getElementById('payDone').innerHTML = '<div class="ok" style="display:block;font-size:18px;text-align:center">✅ 抵扣成功 <b>' + won(r.amount) + '</b><br><span style="font-size:13px">' + LH.esc(r.time || '') + ' · 请按原价减去 ' + won(r.amount) + ' 收款</span></div>';
+      show(err, ''); history.replaceState(null, '', '/tp/merchant'); loadSum();
+    } catch(e){ show(err, e.message); }
+    b.disabled = false;
+  };
+  async function loadSum(){
+    if (!me || !me.amount_redeem) return;
+    var mon = document.getElementById('mon').value;
+    try {
+      var s = await LH.api('GET', '/api/tp/merchant/pay/summary' + (mon ? '?month=' + encodeURIComponent(mon) : ''));
+      if (!mon) document.getElementById('mon').value = s.month;
+      document.getElementById('sum').innerHTML = '<p style="margin:0;font-size:15px;line-height:1.8">' + LH.esc(s.month) + ' 有效抵扣 <b>' + s.count + '</b> 笔，合计 <b style="color:#b8862b">' + won(s.total_krw) + '</b>' + (s.void_count ? '（另有 ' + s.void_count + ' 笔已撤销）' : '') + '<br>结算状态：' + (s.settled ? '已结算（' + LH.esc(s.settled_on) + '）' : '未结算') + '</p>';
+      document.getElementById('sumList').innerHTML = s.items.slice(0, 30).map(function(x){
+        return '<div class="tp-hist"><div>' + won(x.amount) + ' · ' + LH.esc(x.customer) + '<div class="d">' + LH.esc(x.time) + (x.staff ? ' · ' + LH.esc(x.staff) : '') + (x.status === 'void' ? ' · 已撤销' : '') + '</div></div>' +
+          (x.can_void ? '<button class="btn gray sm" type="button" data-void="' + x.id + '">撤销</button>' : '') + '</div>';
+      }).join('');
+      document.querySelectorAll('[data-void]').forEach(function(b){ b.onclick = async function(){
+        var why = prompt('撤销原因（例如：金额输错）'); if (!why) return;
+        try { var r = await LH.api('POST', '/api/tp/merchant/pay/' + b.getAttribute('data-void') + '/void', {reason: why}); show(ok, r.message); loadSum(); } catch(e){ show(err, e.message); }
+      }; });
+    } catch(e){}
+  }
+  document.getElementById('monGo').onclick = loadSum;
   async function refresh(){
     try {
       var q = await LH.api('GET', '/api/tp/merchant/qr');
@@ -64,15 +128,20 @@
   }
   async function start(){
     try {
-      var me = await LH.api('GET', '/api/tp/merchant/me');
+      me = await LH.api('GET', '/api/tp/merchant/me');
       document.getElementById('login').style.display = 'none'; document.getElementById('panel').style.display = 'block';
-      document.getElementById('mname').textContent = me.merchant;
+      document.getElementById('mname').textContent = me.merchant + (me.staff ? ' · 店员 ' + me.staff : '');
+      document.getElementById('payCard').style.display = me.amount_redeem ? 'block' : 'none';
+      document.getElementById('sumCard').style.display = me.amount_redeem ? 'block' : 'none';
+      if (me.amount_redeem && payCode){ document.getElementById('payCode').value = payCode; lookPay(payCode); payCode = ''; }
+      else if (!me.amount_redeem && qs.get('pay')) show(err, '本店尚未开通积分抵扣，请联系旅韩助手');
+      loadSum();
       document.getElementById('cnt').textContent = '今日打卡 ' + me.scans_today + ' 人 · 今日核销 ' + me.redeemed_today + ' 张';
       refresh();
     } catch(e){ clearTimeout(timer); document.getElementById('panel').style.display = 'none'; document.getElementById('login').style.display = 'block'; }
   }
   document.getElementById('lb').onclick = async function(){
-    try { await LH.api('POST', '/api/tp/merchant/login', {m: document.getElementById('lm').value.trim().toLowerCase(), pin: document.getElementById('lp').value}); document.getElementById('lp').value = ''; show(err, ''); start(); }
+    try { await LH.api('POST', '/api/tp/merchant/login', {m: document.getElementById('lm').value.trim().toLowerCase(), pin: document.getElementById('lp').value, staff: document.getElementById('ls').value.trim()}); document.getElementById('lp').value = ''; show(err, ''); start(); }
     catch(e){ show(err, e.message); }
   };
   document.getElementById('rb').onclick = async function(){

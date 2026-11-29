@@ -27,7 +27,7 @@
     <p id="msg" style="font-size:16px;line-height:1.7">正在打卡…</p>
     <div id="act"></div>
   </div>
-  <div class="tp-disc">积分不可购买、不可转让、不可兑换现金，仅用于兑换商家优惠。</div>
+  <div class="tp-disc">积分不可购买、不可转让、不可兑换现金，仅用于在合作商家兑换优惠或抵扣消费。</div>
 </main>
 <nav>
   <a href="/"><i>🏠</i>首页</a>
@@ -42,6 +42,7 @@
 (async function(){
   var E = LH.esc, p = new URLSearchParams(location.search), m = (p.get('m') || '').toLowerCase(), t = p.get('t') || '';
   var msg = document.getElementById('msg'), act = document.getElementById('act');
+  if (/^[A-Za-z0-9]{8}$/.test(p.get('pay') || '')){ location.replace('/tp/merchant?pay=' + encodeURIComponent(p.get('pay').toUpperCase())); return; }
   if (!/^[a-z0-9-]{2,40}$/.test(m) || !/^\d{6}$/.test(t)){ msg.textContent = '二维码不完整，请重新扫描店员手机上的二维码。'; return; }
   var d = await LH.userbar();
   if (!d || !d.user){
