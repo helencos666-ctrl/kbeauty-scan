@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3068,6 +3068,37 @@
         "/static/food-photos/jeju-five-day-market-food.jpg"
       ],
       "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "millac-the-market",
+      "name_zh": "密拉克市场（Millac the Market）",
+      "name_ko": "밀락더마켓",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "水营区 民乐洞",
+      "category": "street",
+      "cuisine": "美食广场 / 咖啡与小吃",
+      "desc": "民乐洞海边由旧美世界（Miworld）用地改建的复合文化空间，约 2330 坪。入口是红色墙面和涂鸦，楼里集中了餐厅、咖啡店、服饰和饰品小店，中间有一处台阶式的 busking square，整面玻璃墙正对广安大桥和民乐港。白天看海、傍晚看灯都合适，店里也会不定期办快闪。想一次吃到几种口味、又想坐着看桥，可以把这里当作广安里一带的落脚点。",
+      "transport": "地铁 2 号线民乐站（민락역）1 号出口出站，换乘 210 路公交到民乐填埋地公营停车场（민락매립지공영주차장）下车，步行约 4 分钟；从广安里沙滩沿水边走过来也不远。",
+      "tips": [
+        "每天 10:00–24:00，各店铺营业时间不同，先看店门口公告。",
+        "想看广安大桥夜景，选傍晚到晚上，玻璃墙边的座位先到先得。",
+        "周末和节假日晚间人多，带小孩的话避开高峰。"
+      ],
+      "station": "민락역",
+      "price": "₩₩",
+      "area_id": "gwangalli",
+      "hours": "每天 10:00–24:00；各店铺时间不同。",
+      "address": "부산 수영구 민락수변로17번길 56",
+      "map_query": "밀락더마켓",
+      "source_note": "查阅 2026-11-30。VisitBusan 页面「트렌디함 물씬, 밀락더마켓」写明地址、每天 10:00–24:00、各店不同、由旧美世界用地改建，以及 busking square 可看广安大桥与民乐港。",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201003001000&uc_seq=1323",
+      "cover": "/static/food-photos/millac-the-market-cover.jpg",
+      "photos": [
+        "/static/food-photos/millac-the-market-cover.jpg",
+        "/static/food-photos/millac-the-market-night.jpg"
+      ],
+      "photo_credit": "照片：Sgroey / Wikimedia Commons / CC BY-SA 4.0"
     }
   ],
   "areas": [

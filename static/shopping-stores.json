@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -844,6 +844,35 @@
         "/static/shop-photos/musinsa-standard-seongsu-cover.jpg"
       ],
       "photo_credit": "照片：Aspere / Wikimedia Commons / CC0"
+    },
+    {
+      "id": "gwangbok-ro-fashion-street",
+      "name_zh": "光复路文化时尚街",
+      "name_ko": "광복로패션거리",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 光复洞",
+      "area_id": "nampo",
+      "category": "fashion",
+      "desc": "南浦洞的一条步行购物街，从国际市场入口一带，经过旧美花堂百货，一直延伸到釜山近代历史馆，约 600 米。两侧是服饰、鞋履、眼镜、户外用品和编辑店，从平价连锁到设计品牌都有，白天逛街、晚上看灯的人都不少。街边有通往龙头山公园的扶梯，沿途能看到霓虹和 LED 装饰；走到头就是札嘎其、国际市场和 BIFF 广场。12 月这里会办冬季灯光树节，街面比平时更亮。",
+      "transport": "地铁 1 号线南浦站（남포역）3 号出口步行约 5 分钟；公交 6、8、11、15、17、61、70、86、87、103、113、126 到南浦洞下车。",
+      "tips": [
+        "街道全天开放，店铺营业时间各不相同，晚上比白天热闹。",
+        "周末和灯光节期间人多，背包往前背，约好集合点。",
+        "买完东西确认退税和退换规则，收好小票。"
+      ],
+      "station": "남포역",
+      "hours": "街道全天开放；店铺时间各不相同。",
+      "address": "부산 중구 광복로 72-1",
+      "map_query": "광복로패션거리",
+      "source_note": "查阅 2026-11-30。VisitBusan 页面「부산 최대 쇼핑거리 광복로패션거리」写明地址、全年无休、店铺时间不同、南浦站 3 号出口步行 5 分钟，以及街道连接国际市场、札嘎其、BIFF 广场与龙头山公园。",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201003001000&uc_seq=413",
+      "cover": "/static/shop-photos/gwangbok-ro-fashion-street-cover.jpg",
+      "photos": [
+        "/static/shop-photos/gwangbok-ro-fashion-street-cover.jpg",
+        "/static/shop-photos/gwangbok-ro-fashion-street-night.jpg"
+      ],
+      "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }

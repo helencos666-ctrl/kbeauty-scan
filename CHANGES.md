@@ -1,3 +1,11 @@
+## 2026-11-30 釜山内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 4 条：广安大桥（광안대교，landmark）、釜山电影殿堂（영화의전당，landmark）、二妓台海岸步道（이기대，nature）、联合国纪念公园（유엔기념공원，landmark）；static/food.json 新增密拉克市场（Millac the Market／밀락더마켓，street，area_id: gwangalli）；static/shopping-stores.json 新增光复路文化时尚街（광복로패션거리，fashion，area_id: nampo）。地点按 VisitBusan 官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 12 张实景照片，均为 Wikimedia Commons 自由授权（CC0 / CC BY-SA 2.0 / CC BY-SA 4.0 / Public domain），宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 咖啡本轮未新增：已有条目之外，没有找到同时有官方页面与自由授权门店照的独立咖啡店，按规则跳过。
+- scripts/gen_official_daily_images.py 新增两张 11-30 卡片（釜山冬夜看灯、留学生打工新规），原有 24 张卡片输出不变（md5 核对）。
+- official_daily.json 追加 2026-11-30 两条官方帖（board: daily）：12月釜山看灯夜游路线、留学生签证打工新规时间表。
+
 ## 修复首页演唱会点击打不开（2026-11-29）
 - 根因：首页「近期演唱会」卡片是不可点的 div，点标题没有进入详情；购票官方链接只用 target=_blank，微信内置浏览器里常会静默失败。
 - 卡片改为进入 /concerts#场次，并自动展开该场购票信息；购票信息按钮加大点击区域。

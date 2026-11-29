@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -2919,6 +2919,114 @@
         "/static/attraction-photos/salgoji-bridge-cover.jpg"
       ],
       "photo_credit": "照片：Cultural Heritage Administration（韩国国家遗产厅）/ Wikimedia Commons / KOGL Type 1"
+    },
+    {
+      "id": "gwangandaegyo",
+      "name_zh": "广安大桥",
+      "name_ko": "광안대교",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "水营区 南川洞一带",
+      "category": "landmark",
+      "desc": "横跨海面、连接南川洞与海云台一侧的跨海桥，桥面分上下两层。白天从广安里沙滩望过去，桥像一条横在海上的长线；入夜后桥塔和桥身亮灯，和身后的楼群一起倒映在水面上。看桥不只在沙滩：广安里水边公园、民乐洞一带的临海店面，以及二妓台海岸步道，都能看到不同角度。桥上是车行道，不设步行观景，拍照留在岸边就好。",
+      "transport": "地铁 2 号线广安站（광안역）或金莲山站（금련산역）出站，向海边步行约 10 分钟到广安里沙滩；看夜景沿沙滩和水边公园走即可。",
+      "tips": [
+        "日落后再等一会儿，桥灯和楼群灯光会一起亮起来。",
+        "海边风大，冬天看夜景带好外套和手套。",
+        "周末有无人机秀或活动时沙滩人多，提前想好回程。"
+      ],
+      "station": "광안역",
+      "hours": "全天；桥体亮灯时间随季节调整，以官方公告为准。",
+      "fee": "在岸边观看免费；车辆上桥通行费另计。",
+      "address": "부산 수영구 남천동",
+      "map_query": "광안대교",
+      "cover": "/static/attraction-photos/gwangan-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwangan-bridge-cover.jpg",
+        "/static/attraction-photos/gwangan-bridge-night.jpg"
+      ],
+      "photo_credit": "照片：Masterhatch / Wikimedia Commons / CC BY-SA 4.0；Cheolstar / Wikimedia Commons / Public domain"
+    },
+    {
+      "id": "busan-cinema-center",
+      "name_zh": "釜山电影殿堂",
+      "name_ko": "영화의전당",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 Centum City",
+      "category": "landmark",
+      "desc": "釜山国际电影节的开幕式、红毯和主要放映场地，2011 年启用，位于 Centum City。建筑上方是一整片带 LED 的屋顶，晚上会变换颜色，下面是不规则形状的影院、剧场和公共空间。没有活动时也开放，可以进去看展览、买票看电影，或在台阶上坐一会儿。电影节期间人流集中，平时更像一座安静的文化场馆。",
+      "transport": "地铁 2 号线 Centum City 站（센텀시티역）6 号出口步行约 9 分钟；公交 115、181、307 等到市厅者媒体中心·KNN 放送局下车，步行约 8 分钟。",
+      "tips": [
+        "建筑外部和屋顶灯饰免费看，观影与演出按节目购票。",
+        "节目表与休馆安排看官网，电影节期间部分区域会管制。",
+        "晚上屋顶亮灯后适合拍照，注意不要挡住通道。"
+      ],
+      "station": "센텀시티역",
+      "hours": "公共空间每天开放；影院、剧场与展览按节目安排，以官网为准。",
+      "fee": "公共区域免费；观影、演出与部分展览另购票。",
+      "address": "부산 해운대구 수영강변대로 120",
+      "map_query": "영화의전당",
+      "cover": "/static/attraction-photos/busan-cinema-center-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/busan-cinema-center-cover.jpg",
+        "/static/attraction-photos/busan-cinema-center-night.jpg"
+      ],
+      "photo_credit": "照片：399scout / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "igidae",
+      "name_zh": "二妓台海岸步道",
+      "name_ko": "이기대",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "南区 龙湖洞",
+      "category": "nature",
+      "desc": "南区龙湖洞海边的步道和公园，从冬生末（동생말）经御乙广场（어울마당）、农岩一路走到五六岛渡口，全长约 4.7 公里，慢慢走约两个半小时。沿途是海崖、海蚀洞和圆圆的海蚀壶穴，属釜山国家地质公园；隔海能看到广安大桥、Marine City、冬柏岛和海云台。坡道和台阶不少，适合留半天。",
+      "transport": "地铁 2 号线庆星大·釜庆大站（경성대·부경대역）出站转公交 20、22、24、27、39、131 或南区 2、南区 8 号村巴；自驾可停二妓台公营停车场（收费）。",
+      "tips": [
+        "全程有上有下，穿好走的鞋，带水和一点吃的。",
+        "海边风大，冬天注意保暖，别靠近没有护栏的崖边。",
+        "部分路段没有遮阴，夏天避开正午。"
+      ],
+      "station": "경성대·부경대역",
+      "hours": "全天开放；夜间部分路段没有照明，建议白天行走。",
+      "fee": "免费",
+      "address": "부산 남구 용호동 일대",
+      "map_query": "이기대공원",
+      "cover": "/static/attraction-photos/igidae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/igidae-cover.jpg",
+        "/static/attraction-photos/igidae-view.jpg"
+      ],
+      "photo_credit": "照片：travel oriented / Wikimedia Commons / CC BY-SA 2.0"
+    },
+    {
+      "id": "un-memorial-cemetery",
+      "name_zh": "联合国纪念公园",
+      "name_ko": "유엔기념공원",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "南区 大渊洞",
+      "category": "landmark",
+      "desc": "为纪念朝鲜战争期间在韩国牺牲的联合国军而建的墓园，由联合国军司令部设立，后来韩国把这片土地交给联合国。园内安葬着 11 个国家约 2300 位阵亡者，旗杆上常年挂着参战国家和联合国的旗帜，中间是联合国军慰灵塔和追慕名碑。旁边有联合国和平纪念馆，展出战争与停战的历史。每年 11 月 11 日上午 11 时，这里举行 Turn Toward Busan 追悼活动。",
+      "transport": "地铁 2 号线大渊站（대연역）3 号出口步行约 18 分钟；公交 134、68、138、138-1、1006 到联合国公园·釜山文化会馆下车。",
+      "tips": [
+        "这里仍是墓园，保持安静，穿得整洁一些。",
+        "不要踩草地和墓区，不要带食物和宠物进去。",
+        "联合国和平纪念馆周一闭馆，出发前看开放公告。"
+      ],
+      "station": "대연역",
+      "hours": "09:00–18:00（5–9 月）；09:00–17:00（10–4 月）；全年开放。",
+      "fee": "免费",
+      "address": "부산 남구 유엔평화로 93",
+      "map_query": "유엔기념공원",
+      "cover": "/static/attraction-photos/un-memorial-cemetery-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/un-memorial-cemetery-cover.jpg",
+        "/static/attraction-photos/un-memorial-cemetery-hall.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0"
     }
   ]
 }
