@@ -169,6 +169,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS c_points_mpay_uidx ON c_points_ledger(item_key
 ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS tier_step_krw INT;
 ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS tier_step_points INT;
 ALTER TABLE tp_payments ADD COLUMN IF NOT EXISTS bill_krw INT;
+-- 店长角色 + 推广费（按积分抵扣交易的消费额计，万分比；默认 0 = 未约定）+ 结算快照
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS manager_pin_hash TEXT;
+ALTER TABLE tp_merchants ADD COLUMN IF NOT EXISTS promo_fee_bp INT NOT NULL DEFAULT 0;
+ALTER TABLE tp_merchant_sessions ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'staff';
+ALTER TABLE tp_settlements ADD COLUMN IF NOT EXISTS promo_fee_krw BIGINT;
+ALTER TABLE tp_settlements ADD COLUMN IF NOT EXISTS net_krw BIGINT;
+ALTER TABLE tp_settlements ADD COLUMN IF NOT EXISTS promo_fee_bp INT;
 
 CREATE OR REPLACE FUNCTION tp_admin_log_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN RAISE EXCEPTION 'tp_admin_log is append-only'; END $$;
@@ -697,10 +704,11 @@ def need_merchant(conn, req):
     m = q(conn, "SELECT * FROM tp_merchants WHERE id=%s AND active", (int(p[1]),), one=True)
     if not m or m["qr_version"] != int(p[2]):
         raise HTTPException(401, "请重新登录")
-    sess = q(conn, "SELECT id, staff_name FROM tp_merchant_sessions WHERE id=%s AND merchant_id=%s", (int(p[0]), m["id"]), one=True)
+    sess = q(conn, "SELECT id, staff_name, role FROM tp_merchant_sessions WHERE id=%s AND merchant_id=%s", (int(p[0]), m["id"]), one=True)
     if not sess:
         raise HTTPException(401, "请重新登录")
     m["_sid"], m["_staff"] = sess["id"], sess["staff_name"]
+    m["_role"] = "manager" if sess["role"] == "manager" and m.get("manager_pin_hash") else "staff"
     return m
 
 
@@ -719,7 +727,9 @@ async def api_tp_m_login(req: Request, resp: Response):
             raise HTTPException(400, "店铺码或 PIN 不对")
         if m["locked_until"] and m["locked_until"] > datetime.datetime.now(datetime.timezone.utc):
             raise HTTPException(429, "PIN 错误次数太多，请 15 分钟后再试")
-        if not check_pw(pin, m["pin_hash"]):
+        role = "staff" if check_pw(pin, m["pin_hash"]) else (
+            "manager" if m.get("manager_pin_hash") and check_pw(pin, m["manager_pin_hash"]) else None)
+        if not role:
             fails = m["pin_fail"] + 1
             q(conn, """UPDATE tp_merchants SET pin_fail=%s,
                        locked_until=CASE WHEN %s THEN now() + interval '15 minutes' ELSE locked_until END
@@ -729,15 +739,15 @@ async def api_tp_m_login(req: Request, resp: Response):
             val = None          # 先提交失败计数，再返回错误（在事务里抛异常会回滚计数）
         else:
             q(conn, "UPDATE tp_merchants SET pin_fail=0, locked_until=NULL WHERE id=%s", (m["id"],))
-            sid = q(conn, "INSERT INTO tp_merchant_sessions(merchant_id,staff_name,ip_hash) VALUES (%s,%s,%s) RETURNING id",
-                    (m["id"], staff, ip_hash(req)), one=True)["id"]
+            sid = q(conn, "INSERT INTO tp_merchant_sessions(merchant_id,staff_name,ip_hash,role) VALUES (%s,%s,%s,%s) RETURNING id",
+                    (m["id"], staff, ip_hash(req), role), one=True)["id"]
             val = _m_cookie_value(conn, m["id"], m["qr_version"], sid)
     if val is None:
         raise HTTPException(400, "店铺码或 PIN 不对")
     from community import _secure
     resp.set_cookie(MCOOKIE, val, max_age=MSESSION_HOURS * 3600, httponly=True, secure=_secure(req),
                     samesite="strict", path="/")
-    return {"ok": True, "merchant": m["name"]}
+    return {"ok": True, "merchant": m["name"], "role": role}
 
 
 @router.post("/api/tp/merchant/logout")
@@ -757,7 +767,7 @@ def api_tp_m_me(req: Request):
                        AND (redeemed_at AT TIME ZONE 'Asia/Seoul')::date=%s""", (m["id"], day), one=True)["n"]
         return {"merchant": m["name"], "slug": m["slug"], "scans_today": n, "redeemed_today": r,
                 "staff": m["_staff"], "amount_redeem": m["amount_redeem"], "per_tx_cap": m["per_tx_cap"],
-                "pay_rule": __import__("travel_points_krw").merchant_rule(conn, m)}
+                "pay_rule": __import__("travel_points_krw").merchant_rule(conn, m), "role": m["_role"]}
 
 
 @router.get("/api/tp/merchant/qr")
@@ -827,7 +837,7 @@ def api_admin_tp_overview(req: Request):
             "reconcile": reconcile(conn),
             "rules": q(conn, "SELECT kind,label,points,daily_cap,monthly_cap,half_for_new,enabled FROM tp_rules ORDER BY kind"),
             "daily_total_cap": DAILY_TOTAL_CAP,
-            "merchants": [{k: v for k, v in r.items() if k not in ("pin_hash",)} | {"has_pin": bool(r["pin_hash"])}
+            "merchants": [{k: v for k, v in r.items() if k not in ("pin_hash", "manager_pin_hash")} | {"has_pin": bool(r["pin_hash"]), "has_manager_pin": bool(r.get("manager_pin_hash"))}
                           for r in q(conn, "SELECT * FROM tp_merchants ORDER BY id")],
             "offers": q(conn, "SELECT id,merchant_id,title,cost,stock,per_user_limit,valid_days,active FROM tp_offers ORDER BY id"),
             "flags": [dict(r, created_at=_ts(r["created_at"])) for r in
@@ -855,6 +865,17 @@ async def api_admin_tp_merchant(req: Request):
     pin = str(d.get("pin") or "")
     if pin and not re.fullmatch(r"\d{6,12}", pin):
         raise HTTPException(400, "PIN 需为 6–12 位数字")
+    mpin = str(d.get("manager_pin") or "")
+    if mpin and not re.fullmatch(r"\d{6,12}", mpin):
+        raise HTTPException(400, "店长 PIN 需为 6–12 位数字")
+    if mpin and pin and mpin == pin:
+        raise HTTPException(400, "店长 PIN 不能和店员 PIN 相同")
+    try:
+        fee_bp = int(round(float(str(d.get("promo_fee_pct") or "0").strip()) * 100))
+    except Exception:
+        raise HTTPException(400, "推广费比例格式不对")
+    if not (0 <= fee_bp <= 3000):
+        raise HTTPException(400, "推广费比例 0–30%")
     reason = _reason(d)
     try:
         per_tx = int(d.get("per_tx_cap") or 50000)
@@ -872,12 +893,25 @@ async def api_admin_tp_merchant(req: Request):
                          active=EXCLUDED.active RETURNING id""", (slug, name, area, link, bool(d.get("active"))), one=True)
         q(conn, "UPDATE tp_merchants SET amount_redeem=%s, per_tx_cap=%s, daily_cap_krw=%s, tier_step_krw=%s, tier_step_points=%s WHERE id=%s",
           (bool(d.get("amount_redeem")), per_tx, day_cap, t_krw, t_pts, row["id"]))
-        if pin:
-            q(conn, "UPDATE tp_merchants SET pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
-              (hash_pw(pin), row["id"]))
+        cur = q(conn, "SELECT pin_hash, manager_pin_hash FROM tp_merchants WHERE id=%s", (row["id"],), one=True)
+        if (mpin and cur["pin_hash"] and not pin and check_pw(mpin, cur["pin_hash"])) or \
+           (pin and cur["manager_pin_hash"] and not mpin and check_pw(pin, cur["manager_pin_hash"])):
+            bad_pin = True
+        else:
+            bad_pin = False
+            q(conn, "UPDATE tp_merchants SET promo_fee_bp=%s WHERE id=%s", (fee_bp, row["id"]))
+            if pin:
+                q(conn, "UPDATE tp_merchants SET pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
+                  (hash_pw(pin), row["id"]))
+            if mpin:
+                q(conn, "UPDATE tp_merchants SET manager_pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
+                  (hash_pw(mpin), row["id"]))
         q(conn, "INSERT INTO tp_admin_log(action,target,reason) VALUES ('merchant_upsert',%s,%s)",
           ("merchant:%s%s amount_redeem=%s cap=%d/%d tier=%s" % (slug, " +pin" if pin else "", bool(d.get("amount_redeem")), per_tx, day_cap,
-                                                                 "%d/%d" % (t_krw, t_pts) if t_krw else "global"), reason))
+                                                                 "%d/%d" % (t_krw, t_pts) if t_krw else "global")
+           + (" +manager_pin" if mpin else "") + " fee=%dbp" % fee_bp, reason))
+    if bad_pin:
+        raise HTTPException(400, "店长 PIN 不能和店员 PIN 相同（其他设置已保存，PIN 未改）")
     return {"ok": True, "id": row["id"]}
 
 

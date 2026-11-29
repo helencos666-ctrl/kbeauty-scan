@@ -348,13 +348,16 @@ def api_admin_settlements(req: Request, month: str = ""):
     mo = _parse_month(month)
     with db() as conn:
         need_admin(conn, req)
-        ms = q(conn, "SELECT id, slug, name, amount_redeem, per_tx_cap, daily_cap_krw FROM tp_merchants ORDER BY id")
+        ms = q(conn, "SELECT id, slug, name, amount_redeem, per_tx_cap, daily_cap_krw, promo_fee_bp FROM tp_merchants ORDER BY id")
         rows = []
         for m in ms:
             s = _summary(conn, m["id"], mo)
-            if s["count"] or s["void_count"] or m["amount_redeem"] or s["settled"]:
-                rows.append(dict(s, merchant_id=m["id"], merchant=m["name"], slug=m["slug"], amount_redeem=m["amount_redeem"]))
+            stm = statement(conn, m, mo)
+            if s["count"] or s["void_count"] or m["amount_redeem"] or s["settled"] or stm["points_issued"]["total_points"] or stm["coupon_redemptions"]["count"]:
+                rows.append(dict(s, merchant_id=m["id"], merchant=m["name"], slug=m["slug"], amount_redeem=m["amount_redeem"],
+                                 promo_fee_krw=stm["promo_fee"]["fee_krw"], net_krw=stm["net_krw"], statement=stm))
         return {"month": mo.strftime("%Y-%m"), "merchants": rows, "grand_total_krw": sum(r["total_krw"] for r in rows),
+                "grand_net_krw": sum(r["net_krw"] for r in rows),
                 "current_month": _month_start().strftime("%Y-%m")}
 
 
@@ -390,6 +393,13 @@ def api_admin_settlement_csv(req: Request, month: str = "", merchant_id: int = 0
                 w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], r["id"], _ts(r["created_at"]), r["bill_krw"], r["amount"],
                             "有效" if r["status"] == "done" else "已撤销", r["staff_name"], r["member_no"],
                             _ts(r["voided_at"]), r["void_reason"])])
+            stm = statement(conn, dict(m, promo_fee_bp=q(conn, "SELECT promo_fee_bp FROM tp_merchants WHERE id=%s", (m["id"],), one=True)["promo_fee_bp"]), mo)
+            pi, rd, pf = stm["points_issued"], stm["coupon_redemptions"], stm["promo_fee"]
+            if pi["total_points"] or rd["count"] or pf["fee_krw"]:
+                w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], "对账", "", "", "",
+                            "发放积分 %d（打卡 %d 次 / 点评 %d 条）" % (pi["total_points"], pi["checkins"], pi["reviews"]),
+                            "兑换券核销 %d 张 / %d 积分" % (rd["count"], rd["points"]),
+                            "推广费 %s%% = %d" % (pf["rate_pct"], pf["fee_krw"]), "净结算 %d" % stm["net_krw"], "")])
             s = _summary(conn, m["id"], mo)
             if s["count"] or s["void_count"]:
                 w.writerow([_csv_cell(x) for x in (mo.strftime("%Y-%m"), m["name"], "合计", "", s["bill_total_krw"], s["total_krw"], "%d 笔有效" % s["count"],
@@ -415,17 +425,22 @@ async def api_admin_settle(req: Request):
     note = re.sub(r"[\x00-\x1f<>]", "", str(d.get("note") or "")).strip()[:200]
     with db() as conn:
         need_admin(conn, req)
-        if not q(conn, "SELECT 1 AS x FROM tp_merchants WHERE id=%s", (mid,), one=True):
+        mrow = q(conn, "SELECT id, name, promo_fee_bp FROM tp_merchants WHERE id=%s", (mid,), one=True)
+        if not mrow:
             raise HTTPException(404, "找不到商家")
         s = _summary(conn, mid, mo)
+        stm = statement(conn, mrow, mo)
         if s["settled"]:
             raise HTTPException(400, "这个月已经标记结算过了")
-        row = q(conn, """INSERT INTO tp_settlements(merchant_id,month,total_krw,tx_count,settled_on,note)
-                         VALUES (%s,%s,%s,%s,%s,%s) RETURNING id""", (mid, mo, s["total_krw"], s["count"], settled_on, note), one=True)
+        row = q(conn, """INSERT INTO tp_settlements(merchant_id,month,total_krw,tx_count,settled_on,note,promo_fee_krw,net_krw,promo_fee_bp)
+                         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+                (mid, mo, s["total_krw"], s["count"], settled_on, note, stm["promo_fee"]["fee_krw"], stm["net_krw"],
+                 int(round(stm["promo_fee"]["rate_pct"] * 100))), one=True)
         q(conn, "UPDATE tp_payments SET settlement_id=%s WHERE merchant_id=%s AND month=%s AND status='done'", (row["id"], mid, mo))
         q(conn, "INSERT INTO tp_admin_log(action,target,amount,reason) VALUES ('settle',%s,%s,%s)",
           ("merchant:%d month:%s" % (mid, mo.strftime("%Y-%m")), s["total_krw"], ("已结算 %s %s" % (settled_on, note)).strip()))
-    return {"ok": True, "settlement_id": row["id"], "total_krw": s["total_krw"], "count": s["count"]}
+    return {"ok": True, "settlement_id": row["id"], "total_krw": s["total_krw"], "count": s["count"],
+            "promo_fee_krw": stm["promo_fee"]["fee_krw"], "net_krw": stm["net_krw"]}
 
 
 # ---------------- 管理员：满额规则 + 柜台卡 ----------------
@@ -467,3 +482,67 @@ def api_admin_card(req: Request, merchant_id: int = 0, sample: int = 0):
             rule = merchant_rule(conn, m)
     url = _origin(req) + "/tp/merchant?m=" + m["slug"]
     return {"name": m["name"], "slug": m["slug"], "url": url, "qr": _qr_data(url), "rule": rule, "sample": bool(sample)}
+
+
+# ---------------- 月度对账单（商家店长与后台看同一份数字） ----------------
+def _next_month(mo):
+    return (mo.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+
+
+def statement(conn, m, mo):
+    """某商家某月对账：本店发放积分、积分抵扣交易、推广费、兑换券核销、净结算与状态。
+    商家店长页与后台都只调用这一个函数，保证数字完全一致。已结算月份的推广费与净额取结算快照。"""
+    nxt = _next_month(mo)
+    kst = "(%s AT TIME ZONE 'Asia/Seoul')::date >= %%s AND (%s AT TIME ZONE 'Asia/Seoul')::date < %%s"
+    sc = q(conn, """SELECT count(*) AS n, COALESCE(SUM(points),0) AS pts FROM c_points_ledger
+                    WHERE kind='scan' AND item_key LIKE %s AND """ + kst % ("created_at", "created_at"),
+           ("scan:%d:%%" % m["id"], mo, nxt), one=True)
+    rv = q(conn, """SELECT count(*) AS n, COALESCE(SUM(l.points),0) AS pts FROM c_points_ledger l
+                    JOIN tp_reviews r ON l.item_key = 'review:' || r.id
+                    WHERE l.kind='review' AND r.merchant_id=%s AND """ + kst % ("l.created_at", "l.created_at"),
+           (m["id"], mo, nxt), one=True)
+    rd = q(conn, """SELECT count(*) AS n, COALESCE(SUM(cost),0) AS pts FROM tp_redemptions
+                    WHERE merchant_id=%s AND status='redeemed' AND """ + kst % ("redeemed_at", "redeemed_at"),
+           (m["id"], mo, nxt), one=True)
+    s = _summary(conn, m["id"], mo)
+    st = q(conn, "SELECT * FROM tp_settlements WHERE merchant_id=%s AND month=%s", (m["id"], mo), one=True)
+    if st and st["net_krw"] is not None:
+        fee_bp, fee = int(st["promo_fee_bp"] or 0), int(st["promo_fee_krw"] or 0)
+    else:
+        fee_bp = int(m.get("promo_fee_bp") or 0)
+        fee = s["bill_total_krw"] * fee_bp // 10000
+    paid = s["settled_total"] if (st and st["net_krw"] is not None) else s["total_krw"]
+    net = paid - fee
+    return {
+        "merchant_id": m["id"], "merchant": m["name"], "month": mo.strftime("%Y-%m"),
+        "points_issued": {"checkins": int(sc["n"]), "checkin_points": int(sc["pts"]),
+                          "reviews": int(rv["n"]), "review_points": int(rv["pts"]),
+                          "total_points": int(sc["pts"]) + int(rv["pts"])},
+        "point_payments": {"count": s["count"], "void_count": s["void_count"], "bill_total_krw": s["bill_total_krw"],
+                           "points_used": s["total_krw"], "owed_to_merchant_krw": paid},
+        "promo_fee": {"rate_pct": fee_bp / 100, "basis_krw": s["bill_total_krw"], "fee_krw": fee},
+        "coupon_redemptions": {"count": int(rd["n"]), "points": int(rd["pts"])},
+        "net_krw": net, "net_direction": "operator_pays" if net >= 0 else "merchant_pays",
+        "settled": s["settled"], "settled_on": s["settled_on"], "note": s["note"],
+    }
+
+
+@router.get("/api/tp/merchant/statement")
+def api_m_statement(req: Request, month: str = ""):
+    mo = _parse_month(month)
+    with db() as conn:
+        m = TP.need_merchant(conn, req)
+        if m["_role"] != "manager":
+            raise HTTPException(403, "只有店长可以查看对账单 / 점장만 볼 수 있습니다")
+        return statement(conn, m, mo)
+
+
+@router.get("/api/admin/tp/statement/{mid}")
+def api_admin_statement(req: Request, mid: int, month: str = ""):
+    mo = _parse_month(month)
+    with db() as conn:
+        need_admin(conn, req)
+        m = q(conn, "SELECT id, name, promo_fee_bp FROM tp_merchants WHERE id=%s", (mid,), one=True)
+        if not m:
+            raise HTTPException(404, "找不到商家")
+        return statement(conn, m, mo)

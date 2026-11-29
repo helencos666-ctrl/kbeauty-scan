@@ -54,6 +54,8 @@
         <div style="display:grid;gap:8px;margin-top:8px">
           <input id="fSlug" placeholder="店铺码（小写字母数字横线）"><input id="fName" placeholder="店名"><input id="fArea" placeholder="区域"><input id="fLink" placeholder="站内链接，如 /food#xxx">
           <input id="fPin" placeholder="店员 PIN（6–12 位数字，留空不改）" inputmode="numeric">
+          <input id="fMpin" placeholder="店长 PIN（可看月度对账，6–12 位，和店员 PIN 不同，留空不改）" inputmode="numeric">
+          <input id="fFee" placeholder="推广费比例 %（按积分抵扣交易消费额计，默认 0 = 未约定）" inputmode="decimal">
           <label><input type="checkbox" id="fActive"> 启用（顾客可见、可打卡）</label>
           <label><input type="checkbox" id="fAmt"> 开通积分抵扣（1 积分 = ₩1，运营方月结）</label>
           <input id="fCap" placeholder="单笔上限（韩元，默认 50000）" inputmode="numeric"><input id="fDay" placeholder="本店每日上限（韩元，默认 300000）" inputmode="numeric">
@@ -76,20 +78,20 @@
   async function loadMerchants(){
     var ov = await LH.api('GET', '/api/admin/tp/overview'); merchants = ov.merchants;
     document.getElementById('mlist').innerHTML = merchants.length ? merchants.map(function(m){
-      return '<div class="tp-hist"><div><b>' + E(m.name) + '</b> <span class="tip">' + E(m.slug) + '</span><div class="d">' + (m.active ? '启用' : '停用') + ' · ' + (m.amount_redeem ? '已开通抵扣 · 单笔 ' + won(m.per_tx_cap) + ' · 每日 ' + won(m.daily_cap_krw) : '未开通抵扣') + (m.has_pin ? ' · 已设 PIN' : ' · 未设 PIN') + (m.tier_step_krw ? ' · 满额：每满 ' + won(m.tier_step_krw) + ' 用 ' + Number(m.tier_step_points).toLocaleString() + ' 积分' : ' · 满额：跟随全局') + '</div></div><div style="display:grid;gap:6px"><button class="btn gray sm" type="button" data-edit="' + m.id + '">编辑</button><a class="btn ghost sm" href="/admin/tp/card?m=' + m.id + '">柜台卡</a></div></div>';
+      return '<div class="tp-hist"><div><b>' + E(m.name) + '</b> <span class="tip">' + E(m.slug) + '</span><div class="d">' + (m.active ? '启用' : '停用') + ' · ' + (m.amount_redeem ? '已开通抵扣 · 单笔 ' + won(m.per_tx_cap) + ' · 每日 ' + won(m.daily_cap_krw) : '未开通抵扣') + (m.has_pin ? ' · 已设 PIN' : ' · 未设 PIN') + (m.has_manager_pin ? ' · 有店长 PIN' : '') + (m.promo_fee_bp ? ' · 推广费 ' + (m.promo_fee_bp / 100) + '%' : '') + (m.tier_step_krw ? ' · 满额：每满 ' + won(m.tier_step_krw) + ' 用 ' + Number(m.tier_step_points).toLocaleString() + ' 积分' : ' · 满额：跟随全局') + '</div></div><div style="display:grid;gap:6px"><button class="btn gray sm" type="button" data-edit="' + m.id + '">编辑</button><a class="btn ghost sm" href="/admin/tp/card?m=' + m.id + '">柜台卡</a></div></div>';
     }).join('') : '<p class="tip">还没有商家。商家书面同意后再添加。</p>';
     document.getElementById('mlist').insertAdjacentHTML('beforeend', '<p class="tip"><a href="/admin/tp/card?sample=1">预览样卡（SAMPLE 샘플，不建商家）</a></p>');
     document.querySelectorAll('[data-edit]').forEach(function(b){ b.onclick = function(){
       var m = merchants.filter(function(x){ return x.id == b.getAttribute('data-edit'); })[0];
-      fSlug.value = m.slug; fName.value = m.name; fArea.value = m.area || ''; fLink.value = m.link || ''; fActive.checked = m.active; fAmt.checked = m.amount_redeem; fCap.value = m.per_tx_cap; fDay.value = m.daily_cap_krw; fTk.value = m.tier_step_krw || ''; fTp.value = m.tier_step_points || ''; fPin.value = '';
+      fSlug.value = m.slug; fName.value = m.name; fArea.value = m.area || ''; fLink.value = m.link || ''; fActive.checked = m.active; fAmt.checked = m.amount_redeem; fCap.value = m.per_tx_cap; fDay.value = m.daily_cap_krw; fFee.value = (m.promo_fee_bp || 0) / 100; fMpin.value = ''; fTk.value = m.tier_step_krw || ''; fTp.value = m.tier_step_points || ''; fPin.value = '';
       document.querySelector('details').open = true; fWhy.focus();
     }; });
   }
   document.getElementById('fSave').onclick = async function(){
     try {
-      await LH.api('POST', '/api/admin/tp/merchant', {slug: fSlug.value.trim(), name: fName.value.trim(), area: fArea.value.trim(), link: fLink.value.trim(), pin: fPin.value.trim(),
+      await LH.api('POST', '/api/admin/tp/merchant', {slug: fSlug.value.trim(), name: fName.value.trim(), area: fArea.value.trim(), link: fLink.value.trim(), pin: fPin.value.trim(), manager_pin: fMpin.value.trim(), promo_fee_pct: fFee.value.trim(),
         active: fActive.checked, amount_redeem: fAmt.checked, per_tx_cap: fCap.value.trim(), daily_cap_krw: fDay.value.trim(), tier_step_krw: fTk.value.trim(), tier_step_points: fTp.value.trim(), reason: fWhy.value.trim()});
-      show(ok, '已保存'); show(err, ''); fPin.value = ''; fWhy.value = ''; loadMerchants(); loadMonth();
+      show(ok, '已保存'); show(err, ''); fPin.value = ''; fMpin.value = ''; fWhy.value = ''; loadMerchants(); loadMonth();
     } catch(e){ show(err, e.message); }
   };
   async function loadRule(){
@@ -107,8 +109,8 @@
     cur = r; if (!mon) document.getElementById('mon').value = r.month;
     document.getElementById('csvAll').href = '/api/admin/tp/settlements.csv?month=' + encodeURIComponent(r.month);
     document.getElementById('setTable').innerHTML = (r.merchants.length ? r.merchants.map(function(m){
-      return '<div class="tp-hist"><div><b>' + E(m.merchant) + '</b><div class="d">' + m.count + ' 笔 · 消费 ' + won(m.bill_total_krw) + (m.void_count ? '（撤销 ' + m.void_count + '）' : '') + ' · ' + (m.settled ? '已结算 ' + E(m.settled_on) + (m.note ? ' · ' + E(m.note) : '') : '未结算') + '</div></div><div style="text-align:right"><b style="color:#b8862b">' + won(m.total_krw) + '</b><br><button class="btn gray sm" type="button" data-items="' + m.merchant_id + '">明细</button></div></div>';
-    }).join('') : '<p class="tip">本月没有抵扣记录。</p>') + '<p style="margin:10px 0 0;font-size:15px">本月应付合计：<b style="color:#b8862b">' + won(r.grand_total_krw) + '</b></p>';
+      return '<div class="tp-hist"><div><b>' + E(m.merchant) + '</b><div class="d">' + m.count + ' 笔 · 消费 ' + won(m.bill_total_krw) + (m.void_count ? '（撤销 ' + m.void_count + '）' : '') + ' · ' + (m.settled ? '已结算 ' + E(m.settled_on) + (m.note ? ' · ' + E(m.note) : '') : '未结算') + '</div></div><div style="text-align:right"><b style="color:#b8862b">' + won(m.total_krw) + '</b><div class="d">净结算 ' + won(m.net_krw) + '</div><button class="btn gray sm" type="button" data-items="' + m.merchant_id + '">明细</button></div></div>';
+    }).join('') : '<p class="tip">本月没有抵扣记录。</p>') + '<p style="margin:10px 0 0;font-size:15px">本月抵扣合计：<b style="color:#b8862b">' + won(r.grand_total_krw) + '</b> · 净结算合计：<b style="color:#b8862b">' + won(r.grand_net_krw) + '</b></p>';
     document.querySelectorAll('[data-items]').forEach(function(b){ b.onclick = function(){ loadItems(+b.getAttribute('data-items')); }; });
   }
   async function loadItems(mid){
@@ -119,13 +121,19 @@
     document.getElementById('items').innerHTML = (r.items.length ? r.items.map(function(x){
       return '<div class="tp-hist"><div>#' + x.id + ' · ' + E(x.time) + '<div class="d">会员 ' + E(x.member_no || x.user_id || '已注销') + (x.staff ? ' · 店员 ' + E(x.staff) : '') + (x.bill ? ' · 消费 ' + won(x.bill) : '') + (x.status === 'void' ? ' · 已撤销：' + E(x.void_reason || '') : '') + '</div></div><span class="p' + (x.status === 'void' ? '' : ' neg') + '">' + (x.status === 'void' ? '<s>' + won(x.amount) + '</s>' : won(x.amount)) + '</span></div>';
     }).join('') : '<p class="tip">无记录</p>') + '<a class="btn ghost sm" style="margin-top:8px" href="/api/admin/tp/settlements.csv?month=' + encodeURIComponent(cur.month) + '&merchant_id=' + mid + '">导出本店 CSV</a>';
+    var t = await LH.api('GET', '/api/admin/tp/statement/' + mid + '?month=' + encodeURIComponent(cur.month)), pi = t.points_issued, pp = t.point_payments, pf = t.promo_fee, rd = t.coupon_redemptions;
+    document.getElementById('items').insertAdjacentHTML('afterbegin', '<div class="tp-coupon" id="stmtBox" style="margin-bottom:10px;font-size:14px;line-height:1.8"><b>对账单（与商家店长页一致）</b><br>' +
+      '本店发放积分：' + Number(pi.total_points).toLocaleString() + '（打卡 ' + pi.checkins + ' 次 · 点评 ' + pi.reviews + ' 条）<br>' +
+      '积分抵扣交易：' + pp.count + ' 笔 · ' + won(pp.points_used) + '（消费 ' + won(pp.bill_total_krw) + '）<br>' +
+      '推广费 ' + pf.rate_pct + '%：' + won(pf.fee_krw) + '<br>兑换券核销：' + rd.count + ' 张 · ' + Number(rd.points).toLocaleString() + ' 积分<br>' +
+      '<b>净结算：' + won(t.net_krw) + (t.net_krw >= 0 ? '（运营方付商家）' : '（商家付运营方）') + ' · ' + (t.settled ? '已结算 ' + E(t.settled_on) : '未结算') + '</b></div>');
     var s = r.summary;
     document.getElementById('settleForm').innerHTML = s.settled ? '<p class="ok" style="display:block">已结算：' + E(s.settled_on) + '，金额 ' + won(s.settled_total) + (s.note ? '，' + E(s.note) : '') + '</p>' :
       (cur.month >= cur.current_month ? '<p class="tip">本月尚未结束，月底后再结算。</p>' :
-      '<div style="display:grid;gap:8px"><input id="sDate" type="date" style="padding:10px;border:1px solid var(--line);border-radius:10px"><input id="sNote" placeholder="备注（如：银行转账 ₩' + Number(s.total_krw).toLocaleString() + '）" style="padding:10px;border:1px solid var(--line);border-radius:10px"><button class="btn primary" id="sGo" type="button">标记已结算（' + won(s.total_krw) + '）</button></div>');
+      '<div style="display:grid;gap:8px"><input id="sDate" type="date" style="padding:10px;border:1px solid var(--line);border-radius:10px"><input id="sNote" placeholder="备注（如：银行转账 ₩' + Number(s.total_krw).toLocaleString() + '）" style="padding:10px;border:1px solid var(--line);border-radius:10px"><button class="btn primary" id="sGo" type="button">标记已结算（净额 ' + won(t.net_krw) + '）</button></div>');
     var g = document.getElementById('sGo');
     if (g) g.onclick = async function(){
-      if (!confirm('确认已线下付款 ' + won(s.total_krw) + ' 给 ' + m.name + '？标记后该月不能再撤销抵扣。')) return;
+      if (!confirm('确认已线下结清 ' + m.name + ' 净额 ' + won(t.net_krw) + '（抵扣 ' + won(s.total_krw) + ' − 推广费 ' + won(pf.fee_krw) + '）？标记后该月不能再撤销抵扣。')) return;
       try { await LH.api('POST', '/api/admin/tp/settlements', {merchant_id: mid, month: cur.month, settled_on: document.getElementById('sDate').value, note: document.getElementById('sNote').value}); show(ok, '已标记结算'); loadMonth(); loadItems(mid); } catch(e){ show(err, e.message); }
     };
   }

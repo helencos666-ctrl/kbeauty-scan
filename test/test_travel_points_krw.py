@@ -258,6 +258,78 @@ def main():
         acts2 = [x["action"] for x in adm.get("/api/admin/tp/overview").json()["log"]]
         check("规则修改写入后台日志", "pay_rule" in acts2)
 
+        # ---- 月度对账单：店长页与后台数字一致 ----
+        check("店员不能看对账单", ms.get("/api/tp/merchant/statement").status_code == 403)
+        r = adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "active": True, "amount_redeem": True, "per_tx_cap": 50000,
+                     "daily_cap_krw": 300000, "manager_pin": "246810", "reason": "店长PIN与店员相同"})
+        check("店长 PIN 不能与店员 PIN 相同", r.status_code == 400, r.text)
+        check("推广费超过 30% 被拒", adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "active": True, "amount_redeem": True,
+              "promo_fee_pct": "31", "reason": "推广费过高"}).status_code == 400)
+        r = adm.post("/api/admin/tp/merchant", json={"slug": "shop-a", "name": "测试A店", "active": True, "amount_redeem": True, "per_tx_cap": 50000,
+                     "daily_cap_krw": 300000, "manager_pin": "975318", "promo_fee_pct": "3", "reason": "设置店长PIN和推广费（测试）"})
+        check("设置店长 PIN 和推广费 3%", r.status_code == 200, r.text)
+        ovm = [x for x in adm.get("/api/admin/tp/overview").json()["merchants"] if x["slug"] == "shop-a"][0]
+        check("后台不返回 PIN 哈希", "manager_pin_hash" not in ovm and "pin_hash" not in ovm and ovm["has_manager_pin"] and ovm["promo_fee_bp"] == 300, list(ovm)[:30])
+        ms = client(False)   # 改 PIN 后旧会话失效，重新登录
+        check("店员 PIN 登录 → staff", ms.post("/api/tp/merchant/login", json={"m": "shop-a", "pin": "246810", "staff": "김민수"}).json().get("role") == "staff")
+        mg = client(False)
+        r = mg.post("/api/tp/merchant/login", json={"m": "shop-a", "pin": "975318", "staff": "점장"})
+        check("店长 PIN 登录 → manager", r.status_code == 200 and r.json()["role"] == "manager", r.text)
+        check("店长 me 显示角色", mg.get("/api/tp/merchant/me").json()["role"] == "manager" and ms.get("/api/tp/merchant/me").json()["role"] == "staff")
+        check("店员仍不能看对账单", ms.get("/api/tp/merchant/statement").status_code == 403)
+        # 造本月数据：打卡发积分、兑换券核销（本地测试库）
+        u6 = client(); uid6 = register(u6, "u6")
+        tok = mg.get("/api/tp/merchant/qr").json()["token"]
+        r = u6.post("/api/tp/scan", json={"m": "shop-a", "t": tok})
+        check("本店打卡发积分", r.status_code == 200 and r.json().get("awarded", 0) > 0, r.text)
+        oid = adm.post("/api/admin/tp/offer", json={"merchant_id": mid, "title": "测试券", "terms": "测试", "cost": 100, "stock": 10,
+                       "per_user_limit": 3, "valid_days": 7, "active": True, "reason": "本地测试券"}).json()["id"]
+        grant(uid6, 500, "u6")
+        rc = u6.post("/api/tp/redeem", json={"offer_id": oid, "idempotency_key": "red-u6-0001"}).json()
+        r = ms.post("/api/tp/merchant/redeem", json={"code": rc["code"]})
+        check("本店核销兑换券", r.status_code == 200, r.text)
+        rv = u6.post("/api/tp/reviews", json={"m": "shop-a", "body": "咖啡很好喝，店员也很热情，推荐给大家"})
+        if rv.status_code == 200 and rv.json().get("id"):
+            adm.post("/api/admin/tp/reviews/%d" % rv.json()["id"], json={"action": "approve"})
+        sm_ = mg.get("/api/tp/merchant/statement").json()
+        sa_ = adm.get("/api/admin/tp/statement/%d" % mid).json()
+        check("店长对账单 == 后台对账单（本月）", sm_ == sa_, (sm_, sa_))
+        with C.db() as conn:
+            exp_scan = C.q(conn, "SELECT COALESCE(SUM(points),0) AS s FROM c_points_ledger WHERE kind='scan' AND item_key LIKE %s", ("scan:%d:%%" % mid,), one=True)["s"]
+            exp_rev = C.q(conn, "SELECT COALESCE(SUM(l.points),0) AS s FROM c_points_ledger l JOIN tp_reviews r ON l.item_key='review:'||r.id WHERE l.kind='review' AND r.merchant_id=%s", (mid,), one=True)["s"]
+            pays = C.q(conn, "SELECT COALESCE(SUM(amount),0) AS a, COALESCE(SUM(bill_krw),0) AS b, count(*) AS n FROM tp_payments WHERE merchant_id=%s AND status='done' AND month=date_trunc('month', (now() AT TIME ZONE 'Asia/Seoul'))::date", (mid,), one=True)
+        check("发放积分与流水一致", sm_["points_issued"]["total_points"] == exp_scan + exp_rev and sm_["points_issued"]["checkins"] >= 1, sm_["points_issued"])
+        check("抵扣交易与付款记录一致", sm_["point_payments"]["points_used"] == pays["a"] and sm_["point_payments"]["bill_total_krw"] == pays["b"] and sm_["point_payments"]["count"] == pays["n"], (sm_["point_payments"], pays))
+        check("推广费 = 消费额 × 3%（向下取整）", sm_["promo_fee"]["fee_krw"] == pays["b"] * 300 // 10000 and sm_["promo_fee"]["rate_pct"] == 3, sm_["promo_fee"])
+        check("兑换券核销计数", sm_["coupon_redemptions"] == {"count": 1, "points": 100}, sm_["coupon_redemptions"])
+        check("净结算 = 抵扣 − 推广费", sm_["net_krw"] == pays["a"] - pays["b"] * 300 // 10000 and not sm_["settled"], sm_["net_krw"])
+        lst = adm.get("/api/admin/tp/settlements").json()
+        rowA2 = [x for x in lst["merchants"] if x["merchant_id"] == mid][0]
+        check("后台月度列表净额与对账单一致", rowA2["net_krw"] == sm_["net_krw"] and rowA2["promo_fee_krw"] == sm_["promo_fee"]["fee_krw"] and rowA2["statement"] == sm_, rowA2.get("net_krw"))
+        check("店长看不到别家店", mg.get("/api/admin/tp/statement/%d" % mid2).status_code == 401)
+        # 上月：B 店推广费 5%，结算后改费率，快照不变，两边仍一致
+        adm.post("/api/admin/tp/merchant", json={"slug": "shop-b", "name": "测试B店", "active": True, "amount_redeem": True, "manager_pin": "864209",
+                 "promo_fee_pct": "5", "reason": "B店店长与推广费（测试）"})
+        with C.db() as conn:
+            C.q(conn, """INSERT INTO tp_payments(user_id,merchant_id,staff_name,amount,bill_krw,status,month,created_at)
+                         VALUES (%s,%s,'B店员',20000,210000,'done',%s,%s)""", (uid, mid2, last, datetime.datetime.combine(last, datetime.time(5), tzinfo=datetime.timezone.utc)))
+        mgb = client(False); mgb.post("/api/tp/merchant/login", json={"m": "shop-b", "pin": "864209"})
+        lm = last.strftime("%Y-%m")
+        b1 = mgb.get("/api/tp/merchant/statement?month=" + lm).json()
+        check("B 店上月：推广费 10,500，净额 9,500", b1["promo_fee"]["fee_krw"] == 10500 and b1["net_krw"] == 9500, b1)
+        r = adm.post("/api/admin/tp/settlements", json={"merchant_id": mid2, "month": lm, "settled_on": str(cur), "note": "净额转账"})
+        check("结算返回净额", r.status_code == 200 and r.json()["net_krw"] == 9500 and r.json()["promo_fee_krw"] == 10500, r.text)
+        adm.post("/api/admin/tp/merchant", json={"slug": "shop-b", "name": "测试B店", "active": True, "amount_redeem": True, "promo_fee_pct": "10", "reason": "改费率（测试）"})
+        mgb = client(False); mgb.post("/api/tp/merchant/login", json={"m": "shop-b", "pin": "864209"})
+        b2 = mgb.get("/api/tp/merchant/statement?month=" + lm).json()
+        a2 = adm.get("/api/admin/tp/statement/%d?month=%s" % (mid2, lm)).json()
+        check("结算后改费率不影响已结算月份", b2["net_krw"] == 9500 and b2["promo_fee"]["rate_pct"] == 5 and b2["settled"], b2)
+        check("店长对账单 == 后台对账单（已结算月）", b2 == a2, (b2, a2))
+        csv3 = adm.get("/api/admin/tp/settlements.csv?month=" + lm).text
+        check("CSV 含对账行（推广费、净结算）", "推广费 5.0% = 10500" in csv3 and "净结算 9500" in csv3, csv3[-400:])
+        mh2 = Path(ROOT, "static/tp-merchant.html").read_text(encoding="utf-8")
+        check("店长对账卡韩中双语", all(w in mh2 for w in ("월 정산서", "本月对账单", "매장 지급 포인트", "本店发放积分", "홍보비", "推广费", "쿠폰 사용", "兑换券核销", "정산 상태", "结算状态")))
+
         # ---- 柜台卡 ----
         with C.db() as conn:
             n_m = C.q(conn, "SELECT count(*) AS n FROM tp_merchants", one=True)["n"]
