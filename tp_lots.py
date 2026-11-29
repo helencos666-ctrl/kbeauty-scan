@@ -51,15 +51,19 @@ def enforce(conn, uid):
     expired = sum(rem for _, ts, _, rem in _lots(conn, uid) if rem > 0 and ts < cutoff)
     if expired > 0:
         lid = post_entry(conn, uid, "expire", -expired, counter="sys:expire", note="积分过期（入账满 %d 天）" % days)
-        settle_entry(conn, "points_liability", "expire_release", -expired, ref="ledger:%s" % lid, note="过期积分释放平台负债")
-        settle_entry(conn, "breakage_income", "expire_breakage", expired, ref="ledger:%s" % lid, note="过期积分收益")
+        from feature_flags import unified_points_enabled
+        if unified_points_enabled():
+            settle_entry(conn, "points_liability", "expire_release", -expired, ref="ledger:%s" % lid, note="过期积分释放平台负债")
+            settle_entry(conn, "breakage_income", "expire_breakage", expired, ref="ledger:%s" % lid, note="过期积分收益")
     cap = setting(conn, "hold_cap")
     over = balance(conn, uid) - cap
     if over > 0:
         lid = post_entry(conn, uid, "cap_trim", -over, counter="sys:cap_trim",
                          note="超过持有上限 %s，最早的积分被新积分替换" % "{:,}".format(cap))
-        settle_entry(conn, "points_liability", "cap_trim_release", -over, ref="ledger:%s" % lid, note="超上限作废释放平台负债")
-        settle_entry(conn, "breakage_income", "cap_trim_breakage", over, ref="ledger:%s" % lid, note="超上限作废积分收益")
+        from feature_flags import unified_points_enabled
+        if unified_points_enabled():
+            settle_entry(conn, "points_liability", "cap_trim_release", -over, ref="ledger:%s" % lid, note="超上限作废释放平台负债")
+            settle_entry(conn, "breakage_income", "cap_trim_breakage", over, ref="ledger:%s" % lid, note="超上限作废积分收益")
     return {"expired": max(0, expired), "trimmed": max(0, over)}
 
 

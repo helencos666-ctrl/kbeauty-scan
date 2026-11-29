@@ -654,6 +654,7 @@ from lanjing_seed import router as lanjing_router, seed_once as seed_lanjing  # 
 from guides_seed import seed_once as seed_guides  # noqa: E402
 from official_daily_seed import seed_once as seed_official_daily  # noqa: E402
 from purge_movie_event import purge_once as purge_movie_event  # noqa: E402
+from purge_points_clear import run_once as purge_points_clear  # noqa: E402
 from hide_shop_posts_v76 import hide_once as hide_shop_posts_v76  # noqa: E402
 from hide_shop_posts_v77 import hide_once as hide_shop_posts_v77  # noqa: E402
 app.include_router(lanjing_router)
@@ -677,6 +678,10 @@ def _run_startup_seeds():
             _SEED_STATE["error"] = type(e).__name__
             print("startup seed error", getattr(fn, "__module__", "?"), type(e).__name__, flush=True)
     purge_movie_event()   # 一次性：删除已取消的电影大奖活动专属数据（幂等，有记录表）
+    try:
+        purge_points_clear()   # 一次性：备份并清零平台统一积分（幂等，先备份再追加清零流水）
+    except Exception as e:  # noqa: BLE001
+        print("points clear: skipped:", type(e).__name__, flush=True)
     try:
         from premium_promo import run_startup
         run_startup()   # 近 30 天普通会员限时升级高级会员（可开关、有到期、有审计）

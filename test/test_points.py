@@ -41,10 +41,11 @@ def main():
     from fastapi.testclient import TestClient
     import community as C
 
-    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD")}
+    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD", "UNIFIED_POINTS_ENABLED")}
     os.environ["DATABASE_URL"] = dsn
     os.environ["COOKIE_INSECURE"] = "1"
     os.environ["ADMIN_PASSWORD"] = "test-admin-pw-1234"
+    os.environ["UNIFIED_POINTS_ENABLED"] = "true"
     C._schema_ready = False
     C._psycopg = None
     app = FastAPI()
@@ -69,7 +70,7 @@ def main():
         check("register ok", r.status_code == 200, r.text)
 
         me = cli.get("/api/community/me").json()
-        check("me has points fields", me.get("user") and me["user"].get("points_name") == "旅行币积分" and me["user"].get("points_balance") == 0, me.get("user"))
+        check("me has points fields", me.get("user") and me["user"].get("points_name") == "旅韩积分" and me["user"].get("points_balance") == 0, me.get("user"))
         check("welcome coupon counted on me", me["user"].get("coupon_available") >= 1, me.get("user"))
 
         r = cli.get("/api/coupons")
@@ -85,7 +86,7 @@ def main():
         r = cli.get("/api/points")
         check("GET /api/points 200", r.status_code == 200, r.text)
         p = r.json()
-        check("balance starts 0", p["balance"] == 0 and p["name"] == "旅行币积分" and p["checked_in_today"] is False, p)
+        check("balance starts 0", p["balance"] == 0 and p["name"] == "旅韩积分" and p["checked_in_today"] is False, p)
         check("rules present", {x["kind"] for x in p["rules"]} == {"checkin", "subway", "card", "profile", "post", "comment", "first_reply"}, p["rules"])
         check("redeem catalog placeholder", all(x["status"] == "即将上线" for x in p["catalog"]) and len(p["catalog"]) >= 2, p["catalog"])
         check("coupon also in points", any(c["kind"] == "welcome_99" for c in p["coupons"]), p.get("coupons"))
@@ -153,7 +154,7 @@ def main():
         check("user got shop_approve beans", any(h["kind"] == "shop_approve" and h["points"] == 10 for h in pts["history"]), pts["history"])
 
         # pages
-        for path, word in (("/points", "旅行币积分"), ("/coupons", "新人券"), ("/shops", "推荐店铺"), ("/member", "旅行币积分")):
+        for path, word in (("/points", "旅韩积分"), ("/coupons", "新人券"), ("/shops", "商家服务"), ("/member", "旅韩积分")):
             html = cli.get(path)
             check(path + " 200", html.status_code == 200 and word in html.text and "奋韩" not in html.text and "分含" not in html.text, html.status_code)
 

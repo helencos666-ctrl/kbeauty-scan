@@ -42,10 +42,11 @@ def main():
     import community as C
     import travel_points as TP
 
-    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD", "TP_SIGNING_KEY")}
+    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD", "TP_SIGNING_KEY", "UNIFIED_POINTS_ENABLED")}
     os.environ["DATABASE_URL"] = dsn
     os.environ["COOKIE_INSECURE"] = "1"
     os.environ["ADMIN_PASSWORD"] = "test-admin-pw-1234"
+    os.environ["UNIFIED_POINTS_ENABLED"] = "true"
     os.environ.pop("TP_SIGNING_KEY", None)
     C._schema_ready = False
     C._psycopg = None
@@ -124,7 +125,7 @@ def main():
 
         # ---------- 签到 ----------
         p = uA.get("/api/tp/me").json()
-        check("初始余额 0、名称旅行币积分", p["balance"] == 0 and p["name"] == "旅行币积分" and "不可兑换现金" in p["disclaimer"], p)
+        check("初始余额 0、名称旅韩积分", p["balance"] == 0 and p["name"] == "旅韩积分" and "不可" in p["disclaimer"] and "提现" in p["disclaimer"], p)
         check("可兑换列表有 BEANSBINS", any(o["merchant"] == "BEANSBINS 明洞店" and o["cost"] == 100 for o in p["offers"]), p["offers"])
         r = uA.post("/api/points/checkin", json={})
         check("签到 +10", r.status_code == 200 and r.json()["awarded"] == 10, r.text)
@@ -383,11 +384,11 @@ def main():
         check("注销后流水已删除", n == 0, n)
 
         # ---------- 页面 ----------
-        for path, word in (("/points", "旅行币积分"), ("/points/rules", "不可兑换现金"), ("/tp/scan", "到店打卡"), ("/tp/merchant", "店员")):
+        for path, word in (("/points", "旅韩积分"), ("/points/rules", "只能在发放该积分的店铺"), ("/tp/scan", "到店打卡"), ("/tp/merchant", "店员")):
             h = anon.get(path)
             check(path + " 200", h.status_code == 200 and word in h.text and "noindex" in h.text, h.status_code)
         rt = Path(ROOT, "static/tp-rules.html").read_text(encoding="utf-8")
-        check("规则页用 TRAVEL POINT 版标志", "logo-point-512.jpg" in rt and "logo-final" not in rt and Path(ROOT, "static/travel-points/logo-point-512.jpg").is_file())
+        check("规则页用旅韩积分图标", "lvhan-points-512.webp" in rt and "Travel Coin" not in rt and "旅行币" not in rt and Path(ROOT, "static/travel-points/lvhan-points-512.webp").is_file())
         for rel in ("travel_points.py", "static/points.html", "static/tp-rules.html", "static/tp-scan.html", "static/tp-merchant.html"):
             txt = Path(ROOT, rel).read_text(encoding="utf-8")
             check("无密钥字样 " + rel, "DATABASE_URL" not in txt and "sk-" not in txt and ".secrets" not in txt)
@@ -402,7 +403,7 @@ def main():
             import re as _re
             visible = _re.sub(r"<script.*?</script>|<[^>]+>", " ", txt, flags=_re.S)
             check("页面文案不用「币/coin」称呼积分 " + rel,
-                  not _re.search(r"(?<!旅行)币|coin", visible.replace("旅行币积分", "").replace("人民币", "").replace("货币", "").replace("代币", ""), _re.I), rel)
+                  not _re.search(r"(?<!旅行)币|coin", visible.replace("旅韩积分", "").replace("人民币", "").replace("货币", "").replace("代币", ""), _re.I), rel)
     finally:
         C._schema_ready = False
         for k, v in saved.items():

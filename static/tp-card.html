@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>商家柜台卡 · 旅行币积分 · 旅韩助手</title>
-<meta name="description" content="旅行币积分商家柜台卡生成（A6 / A5，PDF 与 PNG）。">
+<title>商家柜台卡 · 旅韩积分 · 旅韩助手</title>
+<meta name="description" content="旅韩积分商家柜台卡生成（A6 / A5，PDF 与 PNG）。">
 <meta name="theme-color" content="#0f1f3d">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
 <link rel="stylesheet" href="/static/pwa.css?v=105">
@@ -61,8 +61,8 @@
     // logo（圆形裁切）
     c.save(); c.beginPath(); c.arc(185, 165, 128, 0, Math.PI * 2); c.clip(); c.drawImage(logo, 185 - 134, 165 - 134, 268, 268); c.restore();
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-    c.fillStyle = GOLD; c.font = '800 66px ' + FONT; c.fillText('여행포인트 사용 매장', 345, 140);
-    c.fillStyle = '#ffffff'; c.font = '700 56px ' + FONT; c.fillText('可用旅行币积分抵扣', 345, 215);
+    c.fillStyle = GOLD; c.font = '800 66px ' + FONT; c.fillText('여한 포인트 사용 매장', 345, 140);
+    c.fillStyle = '#ffffff'; c.font = '700 56px ' + FONT; c.fillText('可用旅韩积分抵扣', 345, 215);
     c.fillStyle = '#e9d9ae'; c.font = '600 34px ' + FONT; c.fillText('TRAVEL POINT · 1P = ₩1', 345, 275);
     // 店名
     c.textAlign = 'center'; c.fillStyle = NAVY; c.font = '800 86px ' + FONT;
@@ -138,7 +138,7 @@
     data = await LH.api('GET', url);
     document.getElementById('app').style.display = 'block';
     document.getElementById('cardTitle').textContent = '柜台卡 · ' + data.name + (data.sample ? '（样卡，未建商家）' : '');
-    logo = await load('/static/travel-points/logo-point-512.jpg'); qrImg = await load(data.qr);
+    logo = await load('/static/travel-points/lvhan-points-512.webp'); qrImg = await load(data.qr);
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     draw(); window.__cardReady = true;
   } catch(e){ if (e.status === 401) document.getElementById('need').style.display = 'block'; else show(e.message || '加载失败'); }

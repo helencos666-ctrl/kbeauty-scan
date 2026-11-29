@@ -19,8 +19,13 @@ from community import KST, _json, _ts, csrf, db, ip_of, limit, need_admin, need_
 import travel_points as TP
 import tp_lots
 from tp_lots import settle_entry
+from feature_flags import UNIFIED_POINTS_OFF_MSG, unified_points_enabled
 
 router = APIRouter()
+
+def _need_unified():
+    if not unified_points_enabled():
+        raise HTTPException(400, UNIFIED_POINTS_OFF_MSG)
 
 PAY_TOKEN_SECONDS = 120
 VOID_MINUTES = 10
@@ -118,6 +123,7 @@ def _qr_data(text):
 @router.post("/api/tp/pay-token")
 def api_pay_token(req: Request):
     csrf(req)
+    _need_unified()
     with db() as conn:
         u = need_user(conn, req)
         limit("tppt:" + str(u["id"]), 10, 600, "生成太频繁，请稍后再试")
@@ -221,6 +227,7 @@ def _max_amount(conn, m, uid):
 @router.post("/api/tp/merchant/pay/preview")
 async def api_m_pay_preview(req: Request):
     csrf(req)
+    _need_unified()
     d = await _json(req)
     with db() as conn:
         m = _need_amount_merchant(conn, req)
@@ -243,6 +250,7 @@ async def api_m_pay_preview(req: Request):
 @router.post("/api/tp/merchant/pay")
 async def api_m_pay(req: Request):
     csrf(req)
+    _need_unified()
     d = await _json(req)
     idem = str(d.get("idempotency_key") or "").strip()
     if not IDEM_RE.match(idem):
@@ -322,6 +330,7 @@ async def api_m_pay(req: Request):
 @router.post("/api/tp/merchant/pay/{pid}/void")
 async def api_m_pay_void(req: Request, pid: int):
     csrf(req)
+    _need_unified()
     d = await _json(req)
     reason = re.sub(r"[\x00-\x1f<>]", "", str(d.get("reason") or "")).strip()[:100]
     if len(reason) < 2:

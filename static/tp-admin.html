@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>旅行币积分后台 · 旅韩助手</title>
-<meta name="description" content="旅行币积分后台：满额抵扣规则、商家抵扣设置、月度结算、柜台卡。">
+<title>旅韩积分后台 · 旅韩助手</title>
+<meta name="description" content="旅韩积分后台：管理员代录入各店积分、查看余额。">
 <meta name="theme-color" content="#0f1f3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,14 +18,27 @@
 </head>
 <body>
 <header class="tp-head">
-  <h1>旅行币积分后台</h1>
-  <p>商家抵扣设置 · 月度结算</p>
+  <h1>旅韩积分后台</h1>
+  <p>代录入旅韩积分 · 历史结算（可回退）</p>
 </header>
 <main>
   <div class="err" id="err"></div>
   <div class="ok" id="ok"></div>
   <div class="card" id="need" style="display:none"><p>请先在 <a href="/admin">管理后台</a> 登录，再回到本页。</p></div>
   <div id="app" style="display:none">
+    <div class="card">
+      <h2>代录入旅韩积分（按店分账）</h2>
+      <p class="tip" style="margin-top:0">积分记在指定店铺名下，只能在该店使用。一次请填写完整中文理由。有效期 3–12 个月，不填则按类目默认（饭店 6 个月，皮肤护理/化妆品 12 个月）。</p>
+      <div style="display:grid;gap:8px">
+        <input id="spAccount" placeholder="用户邮箱、手机号或编号">
+        <select id="spMerchant" style="padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px"><option value="">选择店铺</option></select>
+        <input id="spPoints" placeholder="积分数量（正数发放，负数扣减）" inputmode="numeric">
+        <input id="spMonths" placeholder="有效期（月，3–12，可留空）" inputmode="numeric">
+        <input id="spNote" placeholder="理由（必填，如：明洞某店开业回馈）">
+        <button class="btn primary" id="spIssue" type="button">确认录入</button>
+      </div>
+      <div id="spResult" class="tip" style="margin-top:8px"></div>
+    </div>
     <div class="card">
       <h2>月度结算</h2>
       <div class="row"><input id="mon" type="month" style="padding:8px;border:1px solid var(--line);border-radius:10px;font-size:15px"><button class="btn ghost sm" id="monGo" type="button">查看</button><a class="btn ghost sm" id="csvAll" href="#">导出 CSV</a></div>
@@ -92,6 +105,8 @@
   document.querySelectorAll('#app input:not([type=checkbox])').forEach(function(i){ i.style.cssText = 'padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;width:100%'; });
   async function loadMerchants(){
     var ov = await LH.api('GET', '/api/admin/tp/overview'); merchants = ov.merchants;
+    var sel = document.getElementById('spMerchant');
+    if (sel){ var cur = sel.value; sel.innerHTML = '<option value="">选择店铺</option>' + merchants.map(function(m){ return '<option value="' + m.id + '">' + E(m.name) + '（' + E(m.slug) + '）</option>'; }).join(''); if (cur) sel.value = cur; }
     document.getElementById('mlist').innerHTML = merchants.length ? merchants.map(function(m){
       return '<div class="tp-hist"><div><b>' + E(m.name) + '</b> <span class="tip">' + E(m.slug) + '</span><div class="d">' + (m.active ? '启用' : '停用') + ' · ' + (m.amount_redeem ? '已开通抵扣 · 单笔 ' + won(m.per_tx_cap) + ' · 每日 ' + won(m.daily_cap_krw) : '未开通抵扣') + (m.has_pin ? ' · 已设 PIN' : ' · 未设 PIN') + (m.has_manager_pin ? ' · 有店长 PIN' : '') + ' · 返现 ' + ((m.cashback_bp || 0) / 100) + '% · 返现推广费 ' + ((m.cb_fee_bp || 0) / 100) + '%' + (m.promo_fee_bp ? ' · 抵扣推广费 ' + (m.promo_fee_bp / 100) + '%' : '') + (m.tier_step_krw ? ' · 满额：每满 ' + won(m.tier_step_krw) + ' 用 ' + Number(m.tier_step_points).toLocaleString() + ' 积分' : ' · 满额：跟随全局') + '</div></div><div style="display:grid;gap:6px"><button class="btn gray sm" type="button" data-edit="' + m.id + '">编辑</button><a class="btn ghost sm" href="/admin/tp/card?m=' + m.id + '">柜台卡</a></div></div>';
     }).join('') : '<p class="tip">还没有商家。商家书面同意后再添加。</p>';
@@ -102,6 +117,18 @@
       document.querySelector('details').open = true; fWhy.focus();
     }; });
   }
+  document.getElementById('spIssue').onclick = async function(){
+    var box = document.getElementById('spResult');
+    try {
+      var r = await LH.api('POST', '/api/admin/tp/shop-issue', {
+        account: spAccount.value.trim(), merchant_id: +spMerchant.value, points: +spPoints.value,
+        months: spMonths.value.trim() ? +spMonths.value.trim() : null, note: spNote.value.trim(),
+        idempotency_key: idem()
+      });
+      show(ok, '已录入：用户 #' + r.user_id + ' 在「' + (r.merchant || '') + '」余额 ' + r.balance + (r.expires_at ? '，到期 ' + r.expires_at : ''));
+      show(err, ''); if (box) box.textContent = '';
+    } catch(e){ show(err, e.message); }
+  };
   document.getElementById('fSave').onclick = async function(){
     try {
       await LH.api('POST', '/api/admin/tp/merchant', {slug: fSlug.value.trim(), name: fName.value.trim(), area: fArea.value.trim(), link: fLink.value.trim(), pin: fPin.value.trim(), manager_pin: fMpin.value.trim(), promo_fee_pct: fFee.value.trim(), cashback_pct: fCb.value.trim(), cb_fee_pct: fCbFee.value.trim(),

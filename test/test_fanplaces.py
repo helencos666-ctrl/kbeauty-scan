@@ -77,10 +77,11 @@ def main():
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD")}
+    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD", "UNIFIED_POINTS_ENABLED")}
     os.environ["DATABASE_URL"] = dsn
     os.environ["COOKIE_INSECURE"] = "1"
     os.environ["ADMIN_PASSWORD"] = "test-admin-pw-1234"
+    os.environ["UNIFIED_POINTS_ENABLED"] = "true"
     C._schema_ready = False
     C._psycopg = None
     FP.kakao_lookup = fake_hit

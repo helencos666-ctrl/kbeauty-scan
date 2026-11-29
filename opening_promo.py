@@ -1,4 +1,4 @@
-"""开业活动：可开关与起止日期、签到双倍、前 100 名注册 +50 旅行币积分（原子名额）、地铁攻略卡。"""
+"""开业活动：可开关与起止日期、签到双倍、前 100 名注册 +50 旅韩积分（原子名额）、地铁攻略卡。"""
 from __future__ import annotations
 
 import csv
@@ -8,6 +8,7 @@ from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, HTTPException, Request, Response
 
 from community import KST, csrf, db, need_admin, need_user, q, _json, _ts
+from feature_flags import UNIFIED_POINTS_OFF_MSG, unified_points_enabled
 
 router = APIRouter()
 
@@ -100,7 +101,7 @@ def public_state(conn):
         "checkin_points": (CHECKIN_BASE * CHECKIN_MULT) if active else CHECKIN_BASE,
         "checkin_base": CHECKIN_BASE,
         "badge": "开业双倍" if active else None,
-        "rules": "活动期间每日签到可获 %d 旅行币积分（开业双倍）。活动期内前 %d 名新注册用户额外获得 %d 旅行币积分（名额有限，以系统记录为准，封禁或重复账号不计入）。每位新用户获赠「地铁攻略卡」，可打开首尔地铁攻略。" % (
+        "rules": "活动期间每日签到可获 %d 旅韩积分（开业双倍）。活动期内前 %d 名新注册用户额外获得 %d 旅韩积分（名额有限，以系统记录为准，封禁或重复账号不计入）。每位新用户获赠「地铁攻略卡」，可打开首尔地铁攻略。" % (
             CHECKIN_BASE * CHECKIN_MULT, CAP, BONUS_POINTS),
     }
 
@@ -123,6 +124,8 @@ def issue_subway_card(conn, uid):
 
 def try_opening_bonus(conn, uid) -> dict:
     """活动期内、未封禁的新用户争抢前 100 名额。用计数器行原子占位，不会超发。"""
+    if not unified_points_enabled():
+        return {"awarded": False, "reason": UNIFIED_POINTS_OFF_MSG}
     if not is_active(conn):
         return {"awarded": False, "reason": "不在活动期内"}
     u = q(conn, "SELECT id,is_banned,created_at,phone,email FROM c_users WHERE id=%s FOR UPDATE", (uid,), one=True)

@@ -15,7 +15,8 @@ from community import (
 
 router = APIRouter()
 
-POINTS_NAME = "旅行币积分"
+from feature_flags import POINTS_PUBLIC_NAME, UNIFIED_POINTS_OFF_MSG, unified_points_enabled
+POINTS_NAME = POINTS_PUBLIC_NAME
 WELCOME_KIND = "welcome_99"
 WELCOME_TITLE = "新人券 立减¥9.9"
 WELCOME_CENTS = 990
@@ -39,7 +40,7 @@ POINT_RULES = {
     "streak_bonus": {"points": 0, "daily_cap": 0, "label": "连续签到奖励"},
 }
 USER_EVENT_KINDS = ("share", "subway", "card", "profile")
-SHARE_NO_REWARD = "分享不再发放旅行币积分，分享功能照常使用"
+SHARE_NO_REWARD = "分享不再发放旅韩积分，分享功能照常使用"
 SHARE_TARGET_TYPES = ("post", "shop", "merchant", "trip", "card", "subway", "chicken")
 
 REDEEM_CATALOG = [
@@ -255,12 +256,17 @@ def user_points_summary(conn, uid):
     counts = _today_counts(conn, uid, day)
     coupons = list_coupons(conn, uid)
     avail = sum(1 for c in coupons if c["status"] == "available")
+    bal = _balance(conn, uid)
+    if not unified_points_enabled():
+        from shop_points import total as shop_total
+        bal = shop_total(conn, uid)
     return {
         "name": POINTS_NAME,
-        "balance": _balance(conn, uid),
+        "balance": bal,
         "streak": _streak(conn, uid, day),
         "checked_in_today": counts.get("checkin", 0) > 0,
         "coupon_available": avail,
+        "unified_points": unified_points_enabled(),
     }
 
 
@@ -285,6 +291,8 @@ def _rules_out(counts):
 
 def _award(conn, uid, kind, *, item_key=None, idempotency_key=None, note=None, require_profile=False, req=None):
     rule = POINT_RULES[kind]
+    if not unified_points_enabled():
+        return {"ok": True, "awarded": 0, "reason": UNIFIED_POINTS_OFF_MSG, "balance": _balance(conn, uid)}
     if rule.get("retired"):
         return {"ok": True, "awarded": 0, "reason": SHARE_NO_REWARD}
     day = kst_today()
@@ -382,6 +390,15 @@ def _points_payload(conn, uid, extra=None):
                 rule["badge"] = out["promo"]["badge"]
     if extra:
         out.update(extra)
+    out["unified_points"] = unified_points_enabled()
+    if not unified_points_enabled():
+        from shop_points import payload_for
+        shop = payload_for(conn, uid)
+        out["shop_points"] = shop["shop_points"]
+        out["shop_points_total"] = shop["shop_points_total"]
+        out["shop_history"] = shop["shop_history"]
+        out["balance"] = shop["shop_points_total"]
+        out["disclaimer"] = UNIFIED_POINTS_OFF_MSG
     return out
 
 
@@ -554,7 +571,7 @@ async def api_shops_submit(req: Request):
                          VALUES (%s,%s,%s,%s,%s,'pending',%s::jsonb,%s)
                          RETURNING id,name,area,shop_type,description,status,created_at,review_note,points_awarded,menu,address""",
                 (u["id"], name, area, shop_type, desc, _jsonlib.dumps(menu, ensure_ascii=False), address or None), one=True)
-    return {"ok": True, "item": _shop_out(row, mine=True), "message": "已提交，审核通过后会公开，并通过后发放 10 旅行币积分。避雷经验同样需要审核。"}
+    return {"ok": True, "item": _shop_out(row, mine=True), "message": "已提交，审核通过后会公开，并通过后发放 10 旅韩积分。避雷经验同样需要审核。"}
 
 
 @router.get("/api/admin/shop-recs")

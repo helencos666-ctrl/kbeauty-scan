@@ -23,11 +23,30 @@ _FEATURE_BLOCK = (
 )
 
 
+# 默认关闭平台统一发放（签到/任务/跨店抵扣）。恢复：UNIFIED_POINTS_ENABLED=true
+UNIFIED_POINTS_ENABLED_DEFAULT = False
+POINTS_PUBLIC_NAME = "旅韩积分"
+UNIFIED_POINTS_OFF_MSG = (
+    "旅韩积分由合作店铺自行发放，只能在发放该积分的店铺抵扣，"
+    "不可购买、转让、兑现或提现。平台不发行统一积分，也不替店家垫付。"
+)
+
+_UNIFIED_POINTS_BLOCK = (
+    r"<!--\s*feature:unified-points\s*-->"
+    r".*?"
+    r"<!--\s*/feature:unified-points\s*-->"
+)
+
+
 def _env_flag(name: str, default: bool) -> bool:
     v = os.environ.get(name)
     if v is None or not str(v).strip():
         return default
     return str(v).strip().lower() in ("1", "true", "yes", "on")
+
+
+def unified_points_enabled() -> bool:
+    return _env_flag("UNIFIED_POINTS_ENABLED", UNIFIED_POINTS_ENABLED_DEFAULT)
 
 
 def hide_medical_aesthetic() -> bool:
@@ -66,6 +85,8 @@ def public_flags() -> dict:
         "hidden_boards": sorted(hidden_boards()),
         "unavailable_message": UNAVAILABLE_MSG,
         "unavailable_detail": UNAVAILABLE_DETAIL,
+        "unified_points": unified_points_enabled(),
+        "points_name": POINTS_PUBLIC_NAME,
     }
 
 
@@ -73,11 +94,13 @@ def apply_public_html_flags(html_text: str, filename: str = "") -> str:
     """去掉公开页里标记为医美入口的 HTML 片段。管理后台页面不处理。"""
     import re
     name = (filename or "").replace("\\", "/").split("/")[-1]
-    if name in ("admin.html", "admin-ops.js"):
+    if name in ("admin.html", "admin-ops.js", "tp-admin.html"):
         return html_text
-    if not hide_medical_aesthetic():
-        return html_text
-    return re.sub(_FEATURE_BLOCK, "", html_text, flags=re.S)
+    if hide_medical_aesthetic():
+        html_text = re.sub(_FEATURE_BLOCK, "", html_text, flags=re.S)
+    if not unified_points_enabled():
+        html_text = re.sub(_UNIFIED_POINTS_BLOCK, "", html_text, flags=re.S)
+    return html_text
 
 
 def unavailable_payload(**extra):

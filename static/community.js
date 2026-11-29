@@ -383,7 +383,7 @@ var LH = (function(){
         else { prompt('复制链接发给朋友', url); }
       } catch(e){ prompt('复制链接发给朋友', url); }
     }
-    // 分享不再发放旅行币积分（不再请求 /api/points/event），分享功能本身不变
+    // 分享不再发放旅韩积分（不再请求 /api/points/event），分享功能本身不变
     return {ok: true};
   }
   function mapLinks(address){

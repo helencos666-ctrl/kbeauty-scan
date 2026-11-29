@@ -600,7 +600,7 @@ body.is-home .disclaimer{display:none}
       <a href="/shops/start" data-k="商家入驻 入驻 合作 服务商 입점 我是商家 发布服务 商家发布信息">我是商家 · 入驻并发布服务</a>
       <a href="/deals" data-k="购物优惠 免税 大促">购物优惠</a>
       <a href="/invite" data-k="邀请有奖 邀请 奖励">邀请有奖</a>
-      <a href="/points" data-k="签到 旅行币积分 积分">签到·旅行币积分</a>
+      <a href="/points" data-k="旅韩积分 积分">旅韩积分</a>
       <a href="/coupons" data-k="优惠券 券">优惠券</a>
       <a href="/member" data-k="会员 开通">会员</a>
       <a href="/login" data-k="登录 注册 账号">登录 / 注册</a>
@@ -1905,10 +1905,13 @@ drawScenes();
     if (!d || !d.enabled) return;
     var el = byId('openPromo'); if (!el) return;
     var dates = (d.starts_at ? String(d.starts_at).slice(0,10) : '') + (d.ends_at ? (' 至 ' + String(d.ends_at).slice(0,10)) : '');
+    var unified = !(window.LH_FLAGS && window.LH_FLAGS.unified_points === false);
     var line = d.active
-      ? ('签到 ' + d.checkin_points + ' 旅行币积分（双倍）· 前 ' + d.cap + ' 名新用户 +' + d.bonus_points + ' · 还剩 ' + d.remaining + ' 名额')
+      ? (unified
+          ? ('签到 ' + d.checkin_points + ' 旅韩积分（双倍）· 前 ' + d.cap + ' 名新用户 +' + d.bonus_points + ' · 还剩 ' + d.remaining + ' 名额')
+          : ('开业活动进行中'))
       : ('活动未开始或已结束 · 名额共 ' + d.cap + ' 个');
-    el.innerHTML = '<div class="pt"><b>🎉 开业活动' + (d.active ? '进行中' : '') + '</b><span>' + E(line) + (dates ? ('<br>' + E(dates)) : '') + '<br>新用户获赠地铁攻略卡</span></div><em>去签到 ›</em>';
+    el.innerHTML = '<div class="pt"><b>🎉 开业活动' + (d.active ? '进行中' : '') + '</b><span>' + E(line) + (dates ? ('<br>' + E(dates)) : '') + (unified ? '<br>新用户获赠地铁攻略卡' : '') + '</span></div>' + (unified ? '<em>去签到 ›</em>' : '<em>了解更多 ›</em>');
     el.title = d.rules || '';
     el.hidden = false;
   }).catch(function(){});

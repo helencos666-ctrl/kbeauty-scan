@@ -552,6 +552,8 @@ def db():
                         cur.execute(MIGRATE_POINTS)
                         from travel_points import MIGRATE_TP
                         cur.execute(MIGRATE_TP)
+                        from shop_points import MIGRATE_SHOP_POINTS
+                        cur.execute(MIGRATE_SHOP_POINTS)
                         from chicken import MIGRATE_CHICKEN
                         cur.execute(MIGRATE_CHICKEN)
                         from shop_extras import MIGRATE_SHOP_EXTRAS
@@ -3012,6 +3014,10 @@ from points import router as _points_router   # noqa: E402
 router.include_router(_points_router)
 from travel_points import router as _travel_points_router   # noqa: E402
 router.include_router(_travel_points_router)
+from shop_points import router as _shop_points_router   # noqa: E402
+router.include_router(_shop_points_router)
+from purge_points_clear import router as _points_clear_router   # noqa: E402
+router.include_router(_points_clear_router)
 from chicken import router as _chicken_router   # noqa: E402
 router.include_router(_chicken_router)
 from guides import router as _guides_router   # noqa: E402

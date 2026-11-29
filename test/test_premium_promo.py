@@ -79,7 +79,7 @@ def main():
         check("登录页请求推广说明", "/api/premium-promo" in login and "promoNotice" in login)
         check("我的页展示徽章和说明", "promo_notice" in me and "LH.badge" in me and "promo-note" in me)
         check("会员页也展示到期说明", "promo_notice" in member)
-        check("缓存版本 v102", "lvhan-shell-v107" in sw and "?v=105" in login and "?v=101" not in login)
+        check("缓存版本 v102", "lvhan-shell-v108" in sw and "?v=105" in login and "?v=101" not in login)
         check("默认开启", P.promo_auto_premium() is True)
         check("默认 30 天", P.promo_premium_days() == 30)
         check("文案模板", "新人限时福利：近期注册会员限时享高级会员" in P.NOTICE_TMPL and "之后按正常会员制度" in P.NOTICE_TMPL)

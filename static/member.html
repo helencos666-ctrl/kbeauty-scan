@@ -160,7 +160,7 @@ a.paylink{color:#2c7be5}
   html += '</p><div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="setAv">' + (u.has_avatar ? '更换头像' : '设置头像') + '</button>' +
     (u.has_avatar ? '<button class="btn sm gray" type="button" id="delAv">删除头像</button>' : '') + '</div></div></div>';
   html += '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
-    '<a class="btn ghost" href="/points">旅行币积分 ' + (u.points_balance != null ? u.points_balance : 0) + (u.points_streak ? ' · 连续签到' + u.points_streak + '天' : '') + '</a>' +
+    '<a class="btn ghost" href="/points">旅韩积分 ' + (u.points_balance != null ? u.points_balance : 0) + (u.points_streak ? ' · 连续签到' + u.points_streak + '天' : '') + '</a>' +
     '<a class="btn ghost" href="/coupons">🎫 卡券' + (u.coupon_available ? ' · ' + u.coupon_available + '张可用' : '') + '</a>' +
     '<a class="btn ghost" href="/promo">📣 推广中心</a></div>';
   if (u.tier >= 1) html += '<a class="btn primary block" style="margin-top:12px" href="/community/new">去发帖</a>';

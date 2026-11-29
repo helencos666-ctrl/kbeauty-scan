@@ -75,7 +75,7 @@
 <body>
 <header>
   <h1>🛠️ 社区管理后台</h1>
-  <p>仅限管理员使用 · <a href="/admin/tp">旅行币积分后台（抵扣设置 / 月度结算）</a></p>
+  <p>仅限管理员使用 · <a href="/admin/tp">旅韩积分后台（抵扣设置 / 月度结算）</a></p>
 </header>
 <main style="max-width:760px">
   <div class="err" id="err"></div>
@@ -124,12 +124,12 @@
       <div class="card"><p class="tip" style="margin-top:0">这里审核两类帖子：普通频道里含商业关键词、需要先审后发的帖子，以及商家会员发布的待审帖（列表里会标「商家帖」）。通过后公开，拒绝后仅作者可见“未通过”。</p><div id="rvlist"></div></div>
       <div class="card">
         <h2>推荐店铺审核</h2>
-        <p class="tip" style="margin-top:0">用户提交的店铺推荐和避雷经验。通过后公开，并向提交人发放 10 旅行币积分；拒绝后仅提交人可见理由。简介不得含网址、电话或联系方式。</p>
+        <p class="tip" style="margin-top:0">用户提交的店铺推荐和避雷经验。通过后公开，并向提交人发放 10 旅韩积分；拒绝后仅提交人可见理由。简介不得含网址、电话或联系方式。</p>
         <div id="shoplist"></div>
       </div>
       <div class="card">
         <h2>会员推荐地点审核 <span id="fppend" class="pill pending" style="display:none"></span></h2>
-        <p class="tip" style="margin-top:0">吃喝玩里会员提交的店铺、酒店、咖啡馆和景点。服务器会用 Kakao 地图核对；找不到的会标「待核对」。通过后公开，并向提交人发放 10 旅行币积分。拒绝时请填写理由（提交人可见）。</p>
+        <p class="tip" style="margin-top:0">吃喝玩里会员提交的店铺、酒店、咖啡馆和景点。服务器会用 Kakao 地图核对；找不到的会标「待核对」。通过后公开，并向提交人发放 10 旅韩积分。拒绝时请填写理由（提交人可见）。</p>
         <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap">
           <select class="f" id="fpstatus" style="flex:1;min-width:110px">
             <option value="queue" selected>待审核和待核对</option>
@@ -194,7 +194,7 @@
     <div id="t-opening" style="display:none">
       <div class="card">
         <h2>开业活动</h2>
-        <p class="tip" style="margin-top:0">开关和起止时间（韩国时间）。活动期内签到为双倍（20 旅行币积分），前 100 名新注册额外 +50 旅行币积分，名额用数据库计数器原子占位，不会超发。封禁或重复账号不计入。</p>
+        <p class="tip" style="margin-top:0">开关和起止时间（韩国时间）。活动期内签到为双倍（20 旅韩积分），前 100 名新注册额外 +50 旅韩积分，名额用数据库计数器原子占位，不会超发。封禁或重复账号不计入。</p>
         <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="opena"> 开启活动</label>
         <div class="row"><input class="f" id="open1" type="datetime-local" title="开始"> 至 <input class="f" id="open2" type="datetime-local" title="结束">
           <button class="btn primary" id="opengo">保存</button></div>
@@ -636,11 +636,11 @@ async function review(){
     return '<div class="cmt" id="shop' + x.id + '"><div class="who">#' + x.member_no + ' ' + E(x.nickname) + ' · ' + E(x.name) + '</div>' +
       '<div class="meta"><span class="tag">' + E(x.shop_type) + '</span><span>' + E(x.area) + '</span><span>' + E(x.time) + '</span></div>' +
       '<p style="margin:8px 0;line-height:1.7">' + E(x.description) + '</p>' + shopExtraLine(x) +
-      '<div class="row" style="gap:8px"><button class="btn sm primary" data-shopok="' + x.id + '">通过（+10旅行币积分）</button>' +
+      '<div class="row" style="gap:8px"><button class="btn sm primary" data-shopok="' + x.id + '">通过（+10旅韩积分）</button>' +
       '<button class="btn sm gray" data-shopno="' + x.id + '">拒绝</button>' +
       '<button class="btn sm ghost" data-shopex="' + x.id + '">编辑菜单/地址</button></div></div>';
   }).join('') : '<div class="empty">没有待审核的店铺推荐</div>';
-  document.querySelectorAll('#shoplist [data-shopok]').forEach(function(b){ b.onclick = async function(){ var r = await call('POST', '/api/admin/shop-recs/' + b.dataset.shopok, {action: 'approve'}); document.getElementById('shop' + b.dataset.shopok).remove(); msg(r.awarded ? ('已通过，旅行币积分 +' + r.awarded) : '已通过', false); review(); }; });
+  document.querySelectorAll('#shoplist [data-shopok]').forEach(function(b){ b.onclick = async function(){ var r = await call('POST', '/api/admin/shop-recs/' + b.dataset.shopok, {action: 'approve'}); document.getElementById('shop' + b.dataset.shopok).remove(); msg(r.awarded ? ('已通过，旅韩积分 +' + r.awarded) : '已通过', false); review(); }; });
   document.querySelectorAll('#shoplist [data-shopno]').forEach(function(b){ b.onclick = async function(){ var why = prompt('拒绝理由（提交人可见）', '信息不足或不符合约定'); if (why === null) return; await call('POST', '/api/admin/shop-recs/' + b.dataset.shopno, {action: 'reject', reason: why}); document.getElementById('shop' + b.dataset.shopno).remove(); }; });
   document.querySelectorAll('#shoplist [data-shopex]').forEach(function(b){ b.onclick = async function(){
     var x = sh.items.find(function(z){ return String(z.id)===b.dataset.shopex; }); if(!x) return;
@@ -666,14 +666,14 @@ async function loadFanplaces(){
       '<p style="margin:8px 0;line-height:1.7">' + E(x.rec_text) + '</p>' +
       (photos ? '<div>' + photos + '</div>' : '') +
       '<div class="row" style="gap:8px;flex-wrap:wrap">' +
-        (x.status==='approved'?'':'<button class="btn sm primary" data-fpok="' + x.id + '">通过（+10旅行币积分）</button>') +
+        (x.status==='approved'?'':'<button class="btn sm primary" data-fpok="' + x.id + '">通过（+10旅韩积分）</button>') +
         (x.status==='rejected'?'':'<button class="btn sm gray" data-fpno="' + x.id + '">拒绝</button>') +
         map + '</div></div>';
   }).join('') : '<div class="empty">没有该状态的地点投稿</div>';
   document.querySelectorAll('#fplist [data-fpok]').forEach(function(b){ b.onclick = async function(){
     var r = await call('POST', '/api/admin/fanplaces/subs/' + b.dataset.fpok, {action: 'approve'});
     document.getElementById('fp' + b.dataset.fpok).remove();
-    msg(r.awarded ? ('已通过，旅行币积分 +' + r.awarded) : '已通过', false);
+    msg(r.awarded ? ('已通过，旅韩积分 +' + r.awarded) : '已通过', false);
     loadFanplaces();
   }; });
   document.querySelectorAll('#fplist [data-fpno]').forEach(function(b){ b.onclick = async function(){

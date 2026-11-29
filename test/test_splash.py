@@ -188,7 +188,7 @@ check("首页广告片段无绝对化宣传语",
       not re.search(r"唯一|第一名|第一品牌|销量第一|排名第一|最(好|佳|优|强|低|便宜|值得|欢|专业|靠谱|出名)|顶级|极致|国家级", ads_text))
 
 # ---------- 10. Service Worker 缓存版本 ----------
-check("sw.js CACHE 为 lvhan-shell-v107", "lvhan-shell-v107" in sw)
+check("sw.js CACHE 为 lvhan-shell-v108", "lvhan-shell-v108" in sw)
 check("sw.js 不含旧缓存名", OLD_CACHE not in sw)
 # 不要求 SHELL 预缓存开屏图片
 

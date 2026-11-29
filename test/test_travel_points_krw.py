@@ -40,8 +40,8 @@ def main():
     from fastapi.testclient import TestClient
     import community as C
     import travel_points as TP
-    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD", "TP_SIGNING_KEY")}
-    os.environ.update({"DATABASE_URL": dsn, "COOKIE_INSECURE": "1", "ADMIN_PASSWORD": "test-admin-pw-1234"})
+    saved = {k: os.environ.get(k) for k in ("DATABASE_URL", "COOKIE_INSECURE", "ADMIN_PASSWORD", "TP_SIGNING_KEY", "UNIFIED_POINTS_ENABLED")}
+    os.environ.update({"DATABASE_URL": dsn, "COOKIE_INSECURE": "1", "ADMIN_PASSWORD": "test-admin-pw-1234", "UNIFIED_POINTS_ENABLED": "true"})
     os.environ.pop("TP_SIGNING_KEY", None)
     C._schema_ready = False; C._psycopg = None; TP._key_cache = None
     app = FastAPI(); app.include_router(C.router)
@@ -552,8 +552,8 @@ def main():
         check("不存在的商家 404", adm.get("/api/admin/tp/card?merchant_id=999999").status_code == 404)
 
         # 页面
-        for path, word, title in (("/tp/scan", "到店打卡", "到店打卡 · 旅行币积分"), ("/tp/merchant", "积分抵扣", "商家店员页 · 旅行币积分"),
-                                  ("/points/rules", "1 积分 = 1 韩元", "旅行币积分规则"), ("/admin/tp", "月度结算", "旅行币积分后台"), ("/points", "到店抵扣", "旅行币积分"),
+        for path, word, title in (("/tp/scan", "到店打卡", "到店打卡 · 旅韩积分"), ("/tp/merchant", "积分抵扣", "商家店员页 · 旅韩积分"),
+                                  ("/points/rules", "1 积分 = 1 韩元", "旅韩积分规则"), ("/admin/tp", "月度结算", "旅韩积分后台"), ("/points", "到店抵扣", "旅韩积分"),
                                   ("/admin/tp/card", "柜台卡", "商家柜台卡")):
             h = anon.get(path)
             t = re.search(r"<title>([^<]*)</title>", h.text)
@@ -565,12 +565,12 @@ def main():
         ph = Path(ROOT, "static/points.html").read_text(encoding="utf-8")
         check("用户抵扣卡韩中双语+满额说明", "10만원 결제마다 1만 포인트" in ph and "消费满 10 万韩元可用 1 万积分" in ph)
         cdh = Path(ROOT, "static/tp-card.html").read_text(encoding="utf-8")
-        check("柜台卡三步韩文在上中文在下", cdh.index("결제할 때 직원에게") < cdh.index("结账时把付款码给店员扫") and "logo-point-512.jpg" in cdh and "application/pdf" in cdh)
+        check("柜台卡三步韩文在上中文在下", cdh.index("결제할 때 직원에게") < cdh.index("结账时把付款码给店员扫") and "lvhan-points-512.webp" in cdh and "application/pdf" in cdh)
         check("规则页含中韩英三语说明", "1포인트를 1원" in rules and "1 point = ₩1" in rules and "运营方" in rules)
         for rel in ("static/points.html", "static/tp-rules.html", "static/tp-merchant.html", "static/tp-admin.html", "static/tp-scan.html", "static/tp-card.html"):
             txt = Path(ROOT, rel).read_text(encoding="utf-8")
             vis = re.sub(r"<script.*?</script>|<[^>]+>", " ", txt, flags=re.S)
-            for w in ("旅行币积分", "人民币", "货币", "代币"):
+            for w in ("旅行币", "Travel Coin", "人民币", "货币", "代币"):
                 vis = vis.replace(w, "")
             check("无「币/coin」称呼 " + rel, not re.search(r"币|coin", vis, re.I), re.findall(r".{6}(?:币|coin).{4}", vis, re.I)[:3])
     finally:

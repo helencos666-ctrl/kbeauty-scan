@@ -24,8 +24,9 @@ from community import (KST, _json, _page, _ts, check_pw, clean_text, csrf, curre
 
 router = APIRouter()
 
-POINTS_NAME = "旅行币积分"
-DISCLAIMER = "积分不可购买、不可转让、不可兑换现金，仅用于在合作商家兑换优惠或抵扣消费。"
+from feature_flags import POINTS_PUBLIC_NAME, UNIFIED_POINTS_OFF_MSG, unified_points_enabled
+POINTS_NAME = POINTS_PUBLIC_NAME
+DISCLAIMER = UNIFIED_POINTS_OFF_MSG
 DAILY_TOTAL_CAP = 200          # 每人每天最多获得的积分（所有途径合计，不含管理员调整与退回）
 NEW_USER_DAYS = 7              # 新账号前 7 天：到店/点评/邀请奖励减半（防批量注册）
 IP_USERS_FLAG = 3              # 同一 IP 当天 ≥3 个账号领奖 → 标记
@@ -375,6 +376,8 @@ def cap_points(conn, uid, pts):
 
 def award(conn, uid, kind, *, item_key=None, idem=None, note=None, req=None, skip_risk=False):
     """新赚取途径（scan / review / invite）的统一发放：冻结、规则、上限、风控、减半、分录。"""
+    if not unified_points_enabled():
+        return {"awarded": 0, "reason": UNIFIED_POINTS_OFF_MSG}
     q(conn, "SELECT id FROM c_users WHERE id=%s FOR UPDATE", (uid,))
     if is_frozen(conn, uid)[0]:
         return {"awarded": 0, "reason": "积分账户正在人工复核，暂不发放"}
@@ -435,6 +438,7 @@ LABELS = {
     "redeem": "兑换商家优惠", "redeem_refund": "兑换券退回", "admin_adjust": "人工调整",
     "merchant_pay": "到店抵扣", "merchant_pay_void": "抵扣撤销退回",
     "cashback": "消费返现", "cashback_void": "返现撤销", "expire": "积分过期", "cap_trim": "超过持有上限",
+    "platform_clear": "平台统一积分清零",
 }
 
 
@@ -494,7 +498,7 @@ def payload(conn, uid):
     from points import POINT_RULES
     day = kst_today()
     ck = q(conn, "SELECT 1 AS x FROM c_points_ledger WHERE user_id=%s AND kind='checkin' AND day=%s", (uid, day), one=True)
-    return {
+    out = {
         "name": POINTS_NAME, "disclaimer": DISCLAIMER,
         "balance": balance(conn, uid), "earned_today": earned_today(conn, uid), "daily_cap": DAILY_TOTAL_CAP,
         "frozen": fz, "frozen_reason": why if fz else "",
@@ -509,7 +513,17 @@ def payload(conn, uid):
         "history": [{"id": r["id"], "kind": r["kind"],
                      "label": LABELS.get(r["kind"]) or POINT_RULES.get(r["kind"], {}).get("label", r["kind"]),
                      "points": r["points"], "note": r["note"], "time": _ts(r["created_at"])} for r in hist],
+        "unified_points": unified_points_enabled(),
     }
+    if not unified_points_enabled():
+        from shop_points import payload_for
+        shop = payload_for(conn, uid)
+        out["shop_points"] = shop["shop_points"]
+        out["shop_points_total"] = shop["shop_points_total"]
+        out["shop_history"] = shop["shop_history"]
+        out["balance"] = shop["shop_points_total"]
+        out["disclaimer"] = UNIFIED_POINTS_OFF_MSG
+    return out
 
 
 # ---------------- 用户接口 ----------------
@@ -525,7 +539,8 @@ def api_tp_offers(req: Request):
     with db() as conn:
         u = current_user(conn, req)
         return {"offers": offers_list(conn, u["id"] if u else None), "rules": rules_out(conn),
-                "daily_cap": DAILY_TOTAL_CAP, "disclaimer": DISCLAIMER}
+                "daily_cap": DAILY_TOTAL_CAP, "disclaimer": DISCLAIMER,
+                "unified_points": unified_points_enabled(), "name": POINTS_NAME}
 
 
 @router.post("/api/tp/scan")
@@ -549,7 +564,7 @@ async def api_tp_scan(req: Request):
         need_not_frozen(conn, u["id"])
         m = q(conn, "SELECT * FROM tp_merchants WHERE slug=%s AND active", (slug,), one=True)
         if not m:
-            raise HTTPException(404, "这家店还没有加入旅行币积分")
+            raise HTTPException(404, "这家店还没有加入旅韩积分")
         if not qr_valid(conn, m, token):
             limit("tpscanbad:" + str(u["id"]), 5, 600, "错误次数太多，请 10 分钟后再试")
             raise HTTPException(400, "店铺码已过期或不正确，请扫描店员手机上最新的二维码")
@@ -592,6 +607,8 @@ def _maybe_invite_bonus(conn, invitee_id):
 @router.post("/api/tp/redeem")
 async def api_tp_redeem(req: Request):
     csrf(req)
+    if not unified_points_enabled():
+        raise HTTPException(400, UNIFIED_POINTS_OFF_MSG)
     d = await _json(req)
     try:
         oid = int(d.get("offer_id"))
