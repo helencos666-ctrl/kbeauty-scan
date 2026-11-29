@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
 <link rel="stylesheet" href="/static/pwa.css?v=105">
 <link rel="stylesheet" href="/static/community.css?v=105">
-<link rel="stylesheet" href="/static/shop-v2.css?v=112">
+<link rel="stylesheet" href="/static/shop-v2.css?v=113">
 </head>
 <body class="sv sv-d th-pearl">
 <main>
@@ -40,26 +40,40 @@
   function krw(n){ return '₩' + Number(n).toLocaleString('en-US'); }
   var consultHref = r.consult.kind === 'pick' ? '' : r.consult.href;
   var cl = r.clinics || [], areas = r.areas || [];
-  var area = '', kw = '';
+  var minBooked = r.booked_display_min || 10;
+  var area = '', kw = '', sort = 'default';
   box.innerHTML = '<div class="m-head2"><div><h1>韩国皮肤科</h1><span>审核入驻的医疗机构 · 价格由诊所发布</span></div><a href="/me/bookings">我的预约 ›</a></div>' +
     '<label class="m-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mq" type="search" placeholder="搜索诊所或项目，如 Dayone、提升" autocomplete="off"></label>' +
     (areas.length > 1 ? '<div class="m-areas"><button type="button" class="on" data-a="">全部</button>' + areas.map(function(a){ return '<button type="button" data-a="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '') +
+    '<div class="m-sort"><button type="button" class="on" data-s="default">综合</button><button type="button" data-s="booked">预约最多</button><button type="button" data-s="price">价格最低</button></div>' +
     '<div class="m-grid" id="mg"></div><div class="disclaim">' + esc(r.disclaimer) + '</div>' +
     (consultHref ? '<a class="d-fab" href="' + esc(consultHref) + '"><i>💬</i>AI 咨询</a>' : '');
   function card(c){
+    var shown = (c.booked && c.booked >= minBooked) ? c.booked : 0;
     return '<a class="m-c" href="' + esc(c.href) + '"><span class="ph">' + (c.photo ? '<img loading="lazy" alt="' + esc(c.name) + '" src="' + esc(c.photo) + '">' : '') + (c.tag ? '<i class="tag">' + esc(c.tag) + '</i>' : '') + '</span>' +
       '<span class="bd"><b>' + esc(c.name) + '</b>' + (c.name_ko && c.name.indexOf(c.name_ko) < 0 ? '<small>' + esc(c.name_ko) + '</small>' : '') + '<small class="ar">' + esc(c.area || '') + (c.rating && c.rating.count ? ' · <i class="rt">★ ' + c.rating.avg.toFixed(1) + '（' + c.rating.count + '）</i>' : '') + '</small>' +
       '<span class="ft">' + (c.from_krw ? '<span class="pr">' + (c.from_sample ? '<em>示例</em>' : '') + krw(c.from_krw) + '<small> 起</small></span>' : '<span class="pr none">价格待诊所提供</span>') +
-      (c.booked ? '<span class="bk">已约' + c.booked + '</span>' : '') + '</span></span></a>';
+      (shown ? '<span class="bk">已约' + shown + '</span>' : '') + '</span></span></a>';
+  }
+  function cmpBooked(a, b){ return (b.booked_n || 0) - (a.booked_n || 0); }
+  function cmpPrice(a, b){
+    var pa = a.from_krw, pb = b.from_krw;
+    if (pa == null && pb == null) return 0;
+    if (pa == null) return 1;
+    if (pb == null) return -1;
+    return pa - pb;
   }
   function paint(){
     var k = kw.trim().toLowerCase();
     var list = cl.filter(function(c){ return (!area || c.area === area) && (!k || (c.search || '').toLowerCase().indexOf(k) >= 0); });
+    if (sort === 'booked') list = list.slice().sort(cmpBooked);
+    else if (sort === 'price') list = list.slice().sort(cmpPrice);
     document.getElementById('mg').innerHTML = list.length ? list.map(card).join('') : '<div class="card m-empty">没有找到相关诊所' + (consultHref ? '，可以<a href="' + esc(consultHref) + '">问 AI</a>' : '') + '</div>';
   }
   paint();
   document.getElementById('mq').addEventListener('input', function(e){ kw = e.target.value; paint(); });
   box.querySelectorAll('[data-a]').forEach(function(b){ b.onclick = function(){ area = b.getAttribute('data-a'); box.querySelectorAll('[data-a]').forEach(function(o){ o.classList.toggle('on', o === b); }); paint(); }; });
+  box.querySelectorAll('[data-s]').forEach(function(b){ b.onclick = function(){ sort = b.getAttribute('data-s'); box.querySelectorAll('[data-s]').forEach(function(o){ o.classList.toggle('on', o === b); }); paint(); }; });
 })();
 </script>
 <script src="/static/pwa.js?v=105" defer></script>

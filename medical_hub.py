@@ -28,6 +28,8 @@ MED_CATS = [
 ]
 DISCLAIMER = ("韩国皮肤科专区只展示在旅韩助手审核入驻的合法医疗机构及其自行发布的信息。价格仅供参考，以到店确认为准；"
               "是否适合做项目须由医生面诊决定，本页不构成医疗效果承诺。旅韩助手不提供医疗中介或陪诊服务。")
+# 诊所卡片上的「已约 N」只在达到该门槛时显示；N 是旅韩助手已确认/已到店的真实预约数，不接受手填或虚构。
+BOOKED_DISPLAY_MIN = 10
 
 
 def cat_of(name: str) -> str:
@@ -64,7 +66,7 @@ def bookings_ready(conn) -> bool:
 
 
 def booking_counts(conn, slugs):
-    """每家诊所真实的已确认/已到店预约数；没有预约数据时返回 {}（页面不显示「已约」）。"""
+    """每家诊所真实的已确认/已到店预约数（旅韩助手预约）；没有预约数据时返回 {}。卡片展示见 BOOKED_DISPLAY_MIN。"""
     slugs = [x for x in slugs if x]
     if not slugs or not bookings_ready(conn):
         return {}
@@ -99,7 +101,9 @@ def hub_payload(conn, uid=None):
              "has_activity": bool(my_acts), "items": len(my_items), "doctors": len(_load_doctors(conn, r["id"])),
              "cn_service": _info_out(r)["cn_service_name"]}
         slug = (r.get("ai_chat_slug") or "").strip()
-        c["booked"] = bcount.get(slug) if slug in bcount else None
+        n = bcount.get(slug, 0) if slug else 0
+        c["booked_n"] = n
+        c["booked"] = n if n >= BOOKED_DISPLAY_MIN else None
         prices = [it["promo_krw"] for it in my_items if it.get("promo_krw")]
         c["from_krw"] = min(prices) if prices else None
         c["from_sample"] = bool(prices) and "示例" in min(my_items, key=lambda it: it.get("promo_krw") or 10**12)["item"]
@@ -128,7 +132,8 @@ def hub_payload(conn, uid=None):
     for c in clinics:
         if c["area"] and c["area"] not in areas:
             areas.append(c["area"])
-    return {"areas": areas, "bookings_ready": bookings_ready(conn), "month": month_str(t), "today": t.isoformat(), "clinics": clinics, "items": items, "activities": acts, "coupons": coupons,
+    return {"areas": areas, "bookings_ready": bookings_ready(conn), "booked_display_min": BOOKED_DISPLAY_MIN,
+            "month": month_str(t), "today": t.isoformat(), "clinics": clinics, "items": items, "activities": acts, "coupons": coupons,
             "cats": [{"key": k, "label": lb, "count": counts.get(k, 0)} for k, lb, _rx in MED_CATS],
             "consult": _consult(clinics), "disclaimer": DISCLAIMER}
 

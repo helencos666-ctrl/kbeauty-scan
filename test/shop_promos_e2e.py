@@ -211,6 +211,47 @@ def run_local(check, shot_dir):
             page.wait_for_selector(".m-grid")
             check("e2e 皮肤科专区标题", "韩国皮肤科" in page.inner_text(".m-head2") and "医美" not in page.inner_text("body"))
             check("e2e 医美专区：搜索 + 两列卡片 + AI 浮钮", page.locator("#mq").count() == 1 and page.locator(".m-grid .m-c").count() == 1 and page.locator(".m-c .pr").count() == 1)
+            check("e2e 皮肤科专区：综合/预约最多/价格最低", page.locator(".m-sort button").count() == 3 and page.locator(".m-sort [data-s=default].on").count() == 1 and "预约最多" in page.inner_text(".m-sort") and "价格最低" in page.inner_text(".m-sort"))
+            # 已约满 10 次才展示；再加一家更低价、预约更少的店，核对排序（真实 ai_bookings，不手填）
+            adm = ctx.browser.new_context()
+            adm.request.post(base + "/api/admin/login", headers=H, data={"password": "e2e-admin-pw-5678"})
+            adm.request.post(base + "/api/admin/providers/%d/managed" % clinic, headers=H, data={"managed": True, "note": "示例", "ai_chat_slug": "eclinic"})
+            with psycopg.connect(DSN) as pc:
+                pc.execute("""CREATE TABLE IF NOT EXISTS ai_sessions(id TEXT PRIMARY KEY, shop TEXT NOT NULL, user_id BIGINT, state JSONB NOT NULL DEFAULT '{}'::jsonb,
+                              created_at TIMESTAMPTZ NOT NULL DEFAULT now())""")
+                pc.execute("""CREATE TABLE IF NOT EXISTS ai_bookings(id BIGSERIAL PRIMARY KEY, no TEXT UNIQUE NOT NULL, session_id TEXT NOT NULL REFERENCES ai_sessions(id),
+                              shop TEXT NOT NULL, slot_at TIMESTAMPTZ NOT NULL, party INT NOT NULL DEFAULT 1, item TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'requested')""")
+                pc.execute("INSERT INTO ai_sessions(id,shop,user_id) VALUES ('e1','eclinic',%s)", (uid,))
+                for i in range(2):
+                    pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES (%s,'e1','eclinic',now(),'示例','confirmed')", ("E%02d" % i,))
+            page.goto(base + "/medical", wait_until="networkidle")
+            page.wait_for_selector(".m-grid .m-c")
+            check("e2e 已约不满 10 次不显示", page.locator(".m-c .bk").count() == 0, page.inner_text(".m-grid"))
+            with psycopg.connect(DSN) as pc:
+                for i in range(2, 10):
+                    pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES (%s,'e1','eclinic',now(),'示例','confirmed')", ("E%02d" % i,))
+                clinic_b = pc.execute("""INSERT INTO c_providers(category,name,area,address,services,price,hours,contact_enc,status,user_id,reviewed_at,ai_chat_slug)
+                    VALUES ('clinic','【示例】明洞皮肤科（非真实机构）','明洞','서울 중구 (示例地址)','示例','','10:00-19:00',%s,'approved',%s,now(),'eclinic2') RETURNING id""",
+                    (b"x", uid)).fetchone()[0]
+            r = page.request.post(base + "/api/providers/%d/prices" % clinic_b, headers=H,
+                                  data={"kind": "discount", "item": "示例项目 D（基础护理）", "orig_krw": 40000, "promo_krw": 20000, "valid_month": month, "note": "示例价格"})
+            check("e2e 添加第二家诊所折扣", r.ok, r.text()[:200])
+            with psycopg.connect(DSN) as pc:
+                pc.execute("INSERT INTO ai_sessions(id,shop,user_id) VALUES ('e2','eclinic2',%s)", (uid,))
+                for i in range(3):
+                    pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES (%s,'e2','eclinic2',now(),'示例','confirmed')", ("F%02d" % i,))
+            page.goto(base + "/medical", wait_until="networkidle")
+            page.wait_for_selector(".m-grid .m-c")
+            check("e2e 已约满 10 次显示", page.locator(".m-c .bk").count() == 1 and "已约10" in page.inner_text(".m-grid"), page.inner_text(".m-grid"))
+            names = page.locator(".m-c b").all_inner_texts()
+            check("e2e 综合默认按入驻顺序", names[0].startswith("【示例】江南") and names[1].startswith("【示例】明洞"), names)
+            page.click(".m-sort [data-s=booked]"); page.wait_for_timeout(100)
+            names = page.locator(".m-c b").all_inner_texts()
+            check("e2e 预约最多按真实预约数", names[0].startswith("【示例】江南") and page.locator(".m-sort [data-s=booked].on").count() == 1, names)
+            page.click(".m-sort [data-s=price]"); page.wait_for_timeout(100)
+            names = page.locator(".m-c b").all_inner_texts()
+            check("e2e 价格最低按起步价", names[0].startswith("【示例】明洞") and "₩20,000" in page.locator(".m-c").first.inner_text(), names)
+            adm.close()
             page.fill("#mq", "不存在的诊所"); page.wait_for_timeout(150)
             check("e2e 医美专区：搜索无结果提示", page.locator(".m-empty").count() == 1)
             page.goto(base + "/me/bookings", wait_until="networkidle")

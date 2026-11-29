@@ -175,7 +175,10 @@ def main():
     med_html = anon.get("/medical").text
     check("专区页面标题为韩国皮肤科", "韩国皮肤科" in med_html and "韩国医美" not in med_html and "医美专区" not in med_html)
     check("专区免责声明用皮肤科", "韩国皮肤科专区" in hub["disclaimer"] and "医美" not in hub["disclaimer"], hub["disclaimer"])
-    check("专区无预约数据时不显示已约", hub["clinics"][0]["booked"] is None and hub["bookings_ready"] is False, hub["clinics"][0])
+    from medical_hub import BOOKED_DISPLAY_MIN
+    check("已约展示门槛是常量 10", BOOKED_DISPLAY_MIN == 10 and hub["booked_display_min"] == 10)
+    check("专区有综合/预约最多/价格最低排序", all(s in med_html for s in ("综合", "预约最多", "价格最低")) and 'data-s="booked"' in med_html, med_html[med_html.find("m-sort"):med_html.find("m-sort")+400] if "m-sort" in med_html else "no m-sort")
+    check("专区无预约数据时不显示已约", hub["clinics"][0]["booked"] is None and hub["clinics"][0]["booked_n"] == 0 and hub["bookings_ready"] is False, hub["clinics"][0])
     check("起步价=本月最低活动价", hub["clinics"][0]["from_krw"] == min(it["promo_krw"] for it in hub["items"]), hub["clinics"][0])
     mb = owner.get("/api/me/bookings").json()
     check("我的预约：无预约数据时说明", mb["ready"] is False and [t["label"] for t in mb["tabs"]] == ["待服务", "已完成", "已取消"] and "AI 咨询" in mb["note"], mb)
@@ -257,8 +260,36 @@ def main():
         pc.execute("INSERT INTO ai_sessions(id,shop,user_id) VALUES ('s1','tclinic',%s)", (uid,))
         pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES ('B1','s1','tclinic',now()-interval '1 day','示例项目','arrived'),"
                    "('B2','s1','tclinic',now()+interval '2 day','示例项目','confirmed'),('B3','s1','tclinic',now()+interval '3 day','','cancelled')")
+        # 待确认不计入已约；挂在其他用户会话上，避免影响店主「我的预约」分栏
+        pc.execute("INSERT INTO ai_sessions(id,shop,user_id) VALUES ('s0','tclinic',%s)", (oid,))
+        pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES ('B0','s0','tclinic',now()+interval '4 day','','requested')")
+        clinic2 = pc.execute("""INSERT INTO c_providers(category,name,area,services,price,hours,contact_enc,status,user_id,reviewed_at,ai_chat_slug)
+                                VALUES ('clinic','测试皮肤科乙（测试库）','明洞','测试','','10:00-19:00',%s,'approved',%s,now(),'tclinic2') RETURNING id""",
+                             (b"x", uid)).fetchone()[0]
+        month2 = SP.month_str(t)
+        pc.execute("INSERT INTO c_provider_prices(provider_id,kind,item,orig_krw,promo_krw,valid_month,note) VALUES (%s,'discount','测试项目乙',60000,50000,%s,'')",
+                   (clinic2, month2))
+        pc.execute("INSERT INTO ai_sessions(id,shop,user_id) VALUES ('s2','tclinic2',%s)", (oid,))
+        pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES ('C1','s2','tclinic2',now()-interval '1 day','示例项目','arrived'),"
+                   "('C2','s2','tclinic2',now()+interval '1 day','示例项目','confirmed'),('C3','s2','tclinic2',now()+interval '2 day','示例项目','confirmed')")
     hub = anon.get("/api/medical/hub").json()
-    check("已约数 = 已确认 + 已到店", hub["clinics"][0]["booked"] == 2, hub["clinics"][0].get("booked"))
+    a = [c for c in hub["clinics"] if c["id"] == clinic][0]
+    c2 = [c for c in hub["clinics"] if c["id"] == clinic2][0]
+    check("已约真实计数=已确认+已到店（不含取消/待确认）", a["booked_n"] == 2 and a["booked"] is None, a)
+    check("不满展示门槛不显示已约", a["booked"] is None and a["booked_n"] < BOOKED_DISPLAY_MIN, a)
+    # 再补到满 10 次（8 条 confirmed），写在其他用户会话上，店主「我的预约」仍是原来的 3 条
+    with psycopg.connect(dsn) as pc:
+        pc.execute("INSERT INTO ai_sessions(id,shop,user_id) VALUES ('s3','tclinic',%s)", (oid,))
+        for i in range(8):
+            pc.execute("INSERT INTO ai_bookings(no,session_id,shop,slot_at,item,status) VALUES (%s,'s3','tclinic',now()+interval '5 day','示例项目','confirmed')",
+                       ("B%02d" % (10 + i),))
+    hub = anon.get("/api/medical/hub").json()
+    a = [c for c in hub["clinics"] if c["id"] == clinic][0]
+    c2 = [c for c in hub["clinics"] if c["id"] == clinic2][0]
+    check("满 10 次展示已约", a["booked"] == 10 and a["booked_n"] == 10, a)
+    check("乙诊所未满 10 次只保留真实计数", c2["booked"] is None and c2["booked_n"] == 3, c2)
+    check("预约最多按真实计数排序", [c["id"] for c in sorted(hub["clinics"], key=lambda x: -x["booked_n"])] == [clinic, clinic2], [c["booked_n"] for c in hub["clinics"]])
+    check("价格最低按起步价排序", [c["id"] for c in sorted([x for x in hub["clinics"] if x.get("from_krw")], key=lambda x: x["from_krw"])] == [clinic2, clinic], [(c["id"], c.get("from_krw")) for c in hub["clinics"]])
     mb = owner.get("/api/me/bookings").json()
     check("我的预约三个分栏", mb["ready"] and [len(t["items"]) for t in mb["tabs"]] == [1, 1, 1] and mb["tabs"][0]["items"][0]["shop"] == "测试皮肤科（测试库）", mb)
     check("预约到店后可评价", owner.get("/api/providers/%d/ugc" % clinic).json()["can_write"] is True)

@@ -16,6 +16,7 @@
   var title = document.getElementById('feedTitle');
   if (!box || !list || !window.LH) return;
   var seq = 0;
+  var actOnly = LH.qs('act') === '1';
   function flags(){ return window.LH_FLAGS || {}; }
   function hiddenCat(c){ return (flags().hidden_cats || []).indexOf(c) >= 0; }
   (flags().hidden_cats || []).forEach(function(c){
@@ -60,6 +61,7 @@
     var cover = o.photo ? '<a class="mcover" href="' + LH.esc(o.href) + '">' + imgTag(o.photo, o.name) + '</a>' : '';
     return '<article class="mpost" data-kind="' + LH.esc(o.kind) + '" data-href="' + LH.esc(o.href) + '">' + cover + '<div class="mbody">' +
       '<span class="tag">' + LH.esc(o.catName || '') + '</span>' +
+      (o.act ? '<span class="badge-act" title="' + LH.esc(o.act.title || '') + '">🔥 本月活动</span>' : '') +
       '<h3><a class="shop-link" href="' + LH.esc(o.href) + '">' + LH.esc(o.name) + '</a></h3>' +
       (o.desc ? '<p class="ex">' + LH.esc(o.desc) + '</p>' : '') +
       '<div class="mfoot"><span class="mmeta">' + LH.esc(o.meta || '') + '</span>' +
@@ -70,7 +72,7 @@
     var n = (it.photos && it.photos.length) ? it.photos.length : (it.photo ? 1 : 0);
     return {kind: 'provider', href: '/shops/p/' + it.id, name: it.name, photo: it.photo || '',
             catName: it.category_name || CATS[it.category] || '', desc: it.services || '',
-            meta: (it.area || '') + (n ? ' · ' + n + ' 张照片' : '')};
+            meta: (it.area || '') + (n ? ' · ' + n + ' 张照片' : ''), act: it.has_activity ? (it.activity || {title: ''}) : null};
   }
   function fromPartner(it){
     return {kind: 'partner', href: it.href, name: it.name, photo: it.photo || '',
@@ -146,9 +148,17 @@
     var ex = await exP;
     if (my !== seq) return;
     var real = r.real.filter(function(x){ return x[0] === cat; }).map(function(x){ return x[1]; });
+    var nAct = real.filter(function(o){ return !!o.act; }).length;
+    // 有本月活动的排在前面
+    real.sort(function(a, b){ return (b.act ? 1 : 0) - (a.act ? 1 : 0); });
+    var shown = actOnly ? real.filter(function(o){ return !!o.act; }) : real;
     var html = '<div class="list-head"><span><b>' + LH.esc(CATS[cat]) + '</b> · 已入驻 ' + real.length + ' 家</span>' +
-      '<button type="button" id="svcAll">全部分类</button></div>';
-    real.forEach(function(o){ html += cardReal(o); });
+      '<button type="button" id="svcAll">全部分类</button></div>' +
+      '<div class="act-filter"><button type="button" id="actOnly" class="' + (actOnly ? 'on' : '') + '" aria-pressed="' + (actOnly ? 'true' : 'false') + '">🔥 有本月活动' + (nAct ? '（' + nAct + '）' : '') + '</button></div>';
+    shown.forEach(function(o){ html += cardReal(o); });
+    if (actOnly && real.length && !shown.length){
+      html += '<div class="empty-state" data-empty-act="1"><p>这个分类暂时没有商家发布本月活动。</p><button class="btn ghost" type="button" id="actClear">查看全部商家</button></div>';
+    }
     if (r.errs === r.total){
       html += '<div class="load-err">商家列表暂时加载失败，请稍后再试' +
         '<br><button class="btn ghost" type="button" id="svcRetry">重试</button></div>';
@@ -162,6 +172,16 @@
     list.innerHTML = html;
     var rt = document.getElementById('svcRetry');
     if (rt) rt.onclick = function(){ load(cat, {scroll: true}); };
+    function setAct(v){
+      actOnly = v;
+      var url = '/shops?cat=' + encodeURIComponent(cat) + (actOnly ? '&act=1' : '');
+      try { history.replaceState({cat: cat}, '', url); } catch(e){}
+      load(cat);
+    }
+    var ab = document.getElementById('actOnly');
+    if (ab) ab.onclick = function(){ setAct(!actOnly); };
+    var ac = document.getElementById('actClear');
+    if (ac) ac.onclick = function(){ setAct(false); };
     var all = document.getElementById('svcAll');
     if (all) all.onclick = function(){
       go('');

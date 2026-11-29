@@ -325,6 +325,9 @@ body.sv-d main{padding-top:12px}
 .m-areas{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 2px 12px;border-bottom:1px solid #ECE6DB}
 .m-areas button{flex:none;background:none;border:0;padding:6px 0 9px;font-size:14px;color:#8A8577;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px}
 .m-areas button.on{color:var(--b1);font-weight:700;border-bottom-color:var(--b2)}
+.m-sort{display:flex;gap:18px;align-items:center;margin:0 2px 12px}
+.m-sort button{background:none;border:0;padding:0 0 2px;font-size:13px;color:#8A8577;font-family:inherit}
+.m-sort button.on{color:var(--b1);font-weight:700}
 .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .m-c{background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(30,25,15,.06);display:flex;flex-direction:column}
 .m-c .ph{position:relative;display:block;aspect-ratio:1/1;background:linear-gradient(150deg,var(--bsoft),#fff)}

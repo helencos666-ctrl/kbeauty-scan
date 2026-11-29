@@ -273,7 +273,16 @@ def api_list(cat: str = ""):
         if not cat:
             rows = [r for r in rows if not is_hidden_cat(r.get("category"))]
         pmap = _load_photo_map(conn, [r["id"] for r in rows])
-    return {"items": [_pub(r, pmap.get(r["id"]) or []) for r in rows]}
+        from shop_promos import active_activity_map
+        amap = active_activity_map(conn, [r["id"] for r in rows])
+    items = []
+    for r in rows:
+        o = _pub(r, pmap.get(r["id"]) or [])
+        a = amap.get(r["id"])
+        o["has_activity"] = bool(a)
+        o["activity"] = a or None
+        items.append(o)
+    return {"items": items}
 
 
 @router.get("/api/providers/{pid:int}")
