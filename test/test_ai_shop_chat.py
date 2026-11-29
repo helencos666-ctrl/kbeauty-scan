@@ -32,9 +32,12 @@ def ask(slug, text, new=False):
         elif ev == "done": done = data
     return txt, [x["type"] for x in cards], done
 
+HOST = {"dayone": "Dayone店长小韩", "hamcho": "咸草酱蟹店长小韩", "daega": "大家烤肉店长小韩"}
 for s in ("dayone", "hamcho", "daega"):
     m = c.get(f"/api/ai-chat/{s}/meta").json()
-    check(f"{s} 开场声明 AI", "智能助手（AI）" in m["greeting"])
+    check(f"{s} 店长名称", m["host_name"] == HOST[s] and m["host_name"] in m["greeting"])
+    check(f"{s} 开场不出现 AI/平台字样", "AI" not in m["greeting"] and "旅韩助手" not in m["greeting"] and "官方" not in m["greeting"])
+    check(f"{s} 有本店头像", m["avatar"].startswith("/static/") and "icon-" not in m["avatar"])
     check(f"{s} 快捷按钮", m["chips"] == ["本月活动", "价格", "怎么预约", "怎么走", "为什么选我们"])
     check(f"{s} 有韩文地址和地图链接", m["address_ko"] and m["maps"]["naver"].startswith("https://map.naver.com"))
 
@@ -55,9 +58,13 @@ check("知识库里的术语可以对应", "超声刀（Ulthera）" in t)
 t, cards, _ = ask("dayone", "做完有副作用吗")
 check("医疗问题转人工", "handoff" in cards and "医生" in t)
 t, cards, _ = ask("hamcho", "我要投诉，退款")
-check("投诉/退款转人工", "handoff" in cards and "人工" in t)
+check("投诉/退款转人工", "handoff" in cards and "店里的人" in t)
+t, cards, _ = ask("hamcho", "你是真人吗")
+check("认真问是不是真人 → 如实说是智能助手，先不转", "智能助手" in t and "handoff" not in cards and "转人工" in t)
 t, cards, _ = ask("hamcho", "找人工客服")
-check("普通要人工 → AI 继续全程负责，不转", "handoff" not in cards and "全程" in t)
+check("明确要转人工 → 标记转给店里", "handoff" in cards and "工作人员" in t)
+r = c.post("/api/ai-chat/hamcho/handoff", json={"sid": sid("hamcho"), "reason": "user"})
+check("转人工接口写入标记并回复", r.status_code == 200 and r.json()["ok"] and "工作人员" in r.json()["message"])
 t, cards, _ = ask("hamcho", "有花生过敏能吃吗")
 check("饭店过敏问题 → 去问店里，不转医疗", "ask_shop" in cards and "handoff" not in cards)
 t, cards, _ = ask("hamcho", "4个人多少钱")
@@ -80,4 +87,8 @@ r = c.post("/api/ai-chat/dayone/booking", json={"sid": "bogus", "date": "2099-12
 check("无效会话不能下单", r.status_code == 401)
 check("静默时段顺延到 08:30", A._quiet_shift(A.datetime.datetime(2026, 12, 1, 23, 10, tzinfo=A.KST)).strftime("%d %H:%M") == "02 08:30")
 check("页面路由", c.get("/ai/dayone").status_code == 200 and c.get("/ai/nope").status_code == 404)
+check("输入停顿随字数增加但有上限", A.typing_ms(10) < A.typing_ms(80) <= 1600 and A.typing_ms(0) == 400)
+page = c.get("/ai/dayone").text
+check("聊天页不露出 AI/官方/旅韩助手字样", "AI" not in page and "旅韩助手" not in page and "官方" not in page)
+
 print("FAILS", fails); sys.exit(1 if fails else 0)

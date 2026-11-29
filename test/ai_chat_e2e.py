@@ -92,7 +92,7 @@ def run(c, FAKE):
     c.post("/api/ai-chat/_jobs/tick", json={"reset_clock": True})
     # ---------- 1. 会话 + DeepSeek 流式 ----------
     s = c.post("/api/ai-chat/hamcho/session", json={}).json(); sid = s["sid"]
-    check("新会话：开场 AI 身份声明已存库", s["messages"][0]["kind"] == "greeting" and "（AI）" in s["messages"][0]["body"])
+    check("新会话：开场是本店店长小韩，不出现 AI/平台字样", s["messages"][0]["kind"] == "greeting" and "咸草酱蟹店长小韩" in s["messages"][0]["body"] and "AI" not in s["messages"][0]["body"] and "旅韩助手" not in s["messages"][0]["body"])
     txt, cards, done, first = ask(c, "hamcho", sid, "4个人多少钱？")
     last = httpx.get(FAKE + "/last").json()
     check("走 DeepSeek 流式（engine=deepseek）", done.get("engine") == "deepseek", done)

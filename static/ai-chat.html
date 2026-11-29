@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#146E68">
-<title>店铺智能客服 · 旅韩助手</title>
+<title>在线咨询</title>
 <style>
 :root{--primary:#146E68;--ink:#1A2330;--sub:#4A5560;--bg:#F3F7F6;--line:#D5E4E1;--me:#E6F3F1;--kb:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -12,7 +12,8 @@ html,body{height:100%;margin:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
 .hd{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:5}
 .hd .back{font-size:22px;color:inherit;text-decoration:none;width:28px;text-align:center}
-.hd .av{width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.hd .av{width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none;overflow:hidden}
+.hd .av img,.row .mini img{width:100%;height:100%;object-fit:cover;display:block}
 .hd .who{flex:1;min-width:0}
 .hd .nm{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd .st{font-size:11px;color:var(--primary);display:flex;align-items:center;gap:5px}
@@ -26,12 +27,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","
 .note{align-self:center;font-size:11px;color:#7b8494;background:#fff;border-radius:999px;padding:3px 10px;text-align:center;max-width:92%}
 .row{display:flex;gap:8px;align-items:flex-end;max-width:100%}
 .row.me{flex-direction:row-reverse}
-.row .mini{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.row .mini{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
 .bub{max-width:80%;display:flex;flex-direction:column;gap:4px}
 .msg{padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.6;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.05);white-space:pre-wrap;word-break:break-word}
 .row.me .msg{background:var(--me);border-bottom-right-radius:6px}
 .row:not(.me) .msg{border-bottom-left-radius:6px}
-.ai-tag{font-size:10px;color:#7b8494;padding-left:4px}
 .mt{display:flex;gap:8px;align-items:center;padding:0 4px}
 .tr{border:0;background:#fff;color:var(--primary);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;box-shadow:0 1px 4px rgba(20,110,104,.14)}
 .trbox{background:#f4f7ff;color:#345;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;white-space:pre-wrap}
@@ -73,14 +73,14 @@ pre.ko{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:8px;fo
 <body>
 <header class="hd">
   <a class="back" href="javascript:history.back()" aria-label="返回">‹</a>
-  <div class="av" id="av">AI</div>
-  <div class="who"><div class="nm" id="nm">店铺智能客服</div><div class="st"><i></i>AI 智能助手 · 即时回复</div></div>
+  <div class="av" id="av">韩</div>
+  <div class="who"><div class="nm" id="nm">店长小韩</div><div class="st"><i></i>在线</div></div>
   <button class="hbtn" id="human">转人工</button>
 </header>
 <div class="chipsbar" id="chips"></div>
 <main class="msgs" id="msgs" aria-live="polite"></main>
 <div class="bar" id="bar">
-  <textarea id="inp" rows="1" placeholder="问价格、活动、预约或怎么走…" enterkeyhint="send"></textarea>
+  <textarea id="inp" rows="1" placeholder="问价格、预约或怎么走…" enterkeyhint="send"></textarea>
   <button class="send" id="send">发送</button>
 </div>
 <script src="/static/subway.js?v=105"></script>
@@ -95,14 +95,28 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){retur
 function el(h){ var d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstChild; }
 function bottom(){ requestAnimationFrame(function(){ box.scrollTop = box.scrollHeight; }); }
 function note(t){ box.appendChild(el('<div class="note">'+esc(t)+'</div>')); }
+function avHtml(cls, id){
+  var src = (M && M.avatar) || '';
+  var letter = ((M && (M.brand||M.host_name)) || '韩').slice(0,1);
+  var ida = id ? ' id="'+id+'"' : '';
+  return src ? '<div class="'+cls+'"'+ida+'><img alt="" src="'+esc(src)+'"></div>' : '<div class="'+cls+'"'+ida+'>'+esc(letter)+'</div>';
+}
+function setHeader(){
+  if (!M) return;
+  document.title = M.host_name || '在线咨询';
+  document.getElementById('nm').textContent = M.host_name || M.short;
+  var av = document.getElementById('av');
+  av.outerHTML = avHtml('av', 'av');
+}
 function addMe(t){ box.appendChild(el('<div class="row me"><div class="bub"><div class="msg">'+esc(t)+'</div></div></div>')); bottom(); }
 function addAi(text){
-  var r = el('<div class="row"><div class="mini">AI</div><div class="bub"><div class="msg"></div><div class="mt"><span class="ai-tag">AI 智能助手</span><button class="tr">译</button></div></div></div>');
+  var r = el('<div class="row">'+avHtml('mini')+'<div class="bub"><div class="msg"></div><div class="mt"><button class="tr">译</button></div></div></div>');
   var m = r.querySelector('.msg'); m.textContent = text||'';
   r.querySelector('.tr').onclick = function(){ translate(r, m.textContent); };
   box.appendChild(r); bottom(); return m;
 }
-function typing(){ var r = el('<div class="row" id="typing"><div class="mini">AI</div><div class="bub"><div class="msg typing"><i></i><i></i><i></i></div></div></div>'); box.appendChild(r); bottom(); return r; }
+function typing(){ var r = el('<div class="row" id="typing">'+avHtml('mini')+'<div class="bub"><div class="msg typing"><i></i><i></i><i></i></div></div></div>'); box.appendChild(r); bottom(); return r; }
+function typingMs(n){ return Math.min(1600, 400 + Math.max(0, n) * 16); }
 function translate(row, text){
   var b = row.querySelector('.tr'); if (b.disabled) return; b.disabled = true; b.textContent = '翻译中';
   fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,300),dir:'zh2ko'})})
@@ -113,7 +127,7 @@ function translate(row, text){
 function card(c){
   var h = '';
   if (c.type==='booking') return bookingCard(c.prefill);
-  if (c.type==='handoff') h = '<div class="card"><h4>'+(c.reason==='medical'?'已转给诊所医生':'已转人工同事')+'</h4><div class="small" style="margin:0">'+(c.reason==='medical'?'是否适合、副作用等由医生解答，回复会出现在这里；预约、路线我继续帮您办。':'投诉和退款由人工同事处理，聊天记录已一并转交，结果会在这里回复您。')+'</div></div>';
+  if (c.type==='handoff') h = '<div class="card"><h4>'+(c.reason==='medical'?'已转给诊所医生':'已转给店里的人')+'</h4><div class="small" style="margin:0">'+(c.reason==='medical'?'是否适合、副作用等由医生解答，回复会出现在这里；预约、路线我继续帮您办。':(c.reason==='complaint'?'投诉和退款由店里的人处理，聊天记录已一并转交，结果会在这里回复您。':'已经帮你转给店里的工作人员，聊天记录已一并转交，回复会出现在这里。'))+'</div></div>';
   else if (c.type==='ask_shop') h = '<div class="card"><div class="small" style="margin:0">已记下：向店里确认「'+esc(c.topic)+'」，有答复就在这里告诉您。</div></div>';
   else if (c.type==='pending') h = '<div class="card"><h4>⏳ 等待'+(M.kind==='clinic'?'室长':'店里')+'确认 · '+esc(c.no)+'</h4><div>'+esc(c.date)+' '+esc(c.time)+' · '+esc(c.party)+' 位'+(c.item?' · '+esc(c.item):'')+'</div><div class="small">一确认我就在这里通知您。</div></div>';
   else if (c.type==='confirmed'){
@@ -130,7 +144,7 @@ function card(c){
   } else if (c.type==='arrived'){
     h = '<div class="card" style="text-align:center"><div class="small" style="margin:0">给'+(M.kind==='clinic'?'前台':'店员')+'看这个预约号</div><div style="font-size:30px;font-weight:800;letter-spacing:2px;margin:6px 0">'+esc(c.no)+'</div><div class="small">예약번호 · '+esc(c.party)+'명 · '+esc(c.time)+'</div></div>';
   } else if (c.type==='review'){
-    h = '<div class="card"><div class="small" style="margin:0">在旅韩助手的店铺页点「写评价」就行，只有真实到店的客人能评价。</div></div>';
+    h = '<div class="card"><div class="small" style="margin:0">在本店店铺页点「写评价」就行，只有真实到店的客人能评价。</div></div>';
   }
   else if (c.type==='origin_ask'){
     h = '<div class="card"><h4>您从哪里出发？</h4><div class="chips2">'+['明洞站','弘大入口站','江南站','首尔站','东大门历史文化公园站'].map(function(x){return '<button class="chip" data-origin="'+x+'">'+x+'</button>';}).join('')+
@@ -247,12 +261,12 @@ function subwayRoute(origin){  // 本地 / Kakao 不可用时：复用网站离�
   });
 }
 function human(){
-  post('/api/ai-chat/'+slug+'/handoff',{sid:sid,reason:'user'}).then(function(j){ note('人工客服已接入排队'); render(j.msg, false); });
+  post('/api/ai-chat/'+slug+'/handoff',{sid:sid,reason:'user'}).then(function(j){ note('已转给店里的工作人员'); render(j.msg, false); });
 }
 var LIVE = {booking:1, origin_ask:1, route:1};   // 只在最新一条消息上才显示的交互卡片
 function render(m, live){
   if (!m || seen[m.id]) return; seen[m.id] = 1; lastId = Math.max(lastId, m.id);
-  if (m.role==='user') addMe(m.body); else { if (m.kind==='nudge'||/^(d1|h2|arrive|noshow_check|fu_)/.test(m.kind)) note(m.at+' · AI 主动消息'); addAi(m.body); }
+  if (m.role==='user') addMe(m.body); else { if (m.kind==='nudge'||/^(d1|h2|arrive|noshow_check|fu_)/.test(m.kind)) note(m.at); addAi(m.body); }
   (m.cards||[]).forEach(function(c){ if (!LIVE[c.type] || live) card(c); });
 }
 function poll(){
@@ -263,11 +277,11 @@ function send(text){
   text = (text||inp.value).trim(); if(!text || busy) return;
   busy = true; sendBtn.disabled = true; inp.value=''; autosize();
   addMe(text);
-  var t = typing(), m = null, buf = '';
+  var t = typing(), buf = '', cards = [], engine = '', mid = 0, wait = 0, t0 = Date.now();
   fetch('/api/ai-chat/'+slug+'/stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,sid:sid})})
    .then(function(r){
      if(!r.ok || !r.body) throw new Error('网络不稳定，请重试');
-     var rd = r.body.getReader(), dec = new TextDecoder(), pend = '', cards = [];
+     var rd = r.body.getReader(), dec = new TextDecoder(), pend = '';
      function pump(){ return rd.read().then(function(x){
        if (x.done) return;
        pend += dec.decode(x.value,{stream:true});
@@ -275,14 +289,24 @@ function send(text){
        parts.forEach(function(p){
          var ev = (p.match(/^event: (.*)$/m)||[])[1], data = JSON.parse((p.match(/^data: (.*)$/m)||[])[1]||'{}');
          if (ev==='start'){ seen[data.uid] = 1; lastId = Math.max(lastId, data.uid); }
-         else if (ev==='delta'){ if(!m){ t.remove(); m = addAi(''); m.classList.add('cursor'); } buf += data.t; m.textContent = buf; bottom(); }
+         else if (ev==='delta'){ buf += data.t; }
          else if (ev==='card') cards.push(data);
-         else if (ev==='done'){ seen[data.id] = 1; lastId = Math.max(lastId, data.id); if(m){ m.classList.remove('cursor'); m.closest('.row').setAttribute('data-engine', data.engine); } cards.forEach(card); }
+         else if (ev==='done'){ seen[data.id] = 1; lastId = Math.max(lastId, data.id); mid = data.id; engine = data.engine||''; wait = data.typing_ms || typingMs(buf.length); }
        });
        return pump(); }); }
      return pump();
    })
-   .catch(function(e){ t.remove(); addAi('抱歉，'+e.message); })
+   .then(function(){
+     var left = Math.max(0, wait - (Date.now() - t0));
+     return new Promise(function(res){ setTimeout(res, left); });
+   })
+   .then(function(){
+     if (t && t.parentNode) t.remove();
+     var m = addAi(buf);
+     if (engine) m.closest('.row').setAttribute('data-engine', engine);
+     cards.forEach(card);
+   })
+   .catch(function(e){ if (t && t.parentNode) t.remove(); addAi('抱歉，'+e.message); })
    .then(function(){ busy=false; sendBtn.disabled=false; });
 }
 function autosize(){ inp.style.height='auto'; inp.style.height=Math.min(110,inp.scrollHeight)+'px'; }
@@ -298,11 +322,9 @@ if (window.visualViewport){
 }
 inp.addEventListener('focus', function(){ setTimeout(bottom, 250); });
 fetch('/api/ai-chat/'+slug+'/meta').then(function(r){ return r.json(); }).then(function(j){
-  M = j; document.title = j.short + ' · 智能客服';
-  document.getElementById('nm').textContent = j.short;
+  M = j; setHeader();
   document.getElementById('chips').innerHTML = j.chips.map(function(c){ return '<button class="chip">'+esc(c)+'</button>'; }).join('');
   document.querySelectorAll('#chips .chip').forEach(function(b){ b.onclick = function(){ send(b.textContent); }; });
-  note('本对话由 AI 智能助手全程服务（旅韩助手代运营）');
   var key = 'lh_ai_sid_'+slug, old = null; try { old = localStorage.getItem(key); } catch(e){}
   post('/api/ai-chat/'+slug+'/session',{sid:old}).then(function(s){
     sid = s.sid; try { localStorage.setItem(key, sid); } catch(e){}

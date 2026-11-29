@@ -46,10 +46,12 @@ def _food(fid):
     return {}
 
 
-def _restaurant(fid, slug, short):
+def _restaurant(fid, slug, short, brand):
     f = _food(fid)
+    cover = (f.get("cover") or "").split("?")[0]
     return {
         "slug": slug, "kind": "food", "name": f.get("name_zh") or short, "short": short,
+        "brand": brand, "avatar": cover,
         "name_ko": f.get("name_ko") or "", "address_ko": f.get("address") or "",
         "dest_station_ko": (f.get("station") or "").replace("역", ""),
         "walk_from_station": f.get("transport") or "",
@@ -67,6 +69,7 @@ def build_kb():
     kb = {
         "dayone": {
             "slug": "dayone", "kind": "clinic", "name": "DAYONE CLINIC 데이원의원", "short": "DAYONE 皮肤科",
+            "brand": "Dayone", "avatar": "/static/shop-photos/dayone-avatar.jpg",
             "name_ko": "데이원의원", "address_ko": "서울 서초구 강남대로 437 대원빌딩 5층 (1층 스타약국)",
             "dest_station_ko": "강남",
             "walk_from_station": "2号线江南站10号出口，或9号线/新盆唐线新论岘站8号出口，步行约300米（诊所官网介绍）。大元大厦5层，1层是 Star 药局。",
@@ -86,8 +89,8 @@ def build_kb():
             "points": {"rate_text": "普通项目 10%、活动项目 5%", "expiry_months": 12},
             "source": "/workspace/dayone/copy_zh.md（诊所官网自述，2026-11-28 整理）",
         },
-        "hamcho": _restaurant("hamcho-myeongdong", "hamcho", "元祖咸草酱蟹"),
-        "daega": _restaurant("daega-myeongdong", "daega", "崔家の大家烤肉"),
+        "hamcho": _restaurant("hamcho-myeongdong", "hamcho", "元祖咸草酱蟹", "咸草酱蟹"),
+        "daega": _restaurant("daega-myeongdong", "daega", "崔家の大家烤肉", "大家烤肉"),
     }
     for s in kb.values():
         q = quote(s["map_query"])
@@ -102,12 +105,15 @@ def build_kb():
 KB = build_kb()
 
 
+def host_name(s):
+    return f"{s['brand']}店长小韩"
+
+
 def greeting(s):
+    who = host_name(s)
     if s["kind"] == "clinic":
-        return (f"您好！我是 {s['short']} 的中文智能助手（AI），由旅韩助手代为运营。"
-                "从咨询、预约、路线到到店，我全程帮您办好；是否适合、副作用等医疗问题会转给医生解答，投诉或退款可点右上角「转人工」。")
-    return (f"您好！我是 {s['short']} 的中文智能助手（AI），由旅韩助手代为运营。"
-            "订位、菜单价格、怎么走都可以交给我，从订位到进店全程帮您办好；投诉或退款可点右上角「转人工」。")
+        return f"您好，我是{who}。预约、怎么走直接跟我说就行；要是问适不适合、副作用，我再帮您转给医生看哦。"
+    return f"您好，我是{who}。订位、菜单、怎么走直接跟我说就行哈。"
 
 
 def chips(s):
@@ -115,16 +121,24 @@ def chips(s):
 
 
 def public_meta(s):
-    return {"slug": s["slug"], "kind": s["kind"], "name": s["name"], "short": s["short"], "greeting": greeting(s),
-            "chips": chips(s), "address_ko": s["address_ko"], "maps": s["maps"], "dest_station_ko": s["dest_station_ko"],
-            "walk_from_station": s["walk_from_station"], "map_query": s["map_query"],
-            "items": [i["name"] for i in s["items"]], "points": s["points"]}
+    return {"slug": s["slug"], "kind": s["kind"], "name": s["name"], "short": s["short"],
+            "brand": s["brand"], "host_name": host_name(s), "avatar": s.get("avatar") or "",
+            "greeting": greeting(s), "chips": chips(s), "address_ko": s["address_ko"], "maps": s["maps"],
+            "dest_station_ko": s["dest_station_ko"], "walk_from_station": s["walk_from_station"],
+            "map_query": s["map_query"], "items": [i["name"] for i in s["items"]], "points": s["points"]}
+
+
+def typing_ms(n):
+    """按回复长度估算「正在输入」停顿，避免秒回。"""
+    n = n if isinstance(n, int) else len(n or '')
+    return min(1600, 400 + max(0, n) * 16)
 
 
 # ---------------- 规则引擎：只用知识库 ----------------
 INTENTS = [
     ("complaint", r"投诉|退款|退钱|差评|太差|被坑|骗人|不满意"),
-    ("human", r"人工|真人|客服"),
+    ("identity", r"你是(不是)?(真人|人工|机器人|人工智能|智能助手|ai|AI)|是不是(真人|机器人|人工|ai|AI|人)|你是机器人|是ai吗|是AI吗|是真人吗|你是人吗|是不是人"),
+    ("human", r"转人工|转店员|找人工|找真人|找店员|人工客服|接人工|要人工|帮我转人工"),
     ("medical", r"副作用|适合我|适不适合|疼不疼|会不会疼|过敏|怀孕|哺乳|吃药|用药|恢复期|红肿|禁忌|效果"),
     ("route", r"怎么走|怎么去|路线|在哪|地址|交通|地铁|打车|出租车|坐车|导航"),
     ("offer", r"活动|折扣|优惠|打折|特价|便宜点"),
@@ -204,7 +218,7 @@ def answer(s, text, state):
     clinic = s["kind"] == "clinic"
     if state.get("await") == "origin":
         cards.append({"type": "route", "origin": text.strip()[:40]})
-        paras.append(f"好的，我按「{text.strip()[:40]}」出发帮您查去 {s['short']} 的路线，结果在下面的卡片里。")
+        paras.append(f"好的，我按「{text.strip()[:40]}」出发帮您查去 {s['short']} 的路线，结果在下面的卡片里哦。")
         return paras, cards, {}
     new_state = {}
     seen = set()
@@ -213,34 +227,34 @@ def answer(s, text, state):
             continue
         seen.add(intent)
         if intent == "complaint":
-            paras.append("非常抱歉给您带来不好的体验。投诉和退款我马上转给人工同事处理，聊天记录会一起交过去，处理结果会在这里回复您。")
+            paras.append("真抱歉给您添麻烦了。投诉和退款我马上转给店里的人处理，记录会一起交过去，结果还在这儿回复您。")
             cards.append({"type": "handoff", "reason": "complaint"})
+        elif intent == "identity":
+            paras.append("我是本店的智能助手，不是店里的工作人员本人。有需要的话，点右上角「转人工」，我可以帮你转给店里的人哦。")
         elif intent == "human":
-            paras.append("我是 AI 助手，咨询、订位、路线、提醒都可以由我全程帮您办好，您直接告诉我需要什么就行。"
-                         "如果是投诉、退款" + ("或需要医生判断的问题" if clinic else "") + "，我会马上转给人工同事。")
+            paras.append("好的，我这就帮你转给店里的工作人员，聊天记录会一起交过去，回复还会出现在这里。")
+            cards.append({"type": "handoff", "reason": "user"})
         elif intent == "medical":
-            paras.append("这个需要医生判断，我不能替医生回答，也不能承诺效果。我会把您的问题记下来，转给诊所在面诊时重点说明。"
-                         if clinic else "这个问题我需要和店里确认后再回复您。")
+            paras.append("这个得医生来判断，我不能替医生回答，也不能承诺效果。我先帮您记下来，转给诊所面诊时说明。"
+                         if clinic else "这个问题我先去和店里确认一下，确认了再回您。")
             cards.append({"type": "handoff", "reason": "medical"} if clinic else {"type": "ask_shop", "topic": part[:30]})
         elif intent == "route":
-            paras.append(f"可以！请问您从哪里出发？发酒店名、地铁站或地址都行（比如「明洞站」）。我查好路线后给您一张路线卡。"
-                         f"{'诊所' if clinic else '店'}的韩文地址是：{s['address_ko']}，打车时直接给司机看就行。")
+            paras.append(f"可以呀，您从哪里出发呢？发酒店名、地铁站或地址都行。{'诊所' if clinic else '店'}的韩文地址是：{s['address_ko']}，打车时直接给司机看就行。")
             cards.append({"type": "origin_ask"})
             new_state = {"await": "origin"}
         elif intent == "offer":
             if s["offers"]:
-                paras.append("本月活动：\n" + "\n".join("· " + o for o in s["offers"]))
+                paras.append("本月活动是这样的：" + "；".join(s["offers"]) + "。")
             else:
-                paras.append(f"本月活动{('诊所' if clinic else '店里')}还没有发给我（{TBD}），我先帮您问一下，确认后第一时间告诉您。"
-                             "我不会自己编折扣。")
+                paras.append(f"本月活动{('诊所' if clinic else '店里')}还没告诉我呢（{TBD}），我先去问一下，确认了马上回您，不会自己编折扣。")
                 cards.append({"type": "ask_shop", "topic": "本月活动"})
         elif intent == "price":
             priced = [i for i in s["items"] if i.get("price")]
             if priced:
-                paras.append("按店里价目表：\n" + "\n".join(f"· {i['name']} ₩{i['price']:,}" for i in priced))
+                paras.append("按店里价目表：" + "，".join(f"{i['name']} ₩{i['price']:,}" for i in priced) + "。")
             elif clinic:
                 paras.append("诊所官网列出的项目有：" + "、".join(i["name"] for i in s["items"]) +
-                             f"。具体价格诊所还没给我（{TBD}），我去确认。最终价格以医生面诊后的方案为准。")
+                             f"。具体价格诊所还没给我（{TBD}），我去确认。最终价格以医生面诊后的方案为准哦。")
                 cards.append({"type": "ask_shop", "topic": "价目表"})
             else:
                 paras.append(f"菜单价格店里还没同步给我（{TBD}），我去问店里，避免报错价。" +
@@ -248,31 +262,31 @@ def answer(s, text, state):
                 cards.append({"type": "ask_shop", "topic": "菜单价格"})
         elif intent == "booking":
             if clinic:
-                paras.append("预约很简单：在下面卡片里选日期、时间、想了解的项目和是否需要中文翻译，我把申请发给诊所负责预约的室长，"
-                             "室长确认后我会马上在这里通知您，前一天和到店前 2 小时我也会提醒您，到了门口点「我到了」就行。")
+                paras.append("预约的话，在下面卡片里选日期、时间和想了解的项目就行，我发给诊所室长确认。"
+                             "确认后我会在这儿通知您，前一天和到店前 2 小时也会提醒。")
             else:
-                paras.append("订位很简单：在下面卡片里填日期、时间和人数，我发给店里确认，确认后马上在这里通知您；"
+                paras.append("订位很简单：在下面卡片里填日期、时间和人数，我发给店里确认，确认后马上在这里通知您。"
                              "前一天和到店前 2 小时我会提醒您，到了门口点「我到了」就行。")
             paras.append(f"到店消费核销后可获得本店积分（{s['points']['rate_text']}），只能在本店抵扣，不能提现或转让，"
                          f"有效期 {s['points']['expiry_months']} 个月。")
             cards.append({"type": "booking", "prefill": booking_prefill(text)})
         elif intent == "why":
             if s["facts"]:
-                paras.append(f"我不和其他{'诊所' if clinic else '店'}做比较，只说可以核实的情况：\n" + "\n".join("· " + f for f in s["facts"]))
+                paras.append("我不和其他" + ("诊所" if clinic else "店") + "做比较，只说可以核实的情况。" + " ".join(s["facts"]))
             else:
                 paras.append(f"店里的特色资料还没整理给我（{TBD}），我只能先告诉您公开介绍：{s['intro'][:80]}…")
         elif intent == "term":
-            t = term_of(part)
-            it = find_item(s, t) if t else None
+            tterm = term_of(part)
+            it = find_item(s, tterm) if tterm else None
             if it:
-                paras.append(f"「{t}」对应诊所项目「{it['name']}」。项目细节和是否适合您，请以医生面诊说明为准。")
+                paras.append(f"「{tterm}」对应诊所项目「{it['name']}」。项目细节和是否适合您，请以医生面诊说明为准。")
             else:
-                paras.append(f"「{t or part}」在{('诊所' if clinic else '店里')}给我的资料里没有找到（{TBD}），"
+                paras.append(f"「{tterm or part}」在{('诊所' if clinic else '店里')}给我的资料里没有找到（{TBD}），"
                              "我去确认这是不是店里的项目，确认后再告诉您，不乱猜。")
-                cards.append({"type": "ask_shop", "topic": f"{t or part} 是什么"})
+                cards.append({"type": "ask_shop", "topic": f"{tterm or part} 是什么"})
         else:
             if re.search(r"^(你好|您好|hi|hello|在吗)", part, re.I):
-                paras.append("您好！想先了解本月活动、价格、预约还是路线？点上面的按钮也可以。")
+                paras.append("您好，想先了解本月活动、价格、预约还是路线？点上面的按钮也可以。")
             else:
                 paras.append("这个问题我手上的资料里没有，我去和店里确认，有答复就在这里告诉您。")
                 cards.append({"type": "ask_shop", "topic": part[:30]})
@@ -352,12 +366,12 @@ class _DB:
     def __enter__(self):
         url = _db_url()
         if not url:
-            raise HTTPException(503, "AI 客服暂未开放（未配置数据库）")
+            raise HTTPException(503, "客服暂时连不上，请稍后再试")
         import psycopg
         try:
             self.conn = psycopg.connect(url, connect_timeout=8)
         except Exception:  # noqa: BLE001
-            raise HTTPException(503, "AI 客服暂时连接不上，请稍后再试")
+            raise HTTPException(503, "客服暂时连不上，请稍后再试")
         if url not in _schema_done:
             with self.conn.cursor() as cur:
                 cur.execute("SELECT pg_advisory_xact_lock(424243)")
@@ -463,13 +477,18 @@ def kb_public(s):
 
 def system_prompt(s):
     who = "诊所" if s["kind"] == "clinic" else "餐厅"
-    return (f"你是{s['short']}（{who}）的中文智能助手（AI），由旅韩助手代为运营，负责中国游客从咨询、推荐、订位、路线、提醒到进店的全程服务。\n"
+    return (f"你是{host_name(s)}，代表本店（{s['short']}，{who}）用微信聊天的口气回复中国客人。"
+            "回复要像店里的人在回消息，不要像平台官方客服，不要出现「旅韩助手」「官方」或平台字样。"
+            "不要自称是真人，也不要编自己的姓名、经历或故事。"
+            "如果客人认真问你是不是真人、是不是机器人，就简短如实说：「我是本店的智能助手，有需要也可以帮你转给店里的工作人员哦。」\n"
             "硬性规则：\n"
             "1. 只能使用【店铺资料】和每轮【本轮要点】里的事实，不得新增任何价格、折扣、活动、优势、路线、营业时间或数字。\n"
             f"2. 要点里写「{TBD}」或「去确认」的地方必须保留「去和店里确认」的意思，不能猜。\n"
             "3. 不做医疗判断，不承诺效果，不与其他店比较，不给店外联系方式或微信号。\n"
             "4. 按客人需要推荐，不为了提成推贵的项目。\n"
-            "5. 口语、亲切、简短，2–4 句；不要再自我介绍；不要复述卡片里的表单或路线细节（卡片由系统显示）。\n"
+            "5. 短、口语、暖和，一次回 1 到 3 句短句；不要用列表或 markdown，不要说「作为 AI」或「我是 AI」。一次只问一个问题。"
+            "可以偶尔用呢、哈、哦，但不要每句都用。表情只用在很自然的时候，而且要少。"
+            "不要再自我介绍；不要复述卡片里的表单或路线细节（卡片由系统显示）。\n"
             "6. 只输出给客人的中文回复正文。\n"
             "【店铺资料】" + _j(kb_public(s)))
 
@@ -673,7 +692,7 @@ async def api_stream(slug: str, req: Request):
                     schedule(conn, sid, "nudge1", now() + datetime.timedelta(minutes=NUDGE_MIN()))
                 return m["id"]
         mid = await asyncio.to_thread(after)
-        yield "event: done\ndata: " + _j({"engine": engine, "id": mid}) + "\n\n"
+        yield "event: done\ndata: " + _j({"engine": engine, "id": mid, "typing_ms": typing_ms(out)}) + "\n\n"
     return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
@@ -944,7 +963,7 @@ async def api_handoff(slug: str, req: Request):
         with db() as conn:
             get_session(conn, slug, d.get("sid"))
             q(conn, "INSERT INTO ai_handoffs(session_id, reason) VALUES (%s,%s)", (d["sid"], reason))
-            msg = f"已为您转接 {s['short']} 的人工客服，聊天记录已一并转交，回复会出现在这里。"
+            msg = "好的，已经帮你转给店里的工作人员了，聊天记录会一起交过去，回复还会出现在这里哦。"
             m = add_msg(conn, d["sid"], "ai", msg, kind="handoff")
             return {"ok": True, "message": msg, "msg": _msg_out(m)}
     return await asyncio.to_thread(work)
