@@ -39,7 +39,7 @@
   <div class="card">
     <h2><span data-i18n="catsTitle">可入驻的服务</span> <span class="ko ko-hint">입점 가능 업종</span></h2>
     <div id="catinfo" class="terms"></div>
-    <div class="no"><b>不接受：</b>医美/医院中介或陪诊、代办签证、打包一日游、加价代抢票。<!-- feature:medical-aesthetic -->医美分类仅限合法医疗机构自行入驻，须填写资质。<!-- /feature:medical-aesthetic --></div>
+    <div class="no"><b>不接受：</b>皮肤科/医院中介或陪诊、代办签证、打包一日游、加价代抢票。<!-- feature:medical-aesthetic -->皮肤科分类仅限合法医疗机构自行入驻，须填写资质。<!-- /feature:medical-aesthetic --></div>
   </div>
   <div class="card" id="formcard">
     <h2><span data-i18n="applyTitle">入驻申请</span> <span class="ko ko-hint">입점 신청서</span></h2>
@@ -56,7 +56,7 @@
     <div id="licbox" style="display:none">
       <label class="f" id="liclab">营业执照号 / 营运资质（必填）</label>
       <input class="f" id="f_license" maxlength="80" autocomplete="off" placeholder="如：사업자등록번호，或相应营运许可编号">
-      <p class="tip" id="lictip" style="margin-top:4px">接送机、租车须有合法营运资质；医美仅限合法医疗机构自行入驻。</p>
+      <p class="tip" id="lictip" style="margin-top:4px">接送机、租车须有合法营运资质；皮肤科仅限合法医疗机构自行入驻。</p>
     </div>
     <h3 style="font-size:15px;margin:16px 0 4px"><span data-i18n="contact">联系方式（加密保存，仅管理员审核时可见）</span><span class="ko ko-hint">연락처(암호화 보관, 관리자만 열람)</span></h3>
     <label class="f" data-i18n="contactName">联系人 <span class="ko ko-hint">담당자</span></label><input class="f" id="f_cname" maxlength="30" autocomplete="name">
@@ -137,7 +137,7 @@
     $('addrReq').textContent = addressCats.indexOf(c) >= 0
       ? (isKo() ? '(이 업종은 주소 필요)' : '（此类请填写地址）')
       : (isKo() ? '(매장 없으면 비워도 됩니다)' : '（没有门店可留空）');
-    var tips = {airport:'接送机仅限单程交通（机场↔酒店），须有合法营运资质，不接受包车游览。', car:'租车须有合法营运资质。', clinic:'医美仅限合法医疗机构自行入驻，请填写执照或诊疗资质；不接受中介或陪诊。'};
+    var tips = {airport:'接送机仅限单程交通（机场↔酒店），须有合法营运资质，不接受包车游览。', car:'租车须有合法营运资质。', clinic:'皮肤科仅限合法医疗机构自行入驻，请填写执照或诊疗资质；不接受中介或陪诊。'};
     var tipsKo = {airport:'공항↔호텔 단거리만, 합법 운행 자격 필요.', car:'합법 운행 자격이 필요합니다.', clinic:'합법 의료기관만 직접 입점. 중개·동행 진료는 안 됩니다.'};
     $('lictip').textContent = isKo() ? (tipsKo[c] || '합법 자격 정보를 적어 주세요.') : (tips[c] || '请填写合法经营资质。');
     var ex = $('exLink');

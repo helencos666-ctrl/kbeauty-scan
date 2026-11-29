@@ -1,6 +1,6 @@
 """对外功能开关。
 
-HIDE_MEDICAL_AESTHETIC 默认开启：对外隐藏「医美」分类与相关入口，不删除任何用户或商家数据。
+HIDE_MEDICAL_AESTHETIC 默认开启：对外隐藏「皮肤科」（原医美）分类与相关入口，不删除任何用户或商家数据。
 恢复展示：设置环境变量 HIDE_MEDICAL_AESTHETIC=false，或把下面的默认值改为 False。
 后台 /api/admin/* 不受此开关影响。
 """
@@ -14,12 +14,22 @@ HIDE_MEDICAL_AESTHETIC_DEFAULT = True
 MEDICAL_AESTHETIC_CAT = "clinic"
 MEDICAL_AESTHETIC_BOARD = "clinic"
 UNAVAILABLE_MSG = "该项目暂未开放"
-UNAVAILABLE_DETAIL = "医美项目暂时不对外开放，给您带来不便，请见谅。"
+UNAVAILABLE_DETAIL = "皮肤科项目暂时不对外开放，给您带来不便，请见谅。"
 
 _FEATURE_BLOCK = (
     r"<!--\s*feature:medical-aesthetic\s*-->"
     r".*?"
     r"<!--\s*/feature:medical-aesthetic\s*-->"
+)
+
+
+# 韩国皮肤科专区（/medical 专区页、我的预约、医生团队页、商家页「皮肤科」分类入口）默认关闭。
+# 等微信小程序审核通过、用户说「上线」后再开：设环境变量 SKIN_SECTION_ENABLED=true，或把默认值改为 True，不用改代码。
+SKIN_SECTION_ENABLED_DEFAULT = False
+_SKIN_SECTION_BLOCK = (
+    r"<!--\s*feature:skin-section\s*-->"
+    r".*?"
+    r"<!--\s*/feature:skin-section\s*-->"
 )
 
 
@@ -47,6 +57,10 @@ def _env_flag(name: str, default: bool) -> bool:
 
 def unified_points_enabled() -> bool:
     return _env_flag("UNIFIED_POINTS_ENABLED", UNIFIED_POINTS_ENABLED_DEFAULT)
+
+
+def skin_section_enabled() -> bool:
+    return _env_flag("SKIN_SECTION_ENABLED", SKIN_SECTION_ENABLED_DEFAULT)
 
 
 def hide_medical_aesthetic() -> bool:
@@ -87,11 +101,12 @@ def public_flags() -> dict:
         "unavailable_detail": UNAVAILABLE_DETAIL,
         "unified_points": unified_points_enabled(),
         "points_name": POINTS_PUBLIC_NAME,
+        "skin_section": skin_section_enabled(),
     }
 
 
 def apply_public_html_flags(html_text: str, filename: str = "") -> str:
-    """去掉公开页里标记为医美入口的 HTML 片段。管理后台页面不处理。"""
+    """去掉公开页里标记为皮肤科入口（以及未开放功能）的 HTML 片段。管理后台页面不处理。"""
     import re
     name = (filename or "").replace("\\", "/").split("/")[-1]
     if name in ("admin.html", "admin-ops.js", "tp-admin.html"):
@@ -100,6 +115,8 @@ def apply_public_html_flags(html_text: str, filename: str = "") -> str:
         html_text = re.sub(_FEATURE_BLOCK, "", html_text, flags=re.S)
     if not unified_points_enabled():
         html_text = re.sub(_UNIFIED_POINTS_BLOCK, "", html_text, flags=re.S)
+    if not skin_section_enabled():
+        html_text = re.sub(_SKIN_SECTION_BLOCK, "", html_text, flags=re.S)
     return html_text
 
 

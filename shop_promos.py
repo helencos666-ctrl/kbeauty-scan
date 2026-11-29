@@ -2,7 +2,7 @@
 
 - 数据只来自商家本人（c_providers.user_id）或管理员代录入；平台不编造任何价格或活动。
 - 活动有起止日期，过期自动不再展示（按韩国时间判断），列表页可筛「有本月活动」。
-- 餐饮类默认展示菜单（菜名 + 韩元价 + 可选人民币参考 + 可选照片）；医美/美容类展示「本月折扣」
+- 餐饮类默认展示菜单（菜名 + 韩元价 + 可选人民币参考 + 可选照片）；皮肤科/美容类展示「本月折扣」
   （项目、原价、活动价、适用月份），月份结束自动下架，并固定显示「价格仅供参考，以到店确认为准」。
 - 医疗类文字禁止效果承诺（contact_guard.guard_medical），所有文字禁止站外联系方式（guard_text）。
 - 商家下架条目用 hidden 标记，不物理删除。数据库只做加法。
@@ -18,7 +18,7 @@ from fastapi.responses import RedirectResponse, Response
 
 from community import MAX_IMG_BYTES, _page, _ts, clean_text, csrf, current_user, db, is_admin, limit, q
 from contact_guard import guard_medical, guard_text
-from feature_flags import is_hidden_cat
+from feature_flags import is_hidden_cat, skin_section_enabled
 
 router = APIRouter()
 
@@ -432,8 +432,9 @@ def extras_payload(conn, pid, req=None):
         "updated": _last_update(conn, pid),
         "cta": _cta(p),
         "directions": _directions(p),
-        "doctors": [_doc_out(r) for r in _load_doctors(conn, pid)],
-        "doctors_url": "/shops/p/%d/doctors" % pid,
+        "skin_section": skin_section_enabled(),
+        "doctors": [_doc_out(r) for r in _load_doctors(conn, pid)] if skin_section_enabled() else [],
+        "doctors_url": ("/shops/p/%d/doctors" % pid) if skin_section_enabled() else "",
         "ugc": _ugc(conn, pid, uid, p),
     }
 
@@ -455,7 +456,7 @@ def _cta(p):
     """主按钮「咨询/预约」：已接 AI 咨询的店铺进 /ai/{slug}，其余进站内咨询。"""
     slug = (p.get("ai_chat_slug") or "").strip()
     if slug:
-        return {"label": "咨询/预约", "href": "/ai/" + slug, "kind": "ai", "hint": "AI 中文助手即时回复，可转人工"}
+        return {"label": "咨询/预约", "href": "/ai/" + slug, "kind": "ai", "hint": "中文即时回复，店里确认的事会第一时间跟进"}
     return {"label": "咨询/预约", "href": "/consult/new?kind=provider&id=%d" % p["id"], "kind": "consult", "hint": "站内咨询，商家回复后会通知你"}
 
 
@@ -516,6 +517,7 @@ def api_manage(req: Request, pid: int):
                 "ai_chat_slug": p.get("ai_chat_slug") or "",
                 "audit": _audit_out(q(conn, "SELECT * FROM c_provider_audit WHERE provider_id=%s ORDER BY id DESC LIMIT 30", (pid,))),
                 "doctors": [_doc_out(r, owner=True) for r in _load_doctors(conn, pid, owner=True)], "doctor_max": DOCTOR_MAX,
+                "skin_section": skin_section_enabled(),
                 "admin": adm, "disclaimer": CLINIC_DISCLAIMER if (is_medical(p) or mode_of(p) == "discount") else PRICE_DISCLAIMER}
 
 
@@ -802,20 +804,29 @@ def _clean_doc(conn, uid, p, d):
     return {"name": name, "title": title, "specialties": spec, "bio": bio, "consent_note": consent}
 
 
+def _need_skin():
+    """医生团队页属于韩国皮肤科专区，开关关闭时按不存在处理。"""
+    if not skin_section_enabled():
+        raise HTTPException(404, "页面不存在")
+
+
 @router.get("/shops/p/{pid:int}/doctors")
 def p_doctors(pid: int):
+    _need_skin()
     return _page("provider-doctors.html", "/shops/p/%d/doctors" % pid,
                  extra={"title": "医生团队 · 旅韩助手", "description": "诊所公开的医生资料与介绍"})
 
 
 @router.get("/shops/p/{pid:int}/doctors/{did:int}")
 def p_doctor(pid: int, did: int):
+    _need_skin()
     return _page("provider-doctors.html", "/shops/p/%d/doctors/%d" % (pid, did),
                  extra={"title": "医生介绍 · 旅韩助手", "description": "诊所公开的医生资料与介绍"})
 
 
 @router.get("/api/providers/{pid:int}/doctors")
 def api_doctors(pid: int):
+    _need_skin()
     with db() as conn:
         p = _provider(conn, pid)
         if not p or p["status"] != "approved" or is_hidden_cat(p["category"]):
@@ -827,6 +838,7 @@ def api_doctors(pid: int):
 
 @router.get("/api/provider-doctor-photo/{did:int}")
 def api_doctor_photo(did: int, t: int = 0):
+    _need_skin()
     with db() as conn:
         r = q(conn, """SELECT d.photo, d.hidden, p.status, p.category FROM c_provider_doctors d JOIN c_providers p ON p.id=d.provider_id
                        WHERE d.id=%s""", (did,), one=True)

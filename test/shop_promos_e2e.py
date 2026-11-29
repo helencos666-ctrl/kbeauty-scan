@@ -97,7 +97,7 @@ def run_local(check, shot_dir):
     except Exception as e:  # noqa: BLE001
         check("店铺页升级 e2e（无本机 Postgres，跳过）", True, str(e)[:80])
         return
-    proc, base = _start({"HIDE_MEDICAL_AESTHETIC": "false"})
+    proc, base = _start({"HIDE_MEDICAL_AESTHETIC": "false", "SKIN_SECTION_ENABLED": "true"})  # 本地验证皮肤科专区功能本身（线上默认关闭）
     try:
         today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
         with sync_playwright() as p:

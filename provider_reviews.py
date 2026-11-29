@@ -191,7 +191,7 @@ async def _process(files, uid):
 @router.get("/shops/p/{pid:int}/review")
 def p_write(pid: int):
     from community import _page
-    return _page("provider-review.html", "/shops/p/%d/review" % pid, extra={"index": False, "title": "写评价 / 分享案例 · 旅韩助手"})
+    return _page("provider-review.html", "/shops/p/%d/review" % pid, extra={"index": False, "title": "写评价 / 分享案例 · 旅韩助手", "description": "旅韩助手到店评价：只有核实到店的顾客可以写，审核后公开。"})
 
 
 @router.get("/api/providers/{pid:int}/ugc")

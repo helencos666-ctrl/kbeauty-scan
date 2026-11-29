@@ -94,7 +94,7 @@
       Object.keys(D.extra_fields || {}).map(function(k){ return '<label>' + esc(D.extra_fields[k]) + '（选填，空着显示「待商家提供」）</label><textarea data-extra="' + esc(k) + '">' + esc((D.info.extra || {})[k] || '') + '</textarea>'; }).join('') +
       '<p class="tip">地址、营业时间、照片在入驻资料里，如需修改请联系平台。</p>' +
       '<button class="btn primary block" id="saveInfo" type="button" style="margin-top:10px">' + t('saveInfo') + '</button><div class="err" id="infoErr"></div></div>';
-    if (D.medical || mode === 'discount'){
+    if ((D.medical || mode === 'discount') && D.skin_section){
       html += '<div class="card f" id="docCard"><h2>👩‍⚕️ ' + t('doctors') + '</h2><p class="tip" style="margin:0 0 6px">店铺首页显示头像行，点进去是医生列表和详情页。只填写诊所同意公开的医生；不写「最好/第一/保证效果」等说法。</p>' +
         ((D.doctors || []).map(function(d, i){
           return '<div class="li"><b>' + esc(d.name) + '</b> ' + esc(d.title || '') + (d.hidden ? ' <span class="tip">' + t('hidden') + '</span>' : '') + (d.photo ? ' · ' + t('photoOn') : ' · <span class="tip">' + t('photoOff') + '</span>') +

@@ -7,7 +7,7 @@
     if (t && t.tagName === 'IMG' && t.getAttribute('data-hideonerr') === '1') t.style.display = 'none';
   }, true);
   var CATS = {
-    guide:"地陪向导", clinic:"医美", food:"美食代点外卖", airport:"接送机", hotel:"住宿",
+    guide:"地陪向导", clinic:"皮肤科", food:"美食代点外卖", airport:"接送机", hotel:"住宿",
     interp:"翻译", kpop:"追星活动", car:"租车", sim:"通讯电话卡", logistics:"物流快递",
     daigou:"代购", other:"其它"
   };
@@ -18,8 +18,10 @@
   var seq = 0;
   var actOnly = LH.qs('act') === '1';
   function flags(){ return window.LH_FLAGS || {}; }
-  function hiddenCat(c){ return (flags().hidden_cats || []).indexOf(c) >= 0; }
-  (flags().hidden_cats || []).forEach(function(c){
+  // 韩国皮肤科专区开关（skin_section）关闭时，皮肤科分类入口也不显示
+  function hiddenList(){ var h = (flags().hidden_cats || []).slice(); if (flags().skin_section === false && h.indexOf('clinic') < 0) h.push('clinic'); return h; }
+  function hiddenCat(c){ return hiddenList().indexOf(c) >= 0; }
+  hiddenList().forEach(function(c){
     box.querySelectorAll('[data-cat="'+c+'"]').forEach(function(el){ el.remove(); });
   });
   var strip = document.getElementById('adStrip');

@@ -28,7 +28,7 @@ BOARDS = {   # 键名（pit/group/...）已存库，不要改；只改右边显�
     "daily": "在韩日常",
     "hotel": "住宿推荐",
     "car": "包车用车",
-    "clinic": "皮肤管理·医美",
+    "clinic": "皮肤管理·皮肤科",
     "agency": "留学机构",
     "daigou": "代购商家",
     "guide": "地陪",
@@ -68,7 +68,7 @@ MERCHANT_QUOTA = 10                            # 每 30 天周期 10 篇
 # 商家发布信息流分类（可空字段 merchant_cat；all 只用于筛选，不入库）
 MERCHANT_CATS = [
     ("guide", "地陪向导"),
-    ("clinic", "医美"),
+    ("clinic", "皮肤科"),
     ("food", "美食代点外卖"),
     ("airport", "接送机"),
     ("hotel", "住宿"),
@@ -2172,8 +2172,8 @@ async def api_new_post(req: Request, board: str = Form(""), title: str = Form(""
                 "message": "活动已提交，管理员审核通过后公开（一般 1 个工作日内）。审核期间可在「我的帖子」查看状态。"}
     if status == "pending":
         return {"ok": True, "id": row["id"], "pending": True,
-                "message": "你的帖子含有商业推广类内容（如酒店预订、租车包车、医美、联系方式、代办等），已提交管理员审核，审核通过后才会公开。"
-                           "住宿、包车用车、皮肤管理·医美、留学机构、代购、地陪、追星活动等商业信息请开通商家会员后在商家专区发布。"}
+                "message": "你的帖子含有商业推广类内容（如酒店预订、租车包车、皮肤科、联系方式、代办等），已提交管理员审核，审核通过后才会公开。"
+                           "住宿、包车用车、皮肤管理·皮肤科、留学机构、代购、地陪、追星活动等商业信息请开通商家会员后在商家专区发布。"}
     with db() as conn:
         from retention import on_post_published
         on_post_published(conn, u["id"], row["id"], board)

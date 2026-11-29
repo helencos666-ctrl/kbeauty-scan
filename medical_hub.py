@@ -7,10 +7,10 @@ from __future__ import annotations
 import os
 import re
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 
 from community import _page, current_user, db, q
-from feature_flags import UNAVAILABLE_MSG, hide_medical_aesthetic
+from feature_flags import UNAVAILABLE_MSG, hide_medical_aesthetic, skin_section_enabled
 
 router = APIRouter()
 
@@ -138,14 +138,21 @@ def hub_payload(conn, uid=None):
             "consult": _consult(clinics), "disclaimer": DISCLAIMER}
 
 
+def _need_skin():
+    """皮肤科专区开关（SKIN_SECTION_ENABLED）关闭时，专区页面和接口按不存在处理，和上线前一样返回 404。"""
+    if not skin_section_enabled():
+        raise HTTPException(404, "页面不存在")
+
+
 @router.get("/medical")
 def p_medical():
+    _need_skin()
     return _page("medical.html", "/medical", extra={"title": "韩国皮肤科 · 旅韩助手", "description": "旅韩助手韩国皮肤科专区：入驻诊所、本月项目价、礼券和中文咨询。"})
 
 
 @router.get("/api/medical/hub")
 def api_medical_hub(req: Request):
-    if hide_medical_aesthetic():
+    if not skin_section_enabled() or hide_medical_aesthetic():
         return {"unavailable": True, "message": UNAVAILABLE_MSG}
     with db() as conn:
         u = current_user(conn, req)
@@ -155,11 +162,13 @@ def api_medical_hub(req: Request):
 # ---------------- 我的预约 ----------------
 @router.get("/me/bookings")
 def p_my_bookings():
+    _need_skin()
     return _page("my-bookings.html", "/me/bookings", extra={"index": False, "title": "我的预约 · 旅韩助手", "description": "在 AI 咨询里预约的到店记录"})
 
 
 @router.get("/api/me/bookings")
 def api_my_bookings(req: Request):
+    _need_skin()
     with db() as conn:
         u = current_user(conn, req)
         if not bookings_ready(conn):

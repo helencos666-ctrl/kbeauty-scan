@@ -41,6 +41,7 @@ def main():
     os.environ["DATABASE_URL"] = dsn
     os.environ["COOKIE_INSECURE"] = "1"
     os.environ["ADMIN_PASSWORD"] = "test-admin-pw-1234"
+    os.environ["SKIN_SECTION_ENABLED"] = "true"   # 这里测皮肤科专区功能本身；关闭时的表现见 test_skin_section_flag.py
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
     import community as C
