@@ -113,7 +113,8 @@ def run_local(base, check, shot_dir):
         page.goto(base + "/shops/m/lanjing", wait_until="load")
         page.wait_for_function("() => document.getElementById('hname').textContent.trim() === '蓝憬通讯'", timeout=10000)
         check("本地：蓝憬通讯详情页可打开", True)
-        check("本地：蓝憬详情用站内咨询", page.locator("a.consult-btn[href*='kind=partner']").count() == 1)
+        # 店铺页默认方案 D：店头「咨询」按钮 + 右下角「在线咨询」都走站内咨询（方案 A 是 a.consult-btn）
+        check("本地：蓝憬详情用站内咨询", page.locator("a.s-cta[href*='kind=partner'], a.d-fab[href*='kind=partner'], a.consult-btn[href*='kind=partner']").count() >= 1)
         body = page.inner_text("body")
         check("本地：蓝憬详情无站外联系方式和奋韩", not any(w in body for w in BANNED_PUBLIC), [w for w in BANNED_PUBLIC if w in body])
         check("本地：商家页/详情无脚本报错", not errs, errs[:3])
