@@ -67,6 +67,7 @@
       '<a href="/shops/ads">' + t('adsLink') + '</a>';
     if (book && book.pending) links += '<a href="/shops/p/' + pid + '/bookings">' + t('bookingsLink') + ' ' + book.pending + '</a>';
     else links += '<a href="/shops/p/' + pid + '/bookings">' + t('bookingsLink') + '</a>';
+    links += '<a href="/shops/p/' + pid + '/verify">达人券·核销</a>';
     if (D.coupons && D.coupons.length) links += '<a href="/tp/merchant">' + t('coupons') + ' ' + D.coupons.length + '</a>';
     $('subnav').innerHTML = links;
     var mb = monthBounds();

@@ -667,6 +667,8 @@ from mp_api import router as mp_api_router  # noqa: E402
 app.include_router(mp_api_router)
 from ai_shop_chat import router as ai_shop_chat_router  # noqa: E402
 app.include_router(ai_shop_chat_router)
+from tandian import router as tandian_router  # noqa: E402
+app.include_router(tandian_router)
 _BOOT_T = time.time()
 _SEED_STATE = {"done": False, "error": None}
 
@@ -732,6 +734,14 @@ def healthz_deep():
             out["checks"][name] = {"ok": True}
         except Exception:  # noqa: BLE001
             out["checks"][name] = {"ok": False}
+            out["ok"] = False
+    if _db_url() and out["checks"].get("db", {}).get("ok"):
+        try:   # 达人探店（探店足迹 / 达人券核销 / 达人等级）数据表可读
+            with db() as conn:
+                q(conn, "SELECT (SELECT count(*) FROM c_td_offers) + (SELECT count(*) FROM c_td_links) AS n", one=True)
+            out["checks"]["tandian"] = {"ok": True}
+        except Exception as e:  # noqa: BLE001
+            out["checks"]["tandian"] = {"ok": False, "error": type(e).__name__}
             out["ok"] = False
     # 功能开关状态（只给是/否，不输出任何密钥或地址）
     try:

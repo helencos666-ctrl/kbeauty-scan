@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/static/pwa.css?v=105">
 <link rel="stylesheet" href="/static/community.css?v=105">
 <link rel="stylesheet" href="/static/shop-v2.css?v=112">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
 </head>
 <body>
 <header>
@@ -35,6 +36,7 @@
   <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
 </nav>
 <script src="/static/community.js?v=105"></script>
+<script src="/static/tandian.js?v=105"></script>
 <script>
 (async function(){
   // 店铺页设计方案：?style=d 品牌小程序式（默认，用户选定的参考结构） · ?style=a 信息清晰（点评/Naver） · b 图片沉浸（小红书） · c 预约优先（Catchtable/新氧）
@@ -313,6 +315,7 @@
     html = owner() + sample() + head + action + trust + actsC + pricesC + couponsStd() + bodyStd() + infoStd() + ctaBar();
   }
   box.innerHTML = html + dsheet;
+  if (pid && !slug && window.TD) TD.shopCard(pid);   // 达人探店：谁来探过 + 达人专属券
 
   // ---------- 交互 ----------
   var ds = document.getElementById('dsheet');

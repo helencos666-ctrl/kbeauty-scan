@@ -99,6 +99,13 @@ def check_routes(base):
             check("HTTP %s -> %s" % (path, r.status_code), r.status_code == 200, "status=%s final=%s body=%s" % (r.status_code, r.url, r.text[:120]))
         except Exception as e:
             check("HTTP %s" % path, False, str(e))
+    # 达人探店：新页面能打开、关键入口已接入（无数据库时页面壳也要 200）
+    for path in ("/creator", "/td/coupons", "/creator/1/footprint", "/shops/p/1/verify", "/admin/creator"):
+        r = httpx.get(base + path, headers={"User-Agent": ua}, timeout=15)
+        check("达人探店页面 %s -> %s" % (path, r.status_code), r.status_code == 200 and "tandian.js" in r.text and "旅行币" not in r.text, r.text[:120])
+    for fn, needle in (("community-new.html", "td_shop"), ("provider.html", "TD.shopCard"), ("community-post.html", "TD.postCard"),
+                       ("user.html", "TD.footEntry"), ("me.html", 'href="/creator"'), ("provider-manage.html", "/verify")):
+        check("达人探店入口已接入 %s" % fn, needle in (ROOT / "static" / fn).read_text(encoding="utf-8"))
     # APIs used by shops / examples
     r = httpx.get(base + "/api/shop-examples/clinic", timeout=10)
     check("医美示范案例 API 返回暂未开放", r.status_code == 200 and r.json().get("unavailable") is True and "暂未开放" in (r.json().get("message") or ""), r.text[:200])

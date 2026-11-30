@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的探店券 · 旅韩助手</title>
+<meta name="description" content="从达人探店帖领取的专属券">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
+</head>
+<body class="td-page">
+<header>
+  <p style="margin:0 0 6px"><a href="/me" id="back">← 我的</a></p>
+  <h1 id="hname">🎫 我的探店券</h1>
+  <p id="hsub">到店出示券码，店员核销</p>
+</header>
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me on" aria-current="page"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/tandian.js?v=105"></script>
+<script>
+(async function(){
+  var esc = LH.esc, box = document.getElementById('box'), d;
+  try { d = await LH.api('GET', '/api/td/my/claims'); }
+  catch(e){
+    if (e.status === 401){ box.innerHTML = '<div class="card"><p>登录后查看你领取的探店券。</p><a class="btn primary block" href="/login?next=/td/coupons">去登录</a></div>'; return; }
+    box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div></div>'; return;
+  }
+  if (!d.items.length){
+    box.innerHTML = '<div class="card"><div class="td-empty">还没有领过探店券。在达人的探店帖下面、或店铺页的「达人专属券」里可以领取。</div><a class="btn primary block" style="margin-top:12px" href="/shops">去逛逛商家</a></div>';
+    return;
+  }
+  box.innerHTML = d.items.map(function(c){
+    var use = c.state === 'claimed';
+    return '<div class="td-coupon' + (use ? '' : ' used') + '" id="c' + c.id + '"><div class="top"><b>🎫 ' + esc(c.title) + '</b><span class="td-st ' + esc(c.state) + '">' + esc(c.state_name) + '</span>' +
+      '<div style="font-size:13px;margin-top:4px"><a href="' + esc(c.shop.url) + '">' + esc(c.shop.name) + '</a>' + (c.shop.area ? ' · ' + esc(c.shop.area) : '') + '</div></div>' +
+      '<div class="bd">' + (use ? '<img class="td-qr" alt="券码二维码" src="' + esc(c.qr) + '"><div class="td-code">' + esc(c.code) + '</div>' +
+        '<p style="margin:0 0 6px;text-align:center">到店后把二维码或券码给店员看，由店员核销</p>' : '') +
+      (c.terms ? '使用条件：' + esc(c.terms) + '<br>' : '') + '达人推荐：' + esc(c.creator.nickname) + '<br>领取：' + esc(c.claimed) + ' · 有效期至 ' + esc(c.expires) +
+      (c.redeemed ? '<br>核销时间：' + esc(c.redeemed) : '') + '</div></div>';
+  }).join('') + '<p class="tip" style="text-align:center">券码只给店员看，不要发到网上。</p>';
+  if (location.hash){ var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

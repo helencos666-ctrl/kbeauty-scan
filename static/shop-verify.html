@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>达人券 · 核销 · 旅韩助手</title>
+<meta name="description" content="商家设置达人券、扫码核销">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
+</head>
+<body class="td-page">
+<header>
+  <p style="margin:0 0 6px"><a href="/me" id="back">← 我的</a></p>
+  <h1 id="hname">达人券 · 核销</h1>
+  <p id="hsub">扫码核销 · 达人带客 · 券设置</p>
+</header>
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc on" aria-current="page"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/tandian.js?v=105"></script>
+<script>
+(function(){
+  var esc = LH.esc, box = document.getElementById('box');
+  var pid = +(location.pathname.match(/\/shops\/p\/(\d+)/) || [0, 0])[1], D = null, cur = null;
+  function fmt(n){ return '₩' + Number(n || 0).toLocaleString('en-US'); }
+  function $(id){ return document.getElementById(id); }
+  async function load(){
+    try { D = await LH.api('GET', '/api/td/merchant/' + pid + (LH.qs('month') ? '?month=' + encodeURIComponent(LH.qs('month')) : '')); }
+    catch(e){
+      box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div>' + (e.status === 401 || e.status === 403 ?
+        '<p class="tip">这是商家核销页，请用该店铺的商家账号登录。如果你是顾客，请把券码或二维码给店员看。</p><a class="btn primary block" href="/login?next=' + encodeURIComponent(location.pathname + location.search) + '">商家账号登录</a>' : '') + '</div>';
+      return;
+    }
+    render();
+  }
+  function render(){
+    $('hname').textContent = '达人券 · ' + D.name;
+    $('back').href = '/shops/p/' + pid + '/manage'; $('back').textContent = '← 管理我的店铺';
+    var s = D.summary;
+    var h = '<div class="card" id="redeemCard"><h2>✅ 扫码核销</h2>' +
+      '<label class="td-lbl" for="code">券码（8 位，顾客「我的探店券」里显示）</label>' +
+      '<input class="td-in code" id="code" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX">' +
+      '<div class="td-row" style="margin-top:8px"><button type="button" class="btn ghost" id="camBtn">📷 扫码</button><button type="button" class="btn ghost" id="photoBtn">🖼️ 拍照识码</button><button type="button" class="btn primary" id="findBtn">查询</button></div>' +
+      '<input type="file" id="photo" accept="image/*" capture="environment" hidden>' +
+      '<video class="td-cam" id="cam" playsinline muted hidden></video>' +
+      '<div id="res"></div>' +
+      '<p class="tip">也可以直接用手机相机或微信扫顾客的券二维码，会自动打开这个页面并填好券码（需已登录商家账号）。核销后 ' + D.undo_minutes + ' 分钟内可撤销。</p></div>';
+    h += '<div class="card"><h2>📊 ' + esc(D.month) + ' 达人带客<small>韩国时间</small></h2><div class="td-sum">' +
+      '<div><b>' + s.visitors + '</b>来探过的达人</div><div><b>' + s.claimed + '</b>本月领券</div><div><b>' + s.redeemed + '</b>本月核销</div><div><b>' + fmt(s.spend_krw) + '</b>核销消费额</div></div>' +
+      '<p class="tip">达人佣金合计 ' + fmt(s.commission_krw) + '（按核销时达人等级比例计算，平台月底与您对账后人工结算）。</p>' +
+      (D.records.length ? D.records.map(function(r){
+        return '<div class="td-rec">' + esc(r.time) + ' · <b>' + esc(r.title) + '</b><br>券码 ' + esc(r.code) + ' · 达人 ' + esc(r.creator) + ' · 消费 ' + fmt(r.spend_krw) + ' · 佣金 ' + fmt(r.commission_krw) + '（Lv' + r.level + ' ' + r.pct + '%）' +
+          (r.can_undo ? ' <button type="button" class="btn sm gray" data-undo="' + r.id + '">撤销</button>' : '') + '</div>';
+      }).join('') : '<div class="td-empty">本月还没有核销记录。</div>') + '</div>';
+    h += '<div class="card" id="offerCard"><h2>🎫 达人券设置<small>最多同时上架 ' + D.offer_max + ' 张</small></h2>' +
+      '<p class="tip" style="margin-top:0">达人探店后，粉丝可从达人的帖子或专属链接领取这些券，到店出示后由你核销。请写清楚真实的优惠和使用条件。</p>' +
+      (D.offers.length ? D.offers.map(function(o){
+        return '<div class="td-rec"><b>' + esc(o.title) + '</b><span class="td-st' + (o.active ? '' : ' void') + '">' + (o.active ? '上架中' : '已下架') + '</span><br>' +
+          '<span style="color:var(--sub)">' + esc(o.terms || '无额外条件') + ' · 领取后 ' + o.valid_days + ' 天有效 · 已领 ' + o.claimed + (o.stock ? ' / ' + o.stock : ' 张（不限量）') + '</span><br>' +
+          '<button type="button" class="btn sm gray" data-toggle="' + o.id + '" data-on="' + (o.active ? 'off' : 'on') + '">' + (o.active ? '下架' : '重新上架') + '</button></div>';
+      }).join('') : '<div class="td-empty">还没有达人券。</div>') +
+      '<label class="td-lbl" for="oTitle">券名称（例如：达人专属 · 双人套餐立减 ₩5,000）</label><input class="td-in" id="oTitle" maxlength="40">' +
+      '<label class="td-lbl" for="oTerms">使用条件（选填）</label><input class="td-in" id="oTerms" maxlength="200" placeholder="例如：堂食可用，每桌限用 1 张，不与其他优惠同享">' +
+      '<div class="td-row"><div><label class="td-lbl" for="oDays">领取后有效天数</label><input class="td-in" id="oDays" type="number" min="1" max="180" value="30"></div>' +
+      '<div><label class="td-lbl" for="oStock">发放数量（留空不限）</label><input class="td-in" id="oStock" type="number" min="1"></div></div>' +
+      '<div id="oErr" class="td-bad" hidden></div><button type="button" class="btn primary block" id="oSave" style="margin-top:10px">上架达人券</button></div>';
+    box.innerHTML = h;
+    bind();
+    var pre = LH.qs('code'); if (pre){ $('code').value = pre; find(); }
+  }
+  function setRes(html){ $('res').innerHTML = html; }
+  async function find(){
+    var c = $('code').value.trim(); if (!c){ setRes('<div class="td-bad">请输入券码</div>'); return; }
+    try { cur = await LH.api('GET', '/api/td/merchant/' + pid + '/lookup?code=' + encodeURIComponent(c)); }
+    catch(e){ cur = null; setRes('<div class="td-bad">' + esc(e.message) + '</div>'); return; }
+    var ok = cur.state === 'claimed';
+    setRes('<div class="' + (ok ? 'td-ok' : 'td-bad') + '"><b>' + esc(cur.title) + '</b> <span class="td-st ' + esc(cur.state) + '">' + esc(cur.state_name) + '</span><br>' +
+      '券码 ' + esc(cur.code) + ' · 达人 ' + esc(cur.creator.nickname) + '<br>领取 ' + esc(cur.claimed) + ' · 有效期至 ' + esc(cur.expires) +
+      (cur.terms ? '<br>使用条件：' + esc(cur.terms) : '') + (cur.redeemed ? '<br>核销时间：' + esc(cur.redeemed) : '') + '</div>' +
+      (ok ? '<label class="td-lbl" for="spend">顾客本次实际消费金额（韩元，必填）</label><input class="td-in" id="spend" inputmode="numeric" placeholder="例如 58000">' +
+        '<button type="button" class="btn primary block" id="doRedeem" style="margin-top:10px">确认核销</button>' : ''));
+    var b = $('doRedeem'); if (b) b.onclick = redeem;
+  }
+  async function redeem(){
+    var b = $('doRedeem'); b.disabled = true;
+    try {
+      var r = await LH.api('POST', '/api/td/merchant/' + pid + '/redeem', {code: cur.code, spend_krw: ($('spend').value || '').replace(/[^0-9]/g, '')});
+      LH.toast('核销成功', 'ok', 2000);
+      setTimeout(function(){ location.href = location.pathname; }, 900);
+    } catch(e){ LH.toast(e.message || '核销失败'); var x = $('rErr'); if (!x){ x = document.createElement('div'); x.id = 'rErr'; x.className = 'td-bad'; $('res').appendChild(x); } x.textContent = e.message || '核销失败'; b.disabled = false; }
+  }
+  var stream = null, timer = null;
+  function stopCam(){ if (timer) clearInterval(timer); timer = null; if (stream) stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; var v = $('cam'); if (v) v.hidden = true; }
+  function gotText(t){
+    var m = /\/td\/v\/([0-9A-Za-z-]{8,9})/.exec(t || '') || /^([0-9A-Za-z-]{8,9})$/.exec((t || '').trim());
+    if (!m) return false;
+    $('code').value = m[1]; stopCam(); find(); return true;
+  }
+  function bind(){
+    $('findBtn').onclick = find;
+    $('code').addEventListener('keydown', function(e){ if (e.key === 'Enter') find(); });
+    $('camBtn').onclick = async function(){
+      if (!('BarcodeDetector' in window) || !navigator.mediaDevices){ $('photo').click(); return; }
+      try {
+        var det = new BarcodeDetector({formats: ['qr_code']});
+        stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}});
+        var v = $('cam'); v.srcObject = stream; v.hidden = false; await v.play();
+        timer = setInterval(async function(){ try { var rs = await det.detect(v); for (var i = 0; i < rs.length; i++){ if (gotText(rs[i].rawValue)) return; } } catch(e){} }, 400);
+        setTimeout(stopCam, 60000);
+      } catch(e){ stopCam(); $('photo').click(); }
+    };
+    $('photoBtn').onclick = function(){ $('photo').click(); };
+    $('photo').onchange = async function(){
+      var f = this.files && this.files[0]; if (!f) return;
+      var fd = new FormData();
+      try { fd.append('image', await LH.compress(f), 'qr.jpg'); } catch(e){ fd.append('image', f); }
+      this.value = '';
+      try { var r = await LH.api('POST', '/api/td/merchant/' + pid + '/scan', fd); $('code').value = r.code; find(); }
+      catch(e){ setRes('<div class="td-bad">' + esc(e.message) + '</div>'); }
+    };
+    box.querySelectorAll('[data-undo]').forEach(function(b){ b.onclick = async function(){
+      if (!confirm('确定撤销这次核销？券会恢复为待使用。')) return;
+      try { await LH.api('POST', '/api/td/merchant/' + pid + '/undo/' + b.getAttribute('data-undo'), {}); LH.toast('已撤销', 'ok'); load(); } catch(e){ LH.toast(e.message); }
+    }; });
+    box.querySelectorAll('[data-toggle]').forEach(function(b){ b.onclick = async function(){
+      try { await LH.api('POST', '/api/td/merchant/' + pid + '/offers/' + b.getAttribute('data-toggle'), {action: b.getAttribute('data-on')}); load(); } catch(e){ LH.toast(e.message); }
+    }; });
+    $('oSave').onclick = async function(){
+      var err = $('oErr'); err.hidden = true;
+      try {
+        await LH.api('POST', '/api/td/merchant/' + pid + '/offers', {title: $('oTitle').value, terms: $('oTerms').value, valid_days: $('oDays').value, stock: $('oStock').value});
+        LH.toast('达人券已上架', 'ok'); load();
+      } catch(e){ err.hidden = false; err.textContent = e.message; }
+    };
+  }
+  load();
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>达人探店管理 · 旅韩助手</title>
+<meta name="description" content="达人等级、佣金比例与核销结算">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
+</head>
+<body class="td-page">
+<header>
+  <p style="margin:0 0 6px"><a href="/admin" id="back">← 管理员后台</a></p>
+  <h1 id="hname">达人探店管理</h1>
+  <p id="hsub">等级门槛 · 佣金比例 · 核销结算</p>
+</header>
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/tandian.js?v=105"></script>
+<script>
+(function(){
+  var esc = LH.esc, box = document.getElementById('box'), D;
+  function fmt(n){ return '₩' + Number(n || 0).toLocaleString('en-US'); }
+  function $(id){ return document.getElementById(id); }
+  async function load(){
+    var m = LH.qs('month') || '', st = LH.qs('status') || '';
+    try { D = await LH.api('GET', '/api/admin/td?month=' + encodeURIComponent(m) + '&status=' + encodeURIComponent(st)); }
+    catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div><a class="btn primary block" href="/admin">去管理员后台登录</a></div>'; return; }
+    render();
+  }
+  function render(){
+    var h = '<div class="card"><h2>等级门槛与佣金比例</h2><p class="tip" style="margin-top:0">按自然月（韩国时间）统计；佣金 = 核销消费金额 × 比例，核销时按达人当时等级快照，改比例不影响已核销记录。</p>' +
+      '<table class="lv-table"><thead><tr><th>等级</th><th>探店店铺数</th><th>有核销的店</th><th>佣金 %</th></tr></thead><tbody>' +
+      D.levels.map(function(x, i){ return '<tr><td>Lv' + x.lv + '</td><td><input class="td-in" style="padding:6px" data-k="shops" data-i="' + i + '" type="number" min="0" value="' + x.shops + '"' + (i ? '' : ' disabled') + '></td>' +
+        '<td><input class="td-in" style="padding:6px" data-k="redeem_shops" data-i="' + i + '" type="number" min="0" value="' + x.redeem_shops + '"' + (i ? '' : ' disabled') + '></td>' +
+        '<td><input class="td-in" style="padding:6px" data-k="pct" data-i="' + i + '" type="number" min="0" max="50" step="0.1" value="' + x.pct + '"></td></tr>'; }).join('') +
+      '</tbody></table><div id="lvErr" class="td-bad" hidden></div><button type="button" class="btn primary block" id="lvSave" style="margin-top:10px">保存等级设置</button></div>';
+    h += '<div class="card"><h2>' + esc(D.month) + ' 达人佣金汇总</h2><div class="td-row"><input class="td-in" id="mon" type="month" value="' + esc(D.month) + '"><button class="btn ghost" id="monGo" type="button">切换月份</button></div>' +
+      (D.by_creator.length ? D.by_creator.map(function(b){ return '<div class="td-rec"><b>' + esc(b.nickname) + '</b>（会员号 ' + esc(b.member_no || b.creator_id) + '）· 核销 ' + b.redeems + ' 单 · 消费 ' + fmt(b.spend_krw) + ' · 佣金 ' + fmt(b.commission_krw) + ' · 待结算 <b>' + fmt(b.pending_krw) + '</b></div>'; }).join('')
+        : '<div class="td-empty">本月还没有核销记录。</div>') + '</div>';
+    h += '<div class="card"><h2>核销明细</h2>' + (D.records.length ? D.records.map(function(r){
+      return '<div class="td-rec">' + esc(r.time) + ' · <b>' + esc(r.shop) + '</b> · ' + esc(r.title) + '<br>券码 ' + esc(r.code) + ' · 达人 ' + esc(r.creator) + ' · 来源 ' + (r.source === 'link' ? '专属链接' : '探店帖') +
+        ' · 消费 ' + fmt(r.spend_krw) + ' · Lv' + r.level + ' ' + r.pct + '% · 佣金 ' + fmt(r.commission_krw) + '<br>结算：<b>' + ({pending: '待结算', paid: '已结算', void: '不结算'}[r.settle_status] || r.settle_status) + '</b>' + (r.settled ? ' ' + esc(r.settled) : '') + (r.settle_note ? ' · ' + esc(r.settle_note) : '') +
+        ' <button class="btn sm ghost" type="button" data-set="' + r.id + '" data-st="paid">标记已结算</button> <button class="btn sm gray" type="button" data-set="' + r.id + '" data-st="void">不结算</button> <button class="btn sm gray" type="button" data-set="' + r.id + '" data-st="pending">改回待结算</button></div>';
+    }).join('') : '<div class="td-empty">暂无记录。</div>') + '</div>';
+    box.innerHTML = h;
+    $('lvSave').onclick = async function(){
+      var lv = D.levels.map(function(x){ return {shops: x.shops, redeem_shops: x.redeem_shops, pct: x.pct}; });
+      box.querySelectorAll('[data-k]').forEach(function(inp){ lv[+inp.getAttribute('data-i')][inp.getAttribute('data-k')] = inp.value === '' ? 0 : +inp.value; });
+      try { await LH.api('POST', '/api/admin/td/levels', {levels: lv}); LH.toast('已保存', 'ok'); load(); }
+      catch(e){ $('lvErr').hidden = false; $('lvErr').textContent = e.message; }
+    };
+    $('monGo').onclick = function(){ location.search = '?month=' + encodeURIComponent($('mon').value); };
+    box.querySelectorAll('[data-set]').forEach(function(b){ b.onclick = async function(){
+      var note = b.getAttribute('data-st') === 'paid' ? (prompt('结算备注（选填，例如打款日期）') || '') : '';
+      try { await LH.api('POST', '/api/admin/td/claims/' + b.getAttribute('data-set') + '/settle', {status: b.getAttribute('data-st'), note: note}); load(); } catch(e){ LH.toast(e.message); }
+    }; });
+  }
+  load();
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

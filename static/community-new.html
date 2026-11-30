@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/static/pwa.css?v=105">
 <link rel="stylesheet" href="/static/community.css?v=105">
 <style>#preview[hidden]{display:none!important}#spotBox[hidden]{display:none!important}body.compose .lh-toast{bottom:calc(72px + env(safe-area-inset-bottom))}.show-cats{gap:5px}.show-cats button{padding:6px 8px;box-sizing:border-box;white-space:nowrap}.spot-box{margin:2px 0 12px}.spot-box label.f{margin:8px 0 4px;font-size:13px}.spot-box .f.sm{padding:8px 10px;font-size:14px}.price-row{display:flex;align-items:center;gap:6px}.price-row .won{flex:none;color:var(--sub);font-weight:700}.price-row input{flex:1;min-width:0}</style>
+<link rel="stylesheet" href="/static/tandian.css?v=105">
 </head>
 <body class="compose">
 <header>
@@ -92,6 +93,14 @@
       <input class="f sm" id="spotArea" maxlength="40" placeholder="例如：明洞、弘大" autocomplete="off">
       <label class="f" for="avgPrice">人均（选填）</label>
       <div class="price-row"><span class="won">₩</span><input class="f sm" id="avgPrice" inputmode="numeric" maxlength="8" placeholder="例如 15000" autocomplete="off"></div>
+    </div>
+    <div class="td-pick" id="tdPick">
+      <label class="f" for="tdKw">📍 关联探店店铺（选填）</label>
+      <input class="f sm" id="tdKw" maxlength="30" placeholder="去过旅韩助手上的店？搜店名或区域" autocomplete="off">
+      <div class="list" id="tdList" hidden></div>
+      <div class="sel" id="tdSel" hidden><span>🏪</span><b id="tdSelName"></b><button type="button" class="linkbtn" id="tdClr">取消关联</button></div>
+      <input type="hidden" id="tdShop" value="">
+      <div class="tip" style="margin-top:4px">关联后，店铺页「谁来探过」会显示你，粉丝可从你的帖子领达人券。<a href="/creator">达人中心 ›</a></div>
     </div>
     <label class="f" id="blab">正文（选填）</label>
     <textarea class="f" id="body" maxlength="3000" placeholder="选填，想写就写" style="min-height:140px;line-height:1.7"></textarea>
@@ -778,6 +787,7 @@ document.getElementById('send').onclick = async function(){
   fd.append('spot_name', spotOn ? document.getElementById('spotName').value : '');
   fd.append('spot_area', spotOn ? document.getElementById('spotArea').value : '');
   fd.append('avg_price', spotOn ? document.getElementById('avgPrice').value : '');
+  fd.append('td_shop', LISTING ? '' : ((document.getElementById('tdShop') || {}).value || ''));
   if (MB[currentBoard()]){
     fd.append('tag', document.getElementById('tag').value); fd.append('offer', document.getElementById('offer').value); fd.append('valid_until', document.getElementById('valid').value);
   }
@@ -811,6 +821,29 @@ document.getElementById('send').onclick = async function(){
     LH.showErr(err, msg); LH.toast(msg); setSending(false); window.scrollTo(0, 0);
   }
 };
+</script>
+<script>
+/* 探店：关联已入驻店铺 */
+(function(){
+  var pick = document.getElementById('tdPick'); if (!pick) return;
+  if (typeof LISTING !== 'undefined' && LISTING){ pick.hidden = true; return; }
+  var kw = document.getElementById('tdKw'), list = document.getElementById('tdList'), sel = document.getElementById('tdSel'),
+      hid = document.getElementById('tdShop'), nm = document.getElementById('tdSelName'), t = null;
+  function choose(id, name){ hid.value = id ? String(id) : ''; nm.textContent = name || ''; sel.hidden = !id; kw.hidden = !!id; list.hidden = true; }
+  document.getElementById('tdClr').onclick = function(){ choose('', ''); kw.value = ''; kw.focus(); };
+  async function search(){
+    var v = kw.value.trim();
+    var r; try { r = await LH.api('GET', '/api/td/shops/search?kw=' + encodeURIComponent(v)); } catch(e){ list.hidden = true; return; }
+    if (!r.items.length){ list.innerHTML = '<button type="button" disabled>没有找到，换个关键词（店铺需已入驻旅韩助手）</button>'; list.hidden = false; return; }
+    list.innerHTML = r.items.map(function(x){ return '<button type="button" data-id="' + x.id + '" data-n="' + LH.esc(x.name) + '">' + LH.esc(x.name) + '<small>' + LH.esc(x.area) + (x.has_offer ? ' · 🎫有达人券' : '') + '</small></button>'; }).join('');
+    list.hidden = false;
+    list.querySelectorAll('button[data-id]').forEach(function(b){ b.onclick = function(){ choose(+b.getAttribute('data-id'), b.getAttribute('data-n')); }; });
+  }
+  kw.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(search, 250); });
+  kw.addEventListener('focus', function(){ if (!list.innerHTML) search(); else list.hidden = false; });
+  var pre = parseInt(LH.qs('td_shop') || '', 10);
+  if (pre > 0) LH.api('GET', '/api/td/shops/' + pre).then(function(d){ choose(d.shop.id, d.shop.name); }).catch(function(){});
+})();
 </script>
 <script src="/static/pwa.js?v=105" defer></script>
 </body>

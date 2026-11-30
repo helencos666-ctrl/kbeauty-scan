@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>达人中心 · 探店带货力 · 旅韩助手</title>
+<meta name="description" content="探店足迹、达人专属券、达人等级与权益">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
+</head>
+<body class="td-page">
+<header>
+  <p style="margin:0 0 6px"><a href="/me" id="back">← 我的</a></p>
+  <h1 id="hname">🏅 达人中心</h1>
+  <p id="hsub">探店带货力 · 等级 · 权益</p>
+</header>
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me on" aria-current="page"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/tandian.js?v=105"></script>
+<script>
+(async function(){
+  var esc = LH.esc, box = document.getElementById('box'), D;
+  try { D = await LH.api('GET', '/api/td/me'); }
+  catch(e){
+    if (e.status === 401){
+      var meta = null; try { meta = await LH.api('GET', '/api/td/meta'); } catch(x){}
+      box.innerHTML = '<div class="card"><h2>🏅 达人中心</h2><p style="line-height:1.8;margin:0 0 12px">去店里探店、发帖时关联店铺，粉丝从你的帖子领券到店核销，你就能升级、拿佣金。</p>' +
+        '<a class="btn primary block" href="/login?next=/creator">登录 / 注册后开始</a></div>' + (meta ? rulesHtml(meta.levels, meta.rights, -1) : '');
+      return;
+    }
+    box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div></div>'; return;
+  }
+  function fmt(n){ return '₩' + Number(n || 0).toLocaleString('en-US'); }
+  function bar(name, cur, need){
+    var p = need > 0 ? Math.min(100, Math.round(cur * 100 / need)) : 100;
+    return '<div class="row"><span>' + name + '</span><span><b>' + cur + '</b> / ' + need + ' 家</span></div><div class="lv-bar"><i style="width:' + p + '%"></i></div>';
+  }
+  var m = D.this_month, nx = D.next;
+  var keep = D.level_last_month > D.level_this_month ? '上月达到 Lv' + D.level_last_month + '，本月保留该等级' : '本月达标即时升级';
+  var h = '<div class="lv-hero"><div style="font-size:13px;opacity:.85">我的探店带货力</div>' +
+    '<div class="lvb"><span class="big">Lv' + D.level + '</span><span>达人</span></div>' +
+    '<div class="sub">' + esc(D.user.nickname) + ' · ' + esc(keep) + '<br>统计周期：' + esc(m.month) + '（韩国时间，每月 1 日重新计算）</div>' +
+    '<div class="pct">当前佣金比例<b>' + D.pct + '%</b>按核销消费金额</div></div>';
+  h += '<div class="card lv-prog"><h2>' + (nx ? '距 Lv' + nx.lv + ' 指标进度' : '已达到最高等级') + '</h2>' +
+    (nx ? bar('本月探店（不同店铺）', m.shops, nx.shops) + bar('本月产生核销的店铺', m.redeem_shops, nx.redeem_shops) +
+      '<p class="tip">两项都达标即升到 Lv' + nx.lv + '，佣金比例 ' + nx.pct + '%。</p>'
+      : '<p class="tip" style="margin:0">本月继续保持，下个月仍是最高等级。</p>') +
+    '<div class="td-sum" style="margin-top:12px"><div><b>' + m.posts + '</b>本月探店帖</div><div><b>' + m.redeems + '</b>本月核销单</div>' +
+    '<div><b>' + fmt(m.gmv) + '</b>带来消费</div><div><b>' + fmt(m.commission) + '</b>预计佣金</div></div>' +
+    (D.pending_posts ? '<p class="tip">另有 ' + D.pending_posts + ' 篇关联店铺的帖子在审核中，通过后计入。</p>' : '') + '</div>';
+  h += '<div class="card"><h2>我的达人码</h2><div class="td-code">' + esc(D.code) + '</div>' +
+    '<p class="tip" style="margin:0">把下面店铺的专属链接发给朋友，或者直接分享你的探店帖：朋友领券、到店核销后，记到你的名下。</p></div>';
+  h += '<div class="card"><h2>🧭 我的探店足迹<small>' + D.footprint.length + ' 家好店</small></h2>' +
+    (D.footprint.length ? D.footprint.map(function(s){
+      return '<div class="td-rec"><a class="td-shopln" href="' + esc(s.url) + '"><span class="ph"' + (s.photo ? ' style="background-image:url(\'' + esc(s.photo) + '\')"' : '') + '>' + (s.photo ? '' : '🏪') + '</span>' +
+        '<span class="t"><b>' + esc(s.name) + '</b><small>' + esc(s.area) + ' · ' + s.posts + ' 篇探店 · ' + esc((s.last || '').slice(0, 10)) + '</small></span></a>' +
+        (s.has_offer ? '<button type="button" class="btn sm ghost" style="margin-top:6px" data-copy="' + esc(s.link) + '">复制我的专属领券链接</button>' : '<div class="tip" style="margin-top:4px">这家店还没有上架达人券</div>') + '</div>';
+    }).join('') : '<div class="td-empty">还没有探店足迹。去一家旅韩助手上的店，发帖时点「关联探店店铺」选这家店，发布后这里就会出现。</div>') +
+    '<a class="btn primary block" style="margin-top:12px" href="/community/new">去发探店帖</a>' +
+    '<a class="btn ghost block" style="margin-top:8px" href="/creator/' + D.user.id + '/footprint">查看我的公开足迹页</a></div>';
+  h += '<div class="card"><h2>核销记录<small>只记账，月底人工结算</small></h2>' +
+    (D.records.length ? D.records.map(function(r){
+      return '<div class="td-rec"><b>' + esc(r.shop) + '</b> · ' + esc(r.title) + '<br><span style="color:var(--sub)">' + esc(r.time) + ' · 消费 ' + fmt(r.spend_krw) +
+        ' · Lv' + r.level + ' ' + r.pct + '% · 佣金 <b style="color:#C2410C">' + fmt(r.commission_krw) + '</b> · ' + esc(r.settle) + '</span></div>';
+    }).join('') : '<div class="td-empty">还没有核销记录。朋友从你的帖子领券、到店被店员核销后，会显示在这里。</div>') + '</div>';
+  h += rulesHtml(D.levels, D.rights, D.level);
+  box.innerHTML = h;
+  box.querySelectorAll('[data-copy]').forEach(function(b){ b.onclick = function(){ LH.copyText(b.getAttribute('data-copy'), '专属链接已复制'); }; });
+  if (location.hash === '#guide'){ var g = document.getElementById('guide'); if (g) g.scrollIntoView(); }
+})();
+function rulesHtml(levels, rights, lv){
+  var esc = LH.esc;
+  var h = '<div class="card"><h2>等级权益</h2><div class="lv-rights">' + rights.map(function(r){
+    var un = lv >= r.lv;
+    var inner = '<span class="lk">' + (un ? '✅' : '🔒') + '</span><span class="i">' + r.icon + '</span>' + esc(r.name) + '<small>' + (un ? esc(r.desc) : 'Lv' + r.lv + ' 解锁') + '</small>';
+    return r.href && un ? '<a class="r" href="' + esc(r.href) + '" style="text-decoration:none">' + inner + '</a>' : '<div class="r' + (un ? '' : ' locked') + '">' + inner + '</div>';
+  }).join('') + '</div></div>';
+  h += '<div class="card"><h2>等级规则</h2><table class="lv-table"><thead><tr><th>等级</th><th>本月探店</th><th>本月有核销的店</th><th>佣金比例</th></tr></thead><tbody>' +
+    levels.map(function(x){ return '<tr' + (x.lv === lv ? ' class="on"' : '') + '><td>Lv' + x.lv + '</td><td>≥ ' + x.shops + ' 家</td><td>≥ ' + x.redeem_shops + ' 家</td><td>' + x.pct + '%</td></tr>'; }).join('') +
+    '</tbody></table><p class="tip">「探店」= 发布并公开的帖子关联了这家店，同一家店多篇只算 1 家；「有核销的店」= 有顾客用你的达人券在这家店被店员核销。按韩国时间自然月统计，本月达标即时升级，上月达到的等级本月保留。佣金 = 顾客实际消费金额 × 核销当时你的等级比例，比例由平台设置，月底人工核对后结算；退单或撤销的核销不计。</p></div>';
+  h += '<div class="card" id="guide"><h2>📘 升级攻略</h2><ol class="lv-steps">' +
+    '<li>在「商业服务」里找一家已入驻的店，到店真实体验（拍照、拍菜单、记下怎么走）。</li>' +
+    '<li>点底部「＋发布」，写探店笔记，在「关联探店店铺」里搜到这家店选上，再发布。</li>' +
+    '<li>发布后店铺页「谁来探过」会出现你，个人主页会出现「探店足迹 N家好店」。</li>' +
+    '<li>店铺上架了达人券，你的帖子下面就会出现「领取」。把帖子或专属领券链接分享给朋友。</li>' +
+    '<li>朋友到店出示券码，店员扫码核销并填写消费金额，这一单就算你的核销，自动计入等级和佣金。</li></ol>' +
+    '<p class="tip">请真实探店、如实描述，不要刷单、互领或代领；自己不能领自己推广的券，商家不能推广自己的店。发现造假会取消等级并不结算佣金。</p></div>';
+  return h;
+}
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

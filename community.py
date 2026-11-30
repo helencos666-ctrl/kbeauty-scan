@@ -595,6 +595,8 @@ def db():
                         cur.execute(MIGRATE_DAZI)
                         from premium_promo import MIGRATE_PREMIUM_PROMO
                         cur.execute(MIGRATE_PREMIUM_PROMO)
+                        from tandian import MIGRATE_TANDIAN
+                        cur.execute(MIGRATE_TANDIAN)
                     ensure_bot(conn)
                     from chicken import ensure_chicken_shops
                     ensure_chicken_shops(conn)
@@ -2029,7 +2031,7 @@ async def api_new_post(req: Request, board: str = Form(""), title: str = Form(""
                        merchant_cat: str = Form(""), topics: str = Form(""), area: str = Form(""),
                        place: str = Form(""), show_cat: str = Form(""),
                        spot_name: str = Form(""), spot_area: str = Form(""),
-                       avg_price: str = Form(""),
+                       avg_price: str = Form(""), td_shop: str = Form(""),
                        images: list[UploadFile] = File(default=[])):
     csrf(req)
     cl = req.headers.get("content-length")
@@ -2167,6 +2169,9 @@ async def api_new_post(req: Request, board: str = Form(""), title: str = Form(""
         for i, (big, th, w, h) in enumerate(processed):
             q(conn, "INSERT INTO c_images(post_id,pos,data,thumb,width,height) VALUES (%s,%s,%s,%s,%s,%s)",
               (row["id"], i, big, th, w, h))
+        if isinstance(td_shop, str) and td_shop.strip() and not listing:   # 探店：关联已入驻店铺（与发帖同一事务，店铺无效则整帖不发）
+            from tandian import link_post
+            link_post(conn, row["id"], u["id"], td_shop)
     if status == "pending" and (board in MERCHANT_BOARDS or cat):
         return {"ok": True, "id": row["id"], "pending": True,
                 "message": "活动已提交，管理员审核通过后公开（一般 1 个工作日内）。审核期间可在「我的帖子」查看状态。"}

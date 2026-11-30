@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>探店足迹 · 旅韩助手</title>
+<meta name="description" content="达人去过的好店与探店笔记">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/community.css?v=105">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
+</head>
+<body class="td-page">
+<header>
+  <p style="margin:0 0 6px"><a href="/community" id="back">← 返回</a></p>
+  <h1 id="hname">🧭 探店足迹</h1>
+  <p id="hsub">加载中…</p>
+</header>
+<main>
+  <div id="box"><div class="card">加载中…</div></div>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me on" aria-current="page"><i>👤</i>我的</a>
+</nav>
+<script src="/static/community.js?v=105"></script>
+<script src="/static/tandian.js?v=105"></script>
+<script>
+(async function(){
+  var esc = LH.esc, box = document.getElementById('box');
+  var uid = +(location.pathname.match(/\/creator\/(\d+)/) || [0, 0])[1], d;
+  try { d = await LH.api('GET', '/api/td/users/' + uid + '/footprint'); }
+  catch(e){ box.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '</div></div>'; return; }
+  document.getElementById('back').href = '/community/u/' + uid;
+  document.getElementById('back').textContent = '← ' + d.user.nickname + ' 的主页';
+  document.getElementById('hname').textContent = '🧭 探店足迹 · ' + d.shops + '家好店';
+  document.getElementById('hsub').textContent = d.user.nickname + ' 去过的店和探店笔记';
+  document.title = d.user.nickname + ' 的探店足迹 · 旅韩助手';
+  box.innerHTML = '<div class="card">' + (d.items.length ? d.items.map(function(s){
+    return '<div class="td-rec"><a class="td-shopln" href="' + esc(s.url) + '"><span class="ph"' + ((s.cover || s.photo) ? ' style="background-image:url(\'' + esc(s.cover || s.photo) + '\')"' : '') + '>' + ((s.cover || s.photo) ? '' : '🏪') + '</span>' +
+      '<span class="t"><b>' + esc(s.name) + '</b><small>' + esc(s.area) + ' · ' + s.posts + ' 篇探店 · ' + esc((s.last || '').slice(0, 10)) + '</small></span><span>›</span></a>' +
+      '<a href="/community/post/' + s.last_post + '" style="display:block;margin:6px 0 0 62px;font-size:13px;color:var(--primary)">📝 ' + esc(s.last_title || '查看探店笔记') + '</a></div>';
+  }).join('') : '<div class="td-empty">还没有探店足迹。</div>') + '</div>';
+})();
+</script>
+<script src="/static/pwa.js?v=105" defer></script>
+</body>
+</html>

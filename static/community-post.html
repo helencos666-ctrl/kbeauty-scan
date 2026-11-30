@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/static/pwa.css?v=105">
 <link rel="stylesheet" href="/static/community.css?v=105">
 <link rel="stylesheet" href="/static/chat.css?v=105">
+<link rel="stylesheet" href="/static/tandian.css?v=105">
 </head>
 <body class="post-page no-hero">
 <a class="pback" href="/community" aria-label="返回">‹</a>
@@ -23,6 +24,7 @@
   <div class="pwrap">
   <div id="warn"></div>
   <div id="post"><div class="skel" aria-busy="true" aria-label="加载中"><div class="skel-card"><i class="sk h w90"></i><i class="sk w40"></i><i class="sk w90"></i><i class="sk w90"></i><i class="sk w60"></i></div></div></div>
+  <div id="tdBox"></div>
   <div id="cbox" style="display:none">
     <h2 id="ctitle">评论</h2>
     <div id="clist"></div>
@@ -334,6 +336,10 @@ async function load(opts){
   }
 }
 load();
+</script>
+<script src="/static/tandian.js?v=105"></script>
+<script>
+(function(){ var m = location.pathname.match(/\/community\/post\/(\d+)/); if (m && window.TD) TD.postCard(+m[1], document.getElementById('tdBox')); })();
 </script>
 <script src="/static/pwa.js?v=105" defer></script>
 </body>
