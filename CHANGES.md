@@ -8,6 +8,14 @@
 - `/healthz/deep` 增加 `tandian` 检查（数据表可读）。
 - 测试：test/test_tandian.py（73 项，本机 Postgres 测试库）、test/tandian_browser_e2e.py（本机全流程 24 项；`--live URL` 线上只读检查）；verify_site_e2e.py 增加新页面与入口检查。
 
+## 2026-12-01 明洞内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 3 条：南山缆车（남산케이블카，landmark）、首尔市立美术馆（서울시립미술관，landmark）、贞洞路（德寿宫石墙路／정동길·덕수궁 돌담길，landmark）；static/food.json 新增明洞街头小吃街（명동 길거리 음식，street，area_id: myeongdong）与奖忠洞猪脚街（장충동 족발골목，street，area_id: myeongdong）。地点按 VisitSeoul 官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 9 张实景照片，8 张来自 Wikimedia Commons 自由授权（CC BY 2.0 / CC BY 3.0 / CC BY-SA 2.0 / CC BY-SA 4.0）、1 张为韩国观光公社 KOGL Type 1；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 咖啡与购物本轮未新增：明洞已有咖啡、服饰与百货条目，未找到新的独立咖啡店／商场门店的自由授权实景照，按规则跳过；酒店没有数据文件，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-01 卡片（明洞圣诞灯饰路线、留学生外卖打工提醒），原有 26 张卡片输出不变（md5 核对）。
+- official_daily.json 追加 2026-12-01 两条官方帖（board: daily）：12月明洞看圣诞灯饰怎么逛、留学生别碰「借名送外卖」。
+
 ## 2026-11-30 釜山内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 4 条：广安大桥（광안대교，landmark）、釜山电影殿堂（영화의전당，landmark）、二妓台海岸步道（이기대，nature）、联合国纪念公园（유엔기념공원，landmark）；static/food.json 新增密拉克市场（Millac the Market／밀락더마켓，street，area_id: gwangalli）；static/shopping-stores.json 新增光复路文化时尚街（광복로패션거리，fashion，area_id: nampo）。地点按 VisitBusan 官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。

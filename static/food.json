@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3099,6 +3099,69 @@
         "/static/food-photos/millac-the-market-night.jpg"
       ],
       "photo_credit": "照片：Sgroey / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "myeongdong-street-food",
+      "name_zh": "明洞街头小吃街",
+      "name_ko": "명동 길거리 음식",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 明洞",
+      "category": "street",
+      "cuisine": "街头小吃 / 鱼糕 / 糖饼等",
+      "desc": "明洞主街和旁边几条巷子在傍晚后摆出一排小吃车，鱼糕、炒年糕、紫菜包饭、鸡蛋面包、烤串和糖饼都能找到，边走边吃的人很多。摊位集中在明洞站 6 号出口到明洞艺术剧场、乐天 Young Plaza 一带，白天是普通商店街，天黑后灯牌和小吃车一起亮起来。想一次尝几种口味，可以几个人分着买。",
+      "transport": "地铁 4 号线明洞站（명동역）6 号出口出来就是主街；2 号线乙支路入口站（을지로입구역）5、6 号出口步行也近。",
+      "tips": [
+        "先看摊前标价再点，现金和刷卡各摊不同。",
+        "周末和圣诞灯饰期间人挤，拿热食时注意别烫到。",
+        "街边垃圾桶不多，随身带个小袋装垃圾。",
+        "同样的东西不同摊位价格可能不同，先走一圈再买。"
+      ],
+      "station": "명동역",
+      "price": "₩",
+      "area_id": "myeongdong",
+      "hours": "小吃摊多在傍晚到夜间出摊，具体时间各摊不同，雨天可能减少。",
+      "address": "서울 중구 명동8길 일대",
+      "map_query": "명동 길거리 음식",
+      "source_note": "查阅 2026-12-01。VisitSeoul 明洞页面写明明洞主街与巷弄晚上有不少小吃摊、可以逛夜市，并给出明洞 8 街地址；摊位位置和出摊时间以现场为准。",
+      "source_url": "https://chinese.visitseoul.net/attractions/%E6%98%8E%E6%B4%9E/CNP000067",
+      "cover": "/static/food-photos/myeongdong-street-food-cover.jpg",
+      "photos": [
+        "/static/food-photos/myeongdong-street-food-cover.jpg",
+        "/static/food-photos/myeongdong-street-food-day.jpg"
+      ],
+      "photo_credit": "照片：Sgroey / Wikimedia Commons / CC BY-SA 4.0；Wpcpey / Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "id": "jangchung-dong-jokbal",
+      "name_zh": "奖忠洞猪脚街",
+      "name_ko": "장충동 족발골목",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 奖忠洞",
+      "category": "street",
+      "cuisine": "猪脚 / 绿豆煎饼",
+      "desc": "东国大学站旁边的一条猪脚街，从奖忠体育馆一带一直排到巷子里，几十家店卖酱猪脚、辣猪脚和绿豆煎饼。猪脚切好端上来，配生菜、蒜片和虾酱，几个人分一份比较合适；有的店还会送饺子汤或面条。这里由比赛散场后吃饭的习惯发展起来，晚上比白天热闹，打包带走的人也不少。",
+      "transport": "地铁 3 号线东国大学站（동국대입구역）3 号出口步行约 150 米；从明洞坐地铁或打车过来都不远。",
+      "tips": [
+        "各家分量和辣度不同，点单前先问清一份够几个人。",
+        "猪脚凉了口感会变，端上来趁热吃。",
+        "晚饭时段常要等位，可以先在巷口看哪家排队短。",
+        "附近坡道多，雨后地面滑。"
+      ],
+      "station": "동국대입구역",
+      "price": "₩₩",
+      "area_id": "myeongdong",
+      "hours": "各店营业时间不同，多数从午后营业到深夜，以店门口公示为准。",
+      "address": "서울 중구 장충단로 175 (장충동1가)",
+      "map_query": "장충동 족발골목",
+      "source_note": "查阅 2026-12-01。VisitSeoul「奖忠洞猪脚街」页面写明地址、东国大学站 3 号出口步行 150 米、街区由奖忠体育馆观赛人群带动，除猪脚还有绿豆煎饼和葱煎饼。",
+      "source_url": "https://chinese.visitseoul.net/dongdaemun-around/%E5%A5%96%E5%BF%A0%E6%B4%9E%E7%8C%AA%E8%84%9A%E8%A1%97/CNP029047",
+      "cover": "/static/food-photos/jangchung-dong-jokbal-cover.jpg",
+      "photos": [
+        "/static/food-photos/jangchung-dong-jokbal-cover.jpg"
+      ],
+      "photo_credit": "照片：韩国观光公社 Lee Bumsu / Wikimedia Commons / KOGL Type 1"
     }
   ],
   "areas": [

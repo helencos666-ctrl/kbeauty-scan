@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3027,6 +3027,90 @@
         "/static/attraction-photos/un-memorial-cemetery-hall.jpg"
       ],
       "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0"
+    },
+    {
+      "id": "namsan-cable-car",
+      "name_zh": "南山缆车",
+      "name_ko": "남산케이블카",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 小波路 / 南山",
+      "category": "landmark",
+      "desc": "从明洞一侧上南山的空中缆车，山脚站发车后跨过树坡，约 3 分钟到山顶附近的站，出站走几步就是南山公园和 N 首尔塔下的广场。车厢里能看到明洞、市厅一带的楼群，秋天山坡有红叶，冬天偶尔有积雪。想省体力，或带长辈、小孩上山，坐缆车比较省事；天气晴朗时山顶视野更远。",
+      "transport": "地铁 4 号线明洞站（명동역）4 号出口步行约 570 米到山脚站；也可从会贤站方向或南山步道走上来。",
+      "tips": [
+        "每天 10:00–23:00，周末可能延长，出发前看官方公告。",
+        "傍晚到夜间排队较长，想赶日落就提前到售票处。",
+        "车厢内不要倚门，上下车听从工作人员安排。",
+        "山顶风大，冬天多带一件外套。"
+      ],
+      "station": "명동역",
+      "hours": "每天 10:00–23:00；周末可能延长，以现场和官网公告为准。",
+      "fee": "需购票；往返和单程票价不同，以售票处与官网公示为准。",
+      "address": "서울 중구 소파로 83",
+      "map_query": "남산케이블카",
+      "cover": "/static/attraction-photos/namsan-cable-car-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/namsan-cable-car-cover.jpg",
+        "/static/attraction-photos/namsan-cable-car-cabin.jpg"
+      ],
+      "photo_credit": "照片：Jean & Nathalie、Andrew Bell / Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "id": "seoul-museum-of-art",
+      "name_zh": "首尔市立美术馆",
+      "name_ko": "서울시립미술관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 德寿宫街",
+      "category": "landmark",
+      "desc": "德寿宫石墙路旁的美术馆，主馆由旧大法院建筑改建，石阶、拱门和砖墙都保留下来，门口常能看到排队看展的人。馆内以韩国近现代美术和国内外特展为主，展厅分布在几层，另有艺术商店和咖啡区。看完展可以顺着石墙路走到贞洞、市厅或德寿宫，安排半天比较从容。",
+      "transport": "地铁 1、2 号线市厅站（시청역）10 号出口步行约 260 米；从德寿宫石墙路走过来也只要几分钟。",
+      "tips": [
+        "周一闭馆，1 月 1 日也闭馆。",
+        "周二至周四 10:00–20:00，周五到 21:00；周末和公休日按季节调整，出发前看官网。",
+        "常设展免费，特展是否收费看展讯。",
+        "周末下午人多，平日更安静。"
+      ],
+      "station": "시청역",
+      "hours": "周二–周四 10:00–20:00；周五 10:00–21:00；周六、周日及公休日 3–10 月 10:00–19:00、11–2 月 10:00–18:00；周一闭馆。",
+      "fee": "常设展免费；特展以展讯为准。",
+      "address": "서울 중구 덕수궁길 61",
+      "map_query": "서울시립미술관",
+      "cover": "/static/attraction-photos/seoul-museum-of-art-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-museum-of-art-cover.jpg",
+        "/static/attraction-photos/seoul-museum-of-art-plaza.jpg"
+      ],
+      "photo_credit": "照片：Jinho Jung / Wikimedia Commons / CC BY-SA 2.0；Ollie Palmer / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "jeongdong-gil",
+      "name_zh": "贞洞路（德寿宫石墙路）",
+      "name_ko": "정동길 (덕수궁 돌담길)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 贞洞",
+      "category": "landmark",
+      "desc": "沿着德寿宫石墙延伸的散步路，从市厅站一侧一直走到贞洞剧场和旧使馆建筑一带。路两边是高大的银杏和槐树，石墙、红砖建筑和教堂交替出现，秋天落叶铺满地面，晚上路灯打在石墙上也很好看。周边有首尔市立美术馆、贞洞剧场和小咖啡店，适合把看展、散步和吃饭排在一起。",
+      "transport": "地铁 1、2 号线市厅站（시청역）1 号出口步行约 170 米进入石墙路；从德寿宫正门或首尔市立美术馆也能接上。",
+      "tips": [
+        "道路全天开放、免费，不必买德寿宫门票也能走。",
+        "银杏变黄的 10 月下旬到 11 月人比较多，工作日早上更安静。",
+        "部分路段有自行车和车辆通行，拍照时靠边站。",
+        "周边是使馆区，不要对着办公区域拍摄。"
+      ],
+      "station": "시청역",
+      "hours": "全天开放；路灯照明以现场为准。",
+      "fee": "免费",
+      "address": "서울 중구 세종대로19길 24 (정동)",
+      "map_query": "정동길 덕수궁 돌담길",
+      "cover": "/static/attraction-photos/jeongdong-gil-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeongdong-gil-cover.jpg",
+        "/static/attraction-photos/jeongdong-gil-night.jpg"
+      ],
+      "photo_credit": "照片：Joongwon Lee (SKKU DOA) / Wikimedia Commons / CC BY-SA 4.0；Sungslim / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }
