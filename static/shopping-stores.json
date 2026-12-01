@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -873,6 +873,36 @@
         "/static/shop-photos/gwangbok-ro-fashion-street-night.jpg"
       ],
       "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "hongdae-r3-fashion-street",
+      "name_zh": "弘大R3时尚街",
+      "name_ko": "홍대 R3 패션거리",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "area_id": "hongdae",
+      "category": "fashion",
+      "desc": "弘大入口站9号出口附近的R3区域，是弘大一带比较集中的服饰和美妆街区。除了常见品牌，近年多了卖Y2K、芭蕾风等潮流单品的小店，橱窗和门口装置常换，拍照的人不少。巷子不宽，店与店挨得近，适合安排一两个小时慢慢逛；逛完可以往R1、R2或延南洞走。",
+      "transport": "地铁2号线、京义中央线、机场铁路弘大入口站（홍대입구역）9号出口步行约350米。",
+      "tips": [
+        "周末和傍晚人多，试衣间可能要排队。",
+        "结账前问清退税是当场退还是机场退。",
+        "部分小店只收现金或特定支付方式，先看柜台提示。",
+        "巷子里有车辆和配送车进出，走路靠边。"
+      ],
+      "station": "홍대입구역",
+      "hours": "街区全天可走；各店营业时间不同，以店门口公示为准。",
+      "address": "서울 마포구 서교동 365-9",
+      "map_query": "홍대 R3 패션거리",
+      "source_note": "查阅 2026-12-02。VisitSeoul 中文「弘大R3时尚街」页面（更新 2026-08-31）写明R3为时尚购物区域，聚集服装与化妆品卖场，近年Y2K、芭蕾风等潮流店铺增多；地址西桥洞365-9，弘大入口站9号出口约350米。",
+      "source_url": "https://chinese.visitseoul.net/shopping/HONGDAE-R3/CNPc8w958",
+      "cover": "/static/shop-photos/hongdae-r3-fashion-street-cover.jpg",
+      "photos": [
+        "/static/shop-photos/hongdae-r3-fashion-street-cover.jpg",
+        "/static/shop-photos/hongdae-r3-fashion-street-night.jpg"
+      ],
+      "photo_credit": "照片：U0894629 / Wikimedia Commons / CC BY-SA 4.0；lumoplank / Wikimedia Commons / CC0"
     }
   ]
 }

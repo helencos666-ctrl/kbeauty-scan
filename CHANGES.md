@@ -1,3 +1,11 @@
+## 2026-12-02 弘大内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 4 条：弘大R1红色文化市场（홍대 R1 레드로드，landmark）、弘大R2街头表演街（홍대 R2 거리공연 거리，landmark）、弘益文化公园／弘大游乐场（홍익문화공원·홍대 놀이터，nature）、延南洞（연남동，landmark）；static/shopping-stores.json 新增 1 条：弘大R3时尚街（홍대 R3 패션거리，fashion，area_id: hongdae）。地点按 VisitSeoul 官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 9 张实景照片（5 个条目共 9 个文件），均为 Wikimedia Commons 自由授权（CC0 / CC BY 2.0 kr / CC BY-SA 3.0 / CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食与咖啡：弘大、延南、合井已有餐饮条目，未找到同时有官方页面与自由授权实景照的新餐厅或独立咖啡店；候选咖啡店有的已停业、有的只有柜台照，按规则跳过。AK PLAZA 弘大也没有可用授权照，未新增。
+- scripts/gen_official_daily_images.py 新增两张 12-02 卡片（首尔冬夜看灯路线、弘大平安夜提醒），原有 28 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-02 两条官方帖（board: daily）：12月首尔免费夜游时间表、平安夜去弘大怎么玩不踩雷。
+
 ## 达人探店：探店足迹 · 达人专属券核销 · 达人等级（2026-11-30）
 
 参考抖音本地生活「探店 + 团购券 + 视频带货力」，做了一个简化版（新模块 `tandian.py`，数据库只做加法：新增 c_td_links / c_td_creators / c_td_offers / c_td_claims / c_td_log 五张表，`c_settings['td_levels']` 存等级配置）。

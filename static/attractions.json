@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3111,6 +3111,117 @@
         "/static/attraction-photos/jeongdong-gil-night.jpg"
       ],
       "photo_credit": "照片：Joongwon Lee (SKKU DOA) / Wikimedia Commons / CC BY-SA 4.0；Sungslim / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "hongdae-r1-red-market",
+      "name_zh": "弘大R1红色文化市场",
+      "name_ko": "홍대 R1 레드로드",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "category": "landmark",
+      "desc": "弘大入口站8号出口附近的街区，属于长约2公里的「红色街（RED ROAD）」中的R1段。这里把复古店铺、漫画、传统游戏体验和跳蚤市场放在一起，周末和傍晚常有街头表演，巷子里能看到旧海报、霓虹灯和手作摊位。面积不大，适合和R2表演街、R3时尚街连着走，逛完再去延南洞或合井吃晚饭。",
+      "transport": "地铁2号线、京义中央线、机场铁路弘大入口站（홍대입구역）8号出口步行约220米。",
+      "tips": [
+        "市集、演出和体验活动的时间不固定，出发前看现场公告或 VisitSeoul 页面。",
+        "巷子窄，周末傍晚人多，背包往前背。",
+        "逛摊位先问价，手作商品不一定能刷卡。",
+        "周边是居民和店铺混住的街区，晚上放低音量。"
+      ],
+      "station": "홍대입구역",
+      "hours": "街区全天可走；市集、演出与体验活动多在下午到晚上，具体以现场和官方公告为准。",
+      "fee": "免费（个别体验或手作商品另计）",
+      "address": "서울 마포구 서교동 348-24",
+      "map_query": "홍대 R1 레드로드",
+      "cover": "/static/attraction-photos/hongdae-r1-night.jpg",
+      "photos": [
+        "/static/attraction-photos/hongdae-r1-night.jpg",
+        "/static/attraction-photos/hongdae-r1-street.jpg"
+      ],
+      "photo_credit": "照片：Ken Eckert / Wikimedia Commons / CC BY-SA 4.0；Striker9498 / Wikimedia Commons / CC0"
+    },
+    {
+      "id": "hongdae-r2-busking-street",
+      "name_zh": "弘大R2街头表演街",
+      "name_ko": "홍대 R2 거리공연 거리",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "category": "landmark",
+      "desc": "从弘大入口站8号出口往弘益大学方向走，就是R2「街头表演街」。这条以行人为主的街道上，流行乐、舞蹈、魔术和哑剧轮番出现，演出者需要提前登记，所以时间相对固定。春秋旅游旺季还会有传统文化体验活动。路边是店铺和咖啡店，走累了可以停下来看一场，再继续往R1或R3逛。",
+      "transport": "地铁2号线、京义中央线、机场铁路弘大入口站（홍대입구역）8号出口步行约170米。",
+      "tips": [
+        "演出多在下午到晚上，遇到喜欢的表演，站到划定的观看区，不要挡住通道。",
+        "打赏随个人意愿，准备少量现金更方便。",
+        "周末和节假日人多，约好走散后的集合点。",
+        "拍照前先看演出者是否介意，不要开闪光灯贴近拍。"
+      ],
+      "station": "홍대입구역",
+      "hours": "街区全天可走；演出时间以现场和登记公告为准。",
+      "fee": "免费",
+      "address": "서울 마포구 서교동 347-20",
+      "map_query": "홍대 R2 거리공연 거리",
+      "cover": "/static/attraction-photos/hongdae-r2-street.jpg",
+      "photos": [
+        "/static/attraction-photos/hongdae-r2-street.jpg",
+        "/static/attraction-photos/hongdae-r2-aerial.jpg"
+      ],
+      "photo_credit": "照片：Striker9498 / Wikimedia Commons / CC0；IMKSv / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "hongik-culture-park",
+      "name_zh": "弘益文化公园（弘大游乐场）",
+      "name_ko": "홍익문화공원 (홍대 놀이터)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "category": "nature",
+      "desc": "弘益大学正门对面的旧「弘大游乐场」，2025年12月完成环境改善后，以「绘画小镇」的名字重新开放：一边是仍可散步、坐下来的公园，一边是绘画小镇创作中心和共享画室，会办展览和工作坊。白天有附近居民遛狗、学生坐着聊天，天气好时草地上有人铺垫子。想安静看展或找个地方歇脚，可以顺路进来。",
+      "transport": "地铁6号线上水站（상수역）1号出口步行约550米；从弘大入口站或弘益大学正门走过来约10分钟。",
+      "tips": [
+        "公园全天开放；创作中心 09:00–18:00，共享画室 13:00–18:00。",
+        "展览和工作坊安排会变，进门前看门口告示。",
+        "草地和步道分开使用，铺垫子不要挡住通道。",
+        "旁边是住宅和学校，晚上放低音量。"
+      ],
+      "station": "상수역",
+      "hours": "公园全天开放；绘画小镇创作中心 09:00–18:00、共享画室 13:00–18:00。",
+      "fee": "免费",
+      "address": "서울 마포구 와우산로21길 19-3",
+      "map_query": "홍익문화공원",
+      "cover": "/static/attraction-photos/hongik-culture-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hongik-culture-park-cover.jpg"
+      ],
+      "photo_credit": "照片：Michaela den / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "yeonnam-dong",
+      "name_zh": "延南洞",
+      "name_ko": "연남동",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 延南",
+      "category": "landmark",
+      "desc": "弘大入口站3号出口往京义线林荫道方向走进去，就是延南洞。巷子里多是旧住宅改的咖啡店、面包店和小餐馆，外墙、院子和招牌各有各的样子；中间的延中央公园（Yeontral Park）有一段草地和步道，天气好时有人铺垫子坐着。这里适合慢慢走，不要赶景点：选一家店坐下，再沿林荫道散步到望远或合井。",
+      "transport": "地铁2号线、京义中央线、机场铁路弘大入口站（홍대입구역）3号出口步行约5分钟进入延南洞。",
+      "tips": [
+        "巷子窄，部分是住宅区，晚上说话放低音量。",
+        "各店休息日不同，想去某一家先看门口营业牌。",
+        "周末下午咖啡店常要等位，平日更从容。",
+        "公园草地可以坐，但不要把垫子铺在步道中间。"
+      ],
+      "station": "홍대입구역",
+      "hours": "街区全天可走；各店营业时间不同，以店门口公示为准。",
+      "fee": "免费",
+      "address": "서울 마포구 연남동 일대",
+      "map_query": "연남동",
+      "cover": "/static/attraction-photos/yeonnam-dong-alley.jpg",
+      "photos": [
+        "/static/attraction-photos/yeonnam-dong-alley.jpg",
+        "/static/attraction-photos/yeonnam-dong-park.jpg"
+      ],
+      "photo_credit": "照片：azer0 / Wikimedia Commons / CC BY 2.0 kr"
     }
   ]
 }
