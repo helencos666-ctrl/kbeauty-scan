@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -903,6 +903,36 @@
         "/static/shop-photos/hongdae-r3-fashion-street-night.jpg"
       ],
       "photo_credit": "照片：U0894629 / Wikimedia Commons / CC BY-SA 4.0；lumoplank / Wikimedia Commons / CC0"
+    },
+    {
+      "id": "shinsegae-gangnam",
+      "name_zh": "新世界百货江南店",
+      "name_ko": "신세계백화점 강남점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦",
+      "area_id": "gangnam",
+      "category": "fashion",
+      "desc": "高速客运站旁的大型百货，地下通道和地铁3号线直接相连，下雨天不用出地面。一层中庭挑高到天花板，走欧式装修路线，名品、化妆品、服饰和食品馆分层排列，楼上还有餐厅和咖啡店。年末前后馆内外会做灯饰和节日布置，和西来村、高速客运站地下商街可以连着逛。",
+      "transport": "地铁3号线高速客运站（고속터미널역）地下连接通道直达；7号线、9号线也可到高速客运站。",
+      "tips": [
+        "营业时间 10:30–20:00，延长营业日到20:30；餐厅 11:00–21:30。",
+        "春节和中秋当天休馆，出行前看官网公告。",
+        "地下通道出口多，先记好自己从哪个方向进来。",
+        "退税在店内服务台办理，所需材料和流程以现场说明为准。"
+      ],
+      "station": "고속터미널역",
+      "hours": "每天 10:30–20:00，延长营业日至 20:30；餐厅 11:00–21:30；春节、中秋当天休馆，以官网公告为准。",
+      "address": "서울 서초구 신반포로 176 (반포동)",
+      "map_query": "신세계백화점 강남점",
+      "tax_refund": "店内设退税服务，办理方式以服务台说明为准",
+      "source_note": "查阅 2026-12-03。首尔市官方旅游网站 VisitSeoul 韩文页「신세계백화점 강남점」写明地址 서초구 신반포로 176、地铁3号线高速客运站地下连接通道、营业 10:30–20:00（延长至20:30）、餐厅 11:00–21:30、春节与中秋休馆；页面提到一层中庭为欧式装修。",
+      "source_url": "https://korean.visitseoul.net/shopping/신세계백화점-강남점/KOP009575",
+      "cover": "/static/shop-photos/shinsegae-gangnam-cover.jpg",
+      "photos": [
+        "/static/shop-photos/shinsegae-gangnam-cover.jpg"
+      ],
+      "photo_credit": "照片：바리반디 / Wikimedia Commons / CC BY-SA 2.0 kr"
     }
   ]
 }

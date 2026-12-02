@@ -1,3 +1,11 @@
+## 2026-12-03 江南内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 4 条：首尔艺术殿堂（예술의전당，landmark）、国立国乐院（국립국악원，landmark）、COEX水族馆（코엑스 아쿠아리움，landmark）、西来村／小法国（서래마을，landmark）；static/shopping-stores.json 新增 1 条：新世界百货江南店（신세계백화점 강남점，fashion，area_id: gangnam）。地点按 VisitSeoul 官方页核对（中文、英文、韩文页面）；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 8 张实景照片（5 个条目），均为 Wikimedia Commons 自由授权（CC BY-SA 2.0、CC BY-SA 2.0 kr、CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食与咖啡：江南、瑞草已有餐饮条目，候选美食街／市场／独立咖啡店没有「该店本身」的自由授权实景照，按规则跳过；酒店没有数据文件，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-03 卡片（KTX 罢工预告与退改提醒、便利店即时退税），原有 28 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-03 两条官方帖：12月中旬要坐KTX跨城（board: pit）、便利店也能退税（board: daily）。
+
 ## 2026-12-02 弘大内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 4 条：弘大R1红色文化市场（홍대 R1 레드로드，landmark）、弘大R2街头表演街（홍대 R2 거리공연 거리，landmark）、弘益文化公园／弘大游乐场（홍익문화공원·홍대 놀이터，nature）、延南洞（연남동，landmark）；static/shopping-stores.json 新增 1 条：弘大R3时尚街（홍대 R3 패션거리，fashion，area_id: hongdae）。地点按 VisitSeoul 官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。

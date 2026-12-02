@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3222,6 +3222,117 @@
         "/static/attraction-photos/yeonnam-dong-park.jpg"
       ],
       "photo_credit": "照片：azer0 / Wikimedia Commons / CC BY 2.0 kr"
+    },
+    {
+      "id": "seoul-arts-center",
+      "name_zh": "首尔艺术殿堂",
+      "name_ko": "예술의전당",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 瑞草",
+      "category": "landmark",
+      "desc": "南部客运站附近的综合艺术中心，院里分布着歌剧院、音乐厅、Hangaram 美术馆、Hangaram 设计美术馆和首尔书法博物馆。建筑体量大，户外广场有台阶、雕塑和成排的树，演出日傍晚能看到陆续进场的观众。看演出或展览之外，也可以只在广场走走，再去附近吃饭；和良才川、献仁陵可以排在同一天。",
+      "transport": "地铁3号线南部客运站（남부터미널역）4-2号出口步行约654米。",
+      "tips": [
+        "演出和展览分开售票，想看哪一场先查当天的场次。",
+        "演出日晚上人流集中，提前十几分钟到，找入口和取票处。",
+        "广场和室外空间可以自由走动，进馆看展需要门票。",
+        "院内停车按小时收费，坐地铁过来更省事。"
+      ],
+      "station": "남부터미널역",
+      "hours": "户外广场全天可走；各场馆按演出和展览场次开放，时间以官网和现场公告为准。",
+      "fee": "户外广场免费；演出与展览需购票，票价和优惠以各场馆公告为准。",
+      "address": "서울 서초구 남부순환로 2406",
+      "map_query": "예술의전당",
+      "cover": "/static/attraction-photos/seoul-arts-center-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-arts-center-cover.jpg",
+        "/static/attraction-photos/seoul-arts-center-plaza.jpg"
+      ],
+      "photo_credit": "照片：Piotrus / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "national-gugak-center",
+      "name_zh": "国立国乐院",
+      "name_ko": "국립국악원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 瑞草",
+      "category": "landmark",
+      "desc": "瑞草区的传统音乐舞蹈机构，院内有演出场馆、国乐博物馆和教育空间，平时也办演出、讲座和体验课程。建筑是规整的石材立面，门口挂着「국립국악원」招牌，走进去能听到练习的声音。对韩国传统乐器、宫廷乐舞感兴趣的话，可以把这里和首尔艺术殿堂排在一起，安排半天。",
+      "transport": "地铁3号线南部客运站（남부터미널역）5号出口步行约1.1公里；也可坐公交到国乐院入口。",
+      "tips": [
+        "演出和博物馆的开放时间不同，出发前先看官网当天的安排。",
+        "部分演出需要提前订票，免费活动也可能要现场领号。",
+        "院内是教学和排练场所，经过练习室时放低音量。",
+        "上坡路段较多，夏天带水，穿好走的鞋。"
+      ],
+      "station": "남부터미널역",
+      "hours": "院区白天开放；演出、展览和博物馆时间各不相同，以官网和现场公告为准。",
+      "fee": "院区可自由进出；演出与部分展览需购票，以现场和官网说明为准。",
+      "address": "서울 서초구 남부순환로 2364",
+      "map_query": "국립국악원",
+      "cover": "/static/attraction-photos/national-gugak-center-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/national-gugak-center-cover.jpg"
+      ],
+      "photo_credit": "照片：Michael Comella / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "coex-aquarium",
+      "name_zh": "COEX水族馆",
+      "name_ko": "코엑스 아쿠아리움",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 三成",
+      "category": "landmark",
+      "desc": "COEX商场地下层的大型水族馆，分成几个主题区，展示水槽和繁殖水槽加起来有数百个，养着鲨鱼、鳐鱼、海龟和成群的小鱼。入口的圆柱水槽和头顶的水槽通道很好认，逛完可以直接上到星空图书馆或商场吃饭。冬天下雨、太冷的时候，这里是不用吹风的室内行程。",
+      "transport": "地铁9号线奉恩寺站（봉은사역）7号出口步行约13米；地铁2号线三成站（삼성역）也可经COEX商场进入。",
+      "tips": [
+        "每天10:00开门、20:00关门，19:00停止入场，节假日时间可能调整。",
+        "周末和寒暑假人多，想慢慢看可选工作日上午。",
+        "馆内光线偏暗，拍照前先看清是否允许使用闪光灯。",
+        "票种和优惠以官网和现场售票处为准，不必在路边买所谓折扣票。"
+      ],
+      "station": "봉은사역",
+      "hours": "每天 10:00–20:00，19:00 停止入场；节假日可能调整，以官网公告为准。",
+      "fee": "需购票；成人、儿童票价和优惠以官网和现场售票处为准。",
+      "address": "서울 강남구 영동대로 513 (COEX 지하)",
+      "map_query": "코엑스 아쿠아리움",
+      "cover": "/static/attraction-photos/coex-aquarium-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/coex-aquarium-cover.jpg",
+        "/static/attraction-photos/coex-aquarium-tanks.jpg"
+      ],
+      "photo_credit": "照片：Wpcpey / Wikimedia Commons / CC BY-SA 4.0；Manju shakya / CC BY-SA 4.0"
+    },
+    {
+      "id": "seorae-village",
+      "name_zh": "西来村（小法国）",
+      "name_ko": "서래마을",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦",
+      "category": "landmark",
+      "desc": "盘浦4洞的一片坡地街区，因为1985年首尔法国学校搬来，法国人逐渐聚集，街上开出面包店、咖啡店、葡萄酒吧和西式小馆，也被叫作「小法国」。主路两侧是店铺，拐进巷子会看到住宅、院墙和爬坡的小路，秋天银杏变黄时很好走。离高速客运站不远，适合和附近百货、汉江边安排在一起。",
+      "transport": "地铁3·7·9号线高速客运站（고속터미널역）5号或6号出口步行约880米。",
+      "tips": [
+        "街区是住宅和店铺混在一起，拍照时不要对着住户门口。",
+        "面包店和餐厅的休息日各不相同，想去某一家先看门口营业牌。",
+        "坡道多，拖行李或推婴儿车时走主路更省力。",
+        "周末早午餐时间常要等位，平日下午更从容。"
+      ],
+      "station": "고속터미널역",
+      "hours": "街区全天可走；各店营业时间不同，以店门口公示为准。",
+      "fee": "免费",
+      "address": "서울 서초구 서래로 32 (반포4동)",
+      "map_query": "서래마을",
+      "cover": "/static/attraction-photos/seorae-village-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seorae-village-cover.jpg",
+        "/static/attraction-photos/seorae-village-street.jpg"
+      ],
+      "photo_credit": "照片：InSapphoWeTrust / Wikimedia Commons / CC BY-SA 2.0；Luvepoli / CC BY-SA 4.0"
     }
   ]
 }
