@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>店铺 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul/shops">‹ 合作店铺</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1 id="name">店铺 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p id="area"></p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="hero">
+    <div class="lbl">我在本店的亮点</div>
+    <div class="bal" id="bal">–<small>亮点</small></div>
+    <div class="meta" id="exp"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2>本店抵扣项目</h2>
+    <div id="offers"><p class="tip">加载中…</p></div>
+  </div>
+  <div class="card">
+    <h2>我的抵扣码</h2>
+    <div id="codes"><p class="tip">暂无</p></div>
+  </div>
+  <div class="disc">抵扣码 7 天内有效，到店给店员核销；过期没用的亮点自动退回本店余额。亮点不可购买、转让、兑现或提现。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('shops');
+  var slug = decodeURIComponent(location.pathname.split('/').pop());
+  var logged = false;
+  var ST = {issued: '待核销', redeemed: '已核销', expired: '已过期·已退回'};
+  function render(d){
+    logged = d.logged_in;
+    document.getElementById('name').innerHTML = LS.esc(d.shop.name) + ' <span class="ls-proto">样板 · 未上线</span>';
+    document.getElementById('area').textContent = d.shop.area || '';
+    document.getElementById('bal').innerHTML = (logged ? LS.fmt(d.balance) : '–') + '<small>亮点</small>';
+    document.getElementById('exp').textContent = '本店亮点有效期 ' + d.shop.expiry_months + ' 个月';
+    var of = d.offers || [];
+    document.getElementById('offers').innerHTML = of.length ? of.map(function(o){
+      var can = logged && d.balance >= o.cost;
+      return '<div class="row"><div>' + LS.esc(o.title) + '<div class="d">' + LS.esc(o.terms || '') + '</div></div><div style="text-align:right"><div class="p">' + LS.fmt(o.cost) + ' 亮点</div><button class="btn ' + (can ? 'gold' : 'line') + '" data-offer="' + o.id + '" style="padding:6px 12px;font-size:13px;margin-top:4px">' + (logged ? '换抵扣码' : '登录后兑换') + '</button></div></div>';
+    }).join('') : '<p class="tip">本店暂无抵扣项目。</p>';
+    var cs = d.codes || [];
+    document.getElementById('codes').innerHTML = cs.length ? cs.map(function(c){
+      return '<div class="row"><div>' + LS.esc(c.title) + '<div class="code" style="text-align:left;font-size:20px">' + LS.esc(c.code) + '</div><div class="d">有效期至 ' + LS.esc(c.expires) + '</div></div><span class="st ' + LS.esc(c.status) + '">' + LS.esc(ST[c.status] || c.status) + '</span></div>';
+    }).join('') : '<p class="tip">暂无抵扣码。</p>';
+  }
+  function load(){ LS.api('/api/light-seoul/shop/' + encodeURIComponent(slug)).then(render).catch(function(e){ LS.msg('msg', e.message); }); }
+  document.getElementById('offers').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-offer]'); if (!b) return;
+    if (!logged){ location.href = '/light-seoul/login?next=' + encodeURIComponent(location.pathname); return; }
+    b.disabled = true;
+    LS.api('/api/light-seoul/redeem', {method: 'POST', body: {offer_id: parseInt(b.getAttribute('data-offer'), 10), idempotency_key: 'r' + Date.now() + Math.random().toString(16).slice(2)}})
+      .then(function(r){ LS.msg('msg', '已生成抵扣码 ' + r.code + '，到店给店员核销', 'ok'); load(); })
+      .catch(function(e){ LS.msg('msg', e.message); b.disabled = false; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

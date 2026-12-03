@@ -554,6 +554,14 @@ def db():
                         cur.execute(MIGRATE_TP)
                         from shop_points import MIGRATE_SHOP_POINTS
                         cur.execute(MIGRATE_SHOP_POINTS)
+                        from light_seoul import MIGRATE_LIGHT_SEOUL   # 「点亮首尔」样板（默认关闭）
+                        cur.execute(MIGRATE_LIGHT_SEOUL)
+                        from light_seoul_games import MIGRATE_LS_GAMES
+                        cur.execute(MIGRATE_LS_GAMES)
+                        from light_seoul_pool import MIGRATE_LS_POOL
+                        cur.execute(MIGRATE_LS_POOL)
+                        from liangdian_shared import MIGRATE_LD_SHARED   # 共用亮点账本（样板）
+                        cur.execute(MIGRATE_LD_SHARED)
                         from chicken import MIGRATE_CHICKEN
                         cur.execute(MIGRATE_CHICKEN)
                         from shop_extras import MIGRATE_SHOP_EXTRAS
@@ -3025,6 +3033,8 @@ from travel_points import router as _travel_points_router   # noqa: E402
 router.include_router(_travel_points_router)
 from shop_points import router as _shop_points_router   # noqa: E402
 router.include_router(_shop_points_router)
+from light_seoul import router as _light_seoul_router   # noqa: E402
+router.include_router(_light_seoul_router)
 from purge_points_clear import router as _points_clear_router   # noqa: E402
 router.include_router(_points_clear_router)
 from chicken import router as _chicken_router   # noqa: E402

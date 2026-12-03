@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>点亮首尔 · 样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><span>旅韩助手</span><a href="/light-seoul/login" id="loginLink">登录</a></div>
+  <h1>点亮首尔 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>每天点一次，点亮一个首尔地标，获得亮点</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="card" style="padding:10px">
+    <div class="map" id="map">
+      <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" aria-label="首尔地图示意">
+        <rect width="400" height="340" fill="#0b1730"/>
+        <g stroke="#1d2d52" stroke-width="1">
+          <path d="M0 60H400M0 120H400M0 180H400M0 240H400M0 300H400M60 0V340M120 0V340M180 0V340M240 0V340M300 0V340M360 0V340"/>
+        </g>
+        <path d="M0 250 C 60 235, 110 275, 170 262 S 280 240, 330 262 S 380 280, 400 270 L400 300 C 360 312, 320 290, 270 300 S 150 312, 100 296 S 30 290, 0 300 Z" fill="#163a6b"/>
+        <text x="200" y="290" fill="#5f86c4" font-size="13" text-anchor="middle">汉 江</text>
+        <path d="M150 40 L200 20 L240 45" stroke="#233a66" fill="none" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div id="lms"></div>
+    </div>
+    <button class="tapbtn" id="tap">点亮首尔</button>
+    <p class="tip" id="nextLm" style="text-align:center"></p>
+    <label class="l" for="mid">今天的亮点由哪家合作店铺出资</label>
+    <select id="mid"></select>
+    <p class="tip" id="boost"></p>
+  </div>
+  <div class="card">
+    <h2>我的亮点</h2>
+    <div class="row"><div>全部店铺合计</div><div class="p" id="total">–</div></div>
+    <div class="row"><div>连续点亮</div><div id="streak">–</div></div>
+    <div class="row"><a href="/light-seoul/wallet">查看钱包与明细 ›</a><a href="/light-seoul/calendar">点亮日历 ›</a></div>
+  </div>
+  <div class="card">
+    <h2>小游戏</h2>
+    <div class="apps">
+      <a class="app" href="/light-seoul/quiz"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg></span>每日问答<span class="s">3 题</span></a>
+      <a class="app" href="/light-seoul/stamps"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>集章打卡<span class="s">集齐路线有奖励</span></a>
+      <a class="app" href="/light-seoul/invite"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.5a4.5 4.5 0 0 1 5 4.5"/></svg></span>邀请好友<span class="s">好友加速</span></a>
+    </div>
+  </div>
+  <div class="disc" id="disc">亮点由合作店铺出资发放，只能在发放它的那家店抵扣，不可购买、转让、兑现或提现。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('home');
+  var st = null;
+  function renderMap(s){
+    var lit = s.lit || [];
+    var next = s.next_landmark || {};
+    document.getElementById('lms').innerHTML = (s.landmarks || []).map(function(l){
+      var cls = 'lm' + (lit.indexOf(l.key) >= 0 ? ' lit' : '') + (l.key === next.key && !s.tapped_today ? ' next' : '');
+      return '<a class="' + cls + '" href="/light-seoul/landmark/' + encodeURIComponent(l.key) + '" style="left:' + l.x + '%;top:' + l.y + '%;text-decoration:none"><span class="dot"></span><span class="nm">' + LS.esc(l.name) + '</span></a>';
+    }).join('');
+  }
+  function render(s){
+    st = s;
+    renderMap(s);
+    LS.merchantSelect(document.getElementById('mid'), s.merchants);
+    var btn = document.getElementById('tap');
+    if (!s.user){
+      btn.textContent = '登录后点亮';
+      document.getElementById('loginLink').textContent = '登录';
+    } else {
+      document.getElementById('loginLink').textContent = LS.esc(s.user.nickname);
+      document.getElementById('loginLink').href = '/light-seoul/wallet';
+      btn.textContent = s.tapped_today ? '今天已点亮' : '点亮首尔';
+      btn.classList.toggle('done', !!s.tapped_today);
+    }
+    var nx = s.next_landmark || {};
+    document.getElementById('nextLm').textContent = s.tapped_today ? ('今天已点亮，明天点亮下一个地标：' + nx.name) : ('下一个要点亮的地标：' + (nx.name || ''));
+    var r = s.rules || {};
+    if (s.user){
+      document.getElementById('boost').textContent = '今天点亮可得 ' + s.today_points + ' 亮点 = 基础 ' + (s.base_now != null ? s.base_now : r.base) + ' + 好友加速 ' + (s.bonus || 0) +
+        '（活跃好友 ' + (s.counted_friends || 0) + '/' + r.friend_cap + '，每位 +' + r.per_friend + '）';
+      document.getElementById('total').textContent = LS.fmt(s.total) + ' 亮点';
+      document.getElementById('streak').textContent = (s.streak || 0) + ' 天';
+    }
+    if (s.disclaimer) document.getElementById('disc').textContent = s.disclaimer;
+  }
+  function load(){ LS.api('/api/light-seoul/status').then(render).catch(function(e){ LS.msg('msg', e.message); }); }
+  document.getElementById('tap').addEventListener('click', function(){
+    if (!st || !st.user){ location.href = '/light-seoul/login?next=/light-seoul'; return; }
+    if (st.tapped_today){ LS.msg('msg', '今天已经点亮过了，明天再来', 'ok'); return; }
+    var mid = parseInt(document.getElementById('mid').value || '0', 10);
+    var btn = this; btn.disabled = true;
+    LS.api('/api/light-seoul/tap', {method: 'POST', body: {merchant_id: mid}}).then(function(s){
+      render(s); LS.msg('msg', s.reason || '点亮成功', 'ok');
+    }).catch(function(e){ LS.msg('msg', e.message); }).then(function(){ btn.disabled = false; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

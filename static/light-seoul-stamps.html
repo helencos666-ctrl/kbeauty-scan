@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>集章打卡 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1>集章打卡 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>到店铺或景点扫码、输入印章码，集齐一条路线有奖励</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="card">
+    <label class="l" for="code">输入印章码（扫店铺或景点的二维码也会自动填入）</label>
+    <input class="f" id="code" maxlength="32" autocapitalize="characters" placeholder="例如 MD-DEMO">
+    <button class="btn gold block" id="collect" style="margin-top:10px">盖章</button>
+  </div>
+  <div id="routes"></div>
+  <div class="card">
+    <label class="l" for="mid">路线奖励记入哪家合作店铺</label>
+    <select id="mid"></select>
+  </div>
+  <div class="disc">每个地点每人只能盖一次章。亮点由合作店铺出资发放，只能在发放它的那家店抵扣，不可购买、转让、兑现或提现。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('stamps');
+  var logged = false;
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('code')) document.getElementById('code').value = qs.get('code').toUpperCase();
+  function render(d){
+    logged = d.logged_in;
+    LS.merchantSelect(document.getElementById('mid'), d.merchants);
+    document.getElementById('routes').innerHTML = (d.routes || []).map(function(r){
+      var pct = r.total ? Math.round(r.got * 100 / r.total) : 0;
+      var btn = r.rewarded ? '<button class="btn line" disabled>奖励已领</button>' : ('<button class="btn ' + (r.complete ? 'gold' : 'line') + '" data-route="' + r.id + '"' + (r.complete ? '' : ' disabled') + '>领取路线奖励 +' + r.reward_points + '</button>');
+      return '<div class="card"><h2>' + LS.esc(r.name) + '</h2><div class="prog"><i style="width:' + pct + '%"></i></div><p class="tip" style="margin-top:0">已集 ' + r.got + ' / ' + r.total + ' 枚</p><div class="stamps">' +
+        r.spots.map(function(s){ return '<div class="stamp' + (s.got ? ' got' : '') + '">' + LS.esc(s.name) + '<span style="font-size:10px">' + (s.kind === 'shop' ? '店铺' : '景点') + '</span></div>'; }).join('') +
+        '</div><div style="margin-top:10px">' + btn + '</div></div>';
+    }).join('') || '<div class="card"><p class="tip">暂无路线。</p></div>';
+  }
+  function load(){ return LS.api('/api/light-seoul/stamps').then(render).catch(function(e){ LS.msg('msg', e.message); }); }
+  document.getElementById('collect').addEventListener('click', function(){
+    if (!logged){ location.href = '/light-seoul/login?next=' + encodeURIComponent(location.pathname + location.search); return; }
+    var code = document.getElementById('code').value.trim();
+    if (!code){ LS.msg('msg', '请输入印章码'); return; }
+    LS.api('/api/light-seoul/stamps/collect', {method: 'POST', body: {code: code}}).then(function(r){
+      LS.msg('msg', (r.already ? '这里已经盖过章了：' : '盖章成功：') + r.spot, 'ok');
+      return LS.api('/api/light-seoul/stamps').then(render);
+    }).catch(function(e){ LS.msg('msg', e.message); });
+  });
+  document.getElementById('routes').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-route]'); if (!b) return;
+    LS.api('/api/light-seoul/stamps/claim', {method: 'POST', body: {route_id: parseInt(b.getAttribute('data-route'), 10), merchant_id: parseInt(document.getElementById('mid').value || '0', 10)}})
+      .then(function(r){ LS.msg('msg', '领取成功：' + r.route + ' +' + r.points + ' 亮点（' + r.merchant + '）', 'ok'); return LS.api('/api/light-seoul/stamps').then(render); })
+      .catch(function(e){ LS.msg('msg', e.message); });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

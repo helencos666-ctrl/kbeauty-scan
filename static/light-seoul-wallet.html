@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>亮点钱包 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/calendar">日历</a></div>
+  <h1>亮点钱包 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>按店铺分开记账，只能在发放它的那家店抵扣</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="hero">
+    <div class="lbl">亮点合计（各店相加，仅供查看）</div>
+    <div class="bal" id="total">–<small>亮点</small></div>
+    <div class="meta" id="meta"></div>
+    <div class="grid4">
+      <a href="/light-seoul"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 4h-4z"/><path d="M10 7l-2 14h8l-2-14"/><path d="M8.6 14h6.8"/></svg></span>点亮</a>
+      <a href="/light-seoul/shops"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></span>去抵扣</a>
+      <a href="/light-seoul/invite"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.5a4.5 4.5 0 0 1 5 4.5"/></svg></span>邀请</a>
+      <a href="/light-seoul/calendar"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2"/></svg></span>日历</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2>各店亮点</h2>
+    <div id="shops"><p class="tip">加载中…</p></div>
+  </div>
+  <div class="card">
+    <h2>亮点明细</h2>
+    <div id="hist"><p class="tip">加载中…</p></div>
+  </div>
+  <div class="disc">亮点由合作店铺出资发放，只能在发放它的那家店抵扣，不可购买、转让、兑现或提现。亮点不是钱，也不代表任何价值承诺。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('wallet');
+  LS.api('/api/light-seoul/status').then(function(s){
+    if (!s.user){ location.href = '/light-seoul/login?next=/light-seoul/wallet'; return; }
+    document.getElementById('total').innerHTML = LS.fmt(s.total) + '<small>亮点</small>';
+    document.getElementById('meta').textContent = '连续点亮 ' + (s.streak || 0) + ' 天 · 已点亮 ' + (s.lit || []).length + ' 个地标';
+    var shops = s.shops || [];
+    document.getElementById('shops').innerHTML = shops.length ? shops.map(function(x){
+      return '<div class="row"><div><a href="/light-seoul/shop/' + encodeURIComponent(x.slug) + '">' + LS.esc(x.merchant) + '</a><div class="d">' + LS.esc(x.area || '') + (x.next_expiry ? ' · 最近到期 ' + LS.esc(x.next_expiry) : '') + '</div></div><div class="p">' + LS.fmt(x.balance) + '</div></div>';
+    }).join('') : '<p class="tip">还没有亮点。去「点亮」页点一次试试。</p>';
+    return LS.api('/api/light-seoul/history');
+  }).then(function(h){
+    if (!h) return;
+    var rows = h.history || [];
+    document.getElementById('hist').innerHTML = rows.length ? rows.map(function(r){
+      var n = Number(r.points);
+      return '<div class="row"><div>' + LS.esc(r.label) + ' · ' + LS.esc(r.merchant) + '<div class="d">' + LS.esc(r.time) + (r.note ? ' · ' + LS.esc(r.note) : '') + (r.expires_at && n > 0 ? ' · 有效期至 ' + LS.esc(r.expires_at) : '') + '</div></div><div class="p' + (n < 0 ? ' neg' : '') + '">' + (n > 0 ? '+' : '') + LS.fmt(n) + '</div></div>';
+    }).join('') : '<p class="tip">暂无明细。</p>';
+  }).catch(function(e){ LS.msg('msg', e.message); });
+})();
+</script>
+</body>
+</html>

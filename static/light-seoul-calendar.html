@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>点亮日历 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1>点亮日历 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>每天点亮一次，连续 7 天额外奖励</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="card">
+    <div class="row" style="border:0;padding-top:0"><button class="btn line" id="prev">‹ 上月</button><b id="title"></b><button class="btn line" id="next">下月 ›</button></div>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="card">
+    <div class="row"><div>本月点亮天数</div><div class="p" id="cnt">–</div></div>
+    <div class="row"><div>连续点亮</div><div id="streak">–</div></div>
+    <div class="row"><div>本月点亮获得</div><div class="p" id="pts">–</div></div>
+  </div>
+  <div class="disc">漏掉的一天不能补点。亮点由合作店铺出资发放，只能在发放它的那家店抵扣，不可购买、转让、兑现或提现。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('home');
+  var y = 0, m = 0, names = {};
+  function load(){
+    var url = '/api/light-seoul/status' + (y ? ('?year=' + y + '&month=' + m) : '');
+    LS.api(url).then(function(s){
+      if (!s.user){ location.href = '/light-seoul/login?next=/light-seoul/calendar'; return; }
+      (s.landmarks || []).forEach(function(l){ names[l.key] = l.name; });
+      var c = s.calendar; y = c.year; m = c.month;
+      document.getElementById('title').textContent = y + ' 年 ' + m + ' 月';
+      var byDay = {}; (c.days || []).forEach(function(d){ byDay[parseInt(d.day.slice(8), 10)] = d; });
+      var html = ['一','二','三','四','五','六','日'].map(function(h){ return '<div class="h">' + h + '</div>'; }).join('');
+      for (var i = 0; i < c.first_weekday; i++) html += '<div></div>';
+      var pts = 0;
+      for (var d = 1; d <= c.days_in_month; d++){
+        var hit = byDay[d];
+        var iso = y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
+        if (hit) pts += Number(hit.points);
+        html += '<div class="c' + (hit ? ' on' : '') + (iso === s.today ? ' today' : '') + '">' + d + (hit ? '<span class="k">' + LS.esc(names[hit.landmark] || '') + '</span>' : '') + '</div>';
+      }
+      document.getElementById('cal').innerHTML = html;
+      document.getElementById('cnt').textContent = (c.days || []).length + ' 天';
+      document.getElementById('streak').textContent = (s.streak || 0) + ' 天';
+      document.getElementById('pts').textContent = LS.fmt(pts) + ' 亮点';
+    }).catch(function(e){ LS.msg('msg', e.message); });
+  }
+  document.getElementById('prev').addEventListener('click', function(){ m--; if (m < 1){ m = 12; y--; } load(); });
+  document.getElementById('next').addEventListener('click', function(){ m++; if (m > 12){ m = 1; y++; } load(); });
+  load();
+})();
+</script>
+</body>
+</html>

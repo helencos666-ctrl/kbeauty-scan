@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每日首尔问答 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1>每日首尔问答 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>每天 3 题，每答对 1 题得 5 亮点</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="card">
+    <div id="qs"><p class="tip">加载中…</p></div>
+    <label class="l" for="mid">亮点记入哪家合作店铺</label>
+    <select id="mid"></select>
+    <button class="btn gold block" id="submit" style="margin-top:12px">提交答案</button>
+  </div>
+  <div class="disc">每天只能提交一次。亮点由合作店铺出资发放，只能在发放它的那家店抵扣，不可购买、转让、兑现或提现。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('games');
+  var data = null, picks = [];
+  function render(){
+    var done = data.done;
+    document.getElementById('qs').innerHTML = (data.questions || []).map(function(q, i){
+      return '<div class="q"><div class="t">' + (i + 1) + '. ' + LS.esc(q.q) + '</div>' + q.opts.map(function(o, j){
+        var cls = 'opt';
+        if (done){
+          if (j === q.answer) cls += ' right';
+          else if (done.picks && done.picks[i] === j) cls += ' wrong';
+        } else if (picks[i] === j) cls += ' sel';
+        return '<button class="' + cls + '" data-q="' + i + '" data-o="' + j + '"' + (done ? ' disabled' : '') + '>' + LS.esc(o) + '</button>';
+      }).join('') + '</div>';
+    }).join('');
+    LS.merchantSelect(document.getElementById('mid'), data.merchants);
+    var b = document.getElementById('submit');
+    if (done){ b.disabled = true; b.textContent = '今天已完成：答对 ' + done.correct + ' 题，+' + done.points + ' 亮点'; }
+    if (!data.logged_in){ b.textContent = '登录后答题'; }
+  }
+  document.getElementById('qs').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-q]'); if (!b || (data && data.done)) return;
+    picks[parseInt(b.getAttribute('data-q'), 10)] = parseInt(b.getAttribute('data-o'), 10);
+    render();
+  });
+  document.getElementById('submit').addEventListener('click', function(){
+    if (!data.logged_in){ location.href = '/light-seoul/login?next=/light-seoul/quiz'; return; }
+    for (var i = 0; i < 3; i++) if (picks[i] == null){ LS.msg('msg', '请回答全部 3 题'); return; }
+    var btn = this; btn.disabled = true;
+    LS.api('/api/light-seoul/quiz/submit', {method: 'POST', body: {answers: picks, merchant_id: parseInt(document.getElementById('mid').value || '0', 10)}})
+      .then(function(r){ LS.msg('msg', '答对 ' + r.correct + ' 题，获得 ' + r.points + ' 亮点（' + r.merchant + '）', 'ok'); return load(); })
+      .catch(function(e){ LS.msg('msg', e.message); btn.disabled = false; });
+  });
+  function load(){ return LS.api('/api/light-seoul/quiz').then(function(d){ data = d; render(); }).catch(function(e){ LS.msg('msg', e.message); }); }
+  load();
+})();
+</script>
+</body>
+</html>

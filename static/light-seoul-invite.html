@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>邀请好友 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1>邀请好友 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>好友也来点亮，你每天的点亮会多一点亮点</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="card">
+    <h2>我的邀请码</h2>
+    <div class="code" id="code">––––––</div>
+    <button class="btn gold block" id="copy">复制邀请链接</button>
+    <p class="tip">把链接发给朋友，朋友注册时会自动带上你的邀请码。请朋友自愿使用，不要刷屏或群发。</p>
+  </div>
+  <div class="card">
+    <h2>好友加速</h2>
+    <div class="row"><div>计入加速的活跃好友</div><div class="p" id="cnt">–</div></div>
+    <div class="row"><div>今天的好友加速</div><div class="p" id="bonus">–</div></div>
+    <div id="friends"></div>
+  </div>
+  <div class="card">
+    <h2>规则</h2>
+    <ol class="tip" style="padding-left:18px;margin-top:0">
+      <li>只算你<b>直接邀请</b>的好友，只有一层；好友再邀请的人不算。</li>
+      <li>你和好友都在最近活跃（好友最近 7 天内自己点亮过），这位好友才计入加速。</li>
+      <li>每位活跃好友每天 +2 亮点，最多计 10 位。</li>
+      <li>一个手机号或邮箱只能注册一个账号；同一设备、同一手机号的邀请不计入。</li>
+      <li>亮点只能在发放它的合作店铺抵扣，不可购买、转让、兑现或提现。</li>
+    </ol>
+  </div>
+</main>
+<script src="/static/light-seoul/ls.js?v=1"></script>
+<script>
+(function(){
+  LS.mountTabs('home');
+  var link = '';
+  LS.api('/api/light-seoul/status').then(function(s){
+    if (!s.user){ location.href = '/light-seoul/login?next=/light-seoul/invite'; return; }
+    document.getElementById('code').textContent = s.invite_code || '––––––';
+    link = location.origin + '/light-seoul/login?mode=register&inv=' + encodeURIComponent(s.invite_code || '');
+    var r = s.rules || {};
+    document.getElementById('cnt').textContent = (s.counted_friends || 0) + ' / ' + r.friend_cap;
+    document.getElementById('bonus').textContent = '+' + (s.bonus || 0) + ' 亮点/天';
+    var fs = s.friends || [];
+    document.getElementById('friends').innerHTML = fs.length ? fs.map(function(f){
+      return '<div class="row"><div>' + LS.esc(f.name) + '</div><div class="' + (f.active ? 'p' : 'tip') + '">' + (f.active ? '活跃 · 计入' : '最近没点亮 · 不计入') + '</div></div>';
+    }).join('') : '<p class="tip">还没有直接邀请的好友。</p>';
+  }).catch(function(e){ LS.msg('msg', e.message); });
+  document.getElementById('copy').addEventListener('click', function(){
+    var b = this;
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ b.textContent = '已复制'; }, function(){ b.textContent = link; });
+    else b.textContent = link;
+  });
+})();
+</script>
+</body>
+</html>

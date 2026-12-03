@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>地标 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=2">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1><span id="nm">地标</span> <span class="ls-proto">样板 · 未上线</span></h1>
+  <p id="st"></p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="card" id="guide"></div>
+  <div class="card" style="margin-top:12px" id="shops"></div>
+  <div class="card" style="margin-top:12px;display:none" id="promos"></div>
+  <div class="disc">这里的链接只在你点击后打开，跳转前微信会请你确认。不会因为打开另一个小程序而获得亮点。</div>
+</main>
+<script src="/static/light-seoul/ls.js?v=2"></script>
+<script>
+(function(){
+  LS.mountTabs('home');
+  var key = decodeURIComponent((location.pathname.split('/').pop() || ''));
+  LS.api('/api/liangdian/landmarks/' + encodeURIComponent(key)).then(function(p){
+    document.getElementById('nm').textContent = p.name;
+    document.title = p.name + ' · 点亮首尔';
+    document.getElementById('st').textContent = p.lit ? '你已经点亮了这里' : '还没点亮：每天点一次「点亮首尔」会按顺序点亮地标';
+    var g = document.getElementById('guide');
+    if (p.guide) {
+      g.innerHTML = '<h2>旅韩助手攻略</h2><div class="row"><div><b>' + LS.esc(p.guide.title) + '</b><div class="d">' + LS.esc(p.guide.desc) + '</div></div></div>'
+        + '<a class="btn gold" style="margin-top:10px" href="' + LS.esc(p.guide.web_url) + '">看旅韩助手攻略 &rsaquo;</a>';
+    } else {
+      g.innerHTML = '<h2>旅韩助手攻略</h2><p class="d">这个地标的攻略还在整理。</p>';
+    }
+    var s = document.getElementById('shops');
+    s.innerHTML = '<h2>附近合作店铺（可抵扣亮点）</h2>' + (p.shops.length ? p.shops.map(function(x){
+      return '<a class="row" href="' + LS.esc(x.url) + '" style="text-decoration:none;color:inherit"><div><b>' + LS.esc(x.name) + '</b><div class="d">' + LS.esc(x.area || '') + ' · 我在本店 ' + LS.esc(x.balance) + ' 亮点</div></div><div class="p">去抵扣 &rsaquo;</div></a>';
+    }).join('') : '<p class="d">附近还没有合作店铺。</p>');
+    var pr = document.getElementById('promos');
+    if (p.promos && p.promos.length) {
+      pr.style.display = '';
+      pr.innerHTML = '<h2>店铺推广</h2>' + p.promos.map(function(x){ return '<div class="row"><div>' + LS.esc(x.merchant) + ' · ' + LS.esc(x.title) + '</div></div>'; }).join('') + '<p class="d">推广内容，由店铺出资。</p>';
+    }
+  }).catch(function(e){ LS.msg('msg', e.message || '载入失败'); });
+})();
+</script>
+</body>
+</html>
