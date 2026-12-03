@@ -562,6 +562,8 @@ def db():
                         cur.execute(MIGRATE_LS_POOL)
                         from liangdian_shared import MIGRATE_LD_SHARED   # 共用亮点账本（样板）
                         cur.execute(MIGRATE_LD_SHARED)
+                        from liangdian_promoter import MIGRATE_LD_PROMOTER   # 亮点推广员（样板）
+                        cur.execute(MIGRATE_LD_PROMOTER)
                         from chicken import MIGRATE_CHICKEN
                         cur.execute(MIGRATE_CHICKEN)
                         from shop_extras import MIGRATE_SHOP_EXTRAS

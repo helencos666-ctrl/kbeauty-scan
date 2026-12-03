@@ -4,7 +4,7 @@
 - 问答：每天 3 题，每答对 1 题得 5 亮点；每天只能提交一次。
 - 集章：到店铺或景点扫码 / 输入印章码，集齐一条路线得路线奖励。
 - 亮点按店记账，记入用户选择的出资店铺；不可购买、转让、兑现或提现。
-- 开关同 LIGHT_SEOUL_PROTO。
+- 开关：需 LIGHT_SEOUL_PROTO 且 LIGHT_SEOUL_GAMES（默认关闭，暂缓；代码保留）。
 """
 from __future__ import annotations
 
@@ -18,6 +18,12 @@ import shop_points as SP
 import light_seoul as LS
 
 router = APIRouter()
+
+
+def _need_games():
+    LS._need_enabled()
+    if not LS.games_enabled():
+        raise HTTPException(404, "页面不存在")
 
 QUIZ_PER_DAY = 3
 QUIZ_POINTS_EACH = 5
@@ -117,7 +123,7 @@ def _award(conn, uid, mid, pts, kind, note, idem):
 
 @router.get("/api/light-seoul/quiz")
 def api_quiz(req: Request):
-    LS._need_enabled()
+    _need_games()
     today = LS.kst_today()
     ids = _daily_questions(today)
     with db() as conn:
@@ -143,7 +149,7 @@ def api_quiz(req: Request):
 
 @router.post("/api/light-seoul/quiz/submit")
 async def api_quiz_submit(req: Request):
-    LS._need_enabled()
+    _need_games()
     csrf(req)
     d = await _json(req)
     with db() as conn:
@@ -203,7 +209,7 @@ def _routes_payload(conn, uid):
 
 @router.get("/api/light-seoul/stamps")
 def api_stamps(req: Request):
-    LS._need_enabled()
+    _need_games()
     with db() as conn:
         u = current_user(conn, req)
         return {"unit": LS.UNIT, "logged_in": bool(u), "routes": _routes_payload(conn, u["id"] if u else None),
@@ -212,7 +218,7 @@ def api_stamps(req: Request):
 
 @router.post("/api/light-seoul/stamps/collect")
 async def api_stamp_collect(req: Request):
-    LS._need_enabled()
+    _need_games()
     csrf(req)
     d = await _json(req)
     code = str(d.get("code") or "").strip().upper()[:CODE_RE_MAX]
@@ -233,7 +239,7 @@ async def api_stamp_collect(req: Request):
 
 @router.post("/api/light-seoul/stamps/claim")
 async def api_stamp_claim(req: Request):
-    LS._need_enabled()
+    _need_games()
     csrf(req)
     d = await _json(req)
     with db() as conn:

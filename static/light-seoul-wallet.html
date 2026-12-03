@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="ls-top">
-  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/calendar">日历</a></div>
+  <div class="bar"><a class="brand-mini" href="/light-seoul"><img src="/static/light-seoul/brand/badge-64.png" width="28" height="28" alt="">点亮首尔</a><a href="/light-seoul/calendar">日历</a></div>
   <h1>亮点钱包 <span class="ls-proto">样板 · 未上线</span></h1>
   <p>按店铺分开记账，只能在发放它的那家店抵扣</p>
 </header>
@@ -41,8 +41,9 @@
 (function(){
   LS.mountTabs('wallet');
   LS.api('/api/light-seoul/status').then(function(s){
+    LS.mountTabs('wallet', s.games);
     if (!s.user){ location.href = '/light-seoul/login?next=/light-seoul/wallet'; return; }
-    document.getElementById('total').innerHTML = LS.fmt(s.total) + '<small>亮点</small>';
+    document.getElementById('total').innerHTML = LS.ptsBal(s.total);
     document.getElementById('meta').textContent = '连续点亮 ' + (s.streak || 0) + ' 天 · 已点亮 ' + (s.lit || []).length + ' 个地标';
     var shops = s.shops || [];
     document.getElementById('shops').innerHTML = shops.length ? shops.map(function(x){

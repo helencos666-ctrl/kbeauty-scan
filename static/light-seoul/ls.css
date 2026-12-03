@@ -3,7 +3,14 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:120px}
 a{color:inherit}
-.ls-top{background:linear-gradient(150deg,#0f1f3d 0%,#1b2f57 60%,#24396a 100%);color:#fff;padding:18px 16px 34px;border-radius:0 0 24px 24px}
+.ls-top{background:linear-gradient(165deg,#050816 0%,#0b1730 55%,#16102c 100%);color:#fff;padding:18px 16px 34px;border-radius:0 0 24px 24px}
+.ls-top.neon{padding-bottom:22px}
+.ls-top .brand-logo{display:block;width:100%;max-width:420px;margin:10px auto 8px;height:auto;border-radius:14px;background:#050816}
+.ls-top .brand-mini{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.ls-top .brand-mini img{width:28px;height:28px;border-radius:50%;background:#050816}
+.pts-ic{width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:6px;background:#050816;flex-shrink:0}
+.hero .bal,.bal{display:flex;align-items:baseline;flex-wrap:wrap;gap:0}
+.hero .bal .pts-ic,.card .pts-ic,.row .pts-ic{align-self:center}
 .ls-top .bar{display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .ls-top .bar a{color:var(--gold2);text-decoration:none}
 .ls-top h1{margin:12px 0 2px;font-size:22px}
@@ -81,3 +88,6 @@ label.l{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
 .st{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef0f4}
 .st.issued{background:#fff3cd;color:#8a5300}.st.redeemed{background:#e8f7ee;color:#1B7A45}.st.expired{background:#f1f1f1;color:#777}
 a.lm{pointer-events:auto;cursor:pointer}
+
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.app .logo img{display:block;border-radius:50%}

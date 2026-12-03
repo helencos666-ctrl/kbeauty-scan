@@ -41,7 +41,7 @@
     logged = d.logged_in;
     document.getElementById('name').innerHTML = LS.esc(d.shop.name) + ' <span class="ls-proto">样板 · 未上线</span>';
     document.getElementById('area').textContent = d.shop.area || '';
-    document.getElementById('bal').innerHTML = (logged ? LS.fmt(d.balance) : '–') + '<small>亮点</small>';
+    document.getElementById('bal').innerHTML = logged ? LS.ptsBal(d.balance) : (LS.ptsIcon() + '–<small>亮点</small>');
     document.getElementById('exp').textContent = '本店亮点有效期 ' + d.shop.expiry_months + ' 个月';
     var of = d.offers || [];
     document.getElementById('offers').innerHTML = of.length ? of.map(function(o){

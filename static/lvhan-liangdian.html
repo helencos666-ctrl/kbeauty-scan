@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="ls-top">
-  <div class="bar"><a href="/">‹ 旅韩助手</a><a href="/light-seoul">点亮首尔</a></div>
+  <div class="bar"><a href="/">‹ 旅韩助手</a><a class="brand-mini" href="/light-seoul"><img src="/static/light-seoul/brand/badge-64.png" width="28" height="28" alt="">点亮首尔</a></div>
   <h1>我的亮点 <span class="ls-proto">旅韩助手前端 · 样板</span></h1>
   <p>和「点亮首尔」共用同一个账号、同一本亮点账</p>
 </header>
@@ -42,7 +42,7 @@
   var app = 'lvhan';
   function load(){
     LS.api('/api/liangdian/balance').then(function(b){
-      document.getElementById('total').innerHTML = LS.fmt(b.total) + '<small>亮点</small>';
+      document.getElementById('total').innerHTML = LS.ptsBal(b.total);
       document.getElementById('shops').innerHTML = b.shops.length ? b.shops.map(function(s){
         return '<div class="row"><div>' + LS.esc(s.merchant) + (s.next_expiry ? '<div class="d">最近到期 ' + LS.esc(s.next_expiry) + '</div>' : '') + '</div><div class="p">' + LS.fmt(s.balance) + '</div></div>';
       }).join('') : '<p class="d">还没有亮点。</p>';

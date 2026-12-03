@@ -9,19 +9,37 @@
 </head>
 <body>
 <header class="ls-top">
-  <div class="bar"><a href="/light-seoul">‹ 点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <div class="bar"><a class="brand-mini" href="/light-seoul"><img src="/static/light-seoul/brand/badge-64.png" width="28" height="28" alt="">点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
   <h1>合作店铺 <span class="ls-proto">样板 · 未上线</span></h1>
   <p>每家店一个小页面，用这家店的亮点抵扣</p>
 </header>
 <main>
   <div class="msg" id="msg"></div>
+  <div class="card" id="promoBox" style="display:none"></div>
   <div class="card"><div class="apps" id="apps"><p class="tip">加载中…</p></div></div>
   <div class="disc">每家店的亮点只能在这家店抵扣，不能转到别的店。</div>
 </main>
 <script src="/static/light-seoul/ls.js?v=1"></script>
 <script>
 (function(){
-  LS.mountTabs('shops');
+    LS.mountTabs('shops');
+  var promo = new URLSearchParams(location.search).get('promo') || '';
+  if (promo){
+    LS.api('/api/liangdian/promoter/lookup?code=' + encodeURIComponent(promo)).then(function(p){
+      var box=document.getElementById('promoBox'); box.style.display='';
+      box.innerHTML = '<h2>推广码 ' + LS.esc(p.code) + '</h2><p class="tip">来自 ' + LS.esc(p.nickname) + '。到合作店铺后请让店员确认到店，推广员才会获得亮点（你自己不会因为打开链接而获得奖励）。</p>'
+        + '<label class="l" for="vmid">我要到哪家店</label><select id="vmid"></select>'
+        + '<button class="btn gold block" id="vgo" style="margin-top:10px">登记到店（待店员确认）</button>';
+      LS.api('/api/light-seoul/shops').then(function(r){ LS.merchantSelect(document.getElementById('vmid'), r.shops); });
+      document.getElementById('vgo').onclick=function(){
+        var btn=this; btn.disabled=true;
+        LS.api('/api/liangdian/promoter/visit', {method:'POST', body:{code:p.code, merchant_id:parseInt(document.getElementById('vmid').value||'0',10)}})
+          .then(function(x){ LS.msg('msg', x.exclude_reason || (x.status==='pending' ? '已登记，请到店后让店员确认' : '已记录'), x.ok===false?'err':'ok'); btn.disabled=false; })
+          .catch(function(e){ LS.msg('msg', e.message); btn.disabled=false; });
+      };
+    }).catch(function(){});
+  }
+
   LS.api('/api/light-seoul/shops').then(function(d){
     var s = d.shops || [];
     document.getElementById('apps').innerHTML = s.length ? s.map(function(x){

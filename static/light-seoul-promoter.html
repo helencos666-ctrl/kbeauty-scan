@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>亮点推广员 · 点亮首尔样板</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=3">
+</head>
+<body>
+<header class="ls-top">
+  <div class="bar"><a class="brand-mini" href="/light-seoul"><img src="/static/light-seoul/brand/badge-64.png" width="28" height="28" alt="">点亮首尔</a><a href="/light-seoul/wallet">钱包</a></div>
+  <h1>亮点推广员 <span class="ls-proto">样板 · 未上线</span></h1>
+  <p>在校学生或留学生可以申请，向朋友介绍合作店铺</p>
+</header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div id="body"><p class="tip">加载中…</p></div>
+  <div class="disc" id="disc"></div>
+</main>
+<script src="/static/light-seoul/ls.js?v=3"></script>
+<script>
+(function(){
+  LS.mountTabs('home');
+  var midSel = '';
+  function rulesHtml(r){
+    return '<div class="card"><h2>规则</h2><ol class="tip" style="padding-left:18px">' + (r.notes || []).map(function(n){ return '<li style="margin:6px 0">' + LS.esc(n) + '</li>'; }).join('') + '</ol>'
+      + '<p class="tip">原创内容通过审核：每次 +' + r.content_points + ' 亮点（每天最多 ' + r.content_day_cap + ' 次，每月 ' + r.content_month_cap + ' 次）。到店并由店员核销或确认：每次 +' + r.visit_points + ' 亮点（每天最多 ' + r.visit_day_cap + ' 次，每月 ' + r.visit_month_cap + ' 次）。数字为样板建议值。</p></div>';
+  }
+  function merchantSelectHtml(id){
+    return '<label class="l" for="' + id + '">亮点记入哪家合作店铺</label><select id="' + id + '"></select>';
+  }
+  function fillMerchants(sel){
+    LS.api('/api/light-seoul/shops').then(function(r){
+      LS.merchantSelect(sel, r.shops);
+    });
+  }
+  function render(d){
+    LS.mountTabs('home', false);
+    var el = document.getElementById('body');
+    var r = d.rules || {};
+    document.getElementById('disc').textContent = '亮点由合作店铺出资发放，只能在发放它的那家店抵扣，不可购买、转让、兑现或提现。不发现金。';
+    if (d.status === 'none' || d.status === 'rejected' || d.status === 'suspended'){
+      var warn = d.status === 'rejected' ? '<div class="msg err">上次申请未通过：' + LS.esc((d.promoter && d.promoter.review_note) || '请补充说明后重新提交') + '</div>' : '';
+      if (d.status === 'suspended') warn = '<div class="msg err">推广员资格已暂停，请联系客服。</div>';
+      el.innerHTML = warn + '<div class="card"><h2>申请成为亮点推广员</h2><p class="tip">目前只面向在校学生、留学生。身份先由你自己声明，我们审核通过后才会给你推广码。不需要上传证件。</p>'
+        + '<label class="l"><input type="checkbox" id="stu"> 我声明：我是在校学生或留学生</label>'
+        + '<label class="l" for="school">学校（选填）</label><input class="f" id="school" placeholder="例如：○○大学">'
+        + '<label class="l" for="note">申请说明（选填）</label><input class="f" id="note" placeholder="为什么想做推广员">'
+        + '<button class="btn gold block" id="apply" style="margin-top:12px">提交申请</button></div>' + rulesHtml(r);
+      document.getElementById('apply').onclick = function(){
+        if (!document.getElementById('stu').checked){ LS.msg('msg', '请先确认你是在校学生或留学生'); return; }
+        this.disabled = true;
+        LS.api('/api/liangdian/promoter/apply', {method:'POST', body:{is_student:true, school:document.getElementById('school').value, note:document.getElementById('note').value}})
+          .then(function(x){ LS.msg('msg', '已提交，请等待审核', 'ok'); render(x); })
+          .catch(function(e){ LS.msg('msg', e.message); document.getElementById('apply').disabled = false; });
+      };
+      return;
+    }
+    if (d.status === 'pending'){
+      el.innerHTML = '<div class="card"><h2>申请已提交</h2><p class="tip">我们会尽快审核。通过后你会得到专属推广码。在此之前请不要到处群发。</p></div>' + rulesHtml(r);
+      return;
+    }
+    var p = d.promoter || {};
+    var st = p.stats || {};
+    var hist = (p.history || []).map(function(h){
+      return '<div class="row"><div>' + LS.esc(h.label) + ' · ' + LS.esc(h.merchant) + '<div class="d">' + LS.esc(h.time) + '</div></div><div class="p">+' + LS.fmt(h.points) + '</div></div>';
+    }).join('') || '<p class="tip">还没有奖励记录。</p>';
+    el.innerHTML = '<div class="hero"><div class="lbl">我的推广码</div><div class="bal" id="codebox" style="letter-spacing:.2em">' + LS.esc(p.code || '') + '</div>'
+      + '<button class="btn gold block" id="copy" style="margin-top:12px">复制推广链接</button>'
+      + '<p class="tip">请把链接发给自愿使用的朋友，不要诱导分享或群发。</p></div>'
+      + '<div class="card" style="margin-top:12px"><h2>本月奖励</h2>'
+      + '<div class="row"><div>原创内容（点评 / 打卡攻略）</div><div>' + st.content_month + ' / ' + r.content_month_cap + ' 次</div></div>'
+      + '<div class="row"><div>到店核销</div><div>' + st.visit_month + ' / ' + r.visit_month_cap + ' 次</div></div>'
+      + '<div class="row"><div>本月获得</div><div class="p">' + LS.ptsIcon() + LS.fmt((st.content_points||0)+(st.visit_points||0)) + '</div></div></div>'
+      + '<div class="card"><h2>提交打卡攻略</h2><p class="tip">须是你自己写的到店或景点记录，通过审核后发放亮点。</p>'
+      + '<label class="l" for="ctitle">标题</label><input class="f" id="ctitle" placeholder="例如：明洞这家店值得去">'
+      + '<label class="l" for="cbody">正文（至少 20 字）</label><textarea class="f" id="cbody" rows="4" style="min-height:96px"></textarea>'
+      + merchantSelectHtml('cmid')
+      + '<button class="btn navy block" id="csubmit" style="margin-top:12px">提交审核</button></div>'
+      + '<div class="card"><h2>领取已审核点评的奖励</h2>'
+      + '<label class="l" for="rid">点评编号</label><input class="f" id="rid" placeholder="已通过审核的点评编号">'
+      + merchantSelectHtml('rmid')
+      + '<button class="btn line block" id="rclaim" style="margin-top:12px">领取</button></div>'
+      + '<div class="card"><h2>奖励明细</h2>' + hist + '</div>'
+      + rulesHtml(r);
+    fillMerchants(document.getElementById('cmid'));
+    fillMerchants(document.getElementById('rmid'));
+    document.getElementById('copy').onclick = function(){
+      var url = location.origin + (p.link || ('/light-seoul/shops?promo=' + p.code));
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url);
+      LS.msg('msg', '已复制：' + url, 'ok');
+    };
+    document.getElementById('csubmit').onclick = function(){
+      var btn=this; btn.disabled=true;
+      LS.api('/api/liangdian/promoter/content', {method:'POST', body:{title:document.getElementById('ctitle').value, body:document.getElementById('cbody').value, merchant_id:parseInt(document.getElementById('cmid').value||'0',10)}})
+        .then(function(){ LS.msg('msg', '已提交，等待审核', 'ok'); btn.disabled=false; })
+        .catch(function(e){ LS.msg('msg', e.message); btn.disabled=false; });
+    };
+    document.getElementById('rclaim').onclick = function(){
+      var btn=this; btn.disabled=true;
+      LS.api('/api/liangdian/promoter/claim-content', {method:'POST', body:{source:'review', ref:document.getElementById('rid').value, merchant_id:parseInt(document.getElementById('rmid').value||'0',10)}})
+        .then(function(x){ LS.msg('msg', x.already ? '已经领过了' : ('+' + x.points + ' 亮点'), 'ok'); load(); })
+        .catch(function(e){ LS.msg('msg', e.message); btn.disabled=false; });
+    };
+  }
+  function load(){
+    LS.api('/api/liangdian/promoter/me').then(render).catch(function(e){
+      if (e.status === 401) location.href = '/light-seoul/login?next=/light-seoul/promoter';
+      else LS.msg('msg', e.message);
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

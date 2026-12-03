@@ -78,9 +78,18 @@ def main():
 
     os.environ["LIGHT_SEOUL_PROTO"] = "true"
     for p in ["/light-seoul", "/light-seoul/wallet", "/light-seoul/calendar", "/light-seoul/invite",
-              "/light-seoul/shops", "/light-seoul/login", "/light-seoul/quiz", "/light-seoul/stamps"]:
+              "/light-seoul/shops", "/light-seoul/login", "/light-seoul/promoter"]:
         r = anon.get(p)
         check("页面可打开 " + p, r.status_code == 200 and "noindex" in r.text, r.status_code)
+    for p in ["/light-seoul/quiz", "/light-seoul/stamps"]:
+        check("小游戏关闭时页面 404 " + p, anon.get(p).status_code == 404)
+    check("小游戏关闭时问答接口 404", anon.get("/api/light-seoul/quiz").status_code == 404)
+    check("小游戏关闭时集章接口 404", anon.get("/api/light-seoul/stamps").status_code == 404)
+    home = anon.get("/light-seoul").text
+    markup = home.split("<script")[0]
+    check("关闭时首页不含问答入口", "/light-seoul/quiz" not in markup, "found quiz link")
+    check("关闭时导航不含问答或集章", "问答" not in markup and "集章" not in markup, markup[markup.find("更多"):markup.find("更多")+200] if "更多" in markup else "no")
+    check("关闭时状态 games=false", anon.get("/api/light-seoul/status").json().get("games") is False)
     r = anon.get("/api/light-seoul/status")
     check("未登录状态接口", r.status_code == 200 and r.json()["user"] is None, r.text[:200])
     check("未登录点亮被拒", anon.post("/api/light-seoul/tap", json={"merchant_id": 1}).status_code == 401)
@@ -163,7 +172,10 @@ def main():
     sc = c1.get("/api/light-seoul/status").json()
     check("同一设备的被邀请好友不计入加速", sc["counted_friends"] == 0, sc.get("friends"))
 
-    # ---------- 问答 ----------
+    # ---------- 问答 / 集章（需打开 LIGHT_SEOUL_GAMES）----------
+    os.environ["LIGHT_SEOUL_GAMES"] = "true"
+    check("打开小游戏后问答页可打开", a.get("/light-seoul/quiz").status_code == 200)
+    check("打开小游戏后状态 games=true", a.get("/api/light-seoul/status").json().get("games") is True)
     qz = a.get("/api/light-seoul/quiz").json()
     check("每日 3 题", len(qz["questions"]) == 3, qz)
     ids = G._daily_questions(LS.kst_today())

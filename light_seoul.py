@@ -106,6 +106,11 @@ def enabled() -> bool:
     return (os.environ.get("LIGHT_SEOUL_PROTO") or "").strip().lower() in ("1", "true", "yes", "on")
 
 
+def games_enabled() -> bool:
+    """小游戏（问答、集章）另有开关，默认关闭；代码保留，等想好了再开。"""
+    return enabled() and (os.environ.get("LIGHT_SEOUL_GAMES") or "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _need_enabled():
     if not enabled():
         raise HTTPException(404, "页面不存在")
@@ -234,6 +239,7 @@ def status_payload(conn, req, year=None, month=None):
     month = month or today.month
     merchants = [{"id": m["id"], "slug": m["slug"], "name": m["name"], "area": m["area"]} for m in _merchants(conn)]
     out = {"unit": UNIT, "disclaimer": DISCLAIMER, "today": today.isoformat(),
+           "games": games_enabled(),
            "rules": {"base": BASE_POINTS, "per_friend": PER_FRIEND, "friend_cap": FRIEND_CAP,
                      "friend_active_days": FRIEND_ACTIVE_DAYS, "streak_every": STREAK_EVERY,
                      "streak_bonus": STREAK_BONUS},
@@ -379,7 +385,8 @@ def history_core(conn, req):
                      "ls_invite_inviter": "邀请奖励", "ls_invite_invitee": "受邀奖励",
                      "ls_quiz": "每日问答", "ls_route": "集章路线奖励",
                      "ld_guide_read": "阅读攻略", "ld_review": "写点评", "ld_shop_visit": "到店扫码",
-                     "ld_booking": "完成预约"})
+                     "ld_booking": "完成预约",
+                     "ld_promo_content": "推广员·原创内容", "ld_promo_shop_visit": "推广员·到店核销"})
         return {"unit": UNIT, "history": [{
             "id": r["id"], "merchant_id": r["merchant_id"], "merchant": r["merchant"], "kind": r["kind"],
             "label": labels.get(r["kind"], r["kind"]), "points": int(r["points"]), "note": r["note"],
@@ -509,26 +516,56 @@ async def api_ls_merchant_confirm(req: Request):
         if r["status"] != "issued":
             raise HTTPException(400, {"redeemed": "这个抵扣码已经核销过了", "expired": "这个抵扣码已过期，亮点已退回用户"}.get(
                 r["status"], "这个抵扣码不可用"))
+        staff = m.get("_staff") or "staff"
         q(conn, "UPDATE ls_redemptions SET status='redeemed', redeemed_at=now(), redeemed_by=%s WHERE id=%s",
-          (m.get("_staff") or "staff", r["id"]))
-        return {"ok": True, "title": r["title"], "cost": int(r["cost"]), "message": "核销成功：" + r["title"]}
+          (staff, r["id"]))
+        promo = None
+        try:
+            from liangdian_promoter import on_redemption_confirmed
+            promo = on_redemption_confirmed(conn, r["user_id"], m["id"], staff)
+        except Exception:  # noqa: BLE001
+            promo = None
+        out = {"ok": True, "title": r["title"], "cost": int(r["cost"]), "message": "核销成功：" + r["title"]}
+        if promo:
+            out["promoter"] = promo
+        return out
 
 
 # ---------------- 页面 ----------------
 @router.get("/light-seoul/quiz", response_class=HTMLResponse)
 def p_ls_quiz():
+    if not games_enabled():
+        raise HTTPException(404, "页面不存在")
     return _html("light-seoul-quiz.html")
 
 
 @router.get("/light-seoul/stamps", response_class=HTMLResponse)
 def p_ls_stamps():
+    if not games_enabled():
+        raise HTTPException(404, "页面不存在")
     return _html("light-seoul-stamps.html")
+
+
+_FAV = """<link rel="icon" href="/static/light-seoul/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/light-seoul/brand/badge-32.png">
+<link rel="apple-touch-icon" href="/static/light-seoul/brand/apple-touch-icon.png">
+"""
 
 
 def _html(name):
     _need_enabled()
     resp = _page(name, None, extra={"index": False})
     resp.headers["X-Robots-Tag"] = "noindex,nofollow"
+    body = resp.body
+    if isinstance(body, (bytes, bytearray)):
+        html = body.decode("utf-8")
+        html = html.replace("/static/light-seoul/ls.css?v=1", "/static/light-seoul/ls.css?v=3")
+        html = html.replace("/static/light-seoul/ls.js?v=1", "/static/light-seoul/ls.js?v=3")
+        html = html.replace("/static/light-seoul/ls.js?v=2", "/static/light-seoul/ls.js?v=3")
+        html = html.replace("/static/light-seoul/ls.css?v=2", "/static/light-seoul/ls.css?v=3")
+        if 'rel="icon"' not in html and "</head>" in html:
+            html = html.replace("</head>", _FAV + "</head>", 1)
+        return HTMLResponse(html, headers={k: v for k, v in resp.headers.items() if k.lower() not in ("content-length", "content-type")}, status_code=resp.status_code)
     return resp
 
 
@@ -575,3 +612,6 @@ router.include_router(_pool_router)
 
 from liangdian_shared import router as _shared_router, MIGRATE_LD_SHARED   # noqa: E402,F401
 router.include_router(_shared_router)
+
+from liangdian_promoter import router as _promoter_router, MIGRATE_LD_PROMOTER   # noqa: E402,F401
+router.include_router(_promoter_router)
