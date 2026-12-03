@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3333,6 +3333,166 @@
         "/static/attraction-photos/seorae-village-street.jpg"
       ],
       "photo_credit": "照片：InSapphoWeTrust / Wikimedia Commons / CC BY-SA 2.0；Luvepoli / CC BY-SA 4.0"
+    },
+    {
+      "id": "cheonjiyeon-falls",
+      "name_zh": "天地渊瀑布",
+      "name_ko": "천지연폭포",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 天地洞",
+      "category": "nature",
+      "desc": "西归浦市区西边的瀑布，水流从二十多米高的黑色岩壁上落进深潭。沿两侧种着杜英树的步道往上走十分钟左右就到观景台；夜里打灯，和白天看的感觉不一样。和正房瀑布、西归浦每日偶来市场都在同一片市区，可以连着走。",
+      "transport": "岛内没有地铁。在西归浦市区步行或乘市内公交到天地渊瀑布入口，从西归浦港、李仲燮街一带走过来约十几分钟。",
+      "tips": [
+        "开放到晚上，21:20 停止入场，想看灯光可以白天来一次、晚饭后再来一次。",
+        "步道有台阶和湿滑的石面，穿防滑的鞋，雨天慢走。",
+        "潭边围栏外不要翻越，也不要往水里投硬币。",
+        "门票在入口售票处购买，价格和免票条件以现场公示为准。"
+      ],
+      "hours": "09:00–22:00，21:20 停止入场；时间可能调整，以现场公告为准。",
+      "fee": "需购门票，票价与免票条件以现场公示为准。",
+      "address": "제주특별자치도 서귀포시 남성중로 2-15",
+      "map_query": "천지연폭포",
+      "cover": "/static/attraction-photos/cheonjiyeon-falls-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/cheonjiyeon-falls-cover.jpg",
+        "/static/attraction-photos/cheonjiyeon-falls-night.jpg"
+      ],
+      "photo_credit": "照片：Yhnn0065 / Wikimedia Commons / CC BY-SA 3.0；Yoo Chung / CC BY-SA 3.0"
+    },
+    {
+      "id": "oedolgae",
+      "name_zh": "独立岩（外突处）",
+      "name_ko": "외돌개",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 西烘洞",
+      "category": "nature",
+      "desc": "西归浦海岸边一块独自立在海面上的岩柱，高二十米上下，周围是黑色熔岩和松树。沿海岸步道走，从树缝里能看到岩柱和远处的小岛，风浪大时浪花会拍到岩脚。这一段属于偶来7号路线，走完可以回西归浦市区吃饭。",
+      "transport": "在西归浦市区往西，沿偶来7号路线步行约二十分钟，或打车到独立岩停车场。",
+      "tips": [
+        "全天开放，没有门票；天黑后海边步道光线弱，尽量白天去。",
+        "海岸风大，不要走到护栏外和湿滑的岩石上。",
+        "观景台有好几处角度，往步道深处走人会少一些。",
+        "礁石区没有商店，水和零食先在市区买好。"
+      ],
+      "hours": "全天开放，全年无休。",
+      "fee": "免费",
+      "address": "제주특별자치도 서귀포시 서홍동 791",
+      "map_query": "외돌개",
+      "cover": "/static/attraction-photos/oedolgae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/oedolgae-cover.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "iho-tewoo-beach",
+      "name_zh": "梨湖Tewoo海边",
+      "name_ko": "이호테우해변",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 梨湖一洞",
+      "category": "nature",
+      "desc": "离济州机场不远的海水浴场，沙滩缓，岸边有松林和木栈道，防波堤尽头立着两座做成马形的红白灯塔，天黑后点亮，很多人专门来拍。夏天可以下水，其他季节适合散步、看日落；落地后先把行李放下，来这里走一圈再进城也顺路。",
+      "transport": "岛内没有地铁。从济州机场打车约十分钟，或乘市内公交到梨湖一洞、梨湖木筏海岸附近步行。",
+      "tips": [
+        "海边全年可走，海水浴场只在夏季开放游泳，其他时间不要下水。",
+        "灯塔在防波堤尽头，涨潮和风大时不要靠近堤口。",
+        "傍晚逆光，拍灯塔可以等日落前后，带件防风外套。",
+        "沙滩上有碎贝壳，光脚走要当心。"
+      ],
+      "hours": "海边全天可走；游泳季节与安全管理人员安排以官方公告为准。",
+      "fee": "免费",
+      "address": "제주특별자치도 제주시 이호일동",
+      "map_query": "이호테우해변",
+      "cover": "/static/attraction-photos/iho-tewoo-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/iho-tewoo-beach-cover.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "bijarim",
+      "name_zh": "榧子林",
+      "name_ko": "비자림",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 旧左邑 坪岱里",
+      "category": "nature",
+      "desc": "旧左邑的一片榧树林，树龄从几百年到上千年，树干粗、根系浅，林子里是土路和火山石矮墙，入口立着一块刻着「榧子林」的石碑。绕一圈约一小时，坡度不大，夏天也凉快。和万丈窟、城山日出峰在同一条东线上，适合排在行程中间。",
+      "transport": "岛内没有地铁。从济州市区乘东线巴士到榧子林入口，或从万丈窟、城山方向打车过来；自驾有停车场。",
+      "tips": [
+        "09:00–18:00，17:00 停止入场，全年无休，出发前再看一次公告。",
+        "门票在入口售票处购买，票价与免票条件以现场公示为准。",
+        "园区禁止携带宠物，除瓶装水外不要带食物饮料进林。",
+        "土路雨后泥泞，穿好走的鞋，走完在入口把鞋底泥冲掉。"
+      ],
+      "hours": "09:00–18:00，17:00 停止入场，全年无休。",
+      "fee": "需购门票，票价与免票条件以现场公示为准。",
+      "address": "제주특별자치도 제주시 구좌읍 비자림로 55",
+      "map_query": "비자림",
+      "cover": "/static/attraction-photos/bijarim-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bijarim-cover.jpg",
+        "/static/attraction-photos/bijarim-tree.jpg"
+      ],
+      "photo_credit": "照片：ProjectManhattan / Wikimedia Commons / CC BY-SA 3.0；lumoplank / CC0"
+    },
+    {
+      "id": "samseonghyeol",
+      "name_zh": "三姓穴",
+      "name_ko": "삼성혈",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 三姓路",
+      "category": "landmark",
+      "desc": "济州市区里的一处史迹，三个洞口在一片草地中央，周围立着石柱和石雕，旁边是祭祀用的建筑和树林。传说耽罗国的三位始祖从这三个洞里出来，园子不大，慢慢看半小时到一小时。离东门市场、济州牧官衙都不远，逛街时顺路就能进来。",
+      "transport": "岛内没有地铁。从东门市场或济州市区步行约十五分钟，也可乘市内公交到三姓穴附近。",
+      "tips": [
+        "全年开放，1月1日、春节和中秋当天 11:00 开门。",
+        "洞口和草地是保护范围，站在步道上，不要跨过围绳。",
+        "门票在入口购买，票价与免票条件以现场公示为准。",
+        "园内树多，夏天蚊虫不少，带好驱蚊水。"
+      ],
+      "hours": "全年无休；1月1日、春节、中秋当天 11:00 开放，闭园时间以现场公告为准。",
+      "fee": "需购门票，票价与免票条件以现场公示为准。",
+      "address": "제주특별자치도 제주시 삼성로 22",
+      "map_query": "삼성혈",
+      "cover": "/static/attraction-photos/samseonghyeol-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/samseonghyeol-cover.jpg",
+        "/static/attraction-photos/samseonghyeol-hall.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0；Abasaa / Public domain"
+    },
+    {
+      "id": "gwandeokjeong",
+      "name_zh": "观德亭与济州牧官衙",
+      "name_ko": "관덕정·제주목관아",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 观德路",
+      "category": "landmark",
+      "desc": "济州市旧城中心的一组古建筑。观德亭是朝鲜时代的练兵和射箭场所，木结构敞亭，梁上彩绘和匾额都还看得清；往北几步就是济州牧官衙，按旧制复原了官厅、庭院和门廊。两处挨着，一小时左右能走完，旁边就是黑猪肉一条街和东门市场。",
+      "transport": "岛内没有地铁。从东门市场步行约十分钟，或乘市内公交到观德亭、中央路一带。",
+      "tips": [
+        "09:00–18:00，全年无休；开闭园时间可能随季节调整，以现场公告为准。",
+        "观德亭在街边可以自由观看，进济州牧官衙需要门票，以现场公示为准。",
+        "亭子和官衙是木构建筑，不要倚靠栏杆、不要触摸彩绘。",
+        "周边是车道和商业街，过马路走人行横道。"
+      ],
+      "hours": "09:00–18:00，全年无休；济州牧官衙入场时间以现场公示为准。",
+      "fee": "观德亭免费观看；济州牧官衙需购门票，票价以现场公示为准。",
+      "address": "제주특별자치도 제주시 관덕로 19 (관덕정) / 관덕로 25 (제주목관아)",
+      "map_query": "관덕정",
+      "cover": "/static/attraction-photos/gwandeokjeong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwandeokjeong-cover.jpg",
+        "/static/attraction-photos/gwandeokjeong-mok-office.jpg"
+      ],
+      "photo_credit": "照片：Thddbwnd / Wikimedia Commons / CC BY-SA 3.0"
     }
   ]
 }

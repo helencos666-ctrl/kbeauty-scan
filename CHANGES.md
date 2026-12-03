@@ -1,3 +1,11 @@
+## 2026-12-04 济州内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 6 条济州地点：天地渊瀑布（천지연폭포，nature）、独立岩／外突处（외돌개，nature）、梨湖Tewoo海边（이호테우해변，nature）、榧子林（비자림，nature）、三姓穴（삼성혈，landmark）、观德亭与济州牧官衙（관덕정·제주목관아，landmark）；保留既有 jeju 条目的 schema（city: jeju、area 为文字片区）。地点与开放时间、票价按 VisitJeju 中文／韩文页核对；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 10 张实景照片（6 个条目），均为 Wikimedia Commons 自由授权（CC0、Public domain、CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可（两个作者的分号并列）；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食与购物：黑猪肉一条街（흑돼지거리）、努威马鲁街（누웨마루거리）在 VisitJeju 有官方页，但 Commons 没有能确认是该街本身的自由授权实景照，按照片规则跳过；酒店没有数据文件，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-04 卡片（济州圣诞行程、济州免签三种情况），原有 32 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-04 两条官方帖：12月去济州过圣诞（board: daily）、济州免签别搞混（board: visa）。
+
 ## 2026-12-03 江南内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 4 条：首尔艺术殿堂（예술의전당，landmark）、国立国乐院（국립국악원，landmark）、COEX水族馆（코엑스 아쿠아리움，landmark）、西来村／小法国（서래마을，landmark）；static/shopping-stores.json 新增 1 条：新世界百货江南店（신세계백화점 강남점，fashion，area_id: gangnam）。地点按 VisitSeoul 官方页核对（中文、英文、韩文页面）；attractions 的 schema 无 source_url，来源记在内容日志。
