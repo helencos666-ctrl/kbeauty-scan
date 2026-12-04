@@ -1,3 +1,11 @@
+## 2026-12-05 圣水内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 4 条首尔广津区地点（近圣水）：首尔儿童大公园（서울어린이대공원，nature）、建国大学一鉴湖（일감호，nature）、峨嵯山（아차산，nature）、建国大学博物馆（건국대학교 박물관，hidden）；static/shopping-stores.json 新增 1 条：Dior 圣水概念店（디올 성수，fashion，area_id: seongsu）。地点按 VisitSeoul／VisitKorea 与首尔市、首尔设施公团官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 8 张实景照片（5 个条目），均为 Wikimedia Commons 自由授权（CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食与咖啡：纛岛市场（뚝도시장）、建大美食街、圣水猪蹄、Blue Bottle 圣水等在 Commons 没有能确认是该店／该街本身的自由授权实景照，按规则跳过；酒店没有数据文件，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-05 卡片（圣水半日路线、铁路罢工准备），新增配色「酒红→玫瑰粉 + 象牙白」与「海军蓝→钢灰 + 信号黄」，原有 34 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-05 两条官方帖：12月圣水半日路线（board: daily）、铁路工会或12月10日罢工（board: pit）。
+
 ## 2026-12-04 济州内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 6 条济州地点：天地渊瀑布（천지연폭포，nature）、独立岩／外突处（외돌개，nature）、梨湖Tewoo海边（이호테우해변，nature）、榧子林（비자림，nature）、三姓穴（삼성혈，landmark）、观德亭与济州牧官衙（관덕정·제주목관아，landmark）；保留既有 jeju 条目的 schema（city: jeju、area 为文字片区）。地点与开放时间、票价按 VisitJeju 中文／韩文页核对；attractions 的 schema 无 source_url，来源记在内容日志。

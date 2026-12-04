@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3493,6 +3493,117 @@
         "/static/attraction-photos/gwandeokjeong-mok-office.jpg"
       ],
       "photo_credit": "照片：Thddbwnd / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "childrens-grand-park",
+      "name_zh": "首尔儿童大公园",
+      "name_ko": "서울어린이대공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 儿童大公园",
+      "category": "nature",
+      "desc": "1973年开园的城市公园，面积五十多万平方米，草地、树林、动物园、植物园和游乐设施都在园内。动物园里有亚洲象、长颈鹿、水獭等，冬天部分动物会根据当天温度决定是否到室外；温室植物园里是仙人掌、观叶植物和盆景，冷天进去暖和。公园本身免费，园内部分游乐设施另行收费。地铁7号线儿童大公园站出站走几分钟就到正门，适合带小孩安排半天。",
+      "transport": "地铁7号线儿童大公园站（어린이대공원역）1号出口步行约5分钟到正门；从建大入口站打车约十分钟。",
+      "tips": [
+        "公园 05:00–22:00，动物园 10:00–17:00；植物园约 10:00–17:00，时间可能调整。",
+        "冬季部分动物按气温外放，想看得全就选白天较暖的时段。",
+        "园内坡道和台阶多，带小孩、推车走主路。",
+        "免费入园；园内收费的游乐设施以现场公示为准。"
+      ],
+      "station": "어린이대공원역",
+      "hours": "公园 05:00–22:00；动物园 10:00–17:00；植物园约 10:00–17:00，具体以现场公告为准。",
+      "fee": "免费；园内部分设施另行收费，以现场公示为准。",
+      "address": "서울 광진구 능동로 216",
+      "map_query": "서울어린이대공원",
+      "cover": "/static/attraction-photos/childrens-grand-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/childrens-grand-park-cover.jpg",
+        "/static/attraction-photos/childrens-grand-park-botanical.jpg"
+      ],
+      "photo_credit": "照片：Peachy1234 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "ilgamho",
+      "name_zh": "建国大学一鉴湖",
+      "name_ko": "일감호",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 建大入口",
+      "category": "nature",
+      "desc": "建国大学首尔校区中央的大片人工湖，绕湖一圈是校内步道，湖边有虹霓桥和卧牛岛，秋天树叶倒映在水面上。平时是学生和附近居民散步、跑步的地方，外来访客可以进校园沿湖走，但按校园规则来：不骑自行车进步行道、不踩草坪、不在教学楼附近大声说话。从建大入口站进校门，沿主路走几分钟就到湖边。",
+      "transport": "地铁2、7号线建大入口站（건대입구역）2号出口往建大校门方向步行约5分钟，进校门后沿主路走到湖边。",
+      "tips": [
+        "校园平日有课，进校门和沿湖走路时放低声音，不要进教学楼。",
+        "绕湖一圈约二三十分钟，湖边有台阶和桥，雨天路滑。",
+        "秋天和傍晚光线好，拍照不要站到车道和自行车道上。",
+        "校园里的便利店和食堂主要服务学生，访客按现场指示使用。"
+      ],
+      "station": "건대입구역",
+      "hours": "校园对外开放时间以学校规定为准；建议白天前往。",
+      "fee": "免费",
+      "address": "서울 광진구 능동로 120 (건국대학교 서울캠퍼스)",
+      "map_query": "일감호",
+      "cover": "/static/attraction-photos/ilgamho-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ilgamho-cover.jpg",
+        "/static/attraction-photos/ilgamho-lake.jpg"
+      ],
+      "photo_credit": "照片：Konkukeditor / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "achasan",
+      "name_zh": "峨嵯山",
+      "name_ko": "아차산",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 峨嵯山",
+      "category": "nature",
+      "desc": "首尔东边、广津区与九里市交界的小山，海拔约296米，山上有三国时期的峨嵯山城遗迹，沿路能看到汉江、蚕室和远处的首尔市区。登山口离峨嵯山站和广渡口站都不远，路线以土路、碎石路和台阶为主，走到半山腰的八角亭「高句丽亭」一般不到一小时，看个人脚力。山上风大，冬天路面可能结冰，适合穿登山鞋、带手套；下山可以原路返回，也可以从广渡口方向下。",
+      "transport": "地铁5号线峨嵯山站（아차산역）2号出口步行约1公里到登山口；或5号线广渡口站（광나루역）1号出口步行约1.1公里。",
+      "tips": [
+        "山路有碎石和台阶，冬天结冰时穿防滑鞋，必要时带冰爪。",
+        "山脊和亭子附近风大，带防风外套、帽子和手套。",
+        "沿途有洗手间和休息点，水和零食自己带够。",
+        "日落后山路照明少，尽量白天上山，天黑前下山。"
+      ],
+      "station": "아차산역",
+      "hours": "全天开放；日落后山路照明少，建议白天登山。",
+      "fee": "免费",
+      "address": "서울 광진구 아차산 일대（아차산 생태공원 쪽 등산로 입구）",
+      "map_query": "아차산 생태공원",
+      "cover": "/static/attraction-photos/achasan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/achasan-cover.jpg",
+        "/static/attraction-photos/achasan-pavilion.jpg"
+      ],
+      "photo_credit": "照片：Straitgate / Wikimedia Commons / CC BY-SA 3.0；Kang Byeong Kee / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "konkuk-museum",
+      "name_zh": "建国大学博物馆",
+      "name_ko": "건국대학교 박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 建大入口",
+      "category": "hidden",
+      "desc": "建国大学校内的综合博物馆，1963年开馆，收藏考古、历史、美术、民俗和校史资料约六千件，其中有民俗画、《东国正韵》和创始人상허 유석창的相关展品。馆舍是带钟楼的红砖建筑，展厅不大，慢慢看一小时左右。免费参观，平日上午到下午开放（中午休息一小时），周末和公休日闭馆；下雨或天冷时，和一鉴湖排在同一趟刚好。",
+      "transport": "地铁2、7号线建大入口站（건대입구역）2号出口进建大校门，按校园指示牌步行前往，约5–10分钟。",
+      "tips": [
+        "周一至周五 10:00–16:00（12:00–13:00 午休），周末和公休日闭馆，出发前看学校公告。",
+        "免费参观，展厅内不要触摸展品、不要用闪光灯。",
+        "校园有课，参观时放低声音，不要进教学区。",
+        "展馆不大，安排半小时到一小时即可。"
+      ],
+      "station": "건대입구역",
+      "hours": "周一至周五 10:00–16:00（12:00–13:00 午休）；周六、周日及公休日闭馆（以学校公告为准）。",
+      "fee": "免费",
+      "address": "서울 광진구 능동로 120 (건국대학교 서울캠퍼스)",
+      "map_query": "건국대학교박물관",
+      "cover": "/static/attraction-photos/konkuk-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/konkuk-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Konkukeditor / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }

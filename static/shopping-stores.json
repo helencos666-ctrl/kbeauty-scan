@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -933,6 +933,36 @@
         "/static/shop-photos/shinsegae-gangnam-cover.jpg"
       ],
       "photo_credit": "照片：바리반디 / Wikimedia Commons / CC BY-SA 2.0 kr"
+    },
+    {
+      "id": "dior-seongsu",
+      "name_zh": "Dior 圣水概念店",
+      "name_ko": "디올 성수",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 圣水",
+      "area_id": "seongsu",
+      "category": "fashion",
+      "desc": "Dior 在 2022 年 5 月开的圣水概念店，外立面参照巴黎蒙田大道 30 号总店的样子，一排排拱形窗格，正面挂着 DIOR 字样，很好认。店里有花园和 Café Dior，卖成衣、包袋、鞋履和配饰，陈列随季节和系列更换；12 月有节日主题布置。可以网上预约，也可以现场登记排队。不买东西也可以在外围看看建筑，和延武场街的店铺、快闪排在同一趟；人多时门口会限流。",
+      "transport": "地铁2号线圣水站（성수역）3号出口步行约6分钟，沿연무장길走到연무장5길；从首尔林站方向步行约10分钟。",
+      "tips": [
+        "店内可能限流，人多时按工作人员指引排队，不要堵在门口。",
+        "咖啡空间和展览的开放方式会变，进店前看门口说明。",
+        "建筑外拍照不要站到车道和店门口通道上。",
+        "营业时间以门店公告为准，节假日可能调整。"
+      ],
+      "station": "성수역",
+      "hours": "每天 11:00–20:00（Dior 官方门店页），节假日可能调整。",
+      "address": "서울 성동구 연무장5길 7",
+      "map_query": "디올 성수",
+      "tax_refund": "店内退税与免税办理以门店说明为准",
+      "source_note": "查阅 2026-12-05。韩国旅游发展局 VisitKorea「디올 성수」页面：Dior 在首尔圣水洞的概念店，介绍其建筑与购物空间；Dior 官网介绍该店 2022-05-01 开业、外观参照蒙田大道 30 号、内有花园与 Café Dior；地址与营业时间按 Dior 官方门店页（연무장5길 7，每天 11:00–20:00）。",
+      "source_url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=fb802c3c-4cb3-4472-b935-027a5b092429",
+      "cover": "/static/shop-photos/dior-seongsu-cover.jpg",
+      "photos": [
+        "/static/shop-photos/dior-seongsu-cover.jpg"
+      ],
+      "photo_credit": "照片：GeonwooLee / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }

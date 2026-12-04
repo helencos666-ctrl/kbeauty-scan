@@ -467,6 +467,35 @@ CARDS = [
         "bottom": (247, 238, 214),
         "accent": (38, 84, 58),
     },
+    {
+        "file": "2026-12-05-seongsu-half-day-route.jpg",
+        "kicker": "路线 · 圣水半日",
+        "title": "12月圣水半日\n怎么串不赶",
+        "bullets": [
+            ("snow", "白色宝物树 11月21日–1月24日"),
+            ("clock", "11:00–20:00，19:30停止入场"),
+            ("pin", "圣水站→延武场街→首尔林"),
+            ("home", "12月23–24日 S Factory 市集"),
+        ],
+        "top": (252, 246, 240),
+        "bottom": (231, 196, 208),
+        "accent": (112, 30, 52),
+    },
+    {
+        "file": "2026-12-05-rail-strike-prep.jpg",
+        "kicker": "提醒 · 12月铁路",
+        "title": "12月10日前后\n坐车先看公告",
+        "bullets": [
+            ("clock", "12月4日斗争结束，5日恢复"),
+            ("card", "12月8日交涉，10日可能总罢工"),
+            ("bus", "备选：高速巴士、机场大巴"),
+            ("pin", "出发前查公告，给行程留余量"),
+        ],
+        "top": (238, 242, 247),
+        "bottom": (196, 204, 214),
+        "accent": (24, 44, 78),
+        "highlight": (245, 196, 40),
+    },
 ]
 
 
@@ -751,6 +780,9 @@ def build(card):
     # top kicker
     d.text((90, 96), card["kicker"], font=f_kick, fill=accent)
     d.line([(90, 158), (90 + 120, 158)], fill=accent, width=5)
+    if card.get("highlight"):
+        d.rounded_rectangle([W - 196, 92, W - 90, 118], radius=13,
+                            fill=card["highlight"])
 
     # title block
     y = 210
