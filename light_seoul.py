@@ -624,6 +624,8 @@ async def api_admin_ls_partner(req: Request):
     csrf(req)
     from community import need_admin, clean_text, hash_pw
     d = await _json(req)
+    with db() as conn:
+        need_admin(conn, req)
     kind = str(d.get("catalog") or d.get("kind") or "food").strip().lower()
     item_id = str(d.get("item_id") or "").strip()
     item = catalog_item(kind, item_id)
@@ -691,6 +693,8 @@ async def api_admin_ls_offer(req: Request):
     csrf(req)
     from community import need_admin, clean_text
     d = await _json(req)
+    with db() as conn:
+        need_admin(conn, req)
     mid = int(d.get("merchant_id") or 0)
     if not mid:
         raise HTTPException(400, "请选择店铺")

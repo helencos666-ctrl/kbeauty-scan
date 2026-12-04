@@ -288,6 +288,10 @@ def main():
         C.q(conn, "DELETE FROM ls_pool_releases WHERE kind='test'")
 
     # ---------- 从站内资料开通合作店（平台补贴，店铺无需出资）----------
+    r = anon.post("/api/admin/light-seoul/partner", json={})
+    check("未登录开通接口先要求管理员", r.status_code == 401, r.status_code)
+    r = anon.post("/api/admin/light-seoul/offer", json={})
+    check("未登录配置抵扣项目先要求管理员", r.status_code == 401, r.status_code)
     r = anon.post("/api/admin/light-seoul/partner", json={"catalog": "food", "item_id": "hamcho-myeongdong",
                                                           "active": True, "reason": "测试开通咸草酱蟹"})
     check("开通合作店需管理员", r.status_code == 401, r.status_code)
