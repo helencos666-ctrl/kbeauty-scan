@@ -4,7 +4,8 @@
   以及 shop_points 的按店账本（tp_shop_ledger）。账号与亮点都和旅韩助手共用。
 - 每天点一次「点亮首尔」：在首尔地图上点亮下一个地标，获得亮点。
   好友加速：只算直接邀请的好友（单层），好友本人最近 7 天内也点亮过才计入，最多 10 位。
-- 亮点按店铺分开记账：点亮前选择一家合作店铺，当天亮点由该店出资、记入该店余额。
+- 亮点按店铺分开记账：点亮后记入所选合作店铺，到店后只能在这家店抵扣。
+- 首期由旅韩助手补贴发放，合作店铺无需承担费用、无需结算。
 - 抵扣：在店铺小页面用该店亮点换抵扣码，到店由店员在员工页核销；过期未用自动退回。
 - 亮点不可购买、转让、兑现或提现。
 - 开关：环境变量 LIGHT_SEOUL_PROTO=true 才开放页面和接口（默认关闭，线上不受影响）。
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import calendar as _cal
 import datetime
+import json
 import os
 import re
 import secrets
@@ -35,8 +37,8 @@ STREAK_BONUS = 30
 REDEEM_CODE_DAYS = 7
 CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
 
-DISCLAIMER = ("亮点由合作店铺出资发放，只能在发放它的那家店抵扣，"
-              "不可购买、转让、兑现或提现。")
+DISCLAIMER = ("首期由旅韩助手补贴发放，合作店铺无需承担费用。"
+              "亮点只能在发放它的那家合作店抵扣，不可购买、转让、兑现或提现。")
 
 # 首尔地标（x/y 为地图上的相对位置，0–100）
 LANDMARKS = [
@@ -81,8 +83,10 @@ CREATE TABLE IF NOT EXISTS ls_offers (
   terms TEXT NOT NULL DEFAULT '',
   cost INT NOT NULL CHECK (cost > 0 AND cost <= 1000000),
   active BOOLEAN NOT NULL DEFAULT TRUE,
+  funded_by TEXT NOT NULL DEFAULT 'platform',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE ls_offers ADD COLUMN IF NOT EXISTS funded_by TEXT NOT NULL DEFAULT 'platform';
 CREATE TABLE IF NOT EXISTS ls_redemptions (
   id BIGSERIAL PRIMARY KEY,
   user_id BIGINT NOT NULL REFERENCES c_users(id) ON DELETE CASCADE,
@@ -188,8 +192,74 @@ def _expiry_for(conn, mid):
     return datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=months * 30)
 
 
+
+_STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+_CATALOG_PREFIX = {"food": "/food", "attractions": "/attractions", "shopping": "/shopping"}
+_CATALOG_FILE = {"food": "food.json", "attractions": "attractions.json", "shopping": "shopping-stores.json"}
+_CATALOG_CACHE = {}
+
+
+def _catalog_items(kind):
+    fn = _CATALOG_FILE.get(kind)
+    if not fn:
+        return []
+    if fn not in _CATALOG_CACHE:
+        path = os.path.join(_STATIC, fn)
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        _CATALOG_CACHE[fn] = list(data.get("items") or [])
+    return _CATALOG_CACHE[fn]
+
+
+def catalog_item(kind, item_id):
+    """从站内已有的美食 / 景点 / 购物资料里取店名、地址和照片，不另编资料。"""
+    if not item_id:
+        return None
+    for it in _catalog_items(kind):
+        if it.get("id") == item_id:
+            photos = [p for p in (it.get("photos") or []) if p]
+            cover = it.get("cover") or (photos[0] if photos else "")
+            if cover and cover not in photos:
+                photos = [cover] + photos
+            return {
+                "kind": kind, "id": it["id"],
+                "name": it.get("name_zh") or it.get("name") or "",
+                "name_ko": it.get("name_ko") or "",
+                "area": it.get("area") or "",
+                "address": it.get("address") or "",
+                "cover": cover, "photos": photos,
+                "href": "%s#%s" % (_CATALOG_PREFIX[kind], it["id"]),
+            }
+    return None
+
+
+def catalog_from_link(link):
+    if not link or not str(link).startswith("/"):
+        return None
+    path, _, frag = str(link).partition("#")
+    kind = {v: k for k, v in _CATALOG_PREFIX.items()}.get(path)
+    if not kind or not frag:
+        return None
+    return catalog_item(kind, frag)
+
+
+def _enrich_shop(m):
+    d = {"id": m["id"], "slug": m["slug"], "name": m["name"], "area": m["area"]}
+    link = (m.get("link") or "").strip()
+    cat = catalog_from_link(link)
+    if cat:
+        d["address"] = cat["address"]
+        d["cover"] = cat["cover"]
+        d["photos"] = cat["photos"]
+        d["name_ko"] = cat["name_ko"]
+        d["href"] = cat["href"]
+    elif link:
+        d["href"] = link
+    return d
+
+
 def _merchants(conn):
-    return q(conn, "SELECT id, slug, name, area, points_cat FROM tp_merchants WHERE active ORDER BY id")
+    return q(conn, "SELECT id, slug, name, area, points_cat, link FROM tp_merchants WHERE active ORDER BY id")
 
 
 def _expire_codes(conn, uid=None):
@@ -396,7 +466,7 @@ def history_core(conn, req):
 
 
 def _offers(conn, mid):
-    return q(conn, "SELECT id, title, terms, cost FROM ls_offers WHERE merchant_id=%s AND active ORDER BY cost, id", (mid,))
+    return q(conn, "SELECT id, title, terms, cost, funded_by FROM ls_offers WHERE merchant_id=%s AND active ORDER BY cost, id", (mid,))
 
 
 @router.get("/api/light-seoul/shops")
@@ -411,9 +481,10 @@ def api_ls_shops(req: Request):
         for m in _merchants(conn):
             offers = _offers(conn, m["id"])
             b = bal.get(m["id"])
-            out.append({"id": m["id"], "slug": m["slug"], "name": m["name"], "area": m["area"],
-                        "balance": int(b["balance"]) if b else 0, "next_expiry": b["next_expiry"] if b else None,
+            row = _enrich_shop(m)
+            row.update({"balance": int(b["balance"]) if b else 0, "next_expiry": b["next_expiry"] if b else None,
                         "offers": len(offers), "min_cost": min([int(o["cost"]) for o in offers], default=None)})
+            out.append(row)
         return {"unit": UNIT, "logged_in": bool(u), "shops": out, "disclaimer": DISCLAIMER}
 
 
@@ -421,7 +492,7 @@ def api_ls_shops(req: Request):
 def api_ls_shop(req: Request, slug: str):
     _need_enabled()
     with db() as conn:
-        m = q(conn, "SELECT id, slug, name, area, points_cat FROM tp_merchants WHERE slug=%s AND active", (slug,), one=True)
+        m = q(conn, "SELECT id, slug, name, area, points_cat, link FROM tp_merchants WHERE slug=%s AND active", (slug,), one=True)
         if not m:
             raise HTTPException(404, "店铺不存在")
         u = current_user(conn, req)
@@ -432,11 +503,13 @@ def api_ls_shop(req: Request, slug: str):
             codes = q(conn, """SELECT r.id, r.code, r.cost, r.status, r.expires_at, o.title FROM ls_redemptions r
                                JOIN ls_offers o ON o.id=r.offer_id
                                WHERE r.user_id=%s AND r.merchant_id=%s ORDER BY r.id DESC LIMIT 20""", (u["id"], m["id"]))
+        shop = _enrich_shop(m)
+        shop["expiry_months"] = SP.expiry_months(m)
         return {"unit": UNIT, "logged_in": bool(u), "disclaimer": DISCLAIMER,
-                "shop": {"id": m["id"], "slug": m["slug"], "name": m["name"], "area": m["area"],
-                         "expiry_months": SP.expiry_months(m)},
+                "shop": shop,
                 "balance": int(balance),
-                "offers": [{"id": o["id"], "title": o["title"], "terms": o["terms"], "cost": int(o["cost"])}
+                "offers": [{"id": o["id"], "title": o["title"], "terms": o["terms"], "cost": int(o["cost"]),
+                            "funded_by": o.get("funded_by") or "platform"}
                            for o in _offers(conn, m["id"])],
                 "codes": [{"id": c["id"], "code": c["code"], "cost": int(c["cost"]), "status": c["status"],
                            "title": c["title"],
@@ -525,10 +598,134 @@ async def api_ls_merchant_confirm(req: Request):
             promo = on_redemption_confirmed(conn, r["user_id"], m["id"], staff)
         except Exception:  # noqa: BLE001
             promo = None
-        out = {"ok": True, "title": r["title"], "cost": int(r["cost"]), "message": "核销成功：" + r["title"]}
+        out = {"ok": True, "title": r["title"], "cost": int(r["cost"]),
+               "message": "核销成功：" + r["title"] + "（首期由旅韩助手补贴，本店无需出资）"}
         if promo:
             out["promoter"] = promo
         return out
+
+
+
+
+# ---------------- 管理员：把站内已有店铺开通为亮点合作店、配置平台补贴抵扣项目 ----------------
+_DEFAULT_OFFER_TITLE = "本店抵扣"
+_DEFAULT_OFFER_TERMS = "到店出示抵扣码给店员核销。本档由旅韩助手补贴，店铺无需出资。"
+_POINTS_CATS = {"restaurant", "food", "cafe", "skincare", "beauty", "cosmetics"}
+
+
+def _admin_reason(d, minlen=4):
+    from travel_points import _reason
+    return _reason(d, minlen)
+
+
+@router.post("/api/admin/light-seoul/partner")
+async def api_admin_ls_partner(req: Request):
+    """用旅韩助手已有的美食/景点/购物资料开通亮点合作店。不加收店铺费用，抵扣默认由平台补贴。"""
+    csrf(req)
+    from community import need_admin, clean_text, hash_pw
+    d = await _json(req)
+    kind = str(d.get("catalog") or d.get("kind") or "food").strip().lower()
+    item_id = str(d.get("item_id") or "").strip()
+    item = catalog_item(kind, item_id)
+    if not item:
+        raise HTTPException(404, "找不到这个店铺或景点资料")
+    slug = str(d.get("slug") or item_id).strip().lower()
+    if not re.fullmatch(r"[a-z0-9-]{2,40}", slug):
+        raise HTTPException(400, "店铺码只能用小写字母、数字和横线（2–40 位）")
+    pin = str(d.get("pin") or "")
+    if pin and not re.fullmatch(r"\d{6,12}", pin):
+        raise HTTPException(400, "PIN 需为 6–12 位数字")
+    points_cat = str(d.get("points_cat") or ("restaurant" if kind == "food" else "")).strip().lower()
+    if points_cat and points_cat not in _POINTS_CATS:
+        raise HTTPException(400, "类目不对")
+    reason = _admin_reason(d)
+    # 区域尽量用资料里的短名（如「中区 明洞」取明洞）
+    area = str(d.get("area") or item["area"] or "").strip()
+    if " " in area:
+        area = area.split()[-1]
+    name = clean_text(d.get("name") or item["name"], 40, "店名")
+    area = clean_text(area, 20, "区域", 0)
+    link = item["href"]
+    make_offer = d.get("create_offer", True)
+    with db() as conn:
+        need_admin(conn, req)
+        row = q(conn, """INSERT INTO tp_merchants(slug,name,area,link,active,points_cat)
+                         VALUES (%s,%s,%s,%s,%s,%s)
+                         ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name, area=EXCLUDED.area,
+                         link=EXCLUDED.link, active=EXCLUDED.active, points_cat=EXCLUDED.points_cat
+                         RETURNING id""",
+                (slug, name, area, link, bool(d.get("active", True)), points_cat), one=True)
+        mid = row["id"]
+        # 明确保持店铺无需出资：不开按金额抵扣、推广费保持默认 0，不改结算字段。
+        if pin:
+            q(conn, "UPDATE tp_merchants SET pin_hash=%s, pin_fail=0, locked_until=NULL, qr_version=qr_version+1 WHERE id=%s",
+              (hash_pw(pin), mid))
+        offer_id = None
+        if make_offer:
+            title = clean_text(d.get("offer_title") or _DEFAULT_OFFER_TITLE, 40, "抵扣项目")
+            terms = clean_text(d.get("offer_terms") or _DEFAULT_OFFER_TERMS, 200, "说明", 0)
+            try:
+                cost = int(d.get("offer_cost") or BASE_POINTS)
+            except Exception:
+                raise HTTPException(400, "亮点数量不对")
+            if not (0 < cost <= 1000000):
+                raise HTTPException(400, "亮点数量不对")
+            existing = q(conn, "SELECT id FROM ls_offers WHERE merchant_id=%s AND title=%s ORDER BY id LIMIT 1",
+                         (mid, title), one=True)
+            if existing:
+                q(conn, "UPDATE ls_offers SET terms=%s, cost=%s, active=TRUE, funded_by='platform' WHERE id=%s",
+                  (terms, cost, existing["id"]))
+                offer_id = existing["id"]
+            else:
+                offer_id = q(conn, """INSERT INTO ls_offers(merchant_id,title,terms,cost,active,funded_by)
+                                      VALUES (%s,%s,%s,%s,TRUE,'platform') RETURNING id""",
+                             (mid, title, terms, cost), one=True)["id"]
+        q(conn, "INSERT INTO tp_admin_log(action,target,reason) VALUES ('ls_partner',%s,%s)",
+          ("merchant:%s catalog=%s:%s offer=%s" % (slug, kind, item_id, offer_id or "-"), reason))
+    return {"ok": True, "id": mid, "slug": slug, "name": name, "link": link, "offer_id": offer_id,
+            "funded_by": "platform", "amount_redeem": False, "promo_fee_bp": 0}
+
+
+@router.post("/api/admin/light-seoul/offer")
+async def api_admin_ls_offer(req: Request):
+    csrf(req)
+    from community import need_admin, clean_text
+    d = await _json(req)
+    mid = int(d.get("merchant_id") or 0)
+    if not mid:
+        raise HTTPException(400, "请选择店铺")
+    title = clean_text(d.get("title") or _DEFAULT_OFFER_TITLE, 40, "抵扣项目")
+    terms = clean_text(d.get("terms") or _DEFAULT_OFFER_TERMS, 200, "说明", 0)
+    try:
+        cost = int(d.get("cost") or 0)
+    except Exception:
+        raise HTTPException(400, "亮点数量不对")
+    if not (0 < cost <= 1000000):
+        raise HTTPException(400, "亮点数量不对")
+    funded = str(d.get("funded_by") or "platform").strip().lower()
+    if funded not in ("platform", "merchant"):
+        raise HTTPException(400, "出资方只能是 platform 或 merchant")
+    # 首期只开平台补贴；若明确传入 merchant，仍允许记下，但不在开通接口里默认使用。
+    reason = _admin_reason(d)
+    active = bool(d.get("active", True))
+    with db() as conn:
+        need_admin(conn, req)
+        if not q(conn, "SELECT id FROM tp_merchants WHERE id=%s", (mid,), one=True):
+            raise HTTPException(404, "店铺不存在")
+        oid = int(d.get("id") or 0)
+        if oid:
+            row = q(conn, """UPDATE ls_offers SET title=%s, terms=%s, cost=%s, active=%s, funded_by=%s
+                             WHERE id=%s AND merchant_id=%s RETURNING id""",
+                    (title, terms, cost, active, funded, oid, mid), one=True)
+            if not row:
+                raise HTTPException(404, "抵扣项目不存在")
+        else:
+            row = q(conn, """INSERT INTO ls_offers(merchant_id,title,terms,cost,active,funded_by)
+                             VALUES (%s,%s,%s,%s,%s,%s) RETURNING id""",
+                    (mid, title, terms, cost, active, funded), one=True)
+        q(conn, "INSERT INTO tp_admin_log(action,target,amount,reason) VALUES ('ls_offer',%s,%s,%s)",
+          ("merchant:%s offer:%s" % (mid, row["id"]), cost, reason))
+    return {"ok": True, "id": row["id"], "funded_by": funded}
 
 
 # ---------------- 页面 ----------------

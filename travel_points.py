@@ -956,6 +956,11 @@ async def api_admin_tp_merchant(req: Request):
                          active=EXCLUDED.active RETURNING id""", (slug, name, area, link, bool(d.get("active"))), one=True)
         q(conn, "UPDATE tp_merchants SET amount_redeem=%s, per_tx_cap=%s, daily_cap_krw=%s, tier_step_krw=%s, tier_step_points=%s WHERE id=%s",
           (bool(d.get("amount_redeem")), per_tx, day_cap, t_krw, t_pts, row["id"]))
+        points_cat = str(d.get("points_cat") or "").strip().lower()
+        if "points_cat" in d:
+            if points_cat and points_cat not in ("restaurant", "food", "cafe", "skincare", "beauty", "cosmetics"):
+                raise HTTPException(400, "类目不对")
+            q(conn, "UPDATE tp_merchants SET points_cat=%s WHERE id=%s", (points_cat, row["id"]))
         cur = q(conn, "SELECT pin_hash, manager_pin_hash FROM tp_merchants WHERE id=%s", (row["id"],), one=True)
         if (mpin and cur["pin_hash"] and not pin and check_pw(mpin, cur["pin_hash"])) or \
            (pin and cur["manager_pin_hash"] and not mpin and check_pw(pin, cur["manager_pin_hash"])):

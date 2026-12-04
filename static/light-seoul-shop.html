@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>店铺 · 点亮首尔</title>
 <meta name="robots" content="index,follow">
-<link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=2">
 </head>
 <body>
 <header class="ls-top">
   <div class="bar"><a href="/light-seoul/shops">‹ 合作店铺</a><a href="/light-seoul/wallet">钱包</a></div>
   <h1 id="name">店铺</h1>
   <p id="area"></p>
+  <p id="addr" class="sub"></p>
 </header>
 <main>
   <div class="msg" id="msg"></div>
+  <div id="photos" class="shop-photos"></div>
   <div class="hero">
     <div class="lbl">我在本店的亮点</div>
     <div class="bal" id="bal">–<small>亮点</small></div>
@@ -28,9 +30,10 @@
     <h2>我的抵扣码</h2>
     <div id="codes"><p class="tip">暂无</p></div>
   </div>
-  <div class="disc">抵扣码 7 天内有效，到店给店员核销；过期没用的亮点自动退回本店余额。亮点不可购买、转让、兑现或提现。</div>
+  <p id="more" class="more"></p>
+  <div class="disc">抵扣码 7 天内有效，到店给店员核销；过期没用的亮点自动退回本店余额。首期由旅韩助手补贴，店铺无需出资。亮点不可购买、转让、兑现或提现。</div>
 </main>
-<script src="/static/light-seoul/ls.js?v=1"></script>
+<script src="/static/light-seoul/ls.js?v=2"></script>
 <script>
 (function(){
   LS.mountTabs('shops');
@@ -40,13 +43,20 @@
   function render(d){
     logged = d.logged_in;
     document.getElementById('name').innerHTML = LS.esc(d.shop.name) + '';
-    document.getElementById('area').textContent = d.shop.area || '';
+    document.getElementById('area').textContent = (d.shop.area || '') + (d.shop.name_ko ? ' · ' + d.shop.name_ko : '');
+    document.getElementById('addr').textContent = d.shop.address || '';
+    var ph = (d.shop.photos || []).slice(0, 6);
+    document.getElementById('photos').innerHTML = ph.length ? ph.map(function(src, i){
+      return '<img src="' + LS.esc(src) + '" alt="' + LS.esc(d.shop.name) + (i ? '' : ' 封面') + '" width="640" height="400" loading="lazy">';
+    }).join('') : '';
+    document.getElementById('more').innerHTML = d.shop.href ? ('<a href="' + LS.esc(d.shop.href) + '">查看旅韩助手店铺介绍 ›</a>') : '';
     document.getElementById('bal').innerHTML = logged ? LS.ptsBal(d.balance) : (LS.ptsIcon() + '–<small>亮点</small>');
     document.getElementById('exp').textContent = '本店亮点有效期 ' + d.shop.expiry_months + ' 个月';
     var of = d.offers || [];
     document.getElementById('offers').innerHTML = of.length ? of.map(function(o){
       var can = logged && d.balance >= o.cost;
-      return '<div class="row"><div>' + LS.esc(o.title) + '<div class="d">' + LS.esc(o.terms || '') + '</div></div><div style="text-align:right"><div class="p">' + LS.fmt(o.cost) + ' 亮点</div><button class="btn ' + (can ? 'gold' : 'line') + '" data-offer="' + o.id + '" style="padding:6px 12px;font-size:13px;margin-top:4px">' + (logged ? '换抵扣码' : '登录后兑换') + '</button></div></div>';
+      var fund = (o.funded_by === 'merchant') ? '' : ' · 旅韩助手补贴，店铺无需出资';
+      return '<div class="row"><div>' + LS.esc(o.title) + '<div class="d">' + LS.esc(o.terms || '') + fund + '</div></div><div style="text-align:right"><div class="p">' + LS.fmt(o.cost) + ' 亮点</div><button class="btn ' + (can ? 'gold' : 'line') + '" data-offer="' + o.id + '" style="padding:6px 12px;font-size:13px;margin-top:4px">' + (logged ? '换抵扣码' : '登录后兑换') + '</button></div></div>';
     }).join('') : '<p class="tip">本店暂无抵扣项目。</p>';
     var cs = d.codes || [];
     document.getElementById('codes').innerHTML = cs.length ? cs.map(function(c){

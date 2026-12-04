@@ -87,6 +87,11 @@ def main():
         r = anon.get(p)
         check("个人页面可打开且 noindex " + p, r.status_code == 200 and 'content="noindex,nofollow"' in r.text, r.status_code)
     check("公开页面不显示总量", not re.search(r"总量|1,?000\s*亿|1000\s*亿", anon.get("/light-seoul").text))
+    st0 = anon.get("/api/light-seoul/status").json()
+    check("对外口径是平台补贴、店铺无需承担", "旅韩助手补贴" in (st0.get("disclaimer") or "") and "无需承担" in (st0.get("disclaimer") or "")
+          and "合作店铺出资发放" not in (st0.get("disclaimer") or ""), st0.get("disclaimer"))
+    home = anon.get("/light-seoul").text
+    check("首页不再写由合作店铺出资", "由哪家合作店铺出资" not in home and "记入哪家合作店铺" in home)
     for p in ["/light-seoul/quiz", "/light-seoul/stamps"]:
         check("小游戏关闭时页面 404 " + p, anon.get(p).status_code == 404)
     check("小游戏关闭时问答接口 404", anon.get("/api/light-seoul/quiz").status_code == 404)
@@ -276,6 +281,55 @@ def main():
     h = a.get("/api/light-seoul/history").json()
     kinds = {x["kind"] for x in h["history"]}
     check("明细包含点亮、邀请、问答、集章、抵扣", {"ls_tap", "ls_invite_inviter", "ls_quiz", "ls_route", "ls_redeem"} <= kinds, kinds)
+
+
+    # 前面用 kind=test 的发放记录把首期池打满，这里清掉，避免后面点亮为 0
+    with C.db() as conn:
+        C.q(conn, "DELETE FROM ls_pool_releases WHERE kind='test'")
+
+    # ---------- 从站内资料开通合作店（平台补贴，店铺无需出资）----------
+    r = anon.post("/api/admin/light-seoul/partner", json={"catalog": "food", "item_id": "hamcho-myeongdong",
+                                                          "active": True, "reason": "测试开通咸草酱蟹"})
+    check("开通合作店需管理员", r.status_code == 401, r.status_code)
+    r = adm.post("/api/admin/light-seoul/partner", json={"catalog": "food", "item_id": "hamcho-myeongdong",
+                                                         "active": True, "pin": "864209",
+                                                         "reason": "测试开通咸草酱蟹为首家合作店"})
+    check("用美食页资料开通咸草酱蟹", r.status_code == 200 and r.json().get("slug") == "hamcho-myeongdong"
+          and r.json().get("funded_by") == "platform" and r.json().get("amount_redeem") is False
+          and r.json().get("promo_fee_bp") == 0, r.text[:300])
+    ham_id = r.json()["id"]
+    ham = anon.get("/api/light-seoul/shop/hamcho-myeongdong")
+    hj = ham.json()
+    check("咸草酱蟹小页面复用店名地址照片", ham.status_code == 200 and "咸草酱蟹" in hj["shop"]["name"]
+          and hj["shop"].get("address") and hj["shop"].get("photos")
+          and hj["shop"].get("href") == "/food#hamcho-myeongdong", str(hj.get("shop"))[:300])
+    check("默认平台补贴抵扣项目为一次点亮的亮点数", hj["offers"] and hj["offers"][0]["cost"] == LS.BASE_POINTS
+          and hj["offers"][0].get("funded_by") == "platform" and "无需出资" in (hj["offers"][0].get("terms") or ""), hj)
+    shops = anon.get("/api/light-seoul/shops").json()["shops"]
+    check("合作店列表出现咸草酱蟹和封面", any(s["slug"] == "hamcho-myeongdong" and s.get("cover") for s in shops), shops)
+    ov = adm.get("/api/admin/tp/overview").json()
+    ham_row = next(m for m in ov["merchants"] if m["slug"] == "hamcho-myeongdong")
+    check("未向店铺收取推广费或开通按金额结算", not ham_row.get("amount_redeem") and int(ham_row.get("promo_fee_bp") or 0) == 0, ham_row)
+    r = adm.post("/api/admin/light-seoul/offer", json={"merchant_id": ham_id, "title": "本店抵扣",
+                                                       "terms": "到店出示抵扣码给店员核销。本档由旅韩助手补贴，店铺无需出资。",
+                                                       "cost": LS.BASE_POINTS, "reason": "确认默认档"})
+    check("管理员可更新平台补贴抵扣项目", r.status_code == 200 and r.json().get("funded_by") == "platform", r.text[:200])
+
+    # 新号点亮一次后即可换抵扣码（成本 = 基础点亮 10）
+    huser = client()
+    register(huser, "ham")
+    r = huser.post("/api/light-seoul/tap", json={"merchant_id": ham_id})
+    check("在咸草酱蟹点亮记入该店", r.status_code == 200 and r.json()["awarded"] == 10, r.text[:200])
+    oid = huser.get("/api/light-seoul/shop/hamcho-myeongdong").json()["offers"][0]["id"]
+    r = huser.post("/api/light-seoul/redeem", json={"offer_id": oid, "idempotency_key": "ham-r1"})
+    check("点亮后可生成 8 位抵扣码", r.status_code == 200 and re.fullmatch(r"[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}", r.json().get("code") or ""), r.text[:200])
+    ham_code = r.json()["code"]
+    staff = client()
+    r = staff.post("/api/tp/merchant/login", json={"m": "hamcho-myeongdong", "pin": "864209", "staff": "小蟹"})
+    check("咸草酱蟹店员可登录", r.status_code == 200, r.text[:200])
+    r = staff.post("/api/light-seoul/merchant/confirm", json={"code": ham_code})
+    check("店员核销成功且提示店铺无需出资", r.status_code == 200 and "无需出资" in r.json().get("message", ""), r.text[:200])
+
 
     print("\nRESULT: %d passed, %d failed" % (ok, fail))
     return 1 if fail else 0

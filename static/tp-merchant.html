@@ -19,7 +19,7 @@
 <body>
 <header class="tp-head">
   <h1>매장 직원 페이지 · 商家店员页</h1>
-  <p>여한 포인트 사용 · 旅韩积分 打卡、核销与积分抵扣</p>
+  <p>여한 포인트 · 亮点核销（首期由旅韩助手补贴，本店无需出资）</p>
 </header>
 <style>
 .bi small{display:block;font-size:.78em;opacity:.8;font-weight:500}
@@ -82,7 +82,7 @@
       <h2 class="bi">쿠폰 사용 처리<small>核销兑换码</small></h2>
       <input id="code" class="big" placeholder="8자리 쿠폰 코드 · 8 位兑换码" maxlength="12" autocapitalize="characters" style="font-size:20px;letter-spacing:3px;text-transform:uppercase">
       <button class="bigbtn" id="rb" type="button">쿠폰 확인<small>确认核销</small></button>
-      <p class="tip">코드는 한 번만 사용 가능 · 一码只能核销一次；只能核销本店的券。</p>
+      <p class="tip">코드는 한 번만 사용 가능 · 一码只能核销一次；只能核销本店的码。<br>亮点抵扣（首期）由旅韩助手补贴，本店无需出资、无需结算。</p>
     </div>
     <div class="card" id="sumCard" style="display:none">
       <h2 class="bi">포인트 사용 내역<small>积分抵扣账单</small></h2>
@@ -237,8 +237,12 @@
     var c = document.getElementById('code').value.trim();
     if (!c){ show(err, '코드를 입력하세요 · 请输入兑换码'); return; }
     if (!confirm('쿠폰 ' + c.toUpperCase() + ' 사용 처리? 취소 불가\n确认核销兑换码 ' + c.toUpperCase() + '？核销后不能撤销。')) return;
-    try { var r = await LH.api('POST', '/api/tp/merchant/redeem', {code: c}); show(ok, r.message); show(err, ''); document.getElementById('code').value = ''; start(); }
-    catch(e){ show(err, e.message); show(ok, ''); }
+    try {
+      var r;
+      try { r = await LH.api('POST', '/api/light-seoul/merchant/confirm', {code: c}); }
+      catch(e){ if (e.status === 404) r = await LH.api('POST', '/api/tp/merchant/redeem', {code: c}); else throw e; }
+      show(ok, r.message); show(err, ''); document.getElementById('code').value = ''; start();
+    } catch(e){ show(err, e.message); show(ok, ''); }
   };
   document.getElementById('out').onclick = async function(){ try { await LH.api('POST', '/api/tp/merchant/logout', {}); } catch(e){} location.replace('/tp/merchant'); };
   start();
