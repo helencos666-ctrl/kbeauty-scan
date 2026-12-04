@@ -552,10 +552,16 @@ _FAV = """<link rel="icon" href="/static/light-seoul/brand/favicon.ico" sizes="a
 """
 
 
-def _html(name):
+# 公开上线后可被收录的页面（首页、合作店铺、地标）；登录、钱包、日历、邀请、推广员等个人页保持 noindex。
+_INDEXABLE = {"light-seoul.html", "light-seoul-shops.html", "light-seoul-shop.html", "light-seoul-landmark.html"}
+
+
+def _html(name, index=None):
     _need_enabled()
-    resp = _page(name, None, extra={"index": False})
-    resp.headers["X-Robots-Tag"] = "noindex,nofollow"
+    if index is None:
+        index = name in _INDEXABLE
+    resp = _page(name, None, extra={"index": bool(index)})
+    resp.headers["X-Robots-Tag"] = "index,follow" if index else "noindex,nofollow"
     body = resp.body
     if isinstance(body, (bytes, bytearray)):
         html = body.decode("utf-8")

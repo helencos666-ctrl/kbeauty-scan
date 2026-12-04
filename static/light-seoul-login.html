@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>登录 · 点亮首尔样板</title>
+<title>登录 · 点亮首尔</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
 </head>
@@ -11,7 +11,7 @@
 <header class="ls-top neon">
   <div class="bar"><a class="brand-mini" href="/light-seoul"><img src="/static/light-seoul/brand/badge-64.png" width="28" height="28" alt="">点亮首尔</a><span></span></div>
   <img class="brand-logo" src="/static/light-seoul/brand/logo-horizontal-800.jpg" width="800" height="450" alt="亮点 · 点亮首尔">
-  <h1 id="title">登录 <span class="ls-proto">样板 · 未上线</span></h1>
+  <h1 id="title">登录</h1>
   <p>与旅韩助手共用账号</p>
 </header>
 <main>
@@ -44,7 +44,7 @@
   var inv = (qs.get('inv') || '').toUpperCase();
   function paint(){
     var reg = mode === 'register';
-    document.getElementById('title').innerHTML = (reg ? '注册' : '登录') + ' <span class="ls-proto">样板 · 未上线</span>';
+    document.getElementById('title').innerHTML = (reg ? '注册' : '登录') + '';
     document.getElementById('regOnly').style.display = reg ? '' : 'none';
     document.getElementById('agreeRow').style.display = reg ? 'block' : 'none';
     document.getElementById('invRow').style.display = reg ? '' : 'none';

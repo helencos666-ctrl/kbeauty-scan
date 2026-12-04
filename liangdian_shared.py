@@ -414,5 +414,8 @@ def p_ld_landmark(key: str):
 
 @router.get("/lvhan/liangdian", response_class=LS.HTMLResponse)
 def p_ld_lvhan():
-    """模拟「旅韩助手」前端：调用同一组 /api/liangdian/* 共用账本接口。"""
+    """模拟「旅韩助手」前端（演示用）。公开上线默认不开放；LIGHT_SEOUL_DEMO=true 时才可访问。"""
+    import os
+    if (os.environ.get("LIGHT_SEOUL_DEMO") or "").strip().lower() not in ("1", "true", "yes", "on"):
+        raise HTTPException(404, "页面不存在")
     return LS._html("lvhan-liangdian.html")

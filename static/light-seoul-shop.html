@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>店铺 · 点亮首尔样板</title>
-<meta name="robots" content="noindex,nofollow">
+<title>店铺 · 点亮首尔</title>
+<meta name="robots" content="index,follow">
 <link rel="stylesheet" href="/static/light-seoul/ls.css?v=1">
 </head>
 <body>
 <header class="ls-top">
   <div class="bar"><a href="/light-seoul/shops">‹ 合作店铺</a><a href="/light-seoul/wallet">钱包</a></div>
-  <h1 id="name">店铺 <span class="ls-proto">样板 · 未上线</span></h1>
+  <h1 id="name">店铺</h1>
   <p id="area"></p>
 </header>
 <main>
@@ -39,7 +39,7 @@
   var ST = {issued: '待核销', redeemed: '已核销', expired: '已过期·已退回'};
   function render(d){
     logged = d.logged_in;
-    document.getElementById('name').innerHTML = LS.esc(d.shop.name) + ' <span class="ls-proto">样板 · 未上线</span>';
+    document.getElementById('name').innerHTML = LS.esc(d.shop.name) + '';
     document.getElementById('area').textContent = d.shop.area || '';
     document.getElementById('bal').innerHTML = logged ? LS.ptsBal(d.balance) : (LS.ptsIcon() + '–<small>亮点</small>');
     document.getElementById('exp').textContent = '本店亮点有效期 ' + d.shop.expiry_months + ' 个月';

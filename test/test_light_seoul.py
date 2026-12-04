@@ -3,6 +3,7 @@
 python test/test_light_seoul.py
 """
 import os
+import re
 import random
 import sys
 
@@ -77,10 +78,15 @@ def main():
     check("开关关闭时接口 404", anon.get("/api/light-seoul/status").status_code == 404)
 
     os.environ["LIGHT_SEOUL_PROTO"] = "true"
-    for p in ["/light-seoul", "/light-seoul/wallet", "/light-seoul/calendar", "/light-seoul/invite",
-              "/light-seoul/shops", "/light-seoul/login", "/light-seoul/promoter"]:
+    for p in ["/light-seoul", "/light-seoul/shops"]:
         r = anon.get(p)
-        check("页面可打开 " + p, r.status_code == 200 and "noindex" in r.text, r.status_code)
+        check("公开页面可打开且可收录 " + p, r.status_code == 200 and 'content="index,follow"' in r.text
+              and r.headers.get("x-robots-tag") == "index,follow", (r.status_code, r.headers.get("x-robots-tag")))
+    for p in ["/light-seoul/wallet", "/light-seoul/calendar", "/light-seoul/invite",
+              "/light-seoul/login", "/light-seoul/promoter"]:
+        r = anon.get(p)
+        check("个人页面可打开且 noindex " + p, r.status_code == 200 and 'content="noindex,nofollow"' in r.text, r.status_code)
+    check("公开页面不显示总量", not re.search(r"总量|1,?000\s*亿|1000\s*亿", anon.get("/light-seoul").text))
     for p in ["/light-seoul/quiz", "/light-seoul/stamps"]:
         check("小游戏关闭时页面 404 " + p, anon.get(p).status_code == 404)
     check("小游戏关闭时问答接口 404", anon.get("/api/light-seoul/quiz").status_code == 404)

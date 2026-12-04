@@ -78,9 +78,10 @@ def main():
         C.q(conn, "INSERT INTO ls_offers(merchant_id,title,terms,cost) VALUES (%s,'美式咖啡一杯','到店出示抵扣码',20)", (mid,))
         offer = C.q(conn, "SELECT id FROM ls_offers WHERE merchant_id=%s", (mid,), one=True)["id"]
 
-    for p in ["/light-seoul/landmark/myeongdong", "/lvhan/liangdian"]:
-        r = anon.get(p)
-        check("页面可打开且 noindex " + p, r.status_code == 200 and "noindex" in r.text, r.status_code)
+    r = anon.get("/light-seoul/landmark/myeongdong")
+    check("地标页可打开且可收录", r.status_code == 200 and 'content="index,follow"' in r.text, r.status_code)
+    r = anon.get("/lvhan/liangdian")
+    check("旅韩助手演示页默认不开放 404", r.status_code == 404, r.status_code)
     check("不存在的地标 404", anon.get("/api/liangdian/landmarks/nowhere").status_code == 404)
 
     # 地标关联旅韩助手攻略和店铺
