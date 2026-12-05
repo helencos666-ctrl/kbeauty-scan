@@ -1,3 +1,11 @@
+## 2026-12-06 釜山内容日更：原都心地点实景照片与官方帖
+
+- static/attractions.json 新增 6 条釜山地点：草梁故事路与168阶梯（초량이바구길，hidden，东区）、40阶梯文化观光主题街（40계단 문화관광테마거리，landmark，中区）、影岛大桥（영도대교，landmark，影岛区）、松岛海水浴场（송도해수욕장，nature，西区）、金井山城（금정산성，landmark，金井区）、宝水洞书店街（보수동 책방골목，hidden，中区）；static/shopping-stores.json 新增 1 条：乐天百货光复店（롯데백화점 광복점，fashion，area_id: nampo）。地点按 VisitBusan 官方页核对地址、交通、开放时间与费用；attractions 的 schema 无 source_url，来源记在内容日志。
+- 新增 11 张实景照片（7 个条目），均为 Wikimedia Commons 自由授权（CC BY 2.0、CC BY 3.0、CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可（两个作者的分号并列）；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食：釜田市场（부전시장）、机张市场（기장시장）、田浦咖啡街（전포카페거리）、西面猪肉汤饭街在 Commons 没有能确认是该市场／该街本身的自由授权实景照（搜到的是车站、菜品或别处街景），按规则跳过；酒店没有数据文件，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-06 卡片（釜山原都心慢走、流感就医步骤），新增配色「港口蓝→珊瑚橘 + 沙白」与「青瓷绿→雾白 + 深茄紫」，原有 36 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-06 两条官方帖（board: daily）：釜山原都心慢走一天、韩国流感高发期怎么就医。
+
 ## 2026-12-05 隐藏找搭子、商业服务、韩国生活、开业活动入口
 
 - 新增可逆开关 HIDE_DAZI、HIDE_BUSINESS_SERVICES、HIDE_KOREA_LIFE、HIDE_OPENING_PROMO，默认开启（隐藏）。不删除页面、接口或数据；设环境变量或把默认值改为 false 即可恢复展示。

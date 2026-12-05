@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -963,6 +963,35 @@
         "/static/shop-photos/dior-seongsu-cover.jpg"
       ],
       "photo_credit": "照片：GeonwooLee / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "lotte-gwangbok",
+      "name_zh": "乐天百货光复店",
+      "name_ko": "롯데백화점 광복점",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 光复洞",
+      "area_id": "nampo",
+      "category": "fashion",
+      "desc": "南浦洞海边的大楼，地下与地铁站相连，楼里有服饰、美妆和餐饮。B1 的音乐喷泉秀从上午 11 点起每小时整点演出约 10 分钟；11–12 层是屋顶花园，13 层是展望台，可以看釜山港和影岛方向。下雨或太冷时，把逛街和看景放在一栋楼里比较省事。",
+      "transport": "地铁 1 号线南浦站（남포역）8 号出口，走地下连接通道约 2 分钟；公交 66、82、85、186、190、508 在影岛大桥下车步行约 3 分钟。",
+      "tips": [
+        "喷泉秀每小时整点开始，提前几分钟到 B1 中庭占个位置。",
+        "屋顶花园和展望台的开放时间以店内公告为准，风大时注意保暖。",
+        "退税带好护照，办理地点和方式以店内指示为准。"
+      ],
+      "station": "남포역",
+      "hours": "周一至周四 10:30–20:00，周五至周日 10:30–20:30；每月休息一天，以店内公告为准。",
+      "address": "부산 중구 중앙대로 2",
+      "map_query": "롯데백화점 광복점",
+      "tax_refund": "B1 层设有退税与外币兑换柜台",
+      "cover": "/static/shop-photos/lotte-gwangbok-cover.jpg",
+      "photos": [
+        "/static/shop-photos/lotte-gwangbok-cover.jpg"
+      ],
+      "source_note": "查阅 2026-12-06。VisitBusan「롯데백화점 광복점」写明地址 중앙대로 2，营业时间周一至周四 10:30–20:00、周五至周日 10:30–20:30，每月休店一天；南浦站 8 号出口经地下通道步行 2 分钟；B1 音乐喷泉秀 11:00 起每小时整点约 10 分钟；11–12 层屋顶花园、13 层展望台；B1 有物品保管箱、退税与外币兑换。",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201003001000&uc_seq=545",
+      "photo_credit": "照片：Minseong Kim / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }

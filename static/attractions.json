@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3604,6 +3604,167 @@
         "/static/attraction-photos/konkuk-museum-cover.jpg"
       ],
       "photo_credit": "照片：Konkukeditor / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "choryang-ibagu-gil",
+      "name_zh": "草梁故事路与168阶梯",
+      "name_ko": "초량이바구길",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东区 草梁",
+      "category": "hidden",
+      "desc": "从釜山站后面的草梁一带起步的巷子路线，从旧百济医院到 까꼬막 附近约 2 公里，沿山腹道路的台阶和坡道往山上走。途中会经过 168 阶梯、壁画墙、金敏夫展望台（김민부 전망대）和柳致环邮筒（유치환우체통），能看到釜山港和山坡上的老房子。巷子里仍有居民生活，走路和拍照都请放轻。",
+      "transport": "地铁 1 号线釜山站（부산역）7 号出口出站，换乘 508、190 路公交到东一公园公寓（동일파크맨션）下车，步行约 5 分钟进入巷口；也可以从釜山站沿坡道慢慢走上去。",
+      "tips": [
+        "台阶和坡道多，穿防滑、好走的鞋，雨天石阶更滑。",
+        "巷子里是住家，拍照小声，不要挡住门口和通道。",
+        "部分路段照明不多，天黑前下山更稳妥。",
+        "沿线店铺营业时间各不相同，出发前看店门口公告。"
+      ],
+      "station": "부산역",
+      "hours": "全天；建议白天行走。",
+      "fee": "免费",
+      "address": "부산 동구 초량동 865-48",
+      "map_query": "초량이바구길",
+      "cover": "/static/attraction-photos/choryang-168-stairs.jpg",
+      "photos": [
+        "/static/attraction-photos/choryang-168-stairs.jpg"
+      ],
+      "photo_credit": "照片：Visit Busan / Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "id": "40-steps-theme-street",
+      "name_zh": "40阶梯文化观光主题街",
+      "name_ko": "40계단 문화관광테마거리",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 东光洞",
+      "category": "landmark",
+      "desc": "中央洞与南浦之间的坡道街区，以 40 级台阶为中心，2004 年整修成「40 阶梯文化观光主题街」。台阶上方的 40 阶梯文化馆用照片和实物讲战争避难时期的生活，街边有老建筑、雕塑和小店，走上去可以接到南浦洞和富平洞一带。",
+      "transport": "地铁 1 号线中央站（중앙역）11 号出口步行约 5 分钟；从南浦洞、札嘎其方向走过来也在 10 分钟上下。",
+      "tips": [
+        "文化馆周一、国庆日与节日闭馆，出发前看一下门口公告。",
+        "台阶从下往上和从上往下是两种视角，拍照时别站在车道中间。",
+        "街区不大，可以和宝水洞书店街、南浦洞排在一起走。"
+      ],
+      "station": "중앙역",
+      "hours": "街道全天开放；40 阶梯文化馆平日 10:00–18:00，周六日 10:00–17:00，周一、国庆日与春节中秋等节日闭馆。",
+      "fee": "免费",
+      "address": "부산 중구 동광길 49",
+      "map_query": "40계단 문화관광테마거리",
+      "cover": "/static/attraction-photos/40-steps-theme-street-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/40-steps-theme-street-cover.jpg",
+        "/static/attraction-photos/40-steps-theme-street-view.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0；Wonho E / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "yeongdo-bridge",
+      "name_zh": "影岛大桥",
+      "name_ko": "영도대교",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "影岛区 太宗路",
+      "category": "landmark",
+      "desc": "连接中区南浦与影岛的跨海桥，1934 年开通，桥面一侧可以抬起让船通过，1966 年停止开合，后来修复并恢复。桥名常被叫作「영도다리」。每周六下午的开桥是看点：信号响起、车辆停下，桥面慢慢抬起，约 15 分钟后复位。平时就是一条普通车行道，两侧有人行道，可以从南浦步行过桥去影岛。",
+      "transport": "地铁 1 号线南浦站（남포역）6、8 号出口步行约 4 分钟到桥头；公交 6、7、8、9、17、30、71、82、85、88、113、186、190、508 在影岛大桥下车。",
+      "tips": [
+        "想看开桥，周六下午提前十几分钟到南浦一侧桥头，选个不挡路的位置。",
+        "开桥时车辆和行人都会等待，不要翻越护栏或走到车道中间。",
+        "桥上风大，冬天体感更冷，带好外套。"
+      ],
+      "station": "남포역",
+      "hours": "全天；开桥活动通常每周六 14:00 起约 15 分钟，以现场或官方公告为准。",
+      "fee": "免费",
+      "address": "부산 영도구 태종로 46",
+      "map_query": "영도대교",
+      "cover": "/static/attraction-photos/yeongdo-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yeongdo-bridge-cover.jpg",
+        "/static/attraction-photos/yeongdo-bridge-aerial.jpg"
+      ],
+      "photo_credit": "照片：Minseong Kim / Wikimedia Commons / CC BY-SA 4.0；Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "songdo-beach",
+      "name_zh": "松岛海水浴场",
+      "name_ko": "송도해수욕장",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "西区 松岛",
+      "category": "nature",
+      "desc": "釜山西部的沙滩，旁边就是松岛天空步道（云散步路）和松岛海上缆车。夏天是海水浴场，其他季节更多人来散步、看海和坐缆车，可以把沙滩、天空步道和缆车排在同一段行程里。",
+      "transport": "地铁 1 号线札嘎其站（자갈치역）2 号出口换乘 96、26、30、7、71 路公交，到松岛海水浴场下车步行约 3 分钟；釜山市区观光巴士也有松岛海水浴场站。",
+      "tips": [
+        "游泳只在夏季开放期内，其余时间不要下水。",
+        "海边风大，天空步道与缆车遇风浪可能停运，以现场公告为准。",
+        "从南浦过来可在札嘎其站换乘公交，打车也不远。"
+      ],
+      "station": "자갈치역",
+      "hours": "06:00–23:00",
+      "fee": "免费",
+      "address": "부산 서구 송도해변로 100",
+      "map_query": "송도해수욕장",
+      "cover": "/static/attraction-photos/songdo-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/songdo-beach-cover.jpg"
+      ],
+      "photo_credit": "照片：Michiel1972 / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "geumjeongsanseong",
+      "name_zh": "金井山城",
+      "name_ko": "금정산성",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "金井区 金井山",
+      "category": "landmark",
+      "desc": "金井山山脊上的石砌山城，城墙顺着山势起伏，沿线有北门等城门。常见的走法是从梵鱼寺上山，经北门、금샘 到山顶 고당봉，再原路或沿城墙下山。城墙用金井山出产的花岗岩砌成，走在墙边能看到釜山市区和山谷。",
+      "transport": "地铁 1 号线梵鱼寺站（범어사역）5、7 号出口出站，换乘 90 路公交到梵鱼寺售票处下车，从寺院旁的山路往上走。",
+      "tips": [
+        "山路有石阶、碎石和岩壁路段，穿登山鞋，带够水。",
+        "山顶风大、下午降温快，冬天备好防风外套和手套。",
+        "部分城墙边没有护栏，走标明的路线，不要为了拍照跨出去。"
+      ],
+      "station": "범어사역",
+      "hours": "全天；山路建议白天行走。",
+      "fee": "免费",
+      "address": "부산 금정구 금성동",
+      "map_query": "금정산성",
+      "cover": "/static/attraction-photos/geumjeongsanseong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/geumjeongsanseong-cover.jpg",
+        "/static/attraction-photos/geumjeongsanseong-wall.jpg"
+      ],
+      "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0；Honza Soukup / Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "id": "bosu-dong-book-alley",
+      "name_zh": "宝水洞书店街",
+      "name_ko": "보수동 책방골목",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 宝水洞",
+      "category": "hidden",
+      "desc": "国际市场后面坡道上的旧书街，战争时期有避难者在路边摆书摊，后来书店一家接一家开起来。现在巷子两侧仍是旧书店和新书摊，门口摞着书，中间一段台阶通向山坡上的壁画村，是很多人拍照的地方。书店多在晚上 8 点前后打烊。",
+      "transport": "地铁 1 号线札嘎其站（자갈치역）3 号出口步行约 11 分钟；公交 40、81 在宝水洞书店街下车。",
+      "tips": [
+        "巷子窄，拍照时给推车和行人让路。",
+        "店里的书可以翻，但先问一声，别把书摊弄乱。",
+        "和富平洞市场、南浦洞、40 阶梯离得近，可以串成一段。"
+      ],
+      "station": "자갈치역",
+      "hours": "各店不同，多在 20:00 前后结束；每月第一、第三个周二休息，遇节日另看公告。",
+      "fee": "免费（买书另计）",
+      "address": "부산 중구 보수동1가 151-1",
+      "map_query": "보수동책방골목",
+      "cover": "/static/attraction-photos/bosu-dong-book-alley-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bosu-dong-book-alley-cover.jpg",
+        "/static/attraction-photos/bosu-dong-book-alley-sign.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }
