@@ -144,7 +144,7 @@ check("shops 用汉江青 theme-color", 'name="theme-color" content="#146E68"' i
 check("shops 加载 pwa.css / community.css / community.js / banners.js / shops.js",
       all(x in shops for x in ("/static/pwa.css?v=105", "/static/community.css?v=105",
                                "/static/community.js?v=105", "/static/banners.js", "/static/shops.js?v=106")))
-check("shops 加载 pwa.js?v=106 defer", '<script src="/static/pwa.js?v=106" defer></script>' in shops)
+check("shops 加载 pwa.js?v=111 defer", '<script src="/static/pwa.js?v=111" defer></script>' in shops)
 check("shops 保留底部导航", "<nav" in shops and "底部导航" in shops)
 check("shops 免责声明完整",
       all(w in shops for w in ("免费信息网站", "仅供参考", "不是旅行社", "不代办签证")))

@@ -1,5 +1,5 @@
 /* 旅韩助手 service worker: cache app shell, never cache API or POST. */
-const CACHE = 'lvhan-shell-v110';
+const CACHE = 'lvhan-shell-v111';
 const SHELL = [
   '/',
   '/attractions',
@@ -74,7 +74,7 @@ const SHELL = [
   '/static/concerts.html',
   '/static/weather.html',
   '/static/opening.html',
-  '/static/opening-promos.js?v=106',
+  '/static/opening-promos.js?v=111',
   '/static/opening-promos.json?v=107',
   '/static/trip-presets.json?v=105',
   '/static/home-ads/ad-1.jpg?v=105',
@@ -85,7 +85,7 @@ const SHELL = [
   '/static/rate.html',
   '/static/privacy.html',
   '/static/terms.html',
-  '/static/pwa.js?v=106',
+  '/static/pwa.js?v=111',
   '/static/splash.js?v=105',
   '/static/banners.js',
   '/static/pwa.css?v=105',

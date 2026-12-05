@@ -2,7 +2,7 @@
 
 - 新增可逆开关 HIDE_DAZI、HIDE_BUSINESS_SERVICES、HIDE_KOREA_LIFE、HIDE_OPENING_PROMO，默认开启（隐藏）。不删除页面、接口或数据；设环境变量或把默认值改为 false 即可恢复展示。
 - 对外隐藏：首页吃喝玩乐「找搭子」、韩友圈顶栏/话题卡片、我的页入口；底部导航「商业服务」、首页 DAYONE 轮播和全部功能「找商家」；商家页「韩国生活」区块；首页开业活动条与每日弹层、「我的」红标和入口、购物节活动区块、积分页开业卡片。直达 /dazi、/shops、/opening 仍可打开。
-- Service Worker 缓存改为 lvhan-shell-v110，pwa.js 改为 ?v=106，opening-promos.js 改为 ?v=106，避免旧入口被缓存回来。
+- Service Worker 缓存改为 lvhan-shell-v111，pwa.js 改为 ?v=111，opening-promos.js 改为 ?v=111，避免旧入口被缓存回来。
 - 新增 test/test_hide_public_entrances.py；找搭子端到端改为检查入口已隐藏、直达页仍可用。
 
 ## 2026-12-05 圣水内容日更：地点实景照片与官方帖

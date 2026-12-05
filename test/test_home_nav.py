@@ -38,7 +38,7 @@ PAGES = {
 }
 
 # ---------- 1. 缓存版本 v63 ----------
-check("sw.js CACHE is lvhan-shell-v110", "'lvhan-shell-v110'" in sw or '"lvhan-shell-v110"' in sw)
+check("sw.js CACHE is lvhan-shell-v111", "'lvhan-shell-v111'" in sw or '"lvhan-shell-v111"' in sw)
 check("sw.js uses ?v=105", "?v=105" in sw)
 check("sw.js has no ?v=60", "?v=60" not in sw)
 for name, txt in PAGES.items():
@@ -122,7 +122,7 @@ check("trips can add/edit/delete/reorder", all(w in trips for w in ("添加地�
 check("trips links subway planner", "/?tab=sub" in trips)
 check("trips links /itineraries", "/itineraries" in trips)
 check("trips has back and me", 'href="/"' in trips and 'href="/me"' in trips)
-check("trips loads pwa.js?v=106", "/static/pwa.js?v=106" in trips)
+check("trips loads pwa.js?v=111", "/static/pwa.js?v=111" in trips)
 
 
 # ---------- 5b. festival.html 韩国购物节 ----------
