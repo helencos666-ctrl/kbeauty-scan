@@ -63,8 +63,9 @@ def main():
 
         home = (Path(ROOT) / "static" / "index.html").read_text(encoding="utf-8")
         check("home has banner hook", "openPromo" in home and "开业活动" in home and "/api/opening-promo" in home)
+        os.environ["HIDE_OPENING_PROMO"] = "false"
         r = guest.get("/points")
-        check("points page has 开业", r.status_code == 200 and "开业活动" in r.text and "开业双倍" in r.text, r.status_code)
+        check("points page has 开业（开关关闭时）", r.status_code == 200 and "开业活动" in r.text and "开业双倍" in r.text, r.status_code)
         pub = guest.get("/api/opening-promo").json()
         check("public default off", pub["enabled"] is False and pub["active"] is False and pub["checkin_points"] == 10, pub)
         check("public remaining cap", pub["cap"] == 100 and pub["remaining"] == 100, pub)

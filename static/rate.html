@@ -61,6 +61,6 @@ var rsrc = '（参考值）';
 LH.api('GET', '/api/community/rate').then(function(d){ if (d.market && d.market.cny_krw){ rate = d.market.cny_krw; rsrc = '（' + d.market.source + '，' + (d.market.date || '') + '）'; } else { rate = d.cny_krw; rsrc = '（管理员手动设置）'; } show(); }).catch(show);
 function show(){ document.getElementById('rinfo').textContent = '参考汇率：1 人民币 ≈ ' + rate + ' 韩元；1000 韩元 ≈ ' + fmt(1000 / rate, 2) + ' 人民币' + rsrc; if (cny.value) cny.oninput(); }
 </script>
-<script src="/static/pwa.js?v=105" defer></script>
+<script src="/static/pwa.js?v=106" defer></script>
 </body>
 </html>

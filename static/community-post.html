@@ -189,7 +189,7 @@ async function load(opts){
       h += '<div><b>🙋 ' + LH.esc(d.kind_name) + '</b> · 📍 ' + LH.esc(d.city_name) + (d.date_from ? ' · 📅 ' + md(d.date_from) + (d.date_to && d.date_to !== d.date_from ? '–' + md(d.date_to) : '') : '') + (d.people ? ' · 👥 ' + d.people + '人' : '') + (d.gender && d.gender !== 'any' ? ' · ' + LH.esc(d.gender_name) : '') + (d.expired ? ' · <span style="color:#c62828">已过期</span>' : '') + '</div>';
     }
     h += '<div style="color:#8a5300;margin-top:4px">🛡 公共场所见面 · 不提前转账 · 团签先核实机票 · 只用站内私信联系</div>' +
-         '<a href="/dazi" style="color:#146E68;font-size:12.5px">← 去搭子区看更多找搭子</a></div>';
+         ((window.LH_FLAGS && LH_FLAGS.hide_dazi) ? '' : '<a href="/dazi" style="color:#146E68;font-size:12.5px">← 去搭子区看更多找搭子</a>') + '</div>';
     return h;
   }
   box.innerHTML =
@@ -341,6 +341,6 @@ load();
 <script>
 (function(){ var m = location.pathname.match(/\/community\/post\/(\d+)/); if (m && window.TD) TD.postCard(+m[1], document.getElementById('tdBox')); })();
 </script>
-<script src="/static/pwa.js?v=105" defer></script>
+<script src="/static/pwa.js?v=106" defer></script>
 </body>
 </html>

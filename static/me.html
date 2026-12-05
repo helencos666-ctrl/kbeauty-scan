@@ -66,8 +66,8 @@
   </div></div>
   <p class="tip" style="text-align:center;margin:-4px 0 12px">从底部「我的」可以回到这里。所有入口都收在「全部功能」里。</p>
   <div class="card mecard menu">
-    <a href="/dazi" id="daziRow"><span class="e">🙋</span>找搭子<span class="hint">首尔搭子·饭搭子·团签拼人·拼房</span><span class="ar">›</span></a>
-    <a href="/opening" id="openPromoRow" class="promo-hot"><span class="e">🎉</span>开业活动<span class="hint">进行中</span><span class="ar">›</span></a>
+    <!-- feature:dazi --><a href="/dazi" id="daziRow"><span class="e">🙋</span>找搭子<span class="hint">首尔搭子·饭搭子·团签拼人·拼房</span><span class="ar">›</span></a><!-- /feature:dazi -->
+    <!-- feature:opening-promo --><a href="/opening" id="openPromoRow" class="promo-hot"><span class="e">🎉</span>开业活动<span class="hint">进行中</span><span class="ar">›</span></a><!-- /feature:opening-promo -->
     <a href="/creator" id="creatorRow"><span class="e">🏅</span>达人中心 · 探店带货<span class="hint">探店足迹 · 专属券 · 等级</span><span class="ar">›</span></a>
     <a href="/td/coupons" id="tdCouponsRow"><span class="e">🎟️</span>我领的探店券<span class="hint">到店出示核销</span><span class="ar">›</span></a>
     <a href="/invite" id="inviteRow" class="promo-hot"><span class="e">🎁</span>邀请有奖<span class="hint">双方得抵用券</span><span class="ar">›</span></a>
@@ -86,7 +86,7 @@
   <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
   <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
   <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
-  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <!-- feature:business-services --><a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a><!-- /feature:business-services -->
   <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
   <a href="/me" data-nav="me" class="me on" aria-current="page"><i>👤</i>我的</a>
 </nav>
@@ -258,9 +258,10 @@
 })();
 </script>
 
-<script src="/static/opening-promos.js?v=105" data-lh-opening="1"></script>
+<script src="/static/opening-promos.js?v=106" data-lh-opening="1"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
+  if (window.LH_FLAGS && LH_FLAGS.hide_opening_promo) return;
   if (!window.LHOpening) return;
   LHOpening.load().then(function(cfg){
     var row = document.getElementById('openPromoRow');
@@ -286,6 +287,6 @@ document.addEventListener('DOMContentLoaded', function(){
   }).join('');
 })();
 </script>
-<script src="/static/pwa.js?v=105" defer></script>
+<script src="/static/pwa.js?v=106" defer></script>
 </body>
 </html>

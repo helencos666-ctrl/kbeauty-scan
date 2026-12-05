@@ -443,7 +443,7 @@ function renderChips(){
     var dis = (c.key === 'friends' && u && u.tier < 2);
     return '<button type="button" data-board="' + c.key + '"' + (dis ? ' disabled' : '') + '>' + (dis ? '旅韩交友（需高级会员）' : LH.esc(c.label)) + '</button>';
   }
-  el.innerHTML = CHANNELS.filter(function(c){ return !lhHiddenBoard(c.key); }).map(btn).join('');
+  el.innerHTML = CHANNELS.filter(function(c){ return !lhHiddenBoard(c.key) && !(c.key==='group' && lhFlags().hide_dazi); }).map(btn).join('');
   el.querySelectorAll('button[data-board]').forEach(function(b){
     b.onclick = function(){ if (b.disabled) return; if (b.getAttribute('data-board') === 'group'){ location.href = '/dazi/new'; return; } applyBoard(b.getAttribute('data-board')); saveDraft(); };
   });
@@ -845,6 +845,6 @@ document.getElementById('send').onclick = async function(){
   if (pre > 0) LH.api('GET', '/api/td/shops/' + pre).then(function(d){ choose(d.shop.id, d.shop.name); }).catch(function(){});
 })();
 </script>
-<script src="/static/pwa.js?v=105" defer></script>
+<script src="/static/pwa.js?v=106" defer></script>
 </body>
 </html>

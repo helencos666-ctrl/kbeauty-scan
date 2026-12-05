@@ -125,21 +125,32 @@ def _entries(page, base, check, tag, shot_dir):
     page.goto(base + "/", wait_until="networkidle", timeout=45000)
     page.wait_for_timeout(800)
     a = page.locator('.cats a[href="/dazi"]')
-    check(f"[{tag}] 首页吃喝玩乐有找搭子", a.count() == 1 and "找搭子" in a.inner_text())
+    check(f"[{tag}] 首页吃喝玩乐已隐藏找搭子", a.count() == 0)
     boxes = [page.locator(".cats a").nth(i).bounding_box() for i in range(page.locator(".cats a").count())]
     ys = {round(b["y"]) for b in boxes if b}
-    check(f"[{tag}] 首页五格同一行对齐", len(boxes) == 5 and len(ys) == 1, boxes)
+    check(f"[{tag}] 首页四格同一行对齐", len(boxes) == 4 and len(ys) == 1, boxes)
+    check(f"[{tag}] 首页底栏无商业服务", page.locator('nav.tabbar a[data-nav="services"]').count() == 0)
+    check(f"[{tag}] 首页无商业服务文案", "商业服务" not in (page.locator("nav.tabbar").inner_text() if page.locator("nav.tabbar").count() else ""))
+    page.wait_for_timeout(500)
+    check(f"[{tag}] 首页无开业活动条", page.locator("#openPromo:visible").count() == 0)
+    check(f"[{tag}] 首页无开业活动弹层", page.locator("#openPromoSheet:visible").count() == 0)
+    check(f"[{tag}] 我的标签无开业红标", page.locator("nav.tabbar a[data-nav='me'] .tab-hot").count() == 0)
     page.screenshot(path=str(shot_dir / f"{tag}-home.png"))
     page.goto(base + "/community", wait_until="domcontentloaded", timeout=45000)
     page.wait_for_selector("#tabs", timeout=15000)
     first = page.locator("#tabs > *").first
-    check(f"[{tag}] 社区顶部第一个标签是找搭子", first.inner_text().strip() == "找搭子" and first.get_attribute("href") == "/dazi")
+    check(f"[{tag}] 社区顶部无找搭子标签", page.locator('#tabs a[href="/dazi"]').count() == 0)
+    check(f"[{tag}] 社区顶部第一个标签是关注", "关注" in first.inner_text().strip())
     tb = [page.locator("#tabs > *").nth(i).bounding_box() for i in range(page.locator("#tabs > *").count())]
-    check(f"[{tag}] 社区顶部标签一行且不溢出", len(tb) == 4 and len({round(b["y"] + b["height"]) for b in tb}) <= 2
+    check(f"[{tag}] 社区顶部标签一行且不溢出", len(tb) == 3 and len({round(b["y"] + b["height"]) for b in tb}) <= 2
           and all(b["x"] >= 0 and b["x"] + b["width"] <= 390 for b in tb), tb)
     page.screenshot(path=str(shot_dir / f"{tag}-community.png"))
     page.goto(base + "/me", wait_until="domcontentloaded", timeout=45000)
-    check(f"[{tag}] 我的页有找搭子入口", page.locator('#daziRow[href="/dazi"]').count() == 1)
+    check(f"[{tag}] 我的页无找搭子入口", page.locator('#daziRow[href="/dazi"]').count() == 0)
+    page.goto(base + "/shops", wait_until="domcontentloaded", timeout=45000)
+    check(f"[{tag}] 商家页无韩国生活区块", page.locator("#localTitle").count() == 0 and "韩国生活" not in page.locator("main").inner_text())
+    page.goto(base + "/dazi", wait_until="domcontentloaded", timeout=45000)
+    check(f"[{tag}] 直达 /dazi 仍可打开", page.locator("h1").count() >= 1 and "找搭子" in page.content())
 
 
 def run_local(base, check, shot_dir: Path):

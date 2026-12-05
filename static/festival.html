@@ -49,8 +49,9 @@
 <div class="metop"><a class="back" href="/" aria-label="返回首页">‹</a>韩国购物节</div>
 <main class="mewrap">
   <div class="fhero" id="gs"></div>
-  <h2 class="sec" id="lhOpeningSec" hidden>旅韩助手开业活动</h2>
+  <!-- feature:opening-promo -->  <h2 class="sec" id="lhOpeningSec" hidden>旅韩助手开业活动</h2>
   <div id="lhOpeningList"></div>
+  <!-- /feature:opening-promo -->
   <h2 class="sec">商家活动入口</h2>
   <div id="list"></div>
   <div class="card mecard" id="howto">
@@ -70,7 +71,7 @@
   <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
   <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
   <a href="/festival" data-nav="festival" class="fest on" aria-current="page"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
-  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <!-- feature:business-services --><a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a><!-- /feature:business-services -->
   <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
   <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
 </nav>
@@ -176,6 +177,7 @@
 <script>
 (function(){
   function paint(){
+    if (window.LH_FLAGS && LH_FLAGS.hide_opening_promo) return false;
     if (!window.LHOpening) return false;
     LHOpening.load().then(function(cfg){
       if (!cfg || !LHOpening.isActive(cfg) || !LHOpening.visibleItems(cfg).length) return;
@@ -193,6 +195,6 @@
 })();
 </script>
 
-<script src="/static/pwa.js?v=105" defer></script>
+<script src="/static/pwa.js?v=106" defer></script>
 </body>
 </html>

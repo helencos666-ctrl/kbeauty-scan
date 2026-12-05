@@ -12,10 +12,10 @@
     }
   } catch (e) {}
 
-  /* 开业活动脚本：红标「我的」+ 首页每日弹层 */
-  if (!document.querySelector('script[data-lh-opening]')) {
+  /* 开业活动脚本：红标「我的」+ 首页每日弹层（hide_opening_promo 时不加载） */
+  if (!(window.LH_FLAGS && LH_FLAGS.hide_opening_promo) && !document.querySelector('script[data-lh-opening]')) {
     var s = document.createElement('script');
-    s.src = '/static/opening-promos.js?v=105';
+    s.src = '/static/opening-promos.js?v=106';
     s.async = true;
     s.setAttribute('data-lh-opening', '1');
     document.head.appendChild(s);
@@ -31,6 +31,14 @@
     {k:'trips',    href:'/trips',                icon:'🗓️', label:'行程安排', cls:'loc'},
     {k:'me',       href:'/me',                   icon:'👤', label:'我的', cls:'me'}
   ];
+
+  function visibleTabs(){
+    var flags = window.LH_FLAGS || {};
+    return TABS.filter(function(t){
+      if (t.k === 'services' && flags.hide_business_services) return false;
+      return true;
+    });
+  }
 
   function currentKey(){
     var p = location.pathname, q = new URLSearchParams(location.search || '');
@@ -51,7 +59,7 @@
   }
 
   function tabbarHTML(){
-    return TABS.map(function(t){
+    return visibleTabs().map(function(t){
       if (t.pub) {
         return '<a href="' + t.href + '" data-nav="' + t.k + '" class="pub"><span class="plus">＋</span>' + t.label + '</a>';
       }
@@ -374,7 +382,7 @@
       }
       nav = fresh;
     }
-    var expect = TABS.map(function(t){ return t.k; }).join(',');
+    var expect = visibleTabs().map(function(t){ return t.k; }).join(',');
     var have = Array.prototype.map.call(nav.querySelectorAll('a[data-nav]'), function(a){ return a.getAttribute('data-nav'); }).join(',');
     if (have !== expect) nav.innerHTML = tabbarHTML();
     var key = currentKey();
@@ -395,7 +403,7 @@
     // 页面自己的弹层（如搭子发帖面板）开着时不要摘掉，否则底部导航会盖住「发布」按钮
     if ((!sh || sh.hidden) && !document.querySelector('[role="dialog"].open, [role="dialog"][aria-hidden="false"]')) document.body.classList.remove('lh-overlay-open');
     normalizeTabbar();
-    if (window.LHOpening && LHOpening.paintMeTab) {
+    if (!(window.LH_FLAGS && LH_FLAGS.hide_opening_promo) && window.LHOpening && LHOpening.paintMeTab) {
       LHOpening.load().then(function(cfg){ if (cfg) LHOpening.paintMeTab(cfg); });
     }
   }

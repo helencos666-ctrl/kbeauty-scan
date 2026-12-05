@@ -22,7 +22,7 @@
   <p>由合作店铺发放，只能在发放该积分的店铺使用</p>
 </header>
 <main>
-  <div class="card" id="openPromo" style="display:none;background:#fff8f0"></div>
+  <!-- feature:opening-promo --><div class="card" id="openPromo" style="display:none;background:#fff8f0"></div><!-- /feature:opening-promo -->
   <div class="err" id="err"></div>
   <div class="ok" id="ok"></div>
   <div id="hero"><div class="tp-hero"><div class="tp-top"><img src="/static/travel-points/lvhan-points-256.webp" alt="旅韩积分标志" width="58" height="58"><div><div class="tp-name">旅韩积分</div><div class="tp-sub">여한 포인트</div></div></div><div class="tp-bal">…</div></div></div>
@@ -98,6 +98,7 @@
   function paintPromo(d){
     if (!d || !d.enabled || !d.active) return;
     if (!unifiedOn()) return;
+    if (window.LH_FLAGS && LH_FLAGS.hide_opening_promo) return;
     var node = el('openPromo'); if (!node) return;
     node.style.display = 'block';
     node.innerHTML = '<h2>🎉 开业活动</h2><p style="margin:0;line-height:1.7"><b>活动进行中。</b> 每日签到 <b>' + d.checkin_points + ' 积分</b><span class="tag">开业双倍</span>。</p><p class="tip" style="margin:8px 0 0">' + E(d.rules || '') + '</p>';

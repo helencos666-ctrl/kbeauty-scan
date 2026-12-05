@@ -32,7 +32,14 @@
   function visibleItems(cfg){
     return ((cfg && cfg.items) || []).filter(function(it){ return it && it.enabled !== false; });
   }
+  function hidePromo(){ return !!(window.LH_FLAGS && LH_FLAGS.hide_opening_promo); }
   function paintMeTab(cfg){
+    if (hidePromo()){
+      if (document.body) document.body.classList.remove('lh-opening');
+      var a0 = document.querySelector('nav.tabbar a[data-nav="me"]');
+      if (a0){ var b0 = a0.querySelector('.tab-hot'); if (b0) b0.remove(); }
+      return;
+    }
     var on = isActive(cfg);
     if (document.body) document.body.classList.toggle('lh-opening', on);
     var a = document.querySelector('nav.tabbar a[data-nav="me"]');
@@ -126,6 +133,7 @@
   }
 
   function maybePopup(cfg){
+    if (hidePromo()) return;
     if (!onHome() || !isActive(cfg) || !visibleItems(cfg).length) return;
     var key = cfg.storage_key || 'lh_opening_popup_day';
     try { if (localStorage.getItem(key) === kstDay()) return; } catch (e) {}
@@ -146,6 +154,7 @@
   function boot(){
     load().then(function(cfg){
       if (!cfg) return;
+      if (hidePromo()){ paintMeTab(cfg); return; }
       paintMeTab(cfg);
       maybePopup(cfg);
     });

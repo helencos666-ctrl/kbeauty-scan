@@ -1,8 +1,9 @@
 """对外功能开关。
 
 HIDE_MEDICAL_AESTHETIC 默认开启：对外隐藏「皮肤科」（原医美）分类与相关入口，不删除任何用户或商家数据。
-恢复展示：设置环境变量 HIDE_MEDICAL_AESTHETIC=false，或把下面的默认值改为 False。
-后台 /api/admin/* 不受此开关影响。
+HIDE_DAZI / HIDE_BUSINESS_SERVICES / HIDE_KOREA_LIFE / HIDE_OPENING_PROMO 默认开启：对外隐藏「找搭子」「商业服务」「韩国生活」「开业活动」入口，不删除代码或数据。
+恢复展示：设置对应环境变量为 false，或把下面的默认值改为 False。
+后台 /api/admin/* 不受此开关影响。直达 URL（如 /dazi、/shops、/opening）仍可打开。
 """
 from __future__ import annotations
 
@@ -48,6 +49,40 @@ _UNIFIED_POINTS_BLOCK = (
 )
 
 
+# 默认隐藏首页/导航里的「找搭子」入口。恢复：HIDE_DAZI=false
+HIDE_DAZI_DEFAULT = True
+_DAZI_BLOCK = (
+    r"<!--\s*feature:dazi\s*-->"
+    r".*?"
+    r"<!--\s*/feature:dazi\s*-->"
+)
+
+# 默认隐藏底部导航「商业服务」、首页轮播与全部功能里的找商家入口。恢复：HIDE_BUSINESS_SERVICES=false
+HIDE_BUSINESS_SERVICES_DEFAULT = True
+_BUSINESS_SERVICES_BLOCK = (
+    r"<!--\s*feature:business-services\s*-->"
+    r".*?"
+    r"<!--\s*/feature:business-services\s*-->"
+)
+
+# 默认隐藏商家页「韩国生活」区块。恢复：HIDE_KOREA_LIFE=false
+HIDE_KOREA_LIFE_DEFAULT = True
+_KOREA_LIFE_BLOCK = (
+    r"<!--\s*feature:korea-life\s*-->"
+    r".*?"
+    r"<!--\s*/feature:korea-life\s*-->"
+)
+
+
+# 默认隐藏首页/我的/购物节等处的「开业活动」入口与弹层。恢复：HIDE_OPENING_PROMO=false
+HIDE_OPENING_PROMO_DEFAULT = True
+_OPENING_PROMO_BLOCK = (
+    r"<!--\s*feature:opening-promo\s*-->"
+    r".*?"
+    r"<!--\s*/feature:opening-promo\s*-->"
+)
+
+
 def _env_flag(name: str, default: bool) -> bool:
     v = os.environ.get(name)
     if v is None or not str(v).strip():
@@ -65,6 +100,22 @@ def skin_section_enabled() -> bool:
 
 def hide_medical_aesthetic() -> bool:
     return _env_flag("HIDE_MEDICAL_AESTHETIC", HIDE_MEDICAL_AESTHETIC_DEFAULT)
+
+
+def hide_dazi() -> bool:
+    return _env_flag("HIDE_DAZI", HIDE_DAZI_DEFAULT)
+
+
+def hide_business_services() -> bool:
+    return _env_flag("HIDE_BUSINESS_SERVICES", HIDE_BUSINESS_SERVICES_DEFAULT)
+
+
+def hide_korea_life() -> bool:
+    return _env_flag("HIDE_KOREA_LIFE", HIDE_KOREA_LIFE_DEFAULT)
+
+
+def hide_opening_promo() -> bool:
+    return _env_flag("HIDE_OPENING_PROMO", HIDE_OPENING_PROMO_DEFAULT)
 
 
 def hidden_cats() -> frozenset:
@@ -102,6 +153,10 @@ def public_flags() -> dict:
         "unified_points": unified_points_enabled(),
         "points_name": POINTS_PUBLIC_NAME,
         "skin_section": skin_section_enabled(),
+        "hide_dazi": hide_dazi(),
+        "hide_business_services": hide_business_services(),
+        "hide_korea_life": hide_korea_life(),
+        "hide_opening_promo": hide_opening_promo(),
     }
 
 
@@ -117,6 +172,14 @@ def apply_public_html_flags(html_text: str, filename: str = "") -> str:
         html_text = re.sub(_UNIFIED_POINTS_BLOCK, "", html_text, flags=re.S)
     if not skin_section_enabled():
         html_text = re.sub(_SKIN_SECTION_BLOCK, "", html_text, flags=re.S)
+    if hide_dazi():
+        html_text = re.sub(_DAZI_BLOCK, "", html_text, flags=re.S)
+    if hide_business_services():
+        html_text = re.sub(_BUSINESS_SERVICES_BLOCK, "", html_text, flags=re.S)
+    if hide_korea_life():
+        html_text = re.sub(_KOREA_LIFE_BLOCK, "", html_text, flags=re.S)
+    if hide_opening_promo():
+        html_text = re.sub(_OPENING_PROMO_BLOCK, "", html_text, flags=re.S)
     return html_text
 
 

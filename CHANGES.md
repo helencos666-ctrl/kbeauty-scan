@@ -1,3 +1,10 @@
+## 2026-12-05 隐藏找搭子、商业服务、韩国生活、开业活动入口
+
+- 新增可逆开关 HIDE_DAZI、HIDE_BUSINESS_SERVICES、HIDE_KOREA_LIFE、HIDE_OPENING_PROMO，默认开启（隐藏）。不删除页面、接口或数据；设环境变量或把默认值改为 false 即可恢复展示。
+- 对外隐藏：首页吃喝玩乐「找搭子」、韩友圈顶栏/话题卡片、我的页入口；底部导航「商业服务」、首页 DAYONE 轮播和全部功能「找商家」；商家页「韩国生活」区块；首页开业活动条与每日弹层、「我的」红标和入口、购物节活动区块、积分页开业卡片。直达 /dazi、/shops、/opening 仍可打开。
+- Service Worker 缓存改为 lvhan-shell-v110，pwa.js 改为 ?v=106，opening-promos.js 改为 ?v=106，避免旧入口被缓存回来。
+- 新增 test/test_hide_public_entrances.py；找搭子端到端改为检查入口已隐藏、直达页仍可用。
+
 ## 2026-12-05 圣水内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 4 条首尔广津区地点（近圣水）：首尔儿童大公园（서울어린이대공원，nature）、建国大学一鉴湖（일감호，nature）、峨嵯山（아차산，nature）、建国大学博物馆（건국대학교 박물관，hidden）；static/shopping-stores.json 新增 1 条：Dior 圣水概念店（디올 성수，fashion，area_id: seongsu）。地点按 VisitSeoul／VisitKorea 与首尔市、首尔设施公团官方页核对；attractions 的 schema 无 source_url，来源记在内容日志。

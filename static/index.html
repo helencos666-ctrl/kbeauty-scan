@@ -273,16 +273,20 @@ body.is-home .disclaimer{display:none}
 /* B. 吃喝玩乐 */
 .cats-wrap{padding:0 12px 12px}
 .cats-lab{padding:0 4px 8px;font-size:12px;font-weight:700;color:var(--sub)}
-.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+/* feature:dazi */
+.cats{grid-template-columns:repeat(5,1fr)}
+/* /feature:dazi */
 .cats a{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none}
 .cats i{font-style:normal;font-size:23px;width:52px;height:52px;max-width:100%;border-radius:18px;background:#F3F7F6;display:flex;align-items:center;justify-content:center}
-.cats a:nth-child(1) i{background:#EAF8FB}
-.cats a:nth-child(2) i{background:#FFF6E5}
+.cats a[href="/food"] i{background:#EAF8FB}
+.cats a[href="/shopping"] i{background:#F6EFF8}
+.cats a[href="/attractions"] i{background:#EAF6F4}
+.cats a[href="/places?category=hotel"] i{background:#FFF0E8}
+/* feature:dazi */
 .cats a.cat-dazi i{background:#FFEFF2;position:relative}
 .cats a.cat-dazi i::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#FF2442;box-shadow:0 0 0 2px #fff}
-.cats a:nth-child(3) i{background:#F6EFF8}
-.cats a:nth-child(4) i{background:#EAF6F4}
-.cats a:nth-child(5) i{background:#FFF0E8}
+/* /feature:dazi */
 
 /* C. 广告轮播 */
 .ads{margin:0 16px 12px}
@@ -432,7 +436,7 @@ body.is-home .disclaimer{display:none}
       <div class="cats-lab">吃喝玩乐</div>
       <div class="cats">
         <a href="/food"><i>🍜</i>美食</a>
-        <a href="/dazi" class="cat-dazi"><i>🙋</i>找搭子</a>
+        <!-- feature:dazi --><a href="/dazi" class="cat-dazi"><i>🙋</i>找搭子</a><!-- /feature:dazi -->
         <a href="/shopping"><i>🛍️</i>购物</a>
         <a href="/attractions"><i>🏯</i>景点</a>
         <a href="/places?category=hotel"><i>🏨</i>酒店</a>
@@ -460,7 +464,7 @@ body.is-home .disclaimer{display:none}
           <a class="slide" href="/food#beansbins-myeongdong"><img src="/static/home-ads/ad-5.jpg?v=105" alt="专门为旅韩游客准备的福利：BEANSBINS 明洞店 1+1，粉丝免费休息点" width="640" height="320" draggable="false" data-hideonerr="1"></a>
           <a class="slide" href="/food#hamcho-myeongdong"><img src="/static/home-ads/ad-1.jpg?v=105" alt="咸草酱蟹：明洞酱蟹，点击查看" width="640" height="320" draggable="false" data-hideonerr="1"></a>
           <a class="slide" href="/food#daega-myeongdong"><img src="/static/home-ads/ad-2.jpg?v=105" alt="大家烤肉：明洞烤肉，点击查看" width="640" height="320" draggable="false" data-hideonerr="1"></a>
-          <a class="slide" href="/shops"><img src="/static/home-ads/ad-3.jpg?v=105" alt="DAYONE：商业服务，点击查看" width="640" height="320" draggable="false" data-hideonerr="1"></a>
+          <!-- feature:business-services --><a class="slide" href="/shops"><img src="/static/home-ads/ad-3.jpg?v=105" alt="DAYONE：商业服务，点击查看" width="640" height="320" draggable="false" data-hideonerr="1"></a><!-- /feature:business-services -->
           <a class="slide" data-ad="lanjing" href="/ads/lanjing"><img src="/static/home-ads/ad-4.jpg?v=105" alt="蓝憬通讯：推荐2位好友注册 免费领韩国手机卡" width="640" height="320" draggable="false" data-hideonerr="1"></a>
         </div>
       </div>
@@ -476,7 +480,7 @@ body.is-home .disclaimer{display:none}
     </section>
 
     <!-- F. 开业活动条（默认 hidden，/api/opening-promo 开启后显示） -->
-    <a class="promo-bar" id="openPromo" href="/points" hidden></a>
+    <!-- feature:opening-promo --><a class="promo-bar" id="openPromo" href="/points" hidden></a><!-- /feature:opening-promo -->
   </section>
 
   <!-- 化妆品识别 -->
@@ -572,7 +576,7 @@ body.is-home .disclaimer{display:none}
       <a href="/?tab=ph" data-go="ph" data-k="常用句 韩语 明洞 朗读"><i>🗣️</i>常用韩语</a>
       <a href="/?tab=cos" data-go="cos" data-k="化妆品 识别 拍照 韩妆"><i>📷</i>拍照识妆</a>
       <a href="/community/rate" data-k="汇率 换算 韩元 人民币"><i>💱</i>汇率换算</a>
-      <a href="/shops" data-k="找商家 服务商家 推荐商家 推荐店铺 服务 代订 接送机 口译 跑腿 店铺 评价 住宿 酒店 民宿 包车 租车 用车 留学 机构 代购 地陪 导游 物流 快递"><i>🏪</i>找商家</a>
+      <!-- feature:business-services --><a href="/shops" data-k="找商家 服务商家 推荐商家 推荐店铺 服务 代订 接送机 口译 跑腿 店铺 评价 住宿 酒店 民宿 包车 租车 用车 留学 机构 代购 地陪 导游 物流 快递"><i>🏪</i>找商家</a><!-- /feature:business-services -->
     </div></div>
     <div class="grp"><h3>吃喝玩</h3><div class="ml">
       <a href="/food" data-k="美食 餐厅 小吃 米其林 吃"><i>🍜</i>韩国美食</a>
@@ -618,7 +622,7 @@ body.is-home .disclaimer{display:none}
   <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
   <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
   <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
-  <a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a>
+  <!-- feature:business-services --><a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a><!-- /feature:business-services -->
   <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
   <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
 </nav>
@@ -1903,6 +1907,7 @@ drawScenes();
   /* ---------- F. 开业活动：只在后台开启时显示（保留原有加载逻辑） ---------- */
   fetch('/api/opening-promo').then(function(r){ return r.json(); }).then(function(d){
     if (!d || !d.enabled) return;
+    if (window.LH_FLAGS && LH_FLAGS.hide_opening_promo) return;
     var el = byId('openPromo'); if (!el) return;
     var dates = (d.starts_at ? String(d.starts_at).slice(0,10) : '') + (d.ends_at ? (' 至 ' + String(d.ends_at).slice(0,10)) : '');
     var unified = !(window.LH_FLAGS && window.LH_FLAGS.unified_points === false);
@@ -1936,6 +1941,9 @@ drawScenes();
       {t:'蓝憬通讯', s:'推荐2位好友注册 免费领韩国手机卡'}
     ];
 
+    if (!track.querySelector('a.slide[href="/shops"]')) {
+      CAPS = CAPS.filter(function(c){ return c.t !== 'DAYONE'; });
+    }
     var reals = Array.prototype.slice.call(track.querySelectorAll('.slide'));
     var n = reals.length;
     if(!n) return;
