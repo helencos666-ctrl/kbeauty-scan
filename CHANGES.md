@@ -1,3 +1,11 @@
+## 2026-12-07 明洞内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 5 条中区地点：圜丘坛（환구단，landmark，小公洞）、韩国之家（한국의집，landmark，忠武路）、首尔广场（서울광장，landmark，市厅）、安重根义士纪念馆（안중근의사기념관，landmark，南山北麓）、贞洞第一卫理公会教堂（정동제일교회，landmark，贞洞）；static/shopping-stores.json 新增 1 条：乐天免税店明洞本店（롯데면세점 명동본점，fashion，area_id: myeongdong）。地点按 VisitSeoul 韩文页与韩国之家官网核对地址、交通、开放时间与费用。
+- 新增 10 张实景照片（6 个条目），均为 Wikimedia Commons 自由授权（CC BY-SA 2.0、CC BY-SA 3.0、CC BY-SA 4.0、CC BY 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可（两个作者的分号并列）；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食：神仙雪浓汤明洞店在品牌官网现行门店列表里已查不到（照片为 2015 年拍摄），按「当前营业」规则跳过；南大门带鱼胡同、明洞地下／会贤地下购物中心在 Commons 没有能确认是该场所本身的自由授权实景照；乐天 Young Plaza 的 VisitSeoul 页面写明 2025-04-01 起因翻新临时休业，按「当前营业」规则未收录；酒店没有数据文件，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-07 卡片（明洞傍晚两块大屏、本周先雨后冷），新增配色「香槟金→暖驼 + 深墨绿」与「雨灰蓝→浅雾紫 + 柿橙」，原有 38 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-07 两条官方帖：12月明洞傍晚怎么逛（board: daily）、本周首尔出行提醒（board: pit）。
+
 ## 2026-12-06 釜山内容日更：原都心地点实景照片与官方帖
 
 - static/attractions.json 新增 6 条釜山地点：草梁故事路与168阶梯（초량이바구길，hidden，东区）、40阶梯文化观光主题街（40계단 문화관광테마거리，landmark，中区）、影岛大桥（영도대교，landmark，影岛区）、松岛海水浴场（송도해수욕장，nature，西区）、金井山城（금정산성，landmark，金井区）、宝水洞书店街（보수동 책방골목，hidden，中区）；static/shopping-stores.json 新增 1 条：乐天百货光复店（롯데백화점 광복점，fashion，area_id: nampo）。地点按 VisitBusan 官方页核对地址、交通、开放时间与费用；attractions 的 schema 无 source_url，来源记在内容日志。

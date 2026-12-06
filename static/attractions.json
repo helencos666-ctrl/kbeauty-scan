@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3765,6 +3765,150 @@
         "/static/attraction-photos/bosu-dong-book-alley-sign.jpg"
       ],
       "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "hwangudan",
+      "name_zh": "圜丘坛（皇穹宇）",
+      "name_ko": "환구단",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 小公洞",
+      "category": "landmark",
+      "desc": "朝鲜酒店院里的祭天遗址。1897年高宗在旧南别宫的地基上建坛祭天，1913年祭坛被拆，原址盖起铁路酒店，如今留下的是八角三层的皇穹宇、石鼓和一座三拱石门。地方不大，从市厅站过来顺路看一圈就行；对近代史感兴趣的话，可以把它和德寿宫、贞洞路串在一条线上。",
+      "transport": "地铁1、2号线市厅站（시청역）6号出口，步行约157米，遗址在朝鲜酒店园区内。",
+      "tips": [
+        "遗址在酒店园区里，办活动或宴会时可能临时围起，看到告示就绕行。",
+        "石鼓和皇穹宇可以近看，注意不要触摸石雕。",
+        "可以和德寿宫、贞洞路排在同一天，步行就能串起来。"
+      ],
+      "station": "시청역",
+      "hours": "户外区域一般全天可看；遇酒店活动可能临时管制，以现场为准。",
+      "fee": "免费",
+      "address": "서울 중구 소공로 106 (소공동)",
+      "map_query": "환구단",
+      "cover": "/static/attraction-photos/hwangudan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hwangudan-cover.jpg",
+        "/static/attraction-photos/hwangudan-gate.jpg"
+      ],
+      "photo_credit": "照片：올리브 가지 / Wikimedia Commons / CC BY-SA 4.0；Lawinc82 / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%ED%99%98%EA%B5%AC%EB%8B%A8%EC%9B%90%EA%B5%AC%EB%8B%A8/KOP004198",
+      "source_note": "查阅 2026-12-07。VisitSeoul「환구단(원구단)」写：1897年高宗在旧南别宫址建坛，1913年被日方拆除、原址建起铁路酒店，现存皇穹宇、石鼓和三拱石门，位于朝鲜酒店院内；1967年列为史迹第157号；地址 소공로 106，市厅站6号出口157米。"
+    },
+    {
+      "id": "korea-house",
+      "name_zh": "韩国之家",
+      "name_ko": "한국의집",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 忠武路",
+      "category": "landmark",
+      "desc": "忠武路站附近的一处韩屋院落，由国家遗产振兴院运营。这里有韩餐厅、고호재、传统婚礼、韩食课程和传统艺术演出等项目，适合想在明洞附近体验一顿韩式套餐或看一场传统演出的人；去之前先在官网看好想参加的项目。",
+      "transport": "地铁3、4号线忠武路站（충무로역）3号出口，沿退溪路36街步行；正门在퇴계로 36길 10。",
+      "tips": [
+        "周日、周一休馆（春节、中秋连休除外，其他公休日正常开放）。",
+        "餐厅和演出要提前在官网看日程并预约，院内不是随时都能进。",
+        "院里常有人办婚礼，遇到仪式绕开场地，不要对着宾客拍照。"
+      ],
+      "station": "충무로역",
+      "hours": "周日、周一休馆（春节、中秋连休除外；其他公休日正常开放）；餐厅与演出时间以官网为准。",
+      "fee": "用餐、课程与演出按项目收费，以官网公示为准。",
+      "address": "서울 중구 퇴계로 36길 10",
+      "map_query": "한국의집",
+      "cover": "/static/attraction-photos/korea-house-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/korea-house-cover.jpg",
+        "/static/attraction-photos/korea-house-performance.jpg"
+      ],
+      "photo_credit": "照片：Piotrus / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://www.kh.or.kr/kh",
+      "source_note": "查阅 2026-12-07。韩国之家官网（国家遗产振兴院运营）首页列出 한식/고호재/혼례/교육/공연/대관 等项目，并写「일요일, 월요일 휴관(설, 추석 연휴 제외 공휴일 정상 운영)」；地址 퇴계로 36길 10、忠武路站3号出口按官网「찾아오시는길」。复核时删去未能在官网核实的开馆年份与重新开馆日期。"
+    },
+    {
+      "id": "seoul-plaza",
+      "name_zh": "首尔广场",
+      "name_ko": "서울광장",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 市厅",
+      "category": "landmark",
+      "desc": "市厅正前方的椭圆形草坪广场，2002年世界杯时改造成如今的样子。平时开放给市民和游客，草坪需要养护的日子会关闭；广场一角有地面喷泉，夏天常办活动，冬天则改成滑冰场。四周是旧市厅（现在的首尔图书馆）、新市厅和德寿宫，走累了可以在这里坐一会儿。",
+      "transport": "地铁1、2号线市厅站（시청역）5号出口，出站就是广场，约89米。",
+      "tips": [
+        "每周一一般是草坪休息日，广场不开放，改去旁边的德寿宫石墙路也行。",
+        "冬季滑冰场「SEOUL ON ICE」2026年12月18日至2027年2月9日开放，官方写每场1小时1,000韩元（含冰鞋和头盔），雨雪大风或空气质量差时会暂停，出发前看官方公告。",
+        "有活动时人多，注意随身物品，别站在车道边拍照。"
+      ],
+      "station": "시청역",
+      "hours": "广场一般全天开放，草坪养护日（通常周一）关闭；活动与滑冰场按主办方公告。",
+      "fee": "免费（滑冰场等活动另收费）",
+      "address": "서울특별시 중구 세종대로 110",
+      "map_query": "서울광장",
+      "cover": "/static/attraction-photos/seoul-plaza-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-plaza-cover.jpg",
+        "/static/attraction-photos/seoul-plaza-rink.jpg"
+      ],
+      "photo_credit": "照片：서울시 총무과 / Wikimedia Commons / CC BY-SA 4.0；Republic of Korea / Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5/KOP001538",
+      "source_note": "查阅 2026-12-07。VisitSeoul「서울광장」写：2002年世界杯时改造，草坪状态允许时向市民开放，旁边有地面喷泉，冬季改为滑冰场；每周一为「잔디 쉬는 날」；地址 세종대로 110，市厅站5号出口89米。滑冰场按首尔市「내 손안에 서울」2026-12-01 发布与 VisitSeoul 活动页「'26~'27 서울 온 아이스」：2026-12-18～2027-02-09，每场1小时1,000韩元（含冰鞋头盔租借），天气或空气质量不佳时暂停。"
+    },
+    {
+      "id": "ahn-junggeun-memorial-hall",
+      "name_zh": "安重根义士纪念馆",
+      "name_ko": "안중근의사기념관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 南山北麓",
+      "category": "landmark",
+      "desc": "南山北侧山坡上的纪念馆，纪念1909年在哈尔滨车站击毙伊藤博文的安重根。馆内共有12个展厅，另有讲堂、资料室和休息室，围绕他的生平与独立运动展开。看完可以顺着南山步道走一段，或下山到会贤、南大门一带。",
+      "transport": "地铁4号线会贤站（회현역）3号出口，沿소월로往南山方向走约689米，路上是上坡。",
+      "tips": [
+        "周一闭馆，周一遇公休日则开馆、次日闭馆；1月1日、春节与中秋当天、劳动节也闭馆。",
+        "闭馆前1小时停止入场，下午去要留够时间。",
+        "馆内是纪念空间，放低声音，展厅里不要开闪光灯。"
+      ],
+      "station": "회현역",
+      "hours": "3–10月 10:00–18:00，11–2月 10:00–17:00；闭馆前1小时停止入场；周一、1月1日、春节与中秋当天、劳动节闭馆。",
+      "fee": "免费",
+      "address": "서울 중구 소월로 91 (남대문로5가)",
+      "map_query": "안중근의사기념관",
+      "cover": "/static/attraction-photos/ahn-junggeun-memorial-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ahn-junggeun-memorial-cover.jpg"
+      ],
+      "photo_credit": "照片：KSH1015 / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%95%88%EC%A4%91%EA%B7%BC%EC%9D%98%EC%82%AC%EA%B8%B0%EB%85%90%EA%B4%80/KOP004281",
+      "source_note": "查阅 2026-12-07。VisitSeoul「안중근의사기념관」写：纪念1909年击毙伊藤博文的安重根，共12个展厅与讲堂、资料室；参观免费；3–10月10:00–18:00、11–2月10:00–17:00，闭馆前1小时停止入场；周一（遇公休日开馆、次日闭馆）、1月1日、春节与中秋当天、劳动节闭馆；地址 소월로 91，会贤站3号出口689米。"
+    },
+    {
+      "id": "jeongdong-first-methodist-church",
+      "name_zh": "贞洞第一卫理公会教堂",
+      "name_ko": "정동제일교회",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 贞洞",
+      "category": "landmark",
+      "desc": "贞洞路边的红砖教堂，1885年由美国传教士阿彭策勒（Appenzeller）创立，是韩国基督教大韩监理会有代表性的教会，红砖礼拜堂配方形钟楼和拱形窗。教堂前的圆形小广场地面上嵌着一幅贞洞老地图，把18世纪中叶、旧韩末、解放后和现在的街区画在一起，进门前可以低头找找。",
+      "transport": "地铁1、2号线市厅站（시청역）10号出口，沿德寿宫石墙路走到정동길 46，约404米。",
+      "tips": [
+        "历史纪念馆周二至周六10:00–17:00开放，周日、公休日、周一和周三上午不开放。",
+        "礼拜和祈祷时段不要走动拍照，门口有告示。",
+        "和贞洞路、德寿宫石墙路连着走，半天刚好。"
+      ],
+      "station": "시청역",
+      "hours": "历史纪念馆周二至周六 10:00–17:00；周日、公休日、周一及周三上午闭馆；礼拜与祈祷时段以现场为准。",
+      "fee": "免费",
+      "address": "서울특별시 중구 정동길 46 (정동)",
+      "map_query": "정동제일교회",
+      "cover": "/static/attraction-photos/jeongdong-church-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeongdong-church-cover.jpg",
+        "/static/attraction-photos/jeongdong-church-front.jpg"
+      ],
+      "photo_credit": "照片：Gapo / Wikimedia Commons / CC BY-SA 3.0；Black207 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%A0%95%EB%8F%99%EC%A0%9C%EC%9D%BC%EA%B5%90%ED%9A%8C/KOP002132",
+      "source_note": "查阅 2026-12-07。VisitSeoul「정동제일교회」写：1885年由美国传教士阿彭策勒（Appenzeller）设立，现在的建筑为红砖礼拜堂；历史纪念馆周二至周六10:00–17:00，周日、公休日、周一及周三上午闭馆；教堂前圆形广场地面嵌有贞洞四个时期的老地图；地址 정동길 46，市厅站10号出口404米。"
     }
   ]
 }

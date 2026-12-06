@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -992,6 +992,35 @@
       "source_note": "查阅 2026-12-06。VisitBusan「롯데백화점 광복점」写明地址 중앙대로 2，营业时间周一至周四 10:30–20:00、周五至周日 10:30–20:30，每月休店一天；南浦站 8 号出口经地下通道步行 2 分钟；B1 音乐喷泉秀 11:00 起每小时整点约 10 分钟；11–12 层屋顶花园、13 层展望台；B1 有物品保管箱、退税与外币兑换。",
       "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201003001000&uc_seq=545",
       "photo_credit": "照片：Minseong Kim / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "lotte-duty-free-myeongdong",
+      "name_zh": "乐天免税店明洞本店",
+      "name_ko": "롯데면세점 명동본점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 小公洞",
+      "area_id": "myeongdong",
+      "category": "fashion",
+      "desc": "乐天百货本店9到12层的免税店，和乐天酒店、百货连通，逛完楼下可以直接上来。店里有奢侈品、化妆品和韩国美妆品牌，还有一条展示K-POP明星手印和影像的Star Avenue。免税品一般在离境时到机场提货（部分商品能否现场提货以店内说明为准），买之前先算好航班和提货时间。",
+      "transport": "地铁2号线을지로입구站（을지로입구역）7、8号出口，约85米，从乐天百货本店进。",
+      "tips": [
+        "营业时间09:30–20:00，全年无休，节假日安排以官网为准。",
+        "结账带护照和登机信息，取货单收好，机场提货口按航站楼分。",
+        "免税店和百货的退税规则不一样，别把两边的单子弄混。"
+      ],
+      "station": "을지로입구역",
+      "hours": "官方页面写每天 09:30–20:00，全年无休；节假日以官网为准。",
+      "address": "서울 중구 을지로 30 (소공동, 롯데호텔) 롯데면세점 명동본점 9~12층",
+      "map_query": "롯데면세점 명동본점",
+      "tax_refund": "免税店；购买后按离境航班在机场取货",
+      "cover": "/static/shop-photos/lotte-duty-free-myeongdong-cover.jpg",
+      "photos": [
+        "/static/shop-photos/lotte-duty-free-myeongdong-cover.jpg"
+      ],
+      "photo_credit": "照片：Leeinm / Wikimedia Commons / CC BY 4.0",
+      "source_url": "https://korean.visitseoul.net/shopping/%EB%A1%AF%EB%8D%B0%EB%A9%B4%EC%84%B8%EC%A0%90-%EB%B3%B8%EC%A0%90/KOP009641",
+      "source_note": "查阅 2026-12-07。VisitSeoul「롯데면세점 본점」写：位于乐天百货9~12层，营业09:30–20:00、全年无休，地址 을지로 30（乐天酒店），을지로입구站7、8号出口85米；店内有Star Avenue展示K-POP明星手印与影像。"
     }
   ]
 }
