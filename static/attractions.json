@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -3909,6 +3909,149 @@
       "photo_credit": "照片：Gapo / Wikimedia Commons / CC BY-SA 3.0；Black207 / Wikimedia Commons / CC BY-SA 4.0",
       "source_url": "https://korean.visitseoul.net/attractions/%EC%A0%95%EB%8F%99%EC%A0%9C%EC%9D%BC%EA%B5%90%ED%9A%8C/KOP002132",
       "source_note": "查阅 2026-12-07。VisitSeoul「정동제일교회」写：1885年由美国传教士阿彭策勒（Appenzeller）设立，现在的建筑为红砖礼拜堂；历史纪念馆周二至周六10:00–17:00，周日、公休日、周一及周三上午闭馆；教堂前圆形广场地面嵌有贞洞四个时期的老地图；地址 정동길 46，市厅站10号出口404米。"
+    },
+    {
+      "id": "hongik-university",
+      "name_zh": "弘益大学校正门",
+      "name_ko": "홍익대학교 정문",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "category": "landmark",
+      "desc": "弘益大学首尔校区的正门，门上是横向展开的教学楼，门前就是通往弘大商圈的主路。很多人把这里当作逛弘大的起点：先在校门口看一眼，再沿周边巷子往R1、R2或延南洞走。学校以美术、设计类学科为人熟知；校门和校园公共区域可以通行，教学楼和展览空间各有自己的开放安排。",
+      "transport": "地铁2号线、机场铁路、京义中央线弘大入口站（홍대입구역）9号出口，出站后往弘益大学方向步行。",
+      "tips": [
+        "校门是通行口，拍照时让开中间通道。",
+        "校园里部分楼栋和展览空间不对外开放，按门口告示走。",
+        "上下课时间人流集中，横穿马路看信号灯。"
+      ],
+      "station": "홍대입구역",
+      "hours": "校门与校园公共区域一般可通行；楼栋和展览空间以现场公告为准。",
+      "fee": "免费",
+      "map_query": "홍익대학교 정문",
+      "cover": "/static/attraction-photos/hongik-university-gate.jpg",
+      "photos": [
+        "/static/attraction-photos/hongik-university-gate.jpg",
+        "/static/attraction-photos/hongik-university-entrance.jpg"
+      ],
+      "photo_credit": "照片：Minseong Kim / Wikimedia Commons / CC BY-SA 4.0；Adbar / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://www.hongik.ac.kr/kr/index.do",
+      "source_note": "查阅 2026-12-08。弘益大学官网首页为首尔校区现行官网；正门位于校园临街一侧，门内即首尔校区。校园开放范围与展览安排以学校现场公告为准。"
+    },
+    {
+      "id": "eoulmadang-ro",
+      "name_zh": "弘大想走的街（어울마당로）",
+      "name_ko": "홍대 걷고싶은거리 (어울마당로)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "category": "landmark",
+      "desc": "从어울마당로107号到155-1号、约500米的一段步行街，2016年10月到2017年7月由首尔市改造。左边是街头表演区，右边依次是露天展示、广场舞台、相遇广场和旅行舞台；周末常有舞蹈、乐队和魔术表演。周五到周日实行无车街，路面可以放心走；平日红色路面上仍有车辆经过，靠边行走。",
+      "transport": "地铁2号线、机场铁路、京义中央线弘大入口站（홍대입구역）8号或9号出口，步行进入어울마당로。",
+      "tips": [
+        "周五到周日为无车街；平日有车，走路靠边。",
+        "看表演站到划定区域，别挡住店铺门口和通道。",
+        "广场活动和时间会变，以现场公告为准。"
+      ],
+      "station": "홍대입구역",
+      "hours": "街区全天可走；演出与活动多在下午到晚上，以现场公告为准。",
+      "fee": "免费",
+      "address": "서울 마포구 어울마당로 107~155-1 일대",
+      "map_query": "홍대 걷고싶은거리",
+      "cover": "/static/attraction-photos/eoulmadang-ro.jpg",
+      "photos": [
+        "/static/attraction-photos/eoulmadang-ro.jpg",
+        "/static/attraction-photos/eoulmadang-ro-shops.jpg"
+      ],
+      "photo_credit": "照片：Minseong Kim / Wikimedia Commons / CC BY-SA 4.0；Michaela den / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c92fa510-548b-4da9-b6f4-7491c603bba6",
+      "source_note": "查阅 2026-12-08。VisitKorea「홍대걷고싶은거리」写：首尔市2016年10月至2017年7月改造어울마당로107至155-1约500米；左侧为街头表演区，右侧有露天展示、广场舞台、相遇广场、旅行舞台；周五至周日实施无车街，平日红色路面有车辆通行。"
+    },
+    {
+      "id": "ttaengttaeng-geori",
+      "name_zh": "叮叮街（弘大 땡땡거리）",
+      "name_ko": "홍대 땡땡거리",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞 / 延南",
+      "category": "landmark",
+      "desc": "沿着旧京义线铁路留下的一段小街，位置在와우산로32길、山鸣小剧场旁边。名字来自以前火车经过时道口栏杆落下的「땡땡」声；2005年京义线地下化后铁轨拆除，2014年起这里办起叮叮街市集。现在沿街是旧住宅、画室和小店，路口还留着铁路道口的标志，适合从弘大入口站6号出口慢慢走进延南洞。",
+      "transport": "地铁2号线、机场铁路、京义中央线弘大入口站（홍대입구역）6号出口，往와우산로32길方向步行。",
+      "tips": [
+        "市集多在春到秋天开，冬天以散步看街景为主。",
+        "巷子里有居民和画室，拍照前先看是否影响别人。",
+        "旧道口和铁轨遗迹是街区的一部分，不要攀爬。"
+      ],
+      "station": "홍대입구역",
+      "hours": "街区全天可走；市集与活动多在春到秋天，具体以现场公告为准。",
+      "fee": "免费",
+      "address": "서울 마포구 와우산로32길 일대",
+      "map_query": "홍대 땡땡거리",
+      "cover": "/static/attraction-photos/ttaengttaeng-geori.jpg",
+      "photos": [
+        "/static/attraction-photos/ttaengttaeng-geori.jpg",
+        "/static/attraction-photos/ttaengttaeng-crossing.jpg"
+      ],
+      "photo_credit": "照片：Christian Bolz / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://korean.visitseoul.net/tours/%ED%99%8D%EB%8C%80-%EB%95%A1%EB%95%A1%EA%B1%B0%EB%A6%AC/KON000627",
+      "source_note": "查阅 2026-12-08。VisitSeoul「홍대 땡땡거리」写：位于와우산로32길、山鸣小剧场旁；名字来自京义线火车经过时道口栏杆的「땡땡」声；2005年京义线地下化后铁轨拆除；2014年6月起办叮叮街市集，春到秋天运营；交通为弘大入口站6号出口。"
+    },
+    {
+      "id": "yanghwajin-foreigners-cemetery",
+      "name_zh": "杨花津外国人宣教墓地",
+      "name_ko": "양화진외국인선교사묘원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 合井",
+      "category": "landmark",
+      "desc": "合井汉江边的一处墓地公园，安葬着近代来韩的传教士及其家人，由韩国基督教宣教100周年纪念教会管理，园内设有韩国宣教纪念馆。这里不是热闹景点，更适合安静散步；从合井站走过来不远，墓地和切头山之间还留有旧时杨花津的镇台遗址，可以和切头山殉教圣地连着安排。",
+      "transport": "地铁2、6号线合井站（합정역）7号出口，步行约319米到양화진길 46。",
+      "tips": [
+        "周日休园；周六只对提前预约导览的参观者开放到15:00。",
+        "周一至周六有定时讲解（10:00、11:30、14:00、15:30），元旦、春节、中秋连休和圣诞节不提供。",
+        "墓地范围内放低音量，不触碰墓碑和花圈。"
+      ],
+      "station": "합정역",
+      "hours": "10:00–17:00；周六为预约导览者开放至15:00；周日休园。",
+      "fee": "以现场公示为准",
+      "address": "서울 마포구 양화진길 46 (합정동)",
+      "map_query": "양화진외국인선교사묘원",
+      "cover": "/static/attraction-photos/yanghwajin-cemetery.jpg",
+      "photos": [
+        "/static/attraction-photos/yanghwajin-cemetery.jpg",
+        "/static/attraction-photos/yanghwajin-church.jpg"
+      ],
+      "photo_credit": "照片：Schlarpi / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%96%91%ED%99%94%EC%A7%84%EC%99%B8%EA%B5%AD%EC%9D%B8%EC%84%A0%EA%B5%90%EC%82%AC%EB%AC%98%EC%9B%90/KOP001153",
+      "source_note": "查阅 2026-12-08。VisitSeoul「양화진외국인선교사묘원」写：位于合井洞，由韩国基督教宣教100周年纪念教会管理，设有韩国宣教纪念馆；开放10:00–17:00，周六10:00–15:00仅限预约导览者入内，周日休园；地址양화진길 46，合井站7号出口319米。另写：讲解时间周一至周六10:00、11:30、14:00、15:30，元旦、春节与中秋连休、圣诞节不提供讲解；墓地与切头山之间留有杨花津镇台。"
+    },
+    {
+      "id": "seogyo-art-experimental-center",
+      "name_zh": "西桥艺术实验中心",
+      "name_ko": "서교예술실험센터",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞",
+      "category": "hidden",
+      "desc": "弘大入口站与合井站之间、西桥治安中心旁的一栋小楼，2009年由旧西桥洞事务所改造开馆，由首尔市建成、首尔文化财团运营，2013年起有艺术家组成的「共同运营团」参与。一层是展示场、艺术资讯角和「艺术茶房」，地下有多功能室，二层是研讨室，可按规定租用。逛弘大逛累了，可以进来看看当期的小展览。",
+      "transport": "地铁2号线、机场铁路、京义中央线弘大入口站9号出口，或2、6号线合井站3号出口，步行到西桥治安中心旁。",
+      "tips": [
+        "开放时间和展览安排会调整，进门前看门口告示。",
+        "这里是创作空间，拍照前先确认能否拍作品和在场的人。",
+        "二层研讨室等空间需提前申请租用，以首尔文化财团公告为准。"
+      ],
+      "station": "홍대입구역",
+      "hours": "以首尔文化财团公告与现场告示为准。",
+      "fee": "免费",
+      "map_query": "서교예술실험센터",
+      "cover": "/static/attraction-photos/seogyo-art-center.jpg",
+      "photos": [
+        "/static/attraction-photos/seogyo-art-center.jpg"
+      ],
+      "photo_credit": "照片：Exj / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.sfac.or.kr/site/SFAC_KOR/02/10209010000002018102303.jsp",
+      "source_note": "查阅 2026-12-08。首尔文化财团「서교예술실험센터」介绍页写：地址마포구 잔다리로6길 33；2009年6月19日开馆，由旧서교동사무소改造，首尔市建成、首尔文化财团运营；2013年起由艺术人组成的「공동운영단」参与；地下1层至地上2层：地下多功能室，1层展示场、아트인포、예술다방，2层研讨室与办公室。另参考首尔市媒体中心旧文 https://mediahub.seoul.go.kr/archives/2004027 （位于弘大入口站9号出口与合井站3号出口之间、西桥治安中心旁）。开放时间未在财团页列出，按以公告为准记。",
+      "address": "서울 마포구 잔다리로6길 33"
     }
   ]
 }

@@ -1,3 +1,11 @@
+## 2026-12-08 弘大内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 5 条麻浦区地点：弘益大学校正门（홍익대학교 정문，landmark，西桥洞）、弘大想走的街／어울마당로（홍대 걷고싶은거리，landmark，西桥洞）、叮叮街（홍대 땡땡거리，landmark，西桥洞／延南）、杨花津外国人宣教墓地（양화진외국인선교사묘원，landmark，合井）、西桥艺术实验中心（서교예술실험센터，hidden，西桥洞）。地点按弘益大学官网、VisitKorea、VisitSeoul 与首尔市官方媒体中心页面核对；5 条均带 source_url／source_note。
+- 新增 9 张实景照片（5 个条目），均为 Wikimedia Commons 自由授权（CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可（两个作者的分号并列）；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食与购物：Joseon Sidae（조선시대）等弘大餐厅只有门口照，未找到能核实的自有官网；Snow Spoon 只有 2012 年店面照、当前营业未核实；AK& 弘大、Mecenatpolis、Olive Young 弘大、MUSINSA Standard 弘大在 Commons 没有能确认是该店／该建筑本身的自由授权实景照；弘大自由市场冬季（3–11 月运营）不在营业期，按规则跳过；food.json、shopping-stores.json 未改动。
+- scripts/gen_official_daily_images.py 新增两张 12-08 卡片（弘大傍晚灯光街、中国团体免签延长），新增配色「樱花粉→浅薰衣草 + 深霓虹紫」与「浅柠檬→淡橄榄 + 深可可棕」，原有 40 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-08 两条官方帖：12月弘大傍晚怎么逛（board: daily）、韩国中国团体免签延到2027年底（board: pit）。
+
 ## 2026-12-07 明洞内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 5 条中区地点：圜丘坛（환구단，landmark，小公洞）、韩国之家（한국의집，landmark，忠武路）、首尔广场（서울광장，landmark，市厅）、安重根义士纪念馆（안중근의사기념관，landmark，南山北麓）、贞洞第一卫理公会教堂（정동제일교회，landmark，贞洞）；static/shopping-stores.json 新增 1 条：乐天免税店明洞本店（롯데면세점 명동본점，fashion，area_id: myeongdong）。地点按 VisitSeoul 韩文页与韩国之家官网核对地址、交通、开放时间与费用。
