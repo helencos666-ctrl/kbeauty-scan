@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -1021,6 +1021,63 @@
       "photo_credit": "照片：Leeinm / Wikimedia Commons / CC BY 4.0",
       "source_url": "https://korean.visitseoul.net/shopping/%EB%A1%AF%EB%8D%B0%EB%A9%B4%EC%84%B8%EC%A0%90-%EB%B3%B8%EC%A0%90/KOP009641",
       "source_note": "查阅 2026-12-07。VisitSeoul「롯데면세점 본점」写：位于乐天百货9~12层，营业09:30–20:00、全年无休，地址 을지로 30（乐天酒店），을지로입구站7、8号出口85米；店内有Star Avenue展示K-POP明星手印与影像。"
+    },
+    {
+      "id": "lotte-world-mall",
+      "name_zh": "乐天世界购物中心",
+      "name_ko": "롯데월드몰",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 蚕室",
+      "area_id": "gangnam",
+      "category": "fashion",
+      "desc": "蚕室站旁的大型购物中心，和乐天世界塔、乐天百货、AVENUEL 名品馆连在一起。楼里有服饰、美妆、影院、水族馆、超市和美食广场，从蚕室站步行可达，下雨天也能逛。楼层多、面积大，先看指示牌定好要去哪一层，免得来回走。",
+      "transport": "地铁2、8号线蚕室站（잠실역）11号出口步行约84米。",
+      "tips": [
+        "购物中心每天 10:30–22:00，全年无休；各店营业时间不同。",
+        "乐天世界塔观景台、水族馆等设施单独售票，按各自官网安排。",
+        "周末下午人多，吃饭避开正点，约人定在明显的中庭或出口。"
+      ],
+      "station": "잠실역",
+      "hours": "购物中心每天 10:30–22:00，全年无休；各店和设施时间不同，以官网为准。",
+      "address": "서울 송파구 올림픽로 300 (신천동)",
+      "map_query": "롯데월드몰",
+      "tax_refund": "部分店铺可退税，结账时问店员（以店内公示为准）",
+      "source_note": "查阅 2026-12-09。VisitSeoul「롯데월드타워·롯데월드몰」写：购物中心内有AVENUEL名品馆、水族馆、影院、乐天玛特等，提供外语咨询、寄存、换钱和退税服务；购物中心每天10:30–22:00、全年无休，乐天免税店10:30–19:30，乐天玛特10:00–23:00（第2、4个周日休息），AVENUEL每月一次定期休店；地址올림픽로 300，蚕室站11号出口84米。",
+      "source_url": "https://korean.visitseoul.net/shopping/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C-%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0/KOP015859",
+      "cover": "/static/shop-photos/lotte-world-mall.jpg",
+      "photos": [
+        "/static/shop-photos/lotte-world-mall.jpg"
+      ],
+      "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "lotte-department-jamsil",
+      "name_zh": "乐天百货蚕室店",
+      "name_ko": "롯데백화점 잠실점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 蚕室",
+      "area_id": "gangnam",
+      "category": "fashion",
+      "desc": "蚕室站一带的乐天百货，和乐天世界、乐天世界购物中心同在蚕室。楼里是分层卖场和餐厅，逛完可以顺路去石村湖或乐天世界塔。营业时间按日期调整，出发前先看官网当天的安排。",
+      "transport": "地铁2、8号线蚕室站（잠실역）出站，按롯데백화점 잠실점指示步行。",
+      "tips": [
+        "官网所示一般为 10:30–20:00，部分日期延长到 20:30 或 21:00；餐厅到 21:00。",
+        "营业时间按日期调整，出发前看官网当天的安排。",
+        "春节、中秋等节日的营业安排以官网公告为准。"
+      ],
+      "station": "잠실역",
+      "hours": "一般 10:30–20:00，部分延长营业日到 20:30 或 21:00；餐厅 10:30–21:00；以官网当日公告为准。",
+      "address": "서울 송파구 올림픽로 240 (잠실동 40-1)",
+      "map_query": "롯데백화점 잠실점",
+      "source_note": "查阅 2026-12-09。乐天百货官网 잠실점 页面写：当日营业时间 10:30–20:00，延长营业日 10:30–20:30 或 10:30–21:00，餐厅 10:30–21:00；地址 서울 송파구 올림픽로 240（잠실동 40-1），代表电话 1577-0001；页面标注「정상영업」。具体每日时间以官网日历为准。",
+      "source_url": "https://www.lotteshopping.com/store/main?cstrCd=0002",
+      "cover": "/static/shop-photos/lotte-dept-jamsil.jpg",
+      "photos": [
+        "/static/shop-photos/lotte-dept-jamsil.jpg"
+      ],
+      "photo_credit": "照片：Pectus Solentis / Wikimedia Commons / CC BY-SA 2.0 kr"
     }
   ]
 }

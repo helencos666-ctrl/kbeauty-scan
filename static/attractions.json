@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -4052,6 +4052,180 @@
       "source_url": "https://www.sfac.or.kr/site/SFAC_KOR/02/10209010000002018102303.jsp",
       "source_note": "查阅 2026-12-08。首尔文化财团「서교예술실험센터」介绍页写：地址마포구 잔다리로6길 33；2009年6月19日开馆，由旧서교동사무소改造，首尔市建成、首尔文化财团运营；2013年起由艺术人组成的「공동운영단」参与；地下1层至地上2层：地下多功能室，1层展示场、아트인포、예술다방，2层研讨室与办公室。另参考首尔市媒体中心旧文 https://mediahub.seoul.go.kr/archives/2004027 （位于弘大入口站9号出口与合井站3号出口之间、西桥治安中心旁）。开放时间未在财团页列出，按以公告为准记。",
       "address": "서울 마포구 잔다리로6길 33"
+    },
+    {
+      "id": "lotte-world-adventure",
+      "name_zh": "乐天世界探险世界",
+      "name_ko": "롯데월드 어드벤처",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 蚕室",
+      "category": "landmark",
+      "desc": "蚕室站旁的大型主题乐园，分为穹顶下的室内园区和石村湖中的室外魔幻岛。室内有适合不同年龄的游乐设施，室外部分以城堡为中心，天晴时从湖边看过去很好认。园内会按季节换主题布置，冬天有圣诞主题活动；具体项目、演出时间和运营情况以官网和现场公告为准。下雨或太冷时，可以先把室内部分走完，室外设施再看当天安排。",
+      "transport": "地铁2、8号线蚕室站（잠실역）4号出口步行约144米。",
+      "tips": [
+        "周一至周四、周日 10:00–21:00，周五、周六 10:00–22:00；售票和入场在闭园前1小时截止，节假日可能调整。",
+        "室外魔幻岛遇到大雨大雪、气温在零下5度以下或强风时可能暂停，室内设施照常；当天情况以官网公告为准。",
+        "票分一般通票、园区通票和年卡：一般通票和年卡含民俗博物馆，园区通票不含；价格以官网为准。"
+      ],
+      "station": "잠실역",
+      "hours": "周一至周四、周日 10:00–21:00；周五、周六 10:00–22:00；售票和入场在闭园前1小时截止，节假日以官网公告为准。",
+      "fee": "需购票；票种和价格以官网公示为准。",
+      "address": "서울 송파구 올림픽로 240 (잠실동)",
+      "map_query": "롯데월드 어드벤처",
+      "cover": "/static/attraction-photos/lotte-world-adventure.jpg",
+      "photos": [
+        "/static/attraction-photos/lotte-world-adventure.jpg",
+        "/static/attraction-photos/lotte-world-adventure-gate.jpg"
+      ],
+      "photo_credit": "照片：kallerna / Wikimedia Commons / CC BY-SA 4.0；REDioACTIVE / Wikimedia Commons / CC0",
+      "source_url": "https://korean.visitseoul.net/entertainment/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C-%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98/KOP002192",
+      "source_note": "查阅 2026-12-09。VisitSeoul「롯데월드 어드벤처」写：由室内冒险和石村湖中的室外魔幻岛组成，室内有22种游乐设施，魔幻岛有17种；营业时间周一至周四、周日10:00–21:00，周五至周六10:00–22:00，售票与入场在闭园前1小时截止，全年无休；地址올림픽로 240，蚕室站4号出口144米；票价以官网为准。"
+    },
+    {
+      "id": "seokchon-lake",
+      "name_zh": "石村湖",
+      "name_ko": "석촌호수",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 蚕室",
+      "category": "nature",
+      "desc": "蚕室站旁的湖滨公园，松坡大路把湖面分成西湖和东湖，环湖步道一圈约2.5公里。沿路有慢跑道和休息椅，能看到对岸的乐天世界塔、乐天世界建筑和成排行道树；春天湖边开樱花，冬天则更适合挑一段走走。连接东西湖的湖桥下面还设有媒体艺术空间，散步时会从旁边经过。",
+      "transport": "地铁2、8号线蚕室站（잠실역）2号出口步行约282米。",
+      "tips": [
+        "公园24小时开放，全年无休，免费。",
+        "环湖一圈约2.5公里，冬天风大，按体力走一段即可。",
+        "湖边有咖啡店和餐厅，周末人多，注意随身物品。"
+      ],
+      "station": "잠실역",
+      "hours": "24小时开放，全年无休。",
+      "fee": "免费",
+      "address": "서울 송파구 삼학사로 136 (서울놀이마당)",
+      "map_query": "석촌호수공원",
+      "cover": "/static/attraction-photos/seokchon-lake.jpg",
+      "photos": [
+        "/static/attraction-photos/seokchon-lake.jpg",
+        "/static/attraction-photos/seokchon-lake-cherry.jpg"
+      ],
+      "photo_credit": "照片：Striker9498 / Wikimedia Commons / CC0",
+      "source_url": "https://korean.visitseoul.net/nature/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90/KOP001136",
+      "source_note": "查阅 2026-12-09。VisitSeoul「석촌호수공원」写：位于蚕室，松坡大路把湖分为西湖和东湖，环湖2.5公里；有步道、慢跑道和休息空间；绕湖可经过乐天世界探险世界、咖啡街和芳荑洞美食街；东西湖之间的湖桥下有媒体艺术空间「호수교갤러리」，媒体立面长33米、高4米；每年春天办樱花节；24小时开放、全年无休、免费；地址삼학사로 136，蚕室站2号出口282米。"
+    },
+    {
+      "id": "hanseong-baekje-museum",
+      "name_zh": "汉城百济博物馆",
+      "name_ko": "한성백제박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 奥林匹克公园",
+      "category": "landmark",
+      "desc": "奥林匹克公园内的市立博物馆，常设展围绕百济把都城设在汉城时期的历史，展出相关文物。馆里另有特别展厅，逛公园走累了，可以进来避风看展。展览和体验项目会更换，进馆前先看当天的说明。",
+      "transport": "地铁9号线汉城百济站（한성백제역）2号出口步行约363米。",
+      "tips": [
+        "官方页面写 09:00–18:00，周一和1月1日闭馆（周一遇公休日开馆）。",
+        "常设展免费，特展是否另收费以馆方公告为准。",
+        "讲解和体验活动的时间以服务台当天说明为准。"
+      ],
+      "station": "한성백제역",
+      "hours": "官方页面写 09:00–18:00；周一、1月1日闭馆（周一遇公休日开馆）。部分日期延长开放，以官网公告为准。",
+      "fee": "免费（常设展）；特展以馆方公告为准。",
+      "address": "서울 송파구 위례성대로 71 (방이동)",
+      "map_query": "한성백제박물관",
+      "cover": "/static/attraction-photos/baekje-museum.jpg",
+      "photos": [
+        "/static/attraction-photos/baekje-museum.jpg",
+        "/static/attraction-photos/baekje-museum-hill.jpg"
+      ],
+      "photo_credit": "照片：Asfreeas / Wikimedia Commons / CC BY-SA 3.0；Gary Todd / Wikimedia Commons / CC0",
+      "source_url": "https://baekjemuseum.seoul.go.kr/",
+      "source_note": "查阅 2026-12-09。汉城百济博物馆官网写：观览时间 09:00–18:00，观览费免费，每周一和1月1日闭馆（周一遇公休日正常开馆）。VisitSeoul「한성백제박물관」另写：周二至周四09:00–19:00、周五09:00–21:00、周六日及公休日09:00–19:00（11–2月至18:00），地址위례성대로 71，9号线汉城百济站2号出口363米；两处时间不一致时以官网和现场公告为准。"
+    },
+    {
+      "id": "seokchon-dong-tombs",
+      "name_zh": "石村洞古坟群",
+      "name_ko": "서울 석촌동 고분군",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 石村洞",
+      "category": "landmark",
+      "desc": "石村洞一带的百济古坟群，1975年被指定为国家史迹。日据时期这一带曾有三百多座坟，城市开发后留下现在的一片；园内能看到用石头层层垒起的积石冢和土坑墓，其中3号坟规模较大。坟群周围铺了草地和步道，像一个安静的小公园，适合和石村湖、汉城百济博物馆排在一起。",
+      "transport": "地铁9号线石村古坟站（석촌고분역）3号出口步行约531米。",
+      "tips": [
+        "园区常年开放，免费，随时可以进出。",
+        "坟冢和石构件不要攀爬、踩踏。",
+        "夏天草多、冬天风大，按天气准备。"
+      ],
+      "station": "석촌고분역",
+      "hours": "常年开放。",
+      "fee": "免费",
+      "address": "서울 송파구 가락로7길 21 (석촌동)",
+      "map_query": "서울 석촌동 고분군",
+      "cover": "/static/attraction-photos/seokchon-tombs-stone.jpg",
+      "photos": [
+        "/static/attraction-photos/seokchon-tombs-stone.jpg",
+        "/static/attraction-photos/seokchon-tombs-pit.jpg"
+      ],
+      "photo_credit": "照片：Saigen Jiro / Wikimedia Commons / CC0",
+      "source_url": "https://korean.visitseoul.net/attractions/Ancient-Tombsin-Seokchon-dong/KOPxjv1zw",
+      "source_note": "查阅 2026-12-09。VisitSeoul「서울 석촌동 고분군」写：百济汉城时期王与贵族的坟墓群，1975年指定为国家史迹；日据时期石村洞、可乐洞一带有300余座，城市开发后只留一部分；发掘确认大型积石冢7座及木棺墓、瓮棺墓等30余座；阶梯式积石冢与高句丽坟制相同；3号坟底径50.8米，推测为近肖古王墓；周边为草地和步道公园；常年开放、免费；地址가락로7길 21，9号线石村古坟站3号出口531米。"
+    },
+    {
+      "id": "pungnaptoseong",
+      "name_zh": "风纳土城",
+      "name_ko": "풍납토성",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 风纳洞",
+      "category": "landmark",
+      "desc": "汉江边风纳洞的百济土城遗址，城垣用土夯筑，沿外侧走能看到隆起的土埂。这里出土过三国时期的陶片，被推测为当时居民生活的地方；遗址周边是住宅区，不是封闭景区。想看百济早期的城郭，可以和奥林匹克公园里的梦村土城、汉城百济博物馆一起安排。",
+      "transport": "地铁5、8号线千户站（천호역）10号出口步行约127米。",
+      "tips": [
+        "遗址是开放空间，没有固定售票处，按现场指示参观。",
+        "土城上不要踩踏、挖土，按现场指示参观。",
+        "周边是居民区，保持安静，别挡出入口。"
+      ],
+      "station": "천호역",
+      "hours": "开放空间，参观时间以现场公告为准。",
+      "fee": "以现场公示为准",
+      "address": "서울 송파구 한가람로20길 30 (풍납동)",
+      "map_query": "풍납토성",
+      "cover": "/static/attraction-photos/pungnap-toseong.jpg",
+      "photos": [
+        "/static/attraction-photos/pungnap-toseong.jpg",
+        "/static/attraction-photos/pungnap-toseong-wall.jpg"
+      ],
+      "photo_credit": "照片：Saigen Jiro / Wikimedia Commons / CC0",
+      "source_url": "https://korean.visitseoul.net/attractions/%ED%92%8D%EB%82%A9%ED%86%A0%EC%84%B1/KOP001953",
+      "source_note": "查阅 2026-12-09。VisitSeoul「풍납토성」写：位于松坡区风纳洞的百济时代土城遗址；出土较多三国时代陶片，推测为当时居民居住地；为汉江流域百济遗址中规模较大的土城；地址한가람로20길 30，5/8号线千户站10号出口127米；页面未列票价与开放时间，按以现场公示为准记。"
+    },
+    {
+      "id": "lotte-world-folk-museum",
+      "name_zh": "乐天世界民俗博物馆",
+      "name_ko": "롯데월드 민속박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "松坡区 蚕室",
+      "category": "hidden",
+      "desc": "乐天世界里的民俗博物馆，展厅按时代摆放遗物，也有把朝鲜时代宫廷仪式做成缩微模型的展区，以及能看到传统工艺品制作过程的集市街和玩耍场。带小孩的话，可以把这里和乐天世界乐园分开安排，慢慢看一圈。展陈和体验项目会调整，进馆前看当天说明。",
+      "transport": "地铁2、8号线蚕室站（잠실역）2号出口步行约144米，博物馆在乐天世界内。",
+      "tips": [
+        "平日 11:00–19:00，周末 11:00–20:00；入场和售票在闭馆前30分钟截止。",
+        "成人5,000韩元、青少年3,000韩元、儿童2,000韩元；团体和优惠票价以现场为准。",
+        "乐天世界一般通票、年卡含民俗博物馆，园区通票不含；单独购票按上面的价格。"
+      ],
+      "station": "잠실역",
+      "hours": "平日 11:00–19:00（入场、售票截至18:30）；周末 11:00–20:00（截至19:00）。",
+      "fee": "成人 5,000韩元、青少年 3,000韩元、儿童 2,000韩元；团体与优惠票价以现场公示为准。",
+      "address": "서울 송파구 올림픽로 240 (잠실동, 롯데월드)",
+      "map_query": "롯데월드 민속박물관",
+      "cover": "/static/attraction-photos/lotte-folk-museum-entrance.jpg",
+      "photos": [
+        "/static/attraction-photos/lotte-folk-museum-entrance.jpg",
+        "/static/attraction-photos/lotte-folk-museum-model.jpg"
+      ],
+      "photo_credit": "照片：Ethan Doyle White / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C-%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80/KOP005815",
+      "source_note": "查阅 2026-12-09。VisitSeoul「롯데월드 민속박물관」写：由历史展厅、朝鲜宫廷仪式缩微模型村、传统工艺品制作集市街和玩耍场组成；平日11:00–19:00（入场及售票截至18:30），周末11:00–20:00（截至19:00）；个人票价成人5,000韩元、青少年3,000韩元、儿童2,000韩元，团体价另列；地址올림픽로 240（乐天世界），蚕室站2号出口144米。"
     }
   ]
 }

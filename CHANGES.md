@@ -1,3 +1,11 @@
+## 2026-12-09 江南内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 6 条松坡区地点：乐天世界探险世界（롯데월드 어드벤처，landmark，蚕室）、石村湖（석촌호수，nature，蚕室）、汉城百济博物馆（한성백제박물관，landmark，奥林匹克公园）、石村洞古坟群（서울 석촌동 고분군，landmark，石村洞）、风纳土城（풍납토성，landmark，风纳洞）、乐天世界民俗博物馆（롯데월드 민속박물관，hidden，蚕室）；static/shopping-stores.json 新增 2 条：乐天世界购物中心（롯데월드몰，fashion，area_id: gangnam）、乐天百货蚕室店（롯데백화점 잠실점，fashion，area_id: gangnam）。地点按 VisitSeoul 韩文页、汉城百济博物馆官网与乐天百货官网核对地址、交通、开放时间与费用，8 条均带 source_url／source_note。
+- 新增 14 张实景照片（8 个条目），均为 Wikimedia Commons 自由授权（CC0、CC BY-SA 2.0 kr、CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可（两个作者的分号并列）；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食：江南、蚕室一带在 Commons 能确认是该店本身的自由授权实景照很少，런던베이글뮤지엄 잠실점只有贝果特写、밀탑 압구정점已在站内；其余 VisitSeoul 收录的江南餐厅没有对应店面照，按规则跳过；food.json 未改动。
+- scripts/gen_official_daily_images.py 新增两张 12-09 卡片（江南三成站大屏、留学生打工与韩语），新增配色「冰川白→极光青绿 + 深午夜蓝」与「奶油黄→浅珊瑚 + 深石板灰」，原有 42 张卡片重跑后字节不变（git 未显示改动）。
+- official_daily.json 追加 2026-12-09 两条官方帖：12月江南傍晚怎么逛（board: daily）、留学生打工可能要看韩语水平（board: pit）。
+
 ## 2026-12-08 弘大内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 5 条麻浦区地点：弘益大学校正门（홍익대학교 정문，landmark，西桥洞）、弘大想走的街／어울마당로（홍대 걷고싶은거리，landmark，西桥洞）、叮叮街（홍대 땡땡거리，landmark，西桥洞／延南）、杨花津外国人宣教墓地（양화진외국인선교사묘원，landmark，合井）、西桥艺术实验中心（서교예술실험센터，hidden，西桥洞）。地点按弘益大学官网、VisitKorea、VisitSeoul 与首尔市官方媒体中心页面核对；5 条均带 source_url／source_note。
