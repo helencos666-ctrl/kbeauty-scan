@@ -793,3 +793,11 @@
 - 风控：每日总上限 200、同设备多账号拦截、同网络多账号标记/到店拦截、商家扫码异常标记、24 小时 3 次异常自动冻结；管理员冻结/调整必须写理由并写入只追加日志 tp_admin_log。
 - 页面：/points（重做）、/points/rules、/tp/scan、/tp/merchant；「我的」页积分卡。缓存 v105。
 - 测试：test/test_travel_points.py。
+
+## feat/wx-login（2026-12-09，本地分支，未推送、未部署）
+- 新增 `mp_auth.py`：`GET /api/mp/login/status`、`POST /api/mp/login`（wx.login code → code2session → 按 openid/unionid 找到或新建账号 → 签发 c_sessions 会话 token）、`GET /api/mp/me`、`POST /api/mp/bind`（用网站手机号/邮箱+密码把微信绑定到已有网站账号）、`POST /api/mp/logout`。
+- 新表 `c_wx_accounts`（只存 openid/unionid 的哈希）；`c_users.wx_only` 标记微信新建账号（无密码，不能用密码登录）。
+- `community.current_user` 在没有 Cookie 时接受 `Authorization: Bearer <token>`（同一套 c_sessions）。
+- `security.MP_ALLOWED_PATHS` 加 `/api/mp/login`、`/api/mp/bind`、`/api/mp/logout`（仍需 X-LH + servicewechat.com Referer/Origin），接口内再校验一次。
+- 需要 Render 环境变量：`WX_MP_SECRET`（必填，小程序 AppSecret），`WX_MP_APPID`（可选，默认 wx8945b6772e6cbe0c）。未设置时 /api/mp/login 返回 503「微信登录暂未开通」，小程序不显示登录入口。
+- 测试：`python test/test_mp_auth.py`（需本机 Postgres，见文件头）。

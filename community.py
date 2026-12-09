@@ -572,6 +572,8 @@ def db():
                         cur.execute(MIGRATE_MERCHANT)
                         from buddy_verify import MIGRATE_BUDDY_VERIFY
                         cur.execute(MIGRATE_BUDDY_VERIFY)
+                        from mp_auth import MIGRATE_MP_AUTH   # 小程序微信登录 / 绑定网站账号
+                        cur.execute(MIGRATE_MP_AUTH)
                         from promo import MIGRATE_PROMO
                         cur.execute(MIGRATE_PROMO)
                         from opening_promo import MIGRATE_OPENING_PROMO
@@ -698,8 +700,16 @@ def new_session(conn, resp: Response, req: Request, user_id=None, admin=False):
                     max_age=(ADMIN_SESSION_HOURS * 3600 if admin else SESSION_DAYS * 86400),
                     httponly=True, secure=_secure(req), samesite="strict" if admin else "lax", path="/")
 
+def bearer_token(req: Request):
+    """小程序不带 Cookie：用 Authorization: Bearer <token>（与网站同一套 c_sessions 会话）。"""
+    h = req.headers.get("authorization") or ""
+    if not h.startswith("Bearer "):
+        return None
+    tok = h[7:].strip()
+    return tok if 20 <= len(tok) <= 200 else None
+
 def current_user(conn, req: Request):
-    tok = req.cookies.get(COOKIE)
+    tok = req.cookies.get(COOKIE) or bearer_token(req)
     if not tok or len(tok) > 200:
         return None
     u = q(conn, """SELECT u.id,u.nickname,u.tier,u.is_banned,u.phone,u.email,u.created_at,

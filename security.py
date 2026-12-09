@@ -107,6 +107,9 @@ MP_ALLOWED_PATHS = {
     "/api/shop-reviews",    # 店铺评价（仍需用户登录）
     "/api/chicken/orders",  # 炸鸡/点餐下单（仍需用户登录）
     "/api/points/redeem",   # 旅行豆兑换（仍需用户登录）
+    "/api/mp/login",        # 微信登录：wx.login 的 code 换会话
+    "/api/mp/bind",         # 微信绑定已有网站账号
+    "/api/mp/logout",       # 小程序退出登录
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
