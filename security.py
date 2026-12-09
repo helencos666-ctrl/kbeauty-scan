@@ -99,6 +99,8 @@ MP_ALLOWED_PATHS = {
     "/api/back",            # 回译
     "/api/photo-translate", # 拍照翻译
     "/api/scan",            # 拍照识妆
+    "/api/providers/apply", # 商家入驻（小程序表单提交）
+    "/api/merchant/translate", # 商家入驻页：中文→韩文翻译
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
@@ -114,6 +116,12 @@ def mp_client_allowed(path: str, h: dict) -> bool:
         return False
     if (h.get("x-lh") or "") != "1":
         return False
+    # 带了 Origin（浏览器跨站请求）时，Origin 也必须来自 servicewechat.com，否则不放行
+    origin = h.get("origin")
+    if origin:
+        ohost = _host_only(urlsplit(origin).netloc)
+        if not (ohost == MP_REFERER_HOST or ohost.endswith("." + MP_REFERER_HOST)):
+            return False
     ref = h.get("referer") or h.get("referrer") or ""
     host = _host_only(urlsplit(ref).netloc) if ref else ""
     return host == MP_REFERER_HOST or host.endswith("." + MP_REFERER_HOST)
