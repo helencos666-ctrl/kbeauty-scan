@@ -110,6 +110,8 @@ MP_ALLOWED_PATHS = {
     "/api/mp/login",        # 微信登录：wx.login 的 code 换会话
     "/api/mp/bind",         # 微信绑定已有网站账号
     "/api/mp/logout",       # 小程序退出登录
+    "/api/mp/unbind",       # 解除微信与网站账号绑定
+    "/api/mp/account/delete", # 小程序内注销账号
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作

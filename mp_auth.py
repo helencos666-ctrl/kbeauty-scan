@@ -226,3 +226,48 @@ def mp_logout(req: Request):
         with db() as conn:
             q(conn, "DELETE FROM c_sessions WHERE token_hash=%s", (_th(tok),))
     return {"ok": True}
+
+
+@router.post("/api/mp/unbind")
+def mp_unbind(req: Request):
+    """解除微信与网站账号的绑定：删除该账号的微信关联和当前会话。之后微信再登录会新建一个微信账号。"""
+    from community import _th, bearer_token, csrf, current_user, db, q
+    _require_mp(req)
+    csrf(req)
+    with db() as conn:
+        me = current_user(conn, req)
+        if not me:
+            raise HTTPException(401, "请先登录")
+        u = q(conn, "SELECT wx_only FROM c_users WHERE id=%s", (me["id"],), one=True)
+        if u and u["wx_only"]:
+            raise HTTPException(400, "当前是微信账号，没有绑定网站账号")
+        q(conn, "DELETE FROM c_wx_accounts WHERE user_id=%s", (me["id"],))
+        tok = bearer_token(req)
+        if tok:
+            q(conn, "DELETE FROM c_sessions WHERE token_hash=%s", (_th(tok),))
+    return {"ok": True}
+
+
+@router.post("/api/mp/account/delete")
+async def mp_account_delete(req: Request):
+    """小程序内注销账号（彻底删除，与网站注销相同）。微信新建账号：确认「注销」即可；
+    已绑定的网站账号：还需网站登录密码。"""
+    from community import (_json, check_pw, csrf, current_user, db, delete_user_data, is_bot_uid,
+                           limit, q)
+    _require_mp(req)
+    csrf(req)
+    d = await _json(req)
+    if str(d.get("confirm") or "") != "注销":
+        raise HTTPException(400, "请确认“注销”")
+    with db() as conn:
+        me = current_user(conn, req)
+        if not me:
+            raise HTTPException(401, "请先登录")
+        limit("del:" + str(me["id"]), 5, 3600, "尝试太多，请稍后再试")
+        if is_bot_uid(conn, me["id"]):
+            raise HTTPException(403, "系统账号不可注销")
+        row = q(conn, "SELECT pw_hash, wx_only FROM c_users WHERE id=%s", (me["id"],), one=True)
+        if not row["wx_only"] and not check_pw(str(d.get("password") or "")[:256], row["pw_hash"]):
+            raise HTTPException(400, "网站登录密码不对")
+        delete_user_data(conn, me["id"])
+    return {"ok": True}

@@ -26,7 +26,7 @@ MP = {"X-LH": "1", "Referer": "https://servicewechat.com/wx8945b6772e6cbe0c/7/pa
 
 def static_checks():
     import security as S
-    for p in ("/api/mp/login", "/api/mp/bind", "/api/mp/logout"):
+    for p in ("/api/mp/login", "/api/mp/bind", "/api/mp/logout", "/api/mp/unbind", "/api/mp/account/delete"):
         check("中间件白名单含 " + p, p in S.MP_ALLOWED_PATHS)
     h = {"x-lh": "1", "referer": MP["Referer"]}
     check("小程序来源放行", S.mp_client_allowed("/api/mp/login", h))
@@ -157,6 +157,36 @@ def db_checks():
     r = cl.post("/api/mp/logout", headers=dict(MP, Authorization="Bearer " + tokS))
     check("退出登录 200", r.status_code == 200)
     check("退出后 token 失效", cl.get("/api/mp/me", headers={"Authorization": "Bearer " + tokS}).status_code == 401)
+
+    # 解除绑定：网站账号仍在，微信再登录会新建微信账号
+    r = cl.post("/api/mp/login", json={"code": "abcdefgh0002"}, headers=MP)
+    tokS2 = r.json()["token"]
+    r = cl.post("/api/mp/unbind", headers=dict(MP, Authorization="Bearer " + tokS2), json={})
+    check("解除绑定 200", r.status_code == 200, r.text)
+    r = cl.post("/api/mp/login", json={"code": "abcdefgh0002"}, headers=MP)
+    check("解绑后微信再登录是新的微信账号", r.json()["is_new"] is True and r.json()["user"]["id"] != site_uid, r.text)
+    tokA2 = r.json()["token"]; uidA2 = r.json()["user"]["id"]
+    r = cl.post("/api/mp/unbind", headers=dict(MP, Authorization="Bearer " + tokA2), json={})
+    check("微信账号不能解绑", r.status_code == 400)
+    # 注销：微信账号确认即可
+    r = cl.post("/api/mp/account/delete", headers=dict(MP, Authorization="Bearer " + tokA2), json={"confirm": "x"})
+    check("注销需确认", r.status_code == 400)
+    r = cl.post("/api/mp/account/delete", headers=dict(MP, Authorization="Bearer " + tokA2), json={"confirm": "注销"})
+    check("微信账号注销成功", r.status_code == 200, r.text)
+    with C.db() as conn:
+        gone = C.q(conn, "SELECT 1 AS x FROM c_users WHERE id=%s", (uidA2,), one=True) is None
+        nolink = C.q(conn, "SELECT count(*) AS n FROM c_wx_accounts WHERE user_id=%s", (uidA2,), one=True)["n"] == 0
+    check("注销后账号与微信关联都已删除", gone and nolink)
+    check("注销后 token 失效", cl.get("/api/mp/me", headers={"Authorization": "Bearer " + tokA2}).status_code == 401)
+    # 已绑定网站账号的注销需要网站密码
+    r = cl.post("/api/mp/login", json={"code": "abcdefgh0004"}, headers=MP)
+    tokC2 = r.json()["token"]
+    r = cl.post("/api/mp/bind", json={"account": "wxbind@example.com", "password": "Passw0rd!site"}, headers=dict(MP, Authorization="Bearer " + tokC2))
+    check("另一个微信在原微信解绑后可以绑定", r.status_code == 200, r.text)
+    tokS3 = r.json()["token"]
+    r = cl.post("/api/mp/account/delete", headers=dict(MP, Authorization="Bearer " + tokS3), json={"confirm": "注销", "password": "wrong"})
+    check("网站账号注销：密码错 400", r.status_code == 400)
+    check("网站账号仍在", cl.get("/api/mp/me", headers={"Authorization": "Bearer " + tokS3}).status_code == 200)
     os.environ.pop("WX_MP_SECRET", None)
 
 
