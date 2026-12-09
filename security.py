@@ -106,6 +106,7 @@ MP_ALLOWED_PATHS = {
     "/api/shops",           # 推荐店铺提交（仍需用户登录）
     "/api/shop-reviews",    # 店铺评价（仍需用户登录）
     "/api/chicken/orders",  # 炸鸡/点餐下单（仍需用户登录）
+    "/api/points/redeem",   # 旅行豆兑换（仍需用户登录）
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
@@ -114,6 +115,10 @@ MP_ALLOWED_PATTERNS = (
     # 商家后台（小程序「我的店铺」）：改资料 / 活动 / 价目 / 医生 / 处理预约。
     # 只放行这一层来源校验；接口本身仍用 _need_editor 校验必须是该店店主登录。
     re.compile(r"^/api/providers/[0-9]{1,12}/(info|activities|prices|doctors|bookings)(/[0-9]{1,12})?$"),
+    # 商家后台：价目照片 / 医生照片上传
+    re.compile(r"^/api/providers/[0-9]{1,12}/(prices|doctors)/[0-9]{1,12}/photo$"),
+    # 商家页：用户提交评价 / 案例分享（仍需用户登录；提交后待审核）
+    re.compile(r"^/api/providers/[0-9]{1,12}/(reviews|cases)$"),
 )
 MP_REFERER_HOST = "servicewechat.com"
 
