@@ -93,6 +93,32 @@ def _allowed_hosts(h: dict) -> set:
     return out
 
 
+MP_ALLOWED_PATHS = {
+    "/api/card",            # 沟通卡 / 翻译页：文字翻译
+    "/api/translate",       # 翻译
+    "/api/back",            # 回译
+    "/api/photo-translate", # 拍照翻译
+    "/api/scan",            # 拍照识妆
+}
+MP_ALLOWED_PATTERNS = (
+    # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
+    re.compile(r"^/api/ai-chat/[a-z0-9_-]{1,40}/session$"),
+    re.compile(r"^/api/ai-chat/[a-z0-9_-]{1,40}/booking$"),
+)
+MP_REFERER_HOST = "servicewechat.com"
+
+
+def mp_client_allowed(path: str, h: dict) -> bool:
+    """微信小程序发来的写请求：路径在白名单、Referer 主机是 servicewechat.com（或其子域）、带 X-LH 头。"""
+    if path not in MP_ALLOWED_PATHS and not any(p.match(path) for p in MP_ALLOWED_PATTERNS):
+        return False
+    if (h.get("x-lh") or "") != "1":
+        return False
+    ref = h.get("referer") or h.get("referrer") or ""
+    host = _host_only(urlsplit(ref).netloc) if ref else ""
+    return host == MP_REFERER_HOST or host.endswith("." + MP_REFERER_HOST)
+
+
 def same_origin(scope_headers: dict) -> bool:
     allowed = _allowed_hosts(scope_headers)
     origin = scope_headers.get("origin")
@@ -137,8 +163,13 @@ class SecurityMiddleware:
             loc = "https://" + headers.get("host", host) + path + (("?" + qs) if qs else "")
             return await self._send_simple(send, 301, b"", b"text/plain", [(b"location", loc.encode("latin-1", "ignore"))])
 
+        # 1b) 微信小程序请求：Referer 固定为 https://servicewechat.com/<appid>/...，不是本站域名。
+        #     只对白名单里的小程序公开接口、且带小程序会发送的 X-LH 头时放行；其他路径仍按同源校验。
+        #     （本地分支 feat/mp-referer-allow，未推送、未部署）
+        if method in UNSAFE_METHODS and mp_client_allowed(path, headers):
+            pass
         # 2) 写操作必须同源
-        if method in UNSAFE_METHODS and not same_origin(headers):
+        elif method in UNSAFE_METHODS and not same_origin(headers):
             return await self._send_simple(send, 403, '{"detail":"请求无效，请刷新页面重试"}'.encode())
 
         # 3) 请求体限长（声明的长度 + 实际流式字节数）
