@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -4226,6 +4226,178 @@
       "photo_credit": "照片：Ethan Doyle White / Wikimedia Commons / CC BY-SA 4.0",
       "source_url": "https://korean.visitseoul.net/attractions/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C-%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80/KOP005815",
       "source_note": "查阅 2026-12-09。VisitSeoul「롯데월드 민속박물관」写：由历史展厅、朝鲜宫廷仪式缩微模型村、传统工艺品制作集市街和玩耍场组成；平日11:00–19:00（入场及售票截至18:30），周末11:00–20:00（截至19:00）；个人票价成人5,000韩元、青少年3,000韩元、儿童2,000韩元，团体价另列；地址올림픽로 240（乐天世界），蚕室站2号出口144米。"
+    },
+    {
+      "id": "jeju-43-peace-park",
+      "name_zh": "济州4·3和平公园",
+      "name_ko": "제주4·3평화공원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 奉盖洞",
+      "category": "landmark",
+      "desc": "为纪念济州4·3事件遇难者而建的纪念公园，位于济州市区东南的奉盖洞。园内有4·3和平纪念馆、慰灵祭坛、慰灵塔和奉安馆等设施，纪念馆按时间顺序讲述事件的经过和之后的真相调查。这里是了解济州近代历史的地方，适合安静地走一走、看一看，室内展厅也能当作下雨天的去处。",
+      "transport": "岛内没有地铁。从济州市区自驾或打车前往较方便，也可以乘公交到公园附近，班次以济州公交信息为准。",
+      "tips": [
+        "纪念馆开放 09:00–18:00，17:00 停止入场；每月第1、第3个周一休馆；户外公园 24 小时开放。",
+        "这是悼念场所，参观时请保持安静，拍照注意场合。",
+        "门票情况以现场公示为准。",
+        "有文化观光解说服务，具体安排以现场为准。"
+      ],
+      "hours": "纪念馆 09:00–18:00（17:00 停止入场），每月第1、第3个周一休馆；户外公园 24 小时开放。",
+      "fee": "以现场公示为准。",
+      "address": "제주특별자치도 제주시 명림로 430 (봉개동)",
+      "map_query": "제주4·3평화공원",
+      "cover": "/static/attraction-photos/jeju-43-peace-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-43-peace-park-cover.jpg",
+        "/static/attraction-photos/jeju-43-peace-park-monument.jpg"
+      ],
+      "photo_credit": "照片：GtDX8NNO3Efn2oF6q0s3 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500535",
+      "source_note": "查阅 2026-12-10。VisitJeju「제주4.3평화공원」写：位于济州市奉盖洞，为纪念4·3事件遇难者而建；园内有4·3和平纪念馆、慰灵祭坛、慰灵塔、奉安馆等；纪念馆设多个展厅讲述事件经过与真相调查；开放 09:00–18:00，每月第1、第3个周一休馆，17:00 停止入场，户外公园 24 小时开放；地址명림로 430；标签含室内观光地。"
+    },
+    {
+      "id": "hallim-park",
+      "name_zh": "翰林公园",
+      "name_ko": "한림공원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 翰林邑",
+      "category": "nature",
+      "desc": "济州西边、挨着挟才海水浴场一带的大型主题公园，园区分成九个主题区。走进去能看到成排的椰子树、亚热带植物温室和各类花园，园内还有熔岩洞窟可以走进去参观，另有盆景园和民俗村风格的区域。不同季节开的花不一样，冬天以温室和洞窟为主，雨天也有不少能看的地方。",
+      "transport": "岛内没有地铁。可自驾或乘公交前往挟才、翰林一带，与挟才海水浴场同一方向，可以安排在同一天。",
+      "tips": [
+        "售票时间随季节调整：11月至1月 09:00–16:30，2月至5月、9月至10月 09:00–17:00，6月至8月 09:00–17:30。",
+        "门票价格以现场公示为准。",
+        "洞窟里地面可能潮湿，穿防滑的鞋。",
+        "小型犬（5公斤以下）可入园，须系牵引绳、带好拾便袋。"
+      ],
+      "hours": "售票时间：11月至1月 09:00–16:30，2月至5月及9月至10月 09:00–17:00，6月至8月 09:00–17:30。",
+      "fee": "以现场公示为准。",
+      "address": "제주특별자치도 제주시 한림읍 한림로 300 (협재리)",
+      "map_query": "한림공원",
+      "cover": "/static/attraction-photos/hallim-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hallim-park-cover.jpg",
+        "/static/attraction-photos/hallim-park-cave.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500690",
+      "source_note": "查阅 2026-12-10。VisitJeju「한림공원」写：九个主题的公园；地址한림로 300（협재리）；售票时间 2–5月 9:00–17:00、6–8月 9:00–17:30、9–10月 9:00–17:00、11–1月 9:00–16:30；5公斤以下小型犬可入园，须牵引绳和拾便袋；官网 hallimpark.com。另参考 VisitKorea「翰林公園」（vcontsId=104977）：位于挟才、金陵海水浴场附近，园内有椰子树、亚热带植物园、双龙窟、盆景园等。"
+    },
+    {
+      "id": "saeyeongyo",
+      "name_zh": "新缘桥与鸟岛",
+      "name_ko": "새연교·새섬",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 西归浦港",
+      "category": "landmark",
+      "desc": "连接西归浦港和无人岛「鸟岛（새섬）」的步行桥，桥上不通车，白色的斜拉主塔是西归浦港边一眼能认出来的地标。过桥后可以沿岛上修好的小路绕一圈，一边是码头，一边是开阔的海面。济州偶来小路6号线经过这里，傍晚桥上会亮灯，适合饭后散步。",
+      "transport": "岛内没有地铁。位于西归浦市区的西归浦港，从西归浦每日偶来市场一带打车或步行前往均可，和天地渊瀑布离得不远。",
+      "tips": [
+        "亮灯时间不固定，想看夜景可先向管理方电话确认。",
+        "海边风大，冬天注意保暖；大浪天别靠近岸边礁石。",
+        "可带宠物狗散步，须系 2 米以内牵引绳、带拾便袋。",
+        "桥和岛上步道是步行路线，车辆不能上桥。"
+      ],
+      "hours": "步行桥；亮灯时间以管理方公告为准。",
+      "fee": "以现场公示为准。",
+      "address": "제주특별자치도 서귀포시 서홍동 707-4",
+      "map_query": "새연교",
+      "cover": "/static/attraction-photos/saeyeongyo-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/saeyeongyo-cover.jpg",
+        "/static/attraction-photos/saeyeongyo-bridge.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500312",
+      "source_note": "查阅 2026-12-10。VisitJeju「새연교」写：连接西归浦港和鸟岛（새섬）的步行桥，车辆不能通行，是西归浦观光港的地标；周边有步道、鸟岛环岛步道、音乐长椅；属济州偶来小路6号线；鸟岛为无人岛；有亮灯时间，详情需电话询问；可带狗，牵引绳 2 米以内、须带拾便袋；地址서홍동 707-4。"
+    },
+    {
+      "id": "songaksan",
+      "name_zh": "松岳山",
+      "name_ko": "송악산",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 大静邑",
+      "category": "nature",
+      "desc": "山房山南边海岸上的一座小火山，由许多小山峰组成，地形上是少见的双重火山口。沿济州偶来小路10号线的松岳山环山步道走，路比较平缓，天气好时能望见兄弟岛、加波岛，远处还有马罗岛，路上常能看到放养的马。海岸悬崖下还留着日据时期日军驱使济州人挖出的洞窟阵地，可以顺带了解这段历史。",
+      "transport": "岛内没有地铁。在西归浦市大静邑，与山房山、龙头海岸同在西南部，自驾前往较方便；公交班次以济州公交信息为准。",
+      "tips": [
+        "山顶区域和山顶步道因植被恢复实行自然休息年制，关闭到 2027 年 7 月 31 日；山顶以外的环山步道照常开放。",
+        "这一带风很大，帽子、围巾要系紧，冬天穿防风外套。",
+        "海岸洞窟阵地在悬崖下，不要越过护栏靠近崖边。",
+        "可带宠物狗，须系 2 米以内牵引绳、带拾便袋。"
+      ],
+      "hours": "环山步道开放；山顶区域关闭至 2027-07-31，以官方公告为准。",
+      "fee": "以现场公示为准。",
+      "address": "제주특별자치도 서귀포시 대정읍 상모리 179-4",
+      "map_query": "송악산",
+      "cover": "/static/attraction-photos/songaksan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/songaksan-cover.jpg",
+        "/static/attraction-photos/songaksan-coastal-caves.jpg"
+      ],
+      "photo_credit": "照片：Lcarrion88 / Wikimedia Commons / CC BY-SA 4.0；Jjw / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500378",
+      "source_note": "查阅 2026-12-10。VisitJeju「송악산」韩文页写：位于山房山南边海边，由99个小山峰组成，又称99峰；为双重火山口地形；沿济州偶来10号线的松岳山环山步道可近看放牧的马，能望见兄弟岛、加波岛和马罗岛；风大；海岸悬崖有二战时日军动员济州人挖的15个人工洞窟；地址상모리 179-4。英文页写：山顶区域与山顶步道因植被恢复与保护实行自然休息期，关闭至 2027-07-31，其余区域可正常进入和徒步。"
+    },
+    {
+      "id": "yakcheonsa",
+      "name_zh": "药泉寺",
+      "name_ko": "약천사",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 大浦洞",
+      "category": "temple",
+      "desc": "西归浦中文旅游区附近的一座佛教寺院，建在可以望见海的山坡上。主殿规模很大，建筑沿用朝鲜时代佛寺的样式，殿内供奉高大的毗卢遮那佛像；寺内还有利用天然洞窟建成的窟法堂、三圣阁和舍利塔。寺名来自这里四季涌出的泉水。寺院提供寺院寄宿（Temple Stay）体验。",
+      "transport": "岛内没有地铁。在西归浦市大浦洞，靠近中文旅游区，可与中文柱状节理带、天帝渊瀑布安排在同一天；自驾或打车较方便，寺院有停车场。",
+      "tips": [
+        "这是正在使用的修行场所，进殿脱帽、说话小声，拍照前看清是否允许。",
+        "寺院寄宿体验需提前预约，具体以寺院公告为准。",
+        "开放时间与费用以寺院现场公示为准。"
+      ],
+      "hours": "以寺院现场公示为准。",
+      "fee": "以现场公示为准。",
+      "address": "제주특별자치도 서귀포시 이어도로 293-28 (대포동)",
+      "map_query": "약천사",
+      "cover": "/static/attraction-photos/yakcheonsa-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yakcheonsa-cover.jpg",
+        "/static/attraction-photos/yakcheonsa-gate.jpg"
+      ],
+      "photo_credit": "照片：Toobigtokale / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=71316",
+      "source_note": "查阅 2026-12-10。VisitKorea「약천사」页写：建筑样式让人想起朝鲜时代佛寺；主殿规模很大，殿内有毗卢遮那佛像；另有利用天然洞窟建成的窟法堂、三圣阁、舍利塔；可体验寺院寄宿；地址이어도로 293-28（대포동）；官网 www.yakchunsa.org，有停车场。另参考济州观光公社 jeju.to 页：位于中文旅游区旁，寺名来自四季涌出的药泉。"
+    },
+    {
+      "id": "gapado",
+      "name_zh": "加波岛",
+      "name_ko": "가파도",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 大静邑",
+      "category": "hidden",
+      "desc": "济州本岛西南方海上的一座小岛，从上面看像一条游动的魟鱼。岛上地势平坦、几乎没有上坡，沿着环岛的路慢慢走一两个小时就能绕一圈，路边是石墙、渔村房子和大片田地。春天田里种满青麦，会办青麦相关的活动；冬天人少，适合想安静看海的人。",
+      "transport": "需要从济州本岛西南部大静邑的港口坐船上岛，班次、票价和停航以船运公司当天公告为准；风浪大时可能停航。",
+      "tips": [
+        "冬季海上风浪大，出发前一定先确认当天是否开船，回程船次也要提前看好。",
+        "岛上可以步行环岛，也有自行车出租。",
+        "春天（约4月初到5月初）是青麦季节，届时游客较多。",
+        "岛上店铺不多，冬天带好水和保暖衣物。"
+      ],
+      "hours": "以船运班次和岛上店铺公告为准。",
+      "fee": "船票以船运公司公示为准。",
+      "address": "제주특별자치도 서귀포시 대정읍 가파리",
+      "map_query": "가파도",
+      "cover": "/static/attraction-photos/gapado-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gapado-cover.jpg"
+      ],
+      "photo_credit": "照片：Jjw / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=33946208-51de-4a3f-ab7c-b95cc43ff7db",
+      "source_note": "查阅 2026-12-10。VisitKorea（대한민국 구석구석）「섬 안에 섬을 여행하는 방법, 가파도 여행 코스」介绍步行游加波岛。韩国观光公社景点资料写：济州附属岛屿，形似魟鱼；港口附近有自行车出租；没有上坡，步行1–2小时可绕岛；每年4月初至5月初有青麦节。船班与停航未在页面固定列出，条目只写以船运公司公告为准。"
     }
   ]
 }

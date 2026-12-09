@@ -1,3 +1,11 @@
+## 2026-12-10 济州内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 6 条济州地点：济州4·3和平公园（제주4·3평화공원，landmark，济州市奉盖洞）、翰林公园（한림공원，nature，济州市翰林邑）、新缘桥与鸟岛（새연교·새섬，landmark，西归浦港）、松岳山（송악산，nature，大静邑；注明山顶区域自然休息年制关闭至 2027-07-31）、药泉寺（약천사，temple，大浦洞）、加波岛（가파도，hidden，大静邑）。地点按 VisitJeju 韩文／英文页与 VisitKorea 页面核对地址、开放时间与注意事项，6 条均带 source_url／source_note。
+- 新增 11 张实景照片（6 个条目），均为 Wikimedia Commons 自由授权（CC0、CC BY-SA 4.0）；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 标注作者与许可（两个作者的分号并列）；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食、咖啡与购物：济州餐厅、咖啡店和商场在 Commons 上没有能确认是该店本身的自由授权实景照，按规则跳过；food.json、shopping-stores.json 未改动；无酒店数据文件。
+- scripts/gen_official_daily_images.py 新增两张 12-10 卡片（济州雨天与大浪、铁路罢工暂缓），新增配色「玄武岩灰→柑橘黄 + 深玄武黑」与「薄荷灰→淡砖红 + 深铁轨棕」，原有 44 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-10 两条官方帖：济州冬天遇上下雨和大浪（board: daily）、铁路罢工暂缓了（board: pit）。
+
 ## 2026-12-09 江南内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 6 条松坡区地点：乐天世界探险世界（롯데월드 어드벤처，landmark，蚕室）、石村湖（석촌호수，nature，蚕室）、汉城百济博物馆（한성백제박물관，landmark，奥林匹克公园）、石村洞古坟群（서울 석촌동 고분군，landmark，石村洞）、风纳土城（풍납토성，landmark，风纳洞）、乐天世界民俗博物馆（롯데월드 민속박물관，hidden，蚕室）；static/shopping-stores.json 新增 2 条：乐天世界购物中心（롯데월드몰，fashion，area_id: gangnam）、乐天百货蚕室店（롯데백화점 잠실점，fashion，area_id: gangnam）。地点按 VisitSeoul 韩文页、汉城百济博物馆官网与乐天百货官网核对地址、交通、开放时间与费用，8 条均带 source_url／source_note。
