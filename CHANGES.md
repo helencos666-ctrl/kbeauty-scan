@@ -1,3 +1,11 @@
+## 2026-12-11 釜山内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 5 条釜山地点：多大浦海水浴场（다대포해수욕장，nature，沙下区多大洞）、釜山博物馆（부산박물관，landmark，南区大渊洞）、东莱邑城址（동래읍성지，landmark，东莱区明伦洞·福泉洞）、忠烈祠（충렬사，landmark，东莱区安乐洞）、乐天世界探险乐园 釜山（롯데월드 어드벤처 부산，landmark，机张郡奥西利亚）；static/food.json 新增 1 条：内浩冷面（내호냉면，traditional，南区牛岩洞，area_id: other）。地点按 VisitBusan 页面核对地址、开放时间、交通与注意事项（内浩冷面按英文维基百科及其引用来源、韩国旅游发展局资料核对），6 条均带 source_url 与 source_note。
+- 新增 11 张实景照片（6 个条目），均为 Wikimedia Commons 自由授权（Public domain、CC BY-SA 2.0、CC BY-SA 3.0、CC BY-SA 4.0）；宽 ≤1280px（竖幅长边 ≤1280px）、JPEG <300KB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增咖啡与购物：海理团路 Duplit 等釜山咖啡店在 Commons 上只有单张照片且无法核实当前营业状态，按规则跳过；shopping-stores.json 未改动；无酒店数据文件。
+- scripts/gen_official_daily_images.py 新增两张 12-11 卡片（光复路圣诞街头派对、年末出入境高峰），新增配色「暖米→雾蓝 + 深藏青」与「浅天蓝→杏橙 + 深海军蓝」，原有 46 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-11 两条官方帖：这周末去釜山南浦（board: daily）、年末出入境人多（board: pit）。
+
 ## 2026-12-10 济州内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 6 条济州地点：济州4·3和平公园（제주4·3평화공원，landmark，济州市奉盖洞）、翰林公园（한림공원，nature，济州市翰林邑）、新缘桥与鸟岛（새연교·새섬，landmark，西归浦港）、松岳山（송악산，nature，大静邑；注明山顶区域自然休息年制关闭至 2027-07-31）、药泉寺（약천사，temple，大浦洞）、加波岛（가파도，hidden，大静邑）。地点按 VisitJeju 韩文／英文页与 VisitKorea 页面核对地址、开放时间与注意事项，6 条均带 source_url／source_note。

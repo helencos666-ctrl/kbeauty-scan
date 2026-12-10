@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-11",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3162,6 +3162,34 @@
         "/static/food-photos/jangchung-dong-jokbal-cover.jpg"
       ],
       "photo_credit": "照片：韩国观光公社 Lee Bumsu / Wikimedia Commons / KOGL Type 1"
+    },
+    {
+      "id": "naeho-naengmyeon",
+      "name_zh": "内浩冷面",
+      "name_ko": "내호냉면",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "南区 牛岩洞",
+      "category": "traditional",
+      "cuisine": "小麦冷面（密面）/ 冷面",
+      "desc": "牛岩洞老市场巷子里的面馆，店家 1919 年在今朝鲜咸镜南道的内浩里开业，朝鲜战争时随兴南撤退南下釜山，1953 年在现址重新开张，店名就取自老家地名。南下后用当时配给的面粉代替土豆淀粉做面，被认为是釜山「密面」（밀면）的源头之一（这一说法也有争议）。现在由家族第四代经营，菜单以水密面、拌密面和冷面为主。",
+      "transport": "在南区牛岩繁荣路 26 街的小巷里，离地铁站有一段路，建议按地图打车或坐公交前往。",
+      "tips": [
+        "午饭时间常要排队，避开 12–13 点。",
+        "店内的辣酱已经拌在面上，怕辣可以点餐时先说少放。",
+        "营业时间没有在官方资料里核到，出发前用地图 App 确认当天是否营业。"
+      ],
+      "area_id": "other",
+      "address": "부산 남구 우암번영로26번길 17",
+      "map_query": "내호냉면 우암동",
+      "source_note": "查阅 2026-12-11。英文维基百科「Naeho Naengmyeon」（引用韩国乡土文化电子大典「내호 냉면」、Korea Times、BBC）：1919 年在内浩里以「东春面屋」开业，1950 年兴南撤退南下，1953 年 3 月在釜山以内浩冷面重新开张，此后一直在原址；第四代经营；密面起源说法有争议。地址按韩国旅游发展局景点资料（2026-10 更新）写우암번영로26번길 17。",
+      "source_url": "https://en.wikipedia.org/wiki/Naeho_Naengmyeon",
+      "cover": "/static/food-photos/naeho-naengmyeon-cover.jpg",
+      "photos": [
+        "/static/food-photos/naeho-naengmyeon-cover.jpg",
+        "/static/food-photos/naeho-naengmyeon-milmyeon.jpg"
+      ],
+      "photo_credit": "照片：Seefooddiet / Wikimedia Commons / CC BY-SA 4.0"
     }
   ],
   "areas": [

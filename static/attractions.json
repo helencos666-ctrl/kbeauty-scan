@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -4398,6 +4398,150 @@
       "photo_credit": "照片：Jjw / Wikimedia Commons / CC BY-SA 4.0",
       "source_url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=33946208-51de-4a3f-ab7c-b95cc43ff7db",
       "source_note": "查阅 2026-12-10。VisitKorea（대한민국 구석구석）「섬 안에 섬을 여행하는 방법, 가파도 여행 코스」介绍步行游加波岛。韩国观光公社景点资料写：济州附属岛屿，形似魟鱼；港口附近有自行车出租；没有上坡，步行1–2小时可绕岛；每年4月初至5月初有青麦节。船班与停航未在页面固定列出，条目只写以船运公司公告为准。"
+    },
+    {
+      "id": "dadaepo-beach",
+      "name_zh": "多大浦海水浴场",
+      "name_ko": "다대포해수욕장",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "沙下区 多大洞",
+      "category": "nature",
+      "desc": "釜山西南角、洛东江入海口旁的宽阔沙滩，沙子细、水浅，退潮后能走到很远。入口有海边公园和大广场，旁边是芦苇湿地上的木栈道「高乌尼生态路」（고우니생태길），往南接没云台海岸步道（属国家地质公园）。这里是釜山本地人常去看日落的地方，傍晚天晴时海面和滩上的积水会映出晚霞，冬天人少、风大。",
+      "transport": "地铁 1 号线多大浦海水浴场站（다대포해수욕장역）2 号出口步行约 8 分钟；公交 11、2、3、338、96、96-1、1000 到多大浦海水浴场下车。自驾可停公营停车场（收费）。",
+      "tips": [
+        "想看日落，提前查当天日落时间，提前半小时到；冬天海边风大，带帽子手套。",
+        "音乐喷泉「梦之落照喷泉」只在 4 月底到 9 月底的周二至周日晚上表演，冬天没有。",
+        "退潮时滩面有积水和泥，穿防水的鞋；不要走进看不清深浅的水沟。"
+      ],
+      "station": "다대포해수욕장역",
+      "hours": "海水浴场全年开放；喷泉季节运营，周一休息。",
+      "fee": "免费（停车另收费）",
+      "address": "부산 사하구 몰운대1길 14",
+      "map_query": "다대포해수욕장",
+      "cover": "/static/attraction-photos/dadaepo-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/dadaepo-beach-cover.jpg",
+        "/static/attraction-photos/dadaepo-beach-sunset.jpg"
+      ],
+      "photo_credit": "照片：Y.c.jang / Wikimedia Commons / CC BY-SA 3.0；Heather Carreiro / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=366&lang_cd=ko",
+      "source_note": "查阅 2026-12-11。VisitBusan「다대포해수욕장」写：洛东江与南海相接形成的沙滩，水浅；有海边公园、高乌尼生态路与没云台海岸步道；梦之落照喷泉 4 月底至 9 月底周二至周日运营、周一休息；海水浴场全年无休、免费（停车另计）；地址몰운대1길 14；1 号线多大浦海水浴场站 2 号出口步行 8 分钟。"
+    },
+    {
+      "id": "busan-museum",
+      "name_zh": "釜山博物馆",
+      "name_ko": "부산박물관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "南区 大渊洞",
+      "category": "landmark",
+      "desc": "1978 年开馆的市立历史博物馆，按时间顺序讲釜山从旧石器时代到近现代的历史。常设展分「东莱馆」和「釜山馆」两部分：东莱馆以釜山一带出土的史前到高丽时代文物为主；釜山馆分朝鲜、近代、现代展厅，讲开港后的对日往来、朝鲜通信使、独立运动，以及朝鲜战争时期作为临时首都的釜山。展厅里有朝鲜通信使行列图的数字复原。离联合国纪念公园很近，可以排在同一个半天。",
+      "transport": "地铁 2 号线大渊站（대연역）1 号出口步行约 12 分钟；公交 138、138-1、1006 到市立博物馆·釜山文化会馆下车。馆内停车场免费。",
+      "tips": [
+        "周一闭馆（周一遇公休日则改为次日闭馆），1 月 1 日也闭馆。",
+        "17:00 停止入场，留出 1.5–2 小时慢慢看。",
+        "馆内保持安静，不能吃东西；未满 7 岁的儿童要有大人陪同。"
+      ],
+      "station": "대연역",
+      "hours": "09:00–18:00（17:00 停止入场）；周一和 1 月 1 日闭馆。",
+      "fee": "免费",
+      "address": "부산 남구 유엔평화로 63",
+      "map_query": "부산박물관",
+      "cover": "/static/attraction-photos/busan-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/busan-museum-cover.jpg",
+        "/static/attraction-photos/busan-museum-front.jpg"
+      ],
+      "photo_credit": "照片：neepster / Wikimedia Commons / CC BY-SA 2.0；hyolee2 / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=276&lang_cd=ko",
+      "source_note": "查阅 2026-12-11。VisitBusan「부산박물관」写：1978 年 11 月开馆；常设展分东莱馆与釜山馆（朝鲜、近代、现代展厅），有朝鲜通信使行列图数字复原；09:00–18:00（入场至 17:00），每周一与 1 月 1 日闭馆（周一遇公休日则次日闭馆），免费；地址유엔평화로 63；2 号线大渊站 1 号出口步行 12 分钟；馆内停车免费；官网 museum.busan.go.kr。"
+    },
+    {
+      "id": "dongnae-eupseong",
+      "name_zh": "东莱邑城址",
+      "name_ko": "동래읍성지",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东莱区 明伦洞·福泉洞",
+      "category": "landmark",
+      "desc": "朝鲜时代东莱府的城墙遗址，壬辰倭乱时东莱府使宋象贤在这里守城。现在山坡上复原了北门、西将台、北将台、东将台和一段段城墙，沿城墙有步道，可以从西将台一路走到东将台。北将台位置较高，天好时能看到东莱市区，远处还能望见广安大桥一带。周围是住宅区，比海边景点安静很多，适合半天慢走。",
+      "transport": "地铁 1 号线明伦站（명륜역）2 号出口步行约 24 分钟；或坐公交 183、东莱区 7 号小巴到东莱文化会馆（동래문화회관）下车，步行约 9 分钟。",
+      "tips": [
+        "城墙步道有上下坡和台阶，穿防滑好走的鞋。",
+        "附近还有福泉博物馆、东莱乡校，可以一起排。",
+        "傍晚城墙会亮灯，但部分路段较暗，天黑后结伴走。"
+      ],
+      "station": "명륜역",
+      "hours": "城墙步道常年可走；VisitBusan 列周二至周日 09:00–18:00、周一休息（指园内设施），以现场公示为准。",
+      "fee": "免费",
+      "address": "부산 동래구 명륜동 산48-2",
+      "map_query": "동래읍성 북문",
+      "cover": "/static/attraction-photos/dongnae-eupseong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/dongnae-eupseong-cover.jpg"
+      ],
+      "photo_credit": "照片：Oh Dong-geon / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000202002001000&uc_seq=409&lang_cd=ko",
+      "source_note": "查阅 2026-12-11。VisitBusan 主题游「오리지널 부산은 바로 여기! 동래읍성」写：沿西将台、北门、北将台、人生门、东将台的步道；北将台可望东莱市区与广安大桥；地址명륜동 산48-2；周二至周日 09:00–18:00、周一休息、免费；明伦站 2 号出口步行 24 分钟，或 183 路、东莱区 7 到东莱文化会馆步行 9 分钟。1972 年指定为釜山市纪念物，核对自韩国民族文化大百科「동래읍성지」。"
+    },
+    {
+      "id": "chungnyeolsa-busan",
+      "name_zh": "忠烈祠",
+      "name_ko": "충렬사",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东莱区 安乐洞",
+      "category": "landmark",
+      "desc": "供奉壬辰倭乱时守卫釜山一带而殉国的东莱府使宋象贤、釜山镇佥使郑拨等人牌位的祠堂，前身是 1605 年在东莱邑城南门外修建的宋公祠，后迁到现在的位置，1972 年被指定为釜山市有形文化遗产。从大门沿笔直的大道和台阶一路走到本殿，两旁是修剪整齐的树木，背靠望月山，回头能看到城市景色。园内另有纪念馆，秋天银杏和枫叶很好看。",
+      "transport": "地铁 4 号线忠烈祠站（충렬사역）1 号出口步行约 1 分钟；公交 105、129-1、148、29、42、99、1010 到乐民站（낙민역）下车。有停车场。",
+      "tips": [
+        "这里是祭祀场所，进本殿一带保持安静，不要嬉闹。",
+        "本殿和纪念馆 09:00–18:00 开放，园区开得更晚。",
+        "可以和东莱邑城址、福泉博物馆排在同一天。"
+      ],
+      "station": "충렬사역",
+      "hours": "园区 09:00–21:00（4–9 月）、09:00–20:00（10–3 月）；本殿与纪念馆 09:00–18:00；全年开放。",
+      "fee": "免费",
+      "address": "부산 동래구 충렬대로 347",
+      "map_query": "충렬사 부산 동래",
+      "cover": "/static/attraction-photos/chungnyeolsa-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/chungnyeolsa-busan-cover.jpg",
+        "/static/attraction-photos/chungnyeolsa-busan-stairs.jpg"
+      ],
+      "photo_credit": "照片：Mykyta K. / Wikimedia Commons / CC BY-SA 4.0；Korea Heritage Service / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=501&lang_cd=ko",
+      "source_note": "查阅 2026-12-11。VisitBusan「언제나 그 자리에, 충렬사」写：地址충렬대로 347；全年无休；09:00–21:00（4–9 月）、09:00–20:00（10–3 月）、本殿/纪念馆 09:00–18:00；免费；4 号线忠烈祠站 1 号出口步行 1 分钟；有停车场。祭祀对象、1605 年宋公祠与 1972 年指定，核对自韩国旅游发展局景点资料（ktourmap 转载）。"
+    },
+    {
+      "id": "lotte-world-adventure-busan",
+      "name_zh": "乐天世界探险乐园 釜山",
+      "name_ko": "롯데월드 어드벤처 부산",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "机张郡 奥西利亚",
+      "category": "landmark",
+      "desc": "机张郡奥西利亚旅游园区里的户外主题乐园，2022 年开园。和首尔蚕室的室内乐天世界不同，这里整个园区在户外，以橙色调的童话风格布置：入口有会说话的大树「Talking Tree」，广场中央是罗丽城（로리성）和喷泉，二楼有观景台。大型设施有 Giant Splash、Giant Swing、Giant Digger 等，儿童区「Little Farmland」适合带小朋友；园区较大，有园内小火车代步，每天有两场 Magic Forest 花车巡游。",
+      "transport": "东海线奥西利亚站（오시리아역）1 号出口步行约 10 分钟；公交 139、183、185、1001 到奥西利亚站下车步行约 10 分钟。有收费停车场。",
+      "tips": [
+        "园区在户外，冬天风大，注意保暖；恶劣天气时部分设施可能暂停，以当天公告为准。",
+        "营业时间按日期不同，平日一般到 20:00、周末到 21:00，出发前看官网日历。",
+        "巡游想占好位置，提前 20 分钟左右到路线旁。"
+      ],
+      "station": "오시리아역",
+      "hours": "平日 10:00–20:00、周六日 10:00–21:00；全年开放；具体以官网日历为准。",
+      "fee": "需购票；票种和价格以官网公示为准。",
+      "address": "부산 기장군 기장읍 동부산관광로 42",
+      "map_query": "롯데월드 어드벤처 부산",
+      "cover": "/static/attraction-photos/lotte-world-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/lotte-world-busan-cover.jpg",
+        "/static/attraction-photos/lotte-world-busan-castle.jpg"
+      ],
+      "photo_credit": "照片：그루터기 / Wikimedia Commons / Public domain；이중 환상 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=1310&lang_cd=ko",
+      "source_note": "查阅 2026-12-11。VisitBusan「롯데월드 어드벤처 부산」写：位于奥西利亚旅游园区；Talking Tree、罗丽城、二楼观景台、Giant Splash／Giant Swing／Giant Digger、Little Farmland、园内小火车，Magic Forest 巡游每天两场；地址동부산관광로 42；10:00–20:00（周一至周五）、10:00–21:00（周六日），详见官网；全年无休；东海线奥西利亚站 1 号出口步行 10 分钟；收费停车。页面列有票价，条目只写「以官网为准」。"
     }
   ]
 }
