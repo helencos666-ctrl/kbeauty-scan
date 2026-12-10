@@ -4,7 +4,7 @@ python test/test_mp_auth.py
 需要本机 Postgres 测试库：LVHAN_TEST_DATABASE_URL_MPAUTH（默认 postgresql://postgres@127.0.0.1:54329/lvhan_mp_auth_v1）。
 code2session 用假的，不访问微信；不需要也不读取真实 AppSecret。
 """
-import os, sys
+import os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT not in sys.path:
@@ -187,6 +187,86 @@ def db_checks():
     r = cl.post("/api/mp/account/delete", headers=dict(MP, Authorization="Bearer " + tokS3), json={"confirm": "注销", "password": "wrong"})
     check("网站账号注销：密码错 400", r.status_code == 400)
     check("网站账号仍在", cl.get("/api/mp/me", headers={"Authorization": "Bearer " + tokS3}).status_code == 200)
+
+    # ---- 临时简单认证：网站「我的」页生成 6 位绑定码，小程序输入绑定 ----
+    SH = {"X-LH": "1", "Origin": "http://testserver"}
+    for k, o in (("abcdefgh0005", "o-code-D"), ("abcdefgh0006", "o-code-E"), ("abcdefgh0007", "o-code-F")):
+        fake[k] = {"openid": o, "unionid": ""}
+    r = cl.post("/api/me/mp-bind-code", json={}, headers=SH)
+    check("绑定码：游客不能生成 401", r.status_code == 401, r.text)
+    s2 = TestClient(app)
+    r = s2.post("/api/community/register", json={"account": "bindcode@example.com", "password": "Passw0rd!code", "nickname": "绑定码用户", "agree": True}, headers=SH)
+    check("绑定码：网站注册成功", r.status_code == 200, r.text)
+    with C.db() as conn:
+        code_uid = C.q(conn, "SELECT id FROM c_users WHERE email='bindcode@example.com'", one=True)["id"]
+    r = s2.post("/api/me/mp-bind-code", json={})
+    check("绑定码：缺 X-LH 被拒", r.status_code == 403, r.text)
+    r = s2.post("/api/me/mp-bind-code", json={}, headers=SH)
+    j = r.json()
+    code1 = j.get("code", "")
+    check("绑定码：已登录生成 6 位数字、10 分钟", r.status_code == 200 and re.fullmatch(r"\d{6}", code1) and j["expires_in"] == 600, r.text)
+    with C.db() as conn:
+        raw = C.q(conn, "SELECT count(*) AS n FROM c_mp_bind_codes WHERE code_hash=%s", (code1,), one=True)["n"]
+    check("绑定码：库里只存哈希", raw == 0)
+    r = cl.post("/api/me/mp-bind-code", json={}, headers={"X-LH": "1", "Authorization": "Bearer " + cl.post("/api/mp/login", json={"code": "abcdefgh0005"}, headers=MP).json()["token"]})
+    check("绑定码：微信账号不能生成 400", r.status_code == 400, r.text)
+
+    r = cl.post("/api/mp/login", json={"code": "abcdefgh0006"}, headers=MP)
+    tokE = r.json()["token"]; uidE = r.json()["user"]["id"]
+    he = dict(MP, Authorization="Bearer " + tokE)
+    r = cl.post("/api/mp/bind", json={"code": code1}, headers=MP)
+    check("绑定码：未微信登录 401", r.status_code == 401, r.text)
+    r = cl.post("/api/mp/bind", json={"code": "12ab"}, headers=he)
+    check("绑定码：格式不对 400 提示 6 位", r.status_code == 400 and "6 位" in r.text, r.text)
+    wrong = "%06d" % ((int(code1) + 1) % 1000000)
+    r = cl.post("/api/mp/bind", json={"code": wrong}, headers=he)
+    check("绑定码：错误码 400 清楚提示", r.status_code == 400 and "绑定码不对" in r.text, r.text)
+    r = cl.post("/api/mp/bind", json={"code": code1}, headers=he)
+    j = r.json()
+    check("绑定码：正确码绑定成功，进入网站账号", r.status_code == 200 and j["user"]["id"] == code_uid and j["user"]["bound_site"] is True, r.text)
+    tokCode = j["token"]
+    check("绑定码：绑定后旧微信临时 token 失效", cl.get("/api/mp/me", headers={"Authorization": "Bearer " + tokE}).status_code == 401)
+    check("绑定码：新 token 是网站账号", cl.get("/api/mp/me", headers={"Authorization": "Bearer " + tokCode}).json()["user"]["id"] == code_uid)
+    r = cl.post("/api/mp/login", json={"code": "abcdefgh0006"}, headers=MP)
+    check("绑定码：之后再微信登录直接进网站账号", r.json()["user"]["id"] == code_uid, r.text)
+
+    # 用过的码不能再用（另一个微信 F）
+    r = cl.post("/api/mp/login", json={"code": "abcdefgh0007"}, headers=MP)
+    hf = dict(MP, Authorization="Bearer " + r.json()["token"])
+    r = cl.post("/api/mp/bind", json={"code": code1}, headers=hf)
+    check("绑定码：用过的码 400 提示已用过", r.status_code == 400 and "用过" in r.text, r.text)
+
+    C._rl.clear()   # 清掉本测试前面累计的 IP 限流计数
+    # 过期
+    r = s2.post("/api/me/mp-bind-code", json={}, headers=SH); code2 = r.json()["code"]
+    with C.db() as conn:
+        C.q(conn, "UPDATE c_mp_bind_codes SET expires_at=now() - interval '1 minute' WHERE code_hash=%s", (M._code_h(code2),))
+    r = cl.post("/api/mp/bind", json={"code": code2}, headers=hf)
+    check("绑定码：过期码 400 提示已过期", r.status_code == 400 and "过期" in r.text, r.text)
+    # 重新生成：旧码立刻失效，新码可用；已被另一个微信绑定的网站账号 409，且码不被消耗
+    r = s2.post("/api/me/mp-bind-code", json={}, headers=SH); code3 = r.json()["code"]
+    r = s2.post("/api/me/mp-bind-code", json={}, headers=SH); code4 = r.json()["code"]
+    r = cl.post("/api/mp/bind", json={"code": code3}, headers=hf)
+    check("绑定码：重新生成后旧码失效", r.status_code == 400 and ("过期" in r.text or "不对" in r.text), r.text)
+    r = cl.post("/api/mp/bind", json={"code": code4}, headers=hf)
+    check("绑定码：已绑其他微信的网站账号 409", r.status_code == 409, r.text)
+    with C.db() as conn:
+        still = C.q(conn, "SELECT used_at FROM c_mp_bind_codes WHERE code_hash=%s", (M._code_h(code4),), one=True)
+    check("绑定码：绑定失败时码不被消耗", still and still["used_at"] is None)
+    # 绑定码只能绑生成它的账号：码对应 code_uid，不是别的账号
+    with C.db() as conn:
+        owner = C.q(conn, "SELECT user_id FROM c_mp_bind_codes WHERE code_hash=%s", (M._code_h(code4),), one=True)["user_id"]
+    check("绑定码：只对应生成它的账号", owner == code_uid and owner != site_uid)
+    # 尝试次数限制：同一微信账号 15 分钟最多 8 次
+    C._rl.clear()
+    codes_hit = []
+    for i in range(9):
+        rr = cl.post("/api/mp/bind", json={"code": "%06d" % (900000 + i)}, headers=hf)
+        codes_hit.append(rr.status_code)
+    check("绑定码：同一微信账号第 9 次起 429（前 8 次正常 400）", codes_hit[:8] == [400] * 8 and codes_hit[8] == 429, codes_hit)
+    # 密码绑定仍然可用（备用入口）：用新微信 + 网站账号 bindcode（已绑 E → 409 即说明走通了共用逻辑）
+    r = cl.post("/api/mp/bind", json={"account": "bindcode@example.com", "password": "wrong"}, headers=dict(MP, Authorization="Bearer " + tokCode))
+    check("密码绑定仍在：密码错 401", r.status_code in (401, 429), r.text)
     os.environ.pop("WX_MP_SECRET", None)
 
 

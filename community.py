@@ -2507,25 +2507,30 @@ def api_admin_users(req: Request, s: str = ""):
             like = "%" + s.replace("%", "").replace("_", "") + "%"
             # 纯数字按对外会员编号精确查找，避免命中邮箱/手机号里的数字片段
             if s.isdigit() and len(s) < 18:
-                rows = q(conn, """SELECT id,phone,email,nickname,tier,is_banned,created_at,promoter_code,member_since,tier2_since,
+                rows = q(conn, """SELECT id,phone,email,nickname,tier,is_banned,created_at,promoter_code,referred_by,member_since,tier2_since,
                                          merchant_until,merchant_plan,merchant_credits,last_login,verified,is_bot,member_no,
                                          (avatar IS NOT NULL OR COALESCE(is_bot, FALSE)) AS has_avatar
                                   FROM c_users WHERE member_no=%s
                                   ORDER BY id DESC LIMIT 50""", (int(s),))
             else:
-                rows = q(conn, """SELECT id,phone,email,nickname,tier,is_banned,created_at,promoter_code,member_since,tier2_since,
+                rows = q(conn, """SELECT id,phone,email,nickname,tier,is_banned,created_at,promoter_code,referred_by,member_since,tier2_since,
                                          merchant_until,merchant_plan,merchant_credits,last_login,verified,is_bot,member_no,
                                          (avatar IS NOT NULL OR COALESCE(is_bot, FALSE)) AS has_avatar
                                   FROM c_users WHERE nickname ILIKE %s OR email ILIKE %s OR phone ILIKE %s
                                   ORDER BY id DESC LIMIT 50""", (like, like, like))
         else:
-            rows = q(conn, """SELECT id,phone,email,nickname,tier,is_banned,created_at,promoter_code,member_since,tier2_since,
+            rows = q(conn, """SELECT id,phone,email,nickname,tier,is_banned,created_at,promoter_code,referred_by,member_since,tier2_since,
                                      merchant_until,merchant_plan,merchant_credits,last_login,verified,is_bot,member_no,
                                      (avatar IS NOT NULL OR COALESCE(is_bot, FALSE)) AS has_avatar
                               FROM c_users ORDER BY id DESC LIMIT 50""")
+        # 隐藏推荐：显示推荐人（小程序分享卡片 / 小程序码带来的用户）
+        rb_ids = sorted({r["referred_by"] for r in rows if r.get("referred_by")})
+        rb = {x["id"]: x for x in q(conn, "SELECT id, nickname, member_no FROM c_users WHERE id = ANY(%s)", (rb_ids,))} if rb_ids else {}
     return {"users": [{"id": r["id"], "member_no": r.get("member_no") or r["id"], "nickname": r["nickname"], "account": r["email"] or r["phone"],
                        "tier": r["tier"], "is_banned": r["is_banned"], "joined": _ts(r["created_at"]),
                        "promoter": r.get("promoter_code"),
+                       "referrer": ((rb[r["referred_by"]]["nickname"] or "") + "（" + str(rb[r["referred_by"]]["member_no"] or r["referred_by"]) + "）")
+                                   if r.get("referred_by") in rb else None,
                        "member_since": _ts(r["member_since"]), "tier2_since": _ts(r["tier2_since"]),
                        "merchant_until": _ts(r["merchant_until"]), "merchant_plan": r["merchant_plan"],
                        "merchant_active": bool(r["merchant_until"] and r["merchant_until"] > datetime.datetime.now(datetime.timezone.utc)),
