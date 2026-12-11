@@ -112,6 +112,14 @@ MP_ALLOWED_PATHS = {
     "/api/mp/logout",       # 小程序退出登录
     "/api/mp/unbind",       # 解除微信与网站账号绑定
     "/api/mp/account/delete", # 小程序内注销账号
+    # ---- 小程序 1.0.9 ----
+    "/api/route/plan",      # 地铁·路线：地点→地点（Kakao 公交路线）
+    "/api/subway",          # 地铁看图
+    "/api/station",         # 站名转换
+    "/api/asr",             # 翻译页：按住说话（录音识别）
+    "/api/asr/warm",        # 翻译页：预热语音识别
+    "/api/community/posts", # 达人/会员公开发帖（仍需登录；接口原有审核与内容检查不变）
+    "/api/community/report", # 举报帖子（审核要求的举报入口）
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
@@ -124,6 +132,9 @@ MP_ALLOWED_PATTERNS = (
     re.compile(r"^/api/providers/[0-9]{1,12}/(prices|doctors)/[0-9]{1,12}/photo$"),
     # 商家页：用户提交评价 / 案例分享（仍需用户登录；提交后待审核）
     re.compile(r"^/api/providers/[0-9]{1,12}/(reviews|cases)$"),
+    # 小程序 1.0.9：关注作者 / 点赞 / 收藏 / 评论（均需登录，接口自身限流不变）
+    re.compile(r"^/api/community/follow/[0-9]{1,12}$"),
+    re.compile(r"^/api/community/posts/[0-9]{1,12}/(like|favorite|comments)$"),
 )
 MP_REFERER_HOST = "servicewechat.com"
 
