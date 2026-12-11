@@ -240,7 +240,7 @@
   };
   $('mSet').onclick = function(e){ e.preventDefault();
     var h = '<div class="menu">';
-    if (ME) h += '<a href="#" id="sPw"><span class="e">🔑</span>修改密码<span class="ar">›</span></a>';
+    if (ME) h += '<a href="#" id="sPw"><span class="e">🔑</span>修改密码<span class="ar">›</span></a><a href="#" id="sMp"><span class="e">🔗</span>绑定小程序（生成 6 位绑定码）<span class="ar">›</span></a>';
     h += '<a href="#" id="sClr"><span class="e">🧹</span>清除本机翻译记录与缓存<span class="ar">›</span></a>' +
       '<a href="/privacy"><span class="e">🔒</span>隐私政策<span class="ar">›</span></a><a href="/terms"><span class="e">📄</span>用户协议<span class="ar">›</span></a>';
     if (ME) h += '<a href="/member"><span class="e">🗑️</span>注销账号（在会员页底部）<span class="ar">›</span></a><a href="#" id="sOut"><span class="e">🚪</span>退出登录<span class="ar">›</span></a>';
@@ -248,6 +248,12 @@
     $('sClr').onclick = function(ev){ ev.preventDefault(); try { ['lh_hist_v2', 'lh_tc_v2'].forEach(function(k){ localStorage.removeItem(k); }); } catch(x){} this.querySelector('.ar').textContent = '已清除'; };
     if (ME){
       $('sOut').onclick = async function(ev){ ev.preventDefault(); try { await LH.api('POST', '/api/community/logout', {}); } catch(x){} location.reload(); };
+      $('sMp').onclick = async function(ev){ ev.preventDefault();
+        openSheet('绑定小程序', '<p>正在生成绑定码…</p>');
+        try { var j = await LH.api('POST', '/api/me/mp-bind-code', {});
+          $('shB').innerHTML = '<p>在微信小程序「旅韩助手」→「我」→「登录与绑定」里输入下面的绑定码：</p><div style="font-size:40px;font-weight:800;letter-spacing:10px;text-align:center;margin:16px 0">' + j.code + '</div><p class="tip">10 分钟内有效，只能用一次；再次生成会让旧码失效。</p>';
+        } catch(x){ $('shB').innerHTML = '<p class="err">' + (x.message || '生成失败，请稍后再试') + '</p>'; }
+      };
       $('sPw').onclick = function(ev){ ev.preventDefault();
         openSheet('修改密码', '<label class="f">原密码</label><input class="f" type="password" id="pwO" autocomplete="current-password"><label class="f">新密码（8 位以上）</label><input class="f" type="password" id="pwN" autocomplete="new-password"><div class="err" id="pwE"></div><button class="btn primary block" id="pwGo">保存</button>');
         $('pwGo').onclick = async function(){ try { await LH.api('POST', '/api/community/password', {old: $('pwO').value, new: $('pwN').value}); $('shB').innerHTML = '<p>密码已修改，其他设备已退出登录。</p>'; } catch(x){ LH.showErr($('pwE'), x.message); } };
