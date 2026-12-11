@@ -1869,41 +1869,6 @@ def api_board_join(req: Request, board: str):
             q(conn, "INSERT INTO c_board_follows(user_id,board) VALUES (%s,%s) ON CONFLICT DO NOTHING", (u["id"], board))
     return {"joined": not had}
 
-@router.get("/api/community/users/{uid}")
-def api_user_profile(req: Request, uid: int, before: int = 0, limit_n: int = 20):
-    """达人/会员公开主页（小程序 1.0.9）：昵称、头像、粉丝数、关注数、公开作品（已发布、未删除、未隐藏）。不含手机号/邮箱等私人信息。"""
-    limit_n = max(1, min(limit_n, 30))
-    with db() as conn:
-        me = current_user(conn, req)
-        au = q(conn, """SELECT id, nickname, tier, (avatar IS NOT NULL OR COALESCE(is_bot, FALSE)) AS has_avatar,
-                        (merchant_until IS NOT NULL AND merchant_until>now()) AS merchant
-                        FROM c_users WHERE id=%s AND NOT is_banned""", (uid,), one=True)
-        if not au:
-            raise HTTPException(404, "用户不存在")
-        fans = q(conn, "SELECT count(*) AS n FROM c_follows WHERE followee_id=%s", (uid,), one=True)["n"]
-        fol = q(conn, "SELECT count(*) AS n FROM c_follows WHERE follower_id=%s", (uid,), one=True)["n"]
-        following = bool(me and q(conn, "SELECT 1 FROM c_follows WHERE follower_id=%s AND followee_id=%s", (me["id"], uid), one=True))
-        cond, args = ["NOT p.deleted", "p.status='published'", "NOT au.is_banned", "p.user_id=%s"], [uid]
-        hide_sql, hide_args = exclude_hidden_posts_sql()
-        if hide_sql:
-            cond.append(hide_sql[5:]); args.extend(hide_args)
-        if not me or me["tier"] < 1:
-            cond.append("p.board <> ALL(%s)"); args.append(list(LOGIN_ONLY_BOARDS))
-        if before > 0:
-            cond.append("p.id<%s"); args.append(before)
-        rows = q(conn, f"""SELECT p.*, {AUTHOR_COLS}, (CASE WHEN au.merchant_until>now() THEN 3 ELSE au.tier END) AS tier,
-                 (au.avatar IS NOT NULL OR COALESCE(au.is_bot, FALSE)) AS has_avatar,
-                 {IMG_COLS}
-                 FROM c_posts p JOIN c_users au ON au.id=p.user_id
-                 WHERE {' AND '.join(cond)} ORDER BY p.id DESC LIMIT %s""", (*args, limit_n + 1))
-        nposts = q(conn, "SELECT count(*) AS n FROM c_posts WHERE user_id=%s AND NOT deleted AND status='published'", (uid,), one=True)["n"]
-    out = [_with_images(_post_out(r), r) for r in rows[:limit_n]]
-    return {"user": {"id": au["id"], "nickname": au["nickname"], "has_avatar": bool(au["has_avatar"]),
-                     "merchant": bool(au["merchant"]), "followers": int(fans), "following_n": int(fol),
-                     "posts_n": int(nposts), "following": following, "mine": bool(me and me["id"] == uid)},
-            "posts": out, "more": len(rows) > limit_n}
-
-
 @router.post("/api/community/follow/{uid}")
 def api_follow(req: Request, uid: int):
     """关注/取消关注某个用户（关注后其帖子出现在“关注”标签）"""
