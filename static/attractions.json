@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -4542,6 +4542,179 @@
       "photo_credit": "照片：그루터기 / Wikimedia Commons / Public domain；이중 환상 / Wikimedia Commons / CC BY-SA 4.0",
       "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=1310&lang_cd=ko",
       "source_note": "查阅 2026-12-11。VisitBusan「롯데월드 어드벤처 부산」写：位于奥西利亚旅游园区；Talking Tree、罗丽城、二楼观景台、Giant Splash／Giant Swing／Giant Digger、Little Farmland、园内小火车，Magic Forest 巡游每天两场；地址동부산관광로 42；10:00–20:00（周一至周五）、10:00–21:00（周六日），详见官网；全年无休；东海线奥西利亚站 1 号出口步行 10 分钟；收费停车。页面列有票价，条目只写「以官网为准」。"
+    },
+    {
+      "id": "seoul-anglican-cathedral",
+      "name_zh": "圣公会首尔主教座堂",
+      "name_ko": "대한성공회 서울주교좌성당",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 贞洞",
+      "category": "landmark",
+      "desc": "德寿宫北侧、市厅后面的石造教堂，是大韩圣公会首尔教区的主教座堂。1922 年由第三任主教 Mark Trollope 主持动工，设计者是英国建筑师 Arthur Dixon，1926 年在未完工的状态下举行献堂；1993 年在英国一家图书馆找到原设计图后续建，1996 年按原样完成。建筑把罗马式样式和韩国传统建筑手法结合在一起，平面呈十字形；堂内两侧各有象征十二使徒的石柱，正面半圆壁上是基督马赛克像，地下圣堂安放着 Trollope 主教的遗骨。",
+      "transport": "地铁1、2号线市厅站（시청역）3号出口，往德寿宫北侧方向步行约 200 米。",
+      "tips": [
+        "游客参观按 VisitKorea 写的是周一至周六 11:00–16:00，周日为礼拜日不接待参观。",
+        "堂内举行圣餐礼时请安静在后排或门外等候，不要用闪光灯。",
+        "和贞洞路、德寿宫石墙路、首尔图书馆排在同一条步行线上，走走看看大约半天。"
+      ],
+      "station": "시청역",
+      "hours": "参观：周一至周六 11:00–16:00；周日不接待参观；礼拜时间以现场公告为准。",
+      "fee": "免费",
+      "address": "서울 중구 세종대로21길 15 (정동)",
+      "map_query": "대한성공회 서울주교좌성당",
+      "cover": "/static/attraction-photos/seoul-anglican-cathedral-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-anglican-cathedral-cover.jpg",
+        "/static/attraction-photos/seoul-anglican-cathedral-roof.jpg"
+      ],
+      "photo_credit": "照片：Sadopaul / Wikimedia Commons / CC BY-SA 4.0；HiHoHo / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=77208",
+      "source_note": "查阅 2026-12-12。VisitKorea「Seoul Cathedral Anglican Church of Korea（대한성공회 서울주교좌성당）」写：1922 年第三任主教 Mark Trollope 动工、英国建筑师 Arthur Dixon 设计，1926-05-02 献堂；1993 年在英国图书馆找到原图后续建、1996 年完工；罗马式与韩国传统样式结合，十字形外观、十二使徒石柱、基督马赛克、Trollope 主教遗骨；地址 세종대로21길 15；周一至周六 11:00–16:00、周日休；有停车场。另参考韩国旅游发展局韩文资料：首尔市有形文化遗产、市厅站 3 号出口 200 米。"
+    },
+    {
+      "id": "seoul-library",
+      "name_zh": "首尔图书馆（旧首尔市厅）",
+      "name_ko": "서울도서관 (옛 서울시청사)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 市厅",
+      "category": "landmark",
+      "desc": "首尔广场正面那栋带圆顶钟楼的石造老楼，原来是首尔市厅旧厅舍，改造成公共图书馆后对所有人开放，后面玻璃弧形的新楼才是现在的市厅。资料室谁都可以进去坐下看书（外借等服务需要办证），在建筑里走一圈也能看到老厅舍的结构，顶层有屋顶庭园。另有由文化观光解说员带领、同时参观旧楼和市厅新楼的导览。",
+      "transport": "地铁1、2号线市厅站（시청역）4号或5号出口，出站即到，约 130 米。",
+      "tips": [
+        "周一闭馆；除周日外的法定公休日也闭馆。",
+        "冬季首尔广场有滑冰场等活动，可以顺路看看；图书馆里请保持安静。",
+        "各资料室开放时间不完全相同，以图书馆公告为准。"
+      ],
+      "station": "시청역",
+      "hours": "周二至周五 09:00–21:00，周六、周日 09:00–18:00；周一及除周日外的法定公休日闭馆；各资料室时间以公告为准。",
+      "fee": "免费",
+      "address": "서울 중구 세종대로 110 (태평로1가)",
+      "map_query": "서울도서관",
+      "cover": "/static/attraction-photos/seoul-library-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-library-cover.jpg"
+      ],
+      "photo_credit": "照片：Ahmed / Wikimedia Commons / CC0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%84%9C%EC%9A%B8%EB%8F%84%EC%84%9C%EA%B4%80-%EC%98%9B-%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%B2%AD%EC%82%AC-KR/KOP010231",
+      "source_note": "查阅 2026-12-12。VisitSeoul「서울도서관 (옛 서울시청사)」（2026-09-18 修改）写：旧市厅舍改造的公共图书馆；有参观旧楼与新市厅的「시청사 통통 투어」解说导览；平日 09:00–21:00、周末 09:00–18:00，各资料室时间不同；周一、除周日外的法定公休日及临时公休日闭馆；地址 세종대로 110；市厅站 4 号出口 126 米。图书馆官网 lib.seoul.go.kr 写资料室阅览不限对象，外借等需会员证。"
+    },
+    {
+      "id": "culture-station-seoul-284",
+      "name_zh": "文化站首尔284（旧首尔站）",
+      "name_ko": "문화역서울284",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 首尔站",
+      "category": "landmark",
+      "desc": "首尔站新站楼旁边那栋绿色圆顶的红砖老站房，1925 年作为京城站建成，2004 年停用后按 1925 年的样子修复，2011 年起作为综合文化空间开放，名字里的「284」是它的史迹编号。里面常年轮换展览、演出、文化活动和工作坊，看展时可以顺便看看老站房的内部空间。韩剧《请回答1994》里三千浦初到首尔、《无人岛的Diva》里等人的场景都在这里拍。",
+      "transport": "首尔站（서울역）旁，地铁1、4号线首尔站出站后走到广场即可看到；从首尔路7017步行过来也很近。",
+      "tips": [
+        "周一休馆；展览更换的布展期间不开放，出发前看官网当期展览。",
+        "进馆免费，个别展览或活动另收费。",
+        "没有停车场，坐地铁或机场铁路到首尔站比较方便。"
+      ],
+      "station": "서울역",
+      "hours": "VisitKorea 写 11:00–19:00（闭馆前 1 小时停止入场）；周一休馆；布展期间不开放；以官网公告为准。",
+      "fee": "免费入场；部分节目另收费。",
+      "address": "서울 중구 통일로 1 (봉래동2가)",
+      "map_query": "문화역서울284",
+      "cover": "/static/attraction-photos/culture-station-284-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/culture-station-284-cover.jpg",
+        "/static/attraction-photos/culture-station-284-hall.jpg"
+      ],
+      "photo_credit": "照片：Korearoadtour / Wikimedia Commons / CC BY-SA 4.0；Gre regiment / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86336",
+      "source_note": "查阅 2026-12-12。VisitKorea「Culture Station Seoul 284（문화역 서울 284）」写：2011 年修复旧首尔站开馆，举办展览、演出、文化活动与工作坊；1900 年南大门站→京城站→首尔站；重现 1925 年京城站外观；《无人岛的Diva》《请回答1994》取景；地址 통일로 1；11:00–19:00（闭馆前 1 小时停止入场）；周一休、布展期不开放；免费（节目另收费）；无停车场。1925 年建成、2004 年停用、史迹（1981 年指定）核对自韩国民族文化大百科「구 서울역사」与韩文维基。"
+    },
+    {
+      "id": "yakhyeon-catholic-church",
+      "name_zh": "药岘圣堂",
+      "name_ko": "약현성당 (중림동 약현성당)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 中林洞",
+      "category": "landmark",
+      "desc": "首尔站西北侧小山坡上的红砖教堂，1892 年建成、1893 年祝圣，比明洞圣堂还早几年，由法国神父 Coste 设计，是一座罗马式与哥特式折中的小型砖造圣堂，1905 年加建了尖塔和钟。选址在这里，是因为坡下的西小门外是朝鲜时代天主教信徒殉教的刑场。现为国家史迹，教堂不大，内部木拱顶和彩色玻璃很安静，和坡下的西小门圣地历史博物馆可以一起走。",
+      "transport": "地铁2、5号线忠正路站（충정로역）4号出口步行约 5–10 分钟；也可从首尔站西侧上坡步行前往。",
+      "tips": [
+        "这里仍是在用的堂区教堂，弥撒时请勿进入拍照，安静参观。",
+        "内部开放时间没有在官方资料里核到，以现场公示为准。",
+        "坡下就是西小门历史公园，先看教堂再下坡去博物馆比较顺。"
+      ],
+      "station": "충정로역",
+      "hours": "在用堂区教堂，外部可随时看；内部开放与弥撒时间以现场公示为准。",
+      "fee": "免费",
+      "address": "서울 중구 중림로 27 (중림동)",
+      "map_query": "약현성당",
+      "cover": "/static/attraction-photos/yakhyeon-church-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yakhyeon-church-cover.jpg",
+        "/static/attraction-photos/yakhyeon-church-interior.jpg"
+      ],
+      "photo_credit": "照片：미리내001 / Wikimedia Commons / CC BY 4.0；U2em / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%95%BD%ED%98%84%EC%84%B1%EB%8B%B9",
+      "source_note": "查阅 2026-12-12。韩文维基「약현성당」（引国家遗产厅资料）：史迹（1977-11-22 指定，旧第 252 号）；1891 年奠基、1892 年主体完工、1893 年祝圣；法国神父 Coste 设计；罗马式与哥特式折中；1905 年加建约 22 米尖塔；因邻近西小门外殉教地而选址；地址 중림로 27。忠正路站 4 号出口步行路线参考公开探访记录；开放时间没有官方来源，条目写「以现场公示为准」。"
+    },
+    {
+      "id": "paichai-hakdang-museum",
+      "name_zh": "培材学堂历史博物馆",
+      "name_ko": "배재학당역사박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 贞洞",
+      "category": "landmark",
+      "desc": "贞洞路边一栋红砖两层的老校舍，原是培材学堂的东馆。培材学堂 1885 年由美国卫理公会传教士阿彭策勒（Appenzeller）创办，是朝鲜末年开设的西式近代学校，校名由高宗赐下；现在的楼里有常设展、特别展和体验教室，常设展里复原了 1930 年代的培材学堂教室。离德寿宫石墙路和贞洞第一卫理公会教堂只有几步。",
+      "transport": "地铁1、2号线市厅站（시청역）10号出口，步行约 240 米。",
+      "tips": [
+        "周日、周一闭馆，另外 1 月 1 日、6 月 8 日（建校纪念日）、春节和中秋连休、劳动节及法定公休日也闭馆。",
+        "16:30 停止入场，下午去要留够时间。",
+        "团体参观需提前预约，个人可直接入场。"
+      ],
+      "station": "시청역",
+      "hours": "周二至周六 10:00–17:00（16:30 停止入场）；周日、周一、1月1日、6月8日、春节与中秋连休、劳动节及法定公休日闭馆。",
+      "fee": "免费",
+      "address": "서울 중구 서소문로11길 19, 배재정동빌딩 동관 (정동)",
+      "map_query": "배재학당역사박물관",
+      "cover": "/static/attraction-photos/paichai-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/paichai-museum-cover.jpg",
+        "/static/attraction-photos/paichai-museum-front.jpg"
+      ],
+      "photo_credit": "照片：Ryuch / Wikimedia Commons / CC BY-SA 3.0；Shenchen13 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EB%B0%B0%EC%9E%AC%ED%95%99%EB%8B%B9%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80/KOP006430",
+      "source_note": "查阅 2026-12-12。VisitSeoul「배재학당역사박물관」（2026-09-17 修改）写：旧培材学堂教室建筑，现设常设展、特别展、体验教室、研讨室，常设展复原 1930 年代教室；免费；10:00–17:00、周二至周六；周日、周一、1月1日、6月8日、春节中秋连休、劳动节、法定公休日闭馆；地址 서소문로11길 19 배재정동빌딩 동관；市厅站 10 号出口 240 米。博物馆官网（pcu.ac.kr/appenzeller）：16:30 停止入场，团体须预约、个人自由入场；1885 年阿彭策勒创办、高宗赐名。"
+    },
+    {
+      "id": "seosomun-shrine-museum",
+      "name_zh": "西小门圣地历史博物馆",
+      "name_ko": "서소문성지 역사박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 义州路2街",
+      "category": "hidden",
+      "desc": "首尔站北边西小门历史公园的地下博物馆，2019 年开放。这一带朝鲜时代是西小门（昭义门）外的刑场，1801、1839、1866 年几次迫害中有许多天主教信徒在此殉教。地面是带草坪和殉教者显扬塔的公园，往下走：地下一层有图书馆和雕塑家崔钟泰的捐赠展厅，地下二层是仍在举行弥撒的郑夏祥纪念经堂，地下三层是讲朝鲜后期思想史和西小门地区历史的常设展，空间设计明亮简洁。",
+      "transport": "地铁1、4号线首尔站（서울역）1号或2号出口，过廉川桥（염천교）后直走约 10 分钟到西小门历史公园；从忠正路站或药岘圣堂下坡步行也可。",
+      "tips": [
+        "周一休馆；17:00 停止入场，下午去要留够时间。",
+        "地下二层经堂每天 11:00、15:00 有弥撒，这两个时段请安静、不要拍照。",
+        "和坡上的药岘圣堂一起看，大约 1.5–2 小时。"
+      ],
+      "station": "서울역",
+      "hours": "周二至周日 09:30–17:30（17:00 停止入场）；周一休馆。",
+      "fee": "免费",
+      "address": "서울 중구 칠패로 5 (의주로2가)",
+      "map_query": "서소문성지 역사박물관",
+      "cover": "/static/attraction-photos/seosomun-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seosomun-museum-cover.jpg",
+        "/static/attraction-photos/seosomun-museum-hall.jpg"
+      ],
+      "photo_credit": "照片：Ethan Doyle White / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://mediahub.seoul.go.kr/archives/2017794",
+      "source_note": "查阅 2026-12-12。首尔市「내 손안에 서울」2026-04-20 报道写：地面为西小门历史公园、地下为博物馆，2019 年开放；1801 年辛酉、1839 年己亥、1866 年起丙寅迫害中大量信徒在西小门外殉教；殉教者显扬塔（1999 年重建）；B1 图书馆与崔钟泰捐赠展厅（2024-02 开放）、B2 郑夏祥纪念经堂（每天 11:00、15:00 弥撒，周一休）、B3 常设展；地址 칠패로 5；周二至周日 09:30–17:30（17:00 停止入场）、周一休、免费。交通参考韩国天主教主教会议圣地页（首尔站 2 号或 1 号出口、过廉川桥直走）。"
     }
   ]
 }

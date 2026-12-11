@@ -1,3 +1,11 @@
+## 2026-12-12 明洞（中区）内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 6 条首尔中区地点：圣公会首尔主教座堂（대한성공회 서울주교좌성당，landmark，贞洞）、首尔图书馆（旧首尔市厅，서울도서관，landmark，市厅）、文化站首尔284（문화역서울284，landmark，首尔站）、药岘圣堂（약현성당，landmark，中林洞）、培材学堂历史博物馆（배재학당역사박물관，landmark，贞洞）、西小门圣地历史博物馆（서소문성지 역사박물관，hidden，义州路2街）。地点按 VisitKorea、VisitSeoul、首尔市「내 손안에 서울」、博物馆官网与韩文维基（药岘圣堂）核对地址、开放时间、交通与费用，6 条均带 source_url 与 source_note。
+- 新增 11 张实景照片（6 个条目），均为 Wikimedia Commons 自由授权（CC0、CC BY 4.0、CC BY-SA 3.0、CC BY-SA 4.0）；长边 ≤1280px、JPEG <300KiB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食、咖啡与酒店：明洞餐厅在 food.json 已有 19 条，Commons 上其余明洞餐厅／咖啡店只有无法核实当前营业状态的旧照（如 Marugame 明洞店、Doutor 明洞店），按规则跳过；国立贞洞剧场当前运营状态未核实，跳过；food.json、shopping-stores.json 未改动；无酒店数据文件。
+- scripts/gen_official_daily_images.py 新增两张 12-12 卡片（明洞到光化门冬季灯光、D-2 留学资金证明），新增配色「雪白→冬青绿 + 深松绿」与「薰衣草→淡湖蓝 + 深紫」，原有 48 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-12 两条官方帖：12月傍晚逛明洞到光化门（board: daily）、准备来韩国读学位的资金证明（board: study）。
+
 ## 2026-12-11 釜山内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 5 条釜山地点：多大浦海水浴场（다대포해수욕장，nature，沙下区多大洞）、釜山博物馆（부산박물관，landmark，南区大渊洞）、东莱邑城址（동래읍성지，landmark，东莱区明伦洞·福泉洞）、忠烈祠（충렬사，landmark，东莱区安乐洞）、乐天世界探险乐园 釜山（롯데월드 어드벤처 부산，landmark，机张郡奥西利亚）；static/food.json 新增 1 条：内浩冷面（내호냉면，traditional，南区牛岩洞，area_id: other）。地点按 VisitBusan 页面核对地址、开放时间、交通与注意事项（内浩冷面按英文维基百科及其引用来源、韩国旅游发展局资料核对），6 条均带 source_url 与 source_note。
