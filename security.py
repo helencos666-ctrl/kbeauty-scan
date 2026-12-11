@@ -120,6 +120,8 @@ MP_ALLOWED_PATHS = {
     "/api/asr/warm",        # 翻译页：预热语音识别
     "/api/community/posts", # 达人/会员公开发帖（仍需登录；接口原有审核与内容检查不变）
     "/api/community/report", # 举报帖子（审核要求的举报入口）
+    "/api/promo/apply",     # 推广员申请（需登录；接口原有校验与限流不变）
+    "/api/td/claim",        # 达人探店券领取（需登录）
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
