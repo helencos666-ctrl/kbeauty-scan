@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -46,6 +46,14 @@
     {
       "name": "首尔市 2026 首尔冬季庆典（서울윈터페스티벌）",
       "url": "https://news.seoul.go.kr/culture/archives/535603"
+    },
+    {
+      "name": "济物浦文化财团（炸酱面博物馆运营方）",
+      "url": "https://www.jcf.or.kr/main/space/museum4.jsp"
+    },
+    {
+      "name": "Wikimedia Commons（照片，按各条 photo_credit 的 CC 许可署名）",
+      "url": "https://commons.wikimedia.org"
     }
   ],
   "categories": [
@@ -4529,6 +4537,294 @@
       "season": "winter",
       "source_url": "https://news.seoul.go.kr/culture/archives/535603",
       "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。제야의 종 타종행사 2026-12-31 23:15~2027-01-01 00:25，보신각 일대，各界代表33次敲钟，2027丁未年붉은 양의 해主题媒体立面与光影音响演出。"
+    },
+    {
+      "id": "camellia-hill",
+      "name_zh": "山茶花之丘（Camellia Hill）",
+      "name_ko": "카멜리아힐",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面",
+      "category": "nature",
+      "desc": "济州西南部中山间的山茶花植物园，占地约17万平方米，种了约500个品种、6000多棵山茶树，还有棕榈、野花、草坪广场和生态池。韩国观光公社介绍说这里一年四季都好看，但冬天红色山茶花盛开时最漂亮，是济州冬季赏花的热门地。园内有传统草屋、观景台、咖啡馆，转一圈不赶的话要一个多小时。",
+      "transport": "位于中山间地区（병악로 166），公共交通不太方便，建议自驾或打车；可与山房山、龙头海岸排在同一天。",
+      "tips": [
+        "11–2月 08:30–18:00，闭园前 1 小时停止入场。",
+        "园内没有照明设施，日落早或天气差时可能提前限制入场，冬天别太晚去。",
+        "有免费停车场。"
+      ],
+      "hours": "11–2月 08:30–18:00；3–5月、9–10月 08:30–18:30；6–8月 08:30–19:00；闭园前1小时停止入场；全年无休。",
+      "fee": "成人 12,000 韩元；青少年及65岁以上 10,000 韩元；儿童（3–12岁）9,000 韩元；3岁以下免费。",
+      "address": "제주특별자치도 서귀포시 안덕면 병악로 166",
+      "map_query": "카멜리아힐",
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "season": "winter",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=83520",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Camellia Hill (카멜리아힐)」：172,000㎡，约500种6000棵山茶树；冬季红山茶最美；营业时间 11–2月08:30-18:00 / 3–5、9–10月08:30-18:30 / 6–8月08:30-19:00，闭园前1小时截止入场，无照明可能按日落限制；全年无休；成人12,000/青少年·老人10,000/儿童9,000韩元；地址병악로 166；电话 +82-64-759-0088。",
+      "cover": "/static/attraction-photos/camellia-hill-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/camellia-hill-cover.jpg",
+        "/static/attraction-photos/camellia-hill-2.jpg"
+      ],
+      "photo_credit": "照片：골뱅이 / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "hallim-park",
+      "name_zh": "翰林公园",
+      "name_ko": "한림공원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 翰林邑",
+      "category": "nature",
+      "desc": "济州西海岸翰林邑的大型主题公园，1971年起在荒地上运土种植亚热带植物建成，面积约10万平方米，正对飞扬岛、挟才和金陵海滩。园里有棕榈树大道、济州石盆景园、水上花园、亚热带植物园和民俗村，最有名的是园内的挟才窟和双龙窟两个熔岩洞窟。冬天下雨刮风时也能逛洞窟和温室区。",
+      "transport": "济州市以西约33公里，沿西线一周道路即到，挟才海水浴场就在附近，可同一趟安排；自驾或打车最方便。",
+      "tips": [
+        "11–2月 09:00–16:30（官网写为售票截止时间，并按日落±30分钟调整），冬天上午去比较从容。",
+        "游览一圈约1.5小时。",
+        "免费停车。"
+      ],
+      "hours": "VisitKorea：3–5月 09:00–17:30；6–8月 09:00–18:00；9–10月 09:00–17:30；11–2月 09:00–16:30；全年无休。",
+      "fee": "成人 15,000 韩元；青少年 10,000 韩元；儿童 9,000 韩元；65岁以上 12,000 韩元（20人以上团体另有优惠）。",
+      "address": "제주특별자치도 제주시 한림읍 한림로 300",
+      "map_query": "한림공원",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=104761",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Hallim Park (한림공원)」：1971年建园，约10万㎡，棕榈树路、石盆景园、亚热带植物园、挟才窟与双龙窟；营业时间与票价如上；全年无休；免费停车；电话 +82-64-796-0001。翰林公园官网 hallimpark.com 另注明售票时间按日落±30分钟变动、游览约1小时30分。",
+      "cover": "/static/attraction-photos/hallim-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hallim-park-cover.jpg",
+        "/static/attraction-photos/hallim-park-2.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "yongmeori-coast",
+      "name_zh": "龙头海岸",
+      "name_ko": "용머리해안",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面 沙溪里",
+      "category": "nature",
+      "desc": "山房山脚下伸进海里的砂岩海岸，远看像一条龙把头扎进海里，因此得名。层层叠叠的岩壁是几百万年堆积形成的，沿着海边步道绕一圈约半小时，能近看海蚀洞和层理。入口旁就是山房山，两处可以一起看。",
+      "transport": "在山房山南侧，与山房山同一停车区域；自驾或打车前往，公交需在 Kakao 地图上查询西南线班次。",
+      "tips": [
+        "步道只在退潮、风浪小时开放，即使是开放时间也可能临时关闭，出发当天先确认。",
+        "一般 09:00–17:00，16:30 停止入场。",
+        "礁石湿滑，穿防滑的鞋。"
+      ],
+      "hours": "09:00–17:00（16:30 停止入场）；全年开放，但按潮汐和天气临时调整或关闭。",
+      "fee": "成人 2,000 韩元；青少年及儿童 1,000 韩元。",
+      "address": "제주특별자치도 서귀포시 안덕면 사계리 112-3",
+      "map_query": "용머리해안",
+      "source_url": "https://spanish.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110115",
+      "source_note": "查阅 2026-12-12。VisitKorea（西语/德语站，韩国观光公社）「용머리해안」：山房山入海处形似龙头，砂岩数百万年堆积；09:00-17:00（16:30截止入场），全年开放；成人2,000、青少年儿童1,000韩元；地址사계리 112-3；电话064-760-6321。步道按潮汐、风浪开放的说明见 VisitJeju 相关介绍。",
+      "cover": "/static/attraction-photos/yongmeori-coast-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yongmeori-coast-cover.jpg",
+        "/static/attraction-photos/yongmeori-coast-2.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0 公有领域；Sadopaul / Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "id": "songjeong-beach",
+      "name_zh": "松亭海水浴场",
+      "name_ko": "송정해수욕장",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 松亭洞",
+      "category": "nature",
+      "desc": "海云台东边的沙滩，长约1.2公里，水浅，适合带小孩，也是冲浪的人常来的地方。沙滩北头是竹岛公园，松林里的步道可以走到山顶的松日亭看整片海滩，港口的红白灯塔是拍照点。周边生鱼片店多，冬天人比海云台少，适合安静看海。",
+      "transport": "东海线松亭站（송정역）下车步行可到；从海云台沿达迈之路方向打车也很近。",
+      "tips": [
+        "冬天风大，竹岛公园和防波堤上注意保暖、别靠近边缘。",
+        "全年开放；淋浴更衣设施以季节开放为准。"
+      ],
+      "hours": "全年开放。",
+      "fee": "免费",
+      "station": "송정역",
+      "address": "부산광역시 해운대구 송정해변로 62 (송정동 712-2)",
+      "map_query": "송정해수욕장",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110781",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Songjeong Beach (송정해수욕장)」：长1.2km、宽30–60m，水浅适合家庭；周边生鱼片店多；北侧竹岛公园、松日亭、红白灯塔；地址송정해변로 62；全年开放；电话 +82-51-749-5800。照片经 Commons 坐标（35.18N,129.20E）核对为釜山松亭，而非江陵同名海滩。",
+      "cover": "/static/attraction-photos/songjeong-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/songjeong-beach-cover.jpg",
+        "/static/attraction-photos/songjeong-beach-2.jpg"
+      ],
+      "photo_credit": "照片：Sgroey / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "busan-museum",
+      "name_zh": "釜山博物馆",
+      "name_ko": "부산박물관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "南区 大渊洞",
+      "category": "landmark",
+      "desc": "1978年开馆的釜山市立博物馆，收藏约4.5万件文物，用十个常设展厅讲从史前到近现代的釜山历史。免费参观，冬天冷或下雨时很适合，旁边就是联合国纪念公园，可以排在同一个上午。",
+      "transport": "地铁2号线大渊站（대연역）出站步行前往，与联合国纪念公园在同一条联合国和平路（유엔평화로）上。",
+      "tips": [
+        "周一休馆（周一逢公休日则顺延到下一个工作日），1月1日休馆。",
+        "闭馆前1小时停止入场。",
+        "免费参观、免费停车。"
+      ],
+      "hours": "09:00–18:00（闭馆前1小时停止入场）；周一、1月1日休馆。",
+      "fee": "免费",
+      "station": "대연역",
+      "address": "부산광역시 남구 유엔평화로 63",
+      "map_query": "부산박물관",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=91177",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Busan Museum (부산박물관)」：1978年7月11日成立，馆藏45,000件、常设10个展厅；09:00-18:00，闭馆前1小时截止入场；1月1日、周一休（周一逢假日顺延）；免费；免费停车；电话 +82-51-610-7111。",
+      "cover": "/static/attraction-photos/busan-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/busan-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：hyolee2 / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "gwangbok-tree-festival-2026",
+      "name_zh": "光复路冬日灯光圣诞树节（2026）",
+      "name_ko": "광복로 겨울빛 트리축제",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 光复路",
+      "category": "event",
+      "desc": "釜山中区每年冬天在光复路步行街办的圣诞树灯光节，大型圣诞树、街道灯饰和灯光造型从南浦洞一路亮到光复中央路，是釜山冬季最有代表性的夜景活动之一。白天逛札嘎其、国际市场、龙头山公园，傍晚留在这里看灯正合适。",
+      "transport": "地铁1号线南浦站（남포역）出站即到光复路。",
+      "tips": [
+        "2026年12月4日至2027年1月31日，每天 17:30–22:30 亮灯。",
+        "免费；周末和圣诞前后人很多，注意随身物品。"
+      ],
+      "hours": "2026年12月4日 – 2027年1月31日，17:30–22:30。",
+      "fee": "免费",
+      "station": "남포역",
+      "address": "부산광역시 중구 광복로 45 (광복로·광복중앙로 일원)",
+      "map_query": "광복로",
+      "months": [
+        12,
+        1
+      ],
+      "season": "winter",
+      "source_url": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6505",
+      "source_note": "查阅 2026-12-12。VisitBusan「2026 광복로 겨울빛 트리축제」：2026.12.04(金)~2027.01.31(日)，17:30~22:30；부산 중구 광복로/광복중앙로 일원；大型圣诞树、街道照明、灯光造型；主办·主管 중구。釜山市英文站活动日历同日期。",
+      "cover": "/static/attraction-photos/gwangbok-tree-festival-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwangbok-tree-festival-2026-cover.jpg"
+      ],
+      "photo_credit": "照片：Appleysj / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "ojukheon",
+      "name_zh": "乌竹轩",
+      "name_ko": "오죽헌",
+      "city": "gangwon",
+      "city_zh": "江原",
+      "area": "江陵市 竹轩洞",
+      "category": "landmark",
+      "desc": "朝鲜大学者栗谷李珥和他的母亲申师任堂的故居，因屋旁长满黑竹得名。建于朝鲜初期，是韩国历史最悠久的木结构住宅之一，被定为宝物；栗谷就出生在其中的梦龙室。园区里还有文成祠、舍廊房、御制阁、栗谷纪念馆，并连着展出岭东地区民俗和出土文物的江陵市立博物馆。",
+      "transport": "位于江陵市区西北的栗谷路，从江陵站或市区乘公交或打车前往；可和镜浦台排在同一天。",
+      "tips": [
+        "售票 09:00–17:00，参观至 18:00，全年无休。",
+        "门票含乌竹轩和江陵市立博物馆。"
+      ],
+      "hours": "售票 09:00–17:00，参观 09:00–18:00；全年无休。",
+      "fee": "成人 3,000 韩元；青少年及军人 2,000 韩元；儿童 1,000 韩元（含市立博物馆）。",
+      "address": "강원특별자치도 강릉시 율곡로3139번길 24 (죽헌동)",
+      "map_query": "오죽헌",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110678",
+      "source_note": "查阅 2026-12-12。VisitKorea 繁中站「江陵市烏竹軒/市立博物館」：栗谷李珥出生于梦龙室，宝物；文成祠、舍廊房、御制阁、栗谷纪念馆；售票09:00~17:00、参观09:00~18:00，全年无休；成人3,000/青少年·军人2,000/儿童1,000韩元；地址율곡로3139번길 24；电话 +82-33-640-3301。黑竹得名、1963年指定宝物见 VisitKorea 繁中站「烏竹軒」页。",
+      "cover": "/static/attraction-photos/ojukheon-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ojukheon-cover.jpg",
+        "/static/attraction-photos/ojukheon-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "cheongchoho-lake",
+      "name_zh": "青草湖",
+      "name_ko": "청초호",
+      "city": "gangwon",
+      "city_zh": "江原",
+      "area": "束草市 市区",
+      "category": "nature",
+      "desc": "束草市中心的天然泻湖，周长约5公里，一边连着东海。湖中央的青草亭由75米长的桥连接，可以远眺雪岳山，是束草最有名的夜景点；湖边步道晚上有灯，还有1999年博览会留下的73.4米博览会塔。24小时免费开放，吃完束草中央市场的晚饭可以过来散步。",
+      "transport": "在束草市区内（엑스포로 140 一带），从市区打车很近；可与束草观光水产市场、阿拜村安排在同一天。",
+      "tips": [
+        "全天开放、免费。",
+        "湖边风大，冬天晚上散步注意保暖。"
+      ],
+      "hours": "24小时开放。",
+      "fee": "免费",
+      "address": "강원 속초시 엑스포로 140 (청호동 일대)",
+      "map_query": "청초호",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=107605",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Cheongchoho Lake (청초호)」：束草市中心天然泻湖，周长5km；湖中青草亭经75m桥连接，可望雪岳山，束草最佳夜景；湖边照明步道；73.4m博览会塔（1999江原国际观光博览会）；24小时开放、免费；地址140 Expo-ro。",
+      "cover": "/static/attraction-photos/cheongchoho-lake-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/cheongchoho-lake-cover.jpg",
+        "/static/attraction-photos/cheongchoho-lake-2.jpg"
+      ],
+      "photo_credit": "照片：Dr. Thomas Liptak / Wikimedia Commons / CC BY-SA 4.0；BBA97 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "incheon-jayu-park",
+      "name_zh": "仁川自由公园",
+      "name_ko": "자유공원 (인천)",
+      "city": "incheon",
+      "city_zh": "仁川",
+      "area": "济物浦区 中国城附近",
+      "category": "landmark",
+      "desc": "仁川开港五年后修建的韩国第一座西式公园，建在中国城后面的小山上，树多、视野开阔。山顶有1982年立的韩美建交百年纪念塔，园内还有麦克阿瑟将军铜像，春天樱花季很热闹，晚上可以看仁川港和市区夜景。逛完中国城、炸酱面博物馆，顺着坡往上走就到。",
+      "transport": "地铁1号线仁川站（인천역）出站，穿过中国城上坡步行前往。",
+      "tips": [
+        "24小时开放、免费。",
+        "坡道和台阶较多，穿好走的鞋。"
+      ],
+      "hours": "24小时开放。",
+      "fee": "免费",
+      "station": "인천역",
+      "address": "인천광역시 제물포구 제물량로232번길 46",
+      "map_query": "자유공원 인천",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=105439",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Incheon Jayu Park (자유공원 (인천))」：仁川开港5年后建成的韩国首个西式公园；1982年韩美修好100周年纪念塔、麦克阿瑟铜像；4月樱花节；夜景；24小时开放、免费；地址제물포구 제물량로232번길 46（2026年行政区调整后写法）；电话 +82-32-760-7597。",
+      "cover": "/static/attraction-photos/incheon-jayu-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/incheon-jayu-park-cover.jpg",
+        "/static/attraction-photos/incheon-jayu-park-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "jajangmyeon-museum",
+      "name_zh": "炸酱面博物馆（旧共和春）",
+      "name_ko": "짜장면박물관",
+      "city": "incheon",
+      "city_zh": "仁川",
+      "area": "济物浦区 中国城",
+      "category": "landmark",
+      "desc": "仁川中国城里的韩国第一座炸酱面主题博物馆，用国家登录遗产「善邻洞共和春」老楼改建，2012年开馆。共和春开港时期是给贸易商住宿吃饭的地方，后来成了有大宴会厅的有名中华料理店。馆内6个常设展厅讲华侨与炸酱面的诞生、1930年代共和春的接客室、1960年代的厨房和炸酱拉面的历史，适合中国游客边看边对比国内的炸酱面。",
+      "transport": "地铁1号线仁川站（인천역）1号出口步行约4分钟；公交2、15、26、45路仁川站下车。",
+      "tips": [
+        "周一休馆（周一逢公休日则次日休），1月1日、春节和中秋当天休馆。",
+        "09:00–18:00，17:30 停止入场。",
+        "看完可在中国城吃炸酱面，再上坡去自由公园。"
+      ],
+      "hours": "周二至周日 09:00–18:00（17:30 停止入场）；周一、1月1日、春节和中秋当天休馆。",
+      "station": "인천역",
+      "address": "인천광역시 제물포구 차이나타운로 56-14",
+      "map_query": "짜장면박물관",
+      "source_url": "https://www.jcf.or.kr/main/space/museum4.jsp",
+      "source_note": "查阅 2026-12-12。济物浦文化财团（运营方）「짜장면박물관」页：国家登录遗产第246号「선린동 공화춘」，2012年起作博物馆；6个常设展厅+1个企划展厅；周二~周日9:00~18:00（17:30截止入场），周一（逢假日次日）、1月1日、春节和中秋当天休馆；仁川站1号出口步行约4分钟；电话032-773-9812。门票价格页面未写，故不填。",
+      "cover": "/static/attraction-photos/jajangmyeon-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jajangmyeon-museum-cover.jpg",
+        "/static/attraction-photos/jajangmyeon-museum-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }

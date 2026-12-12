@@ -1,3 +1,15 @@
+## 2026-12-12 测试分支内容补充（content/test-20261212，未上线）
+
+基于 content/test-20261209（c0dc9be）。新增 14 个地点 + 2 条 1 日冬季路线，全部在首尔以外；每个地点都有本地实景照片。
+
+- static/attractions.json 新增 10 个景点：济州 3（山茶花之丘 Camellia Hill〔冬季山茶，season winter〕、翰林公园、龙头海岸）、釜山 3（松亭海水浴场、釜山博物馆、光复路冬日灯光圣诞树节 2026.12.4–2027.1.31〔event〕）、江陵/束草 2（乌竹轩、青草湖）、仁川 2（自由公园、炸酱面博物馆〔旧共和春〕）。sources 追加济物浦文化财团与 Wikimedia Commons。
+- static/food.json 新增 4 个海鲜/小吃市场：束草观光水产市场、江陵中央市场、注文津水产市场、仁川苏莱浦口综合鱼市场；areas 新增 gangneung-jungang、jumunjin、sokcho-jungang、sorae 4 个商圈。
+- static/itineraries.json 新增 winter-busan-day（釜山博物馆 → 联合国纪念公园 → 札嘎其/国际市场 → 龙头山 → 光复路灯光节）、winter-jeju-west（翰林公园 → 山茶花之丘 → 山房山 → 龙头海岸）。
+- 核实来源（查阅 2026-12-12）：VisitKorea 英文/中文/繁中/西语站（韩国观光公社）、VisitBusan 活动页、济物浦文化财团（炸酱面博物馆运营方）、翰林公园官网；每条写 source_url / source_note。查不到的营业时间、门票（炸酱面博物馆门票、苏莱浦口营业时间等）一律不写。
+- 照片 24 张（14 个条目），全部 Wikimedia Commons：CC BY-SA 3.0 / 4.0、CC BY 4.0、CC0；宽 ≤1280px、JPEG <300KB，沿用 photo_credit 署名；逐张来源见 docs/content-photo-sources-20261212.md。
+- 没加：济州民俗村（找不到能确认是该地点的自由授权照片）。
+- test/test_content_data.py 增加 12-12 新增条目检查（官方来源、照片文件存在、CC 署名、非首尔、冬季路线存在）及全站 cover 文件存在检查。
+
 ## 2026-12-09 测试分支内容补充（content/test-20261209，未上线）
 
 - static/food.json 新增 12 家首尔饭店，补内容偏少的商圈：汝矣岛 3（진주집、성민촌、[백년가게] 고려정）、圣水 2（소문난성수감자탕、사델스 앳 KITH 서울）、新村 3（형제갈비、완차이、대포찜닭 신촌점）、东大门一带 2（마복림 할머니집〔新堂洞〕、동대문 생선구이 골목）、江南 2（새벽집〔清潭〕、팔도밀방 강남본점）。

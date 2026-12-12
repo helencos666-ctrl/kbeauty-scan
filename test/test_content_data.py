@@ -2,6 +2,7 @@
 - id 唯一、必填字段齐全、分类/商圈合法、路线引用的景点存在
 - 公开内容不出现站长个人直播间/自家产品与功效类字眼
 - 2026-12-09 测试分支新增条目都带官方来源链接
+- 2026-12-12 测试分支新增条目：官方来源、本地照片文件、CC 许可署名
 """
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +64,32 @@ for x in NEW_ATTR:
     check(f"新增景点 {x} 存在且有官方来源", bool(i) and i.get("source_url", "").startswith("https://") and "查阅 2026-12-09" in i.get("source_note", ""))
 ev = [ai[x] for x in NEW_ATTR if x.endswith("-2026")]
 check("冬季活动都标了 winter 与月份", all(e.get("season") == "winter" and 12 in e.get("months", []) for e in ev))
+
+# 2026-12-12 测试分支：首尔以外饭店/景点，每条都要有官方来源 + 本地照片 + CC 许可署名
+NEW12_FOOD = ["sokcho-tourist-fishery-market", "gangneung-jungang-market", "jumunjin-fish-market", "sorae-port-fish-market"]
+NEW12_ATTR = ["camellia-hill", "hallim-park", "yongmeori-coast", "songjeong-beach", "busan-museum",
+              "gwangbok-tree-festival-2026", "ojukheon", "cheongchoho-lake", "incheon-jayu-park", "jajangmyeon-museum"]
+def photo_ok(i):
+    ps = i.get("photos") or []
+    if not i.get("cover") or i["cover"] not in ps:
+        return False
+    files_ok = all(os.path.isfile(os.path.join(ROOT, x.split("?")[0].lstrip("/"))) for x in ps)
+    return files_ok and "Wikimedia Commons" in i.get("photo_credit", "") and ("CC" in i.get("photo_credit", ""))
+for x in NEW12_FOOD:
+    i = fi.get(x) or {}
+    check(f"12-12 新增饭店 {x} 有官方来源", bool(i) and i.get("source_url", "").startswith("https://") and "查阅 2026-12-12" in i.get("source_note", ""))
+    check(f"12-12 新增饭店 {x} 照片存在且有许可", bool(i) and photo_ok(i))
+    check(f"12-12 新增饭店 {x} 不在首尔", i.get("city") != "seoul")
+for x in NEW12_ATTR:
+    i = ai.get(x) or {}
+    check(f"12-12 新增景点 {x} 有官方来源", bool(i) and i.get("source_url", "").startswith("https://") and "查阅 2026-12-12" in i.get("source_note", ""))
+    check(f"12-12 新增景点 {x} 照片存在且有许可", bool(i) and photo_ok(i))
+    check(f"12-12 新增景点 {x} 不在首尔", i.get("city") != "seoul")
+check("12-12 冬季路线存在", {"winter-busan-day", "winter-jeju-west"} <= set(rids))
+# 所有带 cover 的条目，本地图片文件都要存在
+miss = [i["id"] for d in (food, attr) for i in d["items"] if i.get("cover", "").startswith("/static/")
+        and not os.path.isfile(os.path.join(ROOT, i["cover"].split("?")[0].lstrip("/")))]
+check("所有 cover 图片文件存在", not miss, miss)
 
 print("---- %d failed ----" % fails)
 sys.exit(1 if fails else 0)
