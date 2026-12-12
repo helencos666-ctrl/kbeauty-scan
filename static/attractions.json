@@ -42,6 +42,18 @@
     {
       "name": "维基百科（中 / 英 / 韩），用于核对名称与区位",
       "url": "https://zh.wikipedia.org"
+    },
+    {
+      "name": "首尔市 2026 首尔冬季庆典（서울윈터페스티벌）",
+      "url": "https://news.seoul.go.kr/culture/archives/535603"
+    },
+    {
+      "name": "济物浦文化财团（炸酱面博物馆运营方）",
+      "url": "https://www.jcf.or.kr/main/space/museum4.jsp"
+    },
+    {
+      "name": "Wikimedia Commons（照片，按各条 photo_credit 的 CC 许可署名）",
+      "url": "https://commons.wikimedia.org"
     }
   ],
   "categories": [
@@ -1980,23 +1992,28 @@
     {
       "id": "seoul-lantern",
       "name_zh": "清溪川首尔灯节",
-      "name_ko": "서울빛초례 / 청계천 등",
+      "name_ko": "서울빛초롱축제 (청계천)",
       "city": "seoul",
       "city_zh": "首尔",
       "area": "钟路区 清溪川",
       "category": "event",
-      "desc": "清溪川沿岸常在秋冬布置大型灯展，具体名称和日期可能调整。适合晚上沿溪步行观看，不必另外购票进场的情况居多，但仍以当年公告为准。",
+      "desc": "首尔冬季庆典的一部分，在清溪川沿岸（清溪广场喷泉至三一桥）展出传统韩纸灯笼和媒体艺术灯组。2026 年主题是「首尔的浪漫：光的交响曲」，还有宝可梦、饼干跑酷（Cookie Run）等人气角色的灯组。沿溪步行观看，不需要另外购票。",
       "transport": "地铁1号线钟阁站或5号线光化门站进入清溪川起点，再向东步行。",
       "tips": [
-        "举办与否、路段和是否需要预约以当年首尔市或主办方公告为准。",
-        "桥下和步道人多，注意台阶和防滑，不要进入河道。"
+        "2026年12月11日–2027年1月31日，每天 18:00–23:00。",
+        "桥下和步道人多，注意台阶和防滑，不要进入河道。",
+        "从光化门市集、首尔广场滑冰场步行可到，可以连着逛。"
       ],
       "station": "종각역",
       "months": [
-        11,
-        12
+        12,
+        1
       ],
-      "season": "winter"
+      "season": "winter",
+      "hours": "2026年12月11日–2027年1月31日，每天 18:00–23:00。",
+      "fee": "免费",
+      "source_url": "https://news.seoul.go.kr/culture/archives/535603",
+      "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。서울빛초롱축제 2026-12-11~2027-01-31 18:00~23:00，청계천 일대(청계광장 분수대~삼일교)，主题「서울의 낭만: 빛의 교향곡」，한지 등与媒体艺术结合，有포켓몬코리아、쿠키런角色灯组。"
     },
     {
       "id": "jinju-lantern",
@@ -4715,6 +4732,598 @@
       "photo_credit": "照片：Ethan Doyle White / Wikimedia Commons / CC BY-SA 4.0",
       "source_url": "https://mediahub.seoul.go.kr/archives/2017794",
       "source_note": "查阅 2026-12-12。首尔市「내 손안에 서울」2026-04-20 报道写：地面为西小门历史公园、地下为博物馆，2019 年开放；1801 年辛酉、1839 年己亥、1866 年起丙寅迫害中大量信徒在西小门外殉教；殉教者显扬塔（1999 年重建）；B1 图书馆与崔钟泰捐赠展厅（2024-02 开放）、B2 郑夏祥纪念经堂（每天 11:00、15:00 弥撒，周一休）、B3 常设展；地址 칠패로 5；周二至周日 09:30–17:30（17:00 停止入场）、周一休、免费。交通参考韩国天主教主教会议圣地页（首尔站 2 号或 1 号出口、过廉川桥直走）。"
+    },
+    {
+      "id": "gyeonghuigung",
+      "name_zh": "庆熙宫",
+      "name_ko": "경희궁",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 新门路",
+      "category": "palace",
+      "desc": "朝鲜五大宫殿之一，曾被称为「西阙」。日据时期破坏最严重，1988 年开始复原，现在可以看正门兴化门、正殿崇政殿、便殿资政殿和供奉英祖御真的泰宁殿。比景福宫安静得多，免费参观，适合和旁边的首尔历史博物馆一起逛。",
+      "transport": "地铁5号线西大门站（서대문역）4号出口步行约640米，或光化门站（광화문역）7号出口步行约880米。",
+      "tips": [
+        "免费参观。",
+        "宫内没有餐饮等便利设施，且不建议带咖啡饮料零食入内。",
+        "周五、周六、周日下午有宫殿讲解（民间团体运营，时间见 VisitSeoul）。"
+      ],
+      "station": "서대문역",
+      "hours": "09:00–18:00（入场截至 17:30）；每周一、1月1日休息。",
+      "fee": "免费",
+      "address": "서울 종로구 새문안로 45 (경희궁)",
+      "map_query": "경희궁",
+      "source_url": "https://korean.visitseoul.net/attractions/%EA%B2%BD%ED%9D%AC%EA%B6%81/KOP001159",
+      "source_note": "查阅 2026-12-09。VisitSeoul「경희궁」（页面更新 2026-09-12）与首尔历史博物馆「경희궁 관람안내」：09:00~18:00（入场截至17:30），周一及1月1日休息，免费，劝阻携带饮料零食；可看흥화문、숭정전、자정전、태령전；地址새문안로 45，西大门站4号出口639米。",
+      "cover": "/static/attraction-photos/gyeonghuigung-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gyeonghuigung-cover.jpg",
+        "/static/attraction-photos/gyeonghuigung-gate.jpg"
+      ],
+      "photo_credit": "照片：HaeeunJin / Wikimedia Commons / CC BY-SA 4.0；travel oriented / Wikimedia Commons / CC BY-SA 2.0"
+    },
+    {
+      "id": "unhyeongung",
+      "name_zh": "云岘宫",
+      "name_ko": "운현궁",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 安国",
+      "category": "palace",
+      "desc": "朝鲜末期兴宣大院君的私宅，高宗在这里出生、长到即位前。院子里的韩屋和旁边法式文艺复兴风格的洋馆都被列为史迹，洋馆还是电视剧《宫》的取景地。离安国站很近、免费入场，适合逛北村或仁寺洞前后顺路看。",
+      "transport": "地铁3号线安国站（안국역）4号出口步行约100米。",
+      "tips": [
+        "免费参观，周一休息（周一为公休日则照常开放）。",
+        "展览、体验活动不定期举办，以云岘宫官网公告为准。"
+      ],
+      "station": "안국역",
+      "hours": "VisitSeoul 写 09:00–19:00（入场截至 18:30）；周一休息。季节性调整以云岘宫官网为准。",
+      "fee": "免费",
+      "address": "서울 종로구 삼일대로 464 (운현궁)",
+      "map_query": "운현궁",
+      "source_url": "https://korean.visitseoul.net/palace/%EC%9A%B4%ED%98%84%EA%B6%81/KOP000471",
+      "source_note": "查阅 2026-12-09。VisitSeoul「운현궁」（页面更新 2026-09-12）：兴宣大院君私宅、高宗出生成长地；韩屋与洋馆为史迹，洋馆为电视剧《宫》取景地；09:00~19:00（入场截至18:30），周一休息（公休日照开）；免费；地址삼일대로 464，安国站4号出口103米。",
+      "cover": "/static/attraction-photos/unhyeongung-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/unhyeongung-cover.jpg"
+      ],
+      "photo_credit": "照片：한국학중앙연구원·김지용 / Wikimedia Commons / KOGL Type 1"
+    },
+    {
+      "id": "seodaemun-prison",
+      "name_zh": "西大门刑务所历史馆",
+      "name_ko": "서대문형무소역사관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "西大门区 独立公园",
+      "category": "landmark",
+      "desc": "把旧西大门刑务所保存下来做成的历史馆，展示日据时期独立运动、光复后民主化运动相关人士被关押的历史和当年的狱舍。内容比较沉重，参观前心里有个准备；馆外就是独立公园和独立门，可以一起走。",
+      "transport": "地铁3号线独立门站（독립문역）5号出口步行约210米。",
+      "tips": [
+        "冬季（11–2月）17:00 关门，入场截至闭馆前 30 分钟。",
+        "成人 3,000 韩元、青少年 1,500 韩元、儿童 1,000 韩元；6 岁以下和 65 岁以上免费。",
+        "展示内容涉及酷刑与关押，带小孩请先了解。"
+      ],
+      "station": "독립문역",
+      "hours": "3–10月 09:30–18:00，11–2月 09:30–17:00（闭馆前 30 分钟停止入场）；每周一（逢公休日顺延到次日）、1月1日、春节和中秋当天休息。",
+      "fee": "成人 3,000 韩元、青少年 1,500 韩元、儿童 1,000 韩元；6 岁以下、65 岁以上免费。",
+      "address": "서울 서대문구 통일로 251 (현저동, 독립공원)",
+      "map_query": "서대문형무소역사관",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%84%9C%EB%8C%80%EB%AC%B8%ED%98%95%EB%AC%B4%EC%86%8C%EC%97%AD%EC%82%AC%EA%B4%80/KOP001831",
+      "source_note": "查阅 2026-12-09。VisitSeoul「서대문형무소역사관」（页面更新 2026-09-14）与历史馆官网 sphh.sscmc.or.kr：夏季（3–10月）09:30~18:00、冬季（11–2月）09:30~17:00，闭馆前30分钟停止入场；周一（公休日顺延）、1月1日、春节及中秋当天休息；成人3,000、青少年1,500、儿童1,000韩元；地址통일로 251，独立门站5号出口209米。",
+      "cover": "/static/attraction-photos/seodaemun-prison-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seodaemun-prison-cover.jpg"
+      ],
+      "photo_credit": "照片：Noh Mun Duek / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "mmca-seoul",
+      "name_zh": "国立现代美术馆 首尔馆",
+      "name_ko": "국립현대미술관 서울관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 三清洞",
+      "category": "landmark",
+      "desc": "在景福宫东边、北村和三清洞之间的国立现代美术馆，展出韩国和国际当代艺术，展览经常更换。周三和周六开到晚上 9 点，冬天天黑得早，可以白天逛宫殿、傍晚进馆看展。",
+      "transport": "地铁3号线安国站（안국역）1号出口步行约760米；也可从景福宫站4号出口或光化门站2号出口步行。",
+      "tips": [
+        "周三、周六 10:00–21:00（18:00 后为夜间开放），其它日子 10:00–18:00。",
+        "门票按展览不同，VisitSeoul 写通票 10,000 韩元，以官网当期展览为准。"
+      ],
+      "station": "안국역",
+      "hours": "周一、二、四、五、日 10:00–18:00；周三、周六 10:00–21:00；1月1日、春节、中秋休息。",
+      "fee": "按展览收费（VisitSeoul：通票 10,000 韩元）。",
+      "address": "서울 종로구 삼청로 30 (소격동)",
+      "map_query": "국립현대미술관 서울관",
+      "source_url": "https://www.mmca.go.kr/seoul/viewingInfo/information.do",
+      "source_note": "查阅 2026-12-09。国立现代美术馆官网「서울관 관람안내」：月火木金日10:00-18:00、水土10:00-21:00，休馆1月1日、春节、中秋（2026年另有6/2、9/8、12/1临时休馆，均已过）；地址삼청로 30，安国站1号出口、景福宫站4号出口、光化门站2号出口。VisitSeoul（页面更新 2026-11-24）写通票10,000韩元、安国站1号出口764米。",
+      "cover": "/static/attraction-photos/mmca-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/mmca-seoul-cover.jpg"
+      ],
+      "photo_credit": "照片：jens kuu / Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "id": "national-folk-museum",
+      "name_zh": "国立民俗博物馆",
+      "name_ko": "국립민속박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 景福宫内",
+      "category": "landmark",
+      "desc": "在景福宫里面的国立博物馆，三个常设展厅分别讲韩民族生活史、朝鲜时代的日常和韩国人一生的礼俗（冠婚丧祭）。免费参观，冬天在室外逛景福宫冷了可以进来暖和一下；周末常有传统舞蹈、国乐、跆跟等表演。",
+      "transport": "地铁3号线安国站（안국역）2号出口步行约780米；也可从景福宫站进入景福宫后步行到博物馆。",
+      "tips": [
+        "免费参观。",
+        "11–2月 09:00–17:00，16:00 停止入场；冬季没有周三夜间延长。",
+        "周六、周日在博物馆大讲堂或前院常有传统表演（우리민속한마당）。"
+      ],
+      "station": "안국역",
+      "hours": "3–10月 09:00–18:00（17:00 停止入场）；11–2月 09:00–17:00（16:00 停止入场）；1月1日、春节和中秋当天休息。",
+      "fee": "免费",
+      "address": "서울 종로구 삼청로 37 (세종로, 국립민속박물관)",
+      "map_query": "국립민속박물관",
+      "source_url": "https://korean.visitseoul.net/attractions/%EA%B5%AD%EB%A6%BD%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80/KOP001644",
+      "source_note": "查阅 2026-12-09。VisitSeoul「국립민속박물관」（页面更新 2026-09-12）：3个常设展厅（한민족생활사、한국인의 일상、한국인의 일생）；3–10月9:00~18:00（17:00入场截止），11–2月9:00~17:00（16:00截止），11–2月不做夜间延长；1月1日、春节和中秋当天休息；免费；周末우리민속한마당传统表演；地址삼청로 37，安国站2号出口780米。",
+      "cover": "/static/attraction-photos/national-folk-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/national-folk-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Dr. Thomas Liptak / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "seoul-botanic-park",
+      "name_zh": "首尔植物园",
+      "name_ko": "서울식물원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江西区 麻谷",
+      "category": "nature",
+      "desc": "首尔第一座城市型植物园，公园和植物园连在一起，分开放林、湖水园、湿地园和主题园。主题园里的大温室是凹盘形状，按热带和地中海气候展示 12 个城市的植物，冬天进去很暖和。离金浦机场约 10 分钟、仁川机场约 40 分钟，适合到达或离开首尔那天顺路去。",
+      "transport": "地铁9号线、机场铁路麻谷渡口站（마곡나루역）3号出口步行约520米。",
+      "tips": [
+        "只有温室和主题园收费：成人 5,000 韩元、青少年 3,000 韩元、儿童 2,000 韩元；6 岁以下和 65 岁以上免费。",
+        "开放林、湖水园、湿地园全年免费开放。",
+        "温室冬季（11–2月）16:00 停止入场，周一休息。"
+      ],
+      "station": "마곡나루역",
+      "hours": "主题园和温室：3–10月 09:30–18:00（17:00 停止入场），11–2月 09:30–17:00（16:00 停止入场）；周一休息（逢公休日顺延到次日）。户外公园区全年开放。",
+      "fee": "温室和主题园：成人 5,000 韩元、青少年 3,000 韩元、儿童 2,000 韩元；户外公园免费。",
+      "address": "서울 강서구 마곡동로 161 (마곡동, 서울식물원)",
+      "map_query": "서울식물원",
+      "source_url": "https://korean.visitseoul.net/nature/%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90/KOP027397",
+      "source_note": "查阅 2026-12-09。VisitSeoul「서울식물원」（页面更新 2026-10-21）：首尔首个城市型植物园，主题园内大温室展示12个城市植物，距金浦机场10分钟、仁川机场40分钟；主题园/温室3–10月09:30~18:00（17:00截止）、11–2月09:30~17:00（16:00截止），周一休息（逢公休日顺延）；公园区全年开放；成人5,000、青少年3,000、儿童2,000韩元；地址마곡동로 161，麻谷渡口站3号出口524米。韩国旅游公社열린관광页面写明温室为凹盘形。",
+      "cover": "/static/attraction-photos/seoul-botanic-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-botanic-park-cover.jpg",
+        "/static/attraction-photos/seoul-botanic-park-greenhouse.jpg"
+      ],
+      "photo_credit": "照片：korea.net / Wikimedia Commons / CC BY-SA 2.0；korea.net / Wikimedia Commons / CC BY-SA 2.0"
+    },
+    {
+      "id": "naksan-park",
+      "name_zh": "骆山公园与汉阳都城",
+      "name_ko": "낙산공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 大学路",
+      "category": "hidden",
+      "desc": "骆山因山形像骆驼得名，是朝鲜修建汉阳都城时的四座主山之一。公园沿着城墙，从大学路一侧上来比较轻松，从惠化门方向上来风景更好；2007 年的骆山公共艺术项目在周边老山坡村落画了壁画，沿上山步道栏杆还装了雕塑。公园 24 小时开放，傍晚沿城墙看首尔夜景的人不少。",
+      "transport": "地铁4号线惠化站（혜화역）2号出口步行约490米到公园入口方向（上坡路）。",
+      "tips": [
+        "公园 24 小时开放、免费；园内骆山展示馆 09:00–17:00。",
+        "上坡和台阶多，冬天雨雪后注意防滑。",
+        "周边是居民区，拍照请小声，不要进入私宅。"
+      ],
+      "station": "혜화역",
+      "hours": "公园 24 小时开放；骆山展示馆 09:00–17:00。",
+      "fee": "免费",
+      "address": "서울 종로구 낙산길 41 (동숭동)",
+      "map_query": "낙산공원",
+      "source_url": "https://korean.visitseoul.net/attractions/%EB%82%99%EC%82%B0%EA%B3%B5%EC%9B%90/KOP003700",
+      "source_note": "查阅 2026-12-09。VisitSeoul「낙산공원」（页面更新 2026-10-06）：骆山因形似骆驼得名，汉阳都城四山之一；上山路分惠化门、东大门、大学路三条；2007年骆山公共美术项目壁画与雕塑；骆山展示馆09:00~17:00，公园24小时开放；免费；地址낙산길 41，惠化站2号出口491米。",
+      "cover": "/static/attraction-photos/naksan-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/naksan-park-cover.jpg",
+        "/static/attraction-photos/naksan-park-night.jpg"
+      ],
+      "photo_credit": "照片：Wikihyo / Wikimedia Commons / CC0；Shinhee Kim / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "gwanghwamun-market-2026",
+      "name_zh": "光化门圣诞市集 & 首尔之光 光化门（2026）",
+      "name_ko": "광화문 마켓 · 서울라이트 광화문",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 光化门广场",
+      "category": "event",
+      "desc": "2026 首尔冬季庆典（서울윈터페스티벌）在光化门广场的两项主活动。南侧到世宗路公园一带是以「时间停止的圣诞老人村」为主题的光化门市集，有大圣诞树、圣诞小物和小吃摊、拍照区；北侧光化门城楼和广场上是「首尔之光 光化门」，用媒体立面投影和灯光装置做夜景。12月12日 18:00 在广场举行统一开幕式。",
+      "transport": "地铁5号线光化门站（광화문역）出站即到广场；也可从3号线景福宫站步行。",
+      "tips": [
+        "市集：周日至周四 17:30–22:00，周五、周六 17:30–22:30。",
+        "灯光：周日至周四 17:30–21:30，周五、周六 17:30–22:00。",
+        "从这里步行到清溪川灯节、首尔广场滑冰场都很近，可以连着逛。"
+      ],
+      "station": "광화문역",
+      "hours": "2026年12月11日–2027年1月10日；市集每天 17:30 开始（周日至周四到 22:00，周五周六到 22:30）。",
+      "fee": "免费入场（市集内商品与小吃另付）。",
+      "map_query": "광화문광장",
+      "months": [
+        12,
+        1
+      ],
+      "season": "winter",
+      "source_url": "https://news.seoul.go.kr/culture/archives/535603",
+      "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。광화문 마켓与서울라이트 광화문均为 2026-12-11~2027-01-10；市集在광화문광장 남측~감사의 정원·세종로공원，主题「시간이 멈춘 산타마을」，(日~木)17:30~22:00、(金~土)17:30~22:30；灯光在광화문 및 광화문광장 북측，(日~木)17:30~21:30、(金~土)17:30~22:00；统一开幕式 12-12 18:00。",
+      "cover": "/static/attraction-photos/gwanghwamun-market-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwanghwamun-market-2026-cover.jpg",
+        "/static/attraction-photos/gwanghwamun-market-2026-stalls.jpg"
+      ],
+      "photo_credit": "照片：Smangelda / Wikimedia Commons / CC BY-SA 4.0；Smangelda / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "seoul-plaza-skating-2026",
+      "name_zh": "首尔广场滑冰场（2026–27）",
+      "name_ko": "서울광장 스케이트장",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 市厅",
+      "category": "event",
+      "desc": "市厅前首尔广场每年冬天搭的户外滑冰场，1,000 韩元就能滑，含冰鞋、头盔和护膝租借。今年扩大了出入口，用透明外墙和景观灯，边滑边能看市中心夜景；场边有小吃、咖啡和首尔吉祥物獬豸（해치）周边店。",
+      "transport": "地铁1、2号线市厅站（시청역）5号出口，出站就是首尔广场。",
+      "tips": [
+        "12月18日才开放，之前去只能看到搭建。",
+        "周日至周四 10:00–21:30，周五、周六 10:00–00:30；12月24日、31日延长到次日 01:00。",
+        "可网上预约，也可现场购票。"
+      ],
+      "station": "시청역",
+      "hours": "2026年12月18日–2027年2月9日；周日至周四 10:00–21:30，周五、周六 10:00–00:30（12/24、12/31 延长至次日 01:00）。",
+      "fee": "1,000 韩元（含冰鞋、头盔、护膝租借）。",
+      "address": "서울특별시 중구 세종대로 110 (서울광장)",
+      "map_query": "서울광장 스케이트장",
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "season": "winter",
+      "source_url": "https://news.seoul.go.kr/culture/archives/535603",
+      "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。서울광장 스케이트장 2026-12-18~2027-02-09，(日~木)10:00~21:30、(金~土)10:00~00:30，12-24、12-31延长至次日01:00；이용료1천원含스케이트화·헬멧·무릎보호대；英文页写可网上预约和现场购票。首尔广场公告（2026-11-13）的时段写法不同（日~金/土及公休日），本条按 12-08 更新的庆典页。",
+      "cover": "/static/attraction-photos/seoul-plaza-skating-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-plaza-skating-2026-cover.jpg"
+      ],
+      "photo_credit": "照片：Republic of Korea / Wikimedia Commons / CC BY-SA 2.0"
+    },
+    {
+      "id": "seoul-light-ddp-2026",
+      "name_zh": "首尔之光 DDP（2026 冬季灯光秀）",
+      "name_ko": "서울라이트 DDP",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 东大门",
+      "category": "event",
+      "desc": "把东大门设计广场（DDP）弧形外墙当屏幕的媒体立面灯光秀。12月17日至31日是主场，用獬豸和 Soul Friends、Kakao Friends 等角色讲六段光的故事；1月改为「365 灯光秀」。12月31日晚有跨年倒计时、演出和烟花。逛完东大门商圈顺路看最方便。",
+      "transport": "地铁2、4、5号线东大门历史文化公园站（동대문역사문화공원역）2号出口即到。",
+      "tips": [
+        "每天 18:00–22:00；周五、周六和 12月24–25日延长到 23:00。",
+        "12月31日跨年夜人非常多，注意安全和回程地铁时间。"
+      ],
+      "station": "동대문역사문화공원역",
+      "hours": "2026年12月11日–2027年1月31日（主场 12月17–31日）；18:00–22:00，周五周六及 12/24–25 到 23:00。",
+      "fee": "免费",
+      "map_query": "동대문디자인플라자",
+      "months": [
+        12,
+        1
+      ],
+      "season": "winter",
+      "source_url": "https://news.seoul.go.kr/culture/archives/535603",
+      "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。서울라이트 DDP 2026-12-11~2027-01-31，主场 12-17~12-31 媒体立面、1月为365라이트쇼；18:00~22:00，(金·土)及12-24~25为18:00~23:00；해치&소울프렌즈、카카오프렌즈等六段故事；12-31跨年倒计时、演出与烟花。",
+      "cover": "/static/attraction-photos/seoul-light-ddp-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-light-ddp-2026-cover.jpg",
+        "/static/attraction-photos/seoul-light-ddp-2026-facade.jpg"
+      ],
+      "photo_credit": "照片：Eugene Lim / Wikimedia Commons / CC BY 2.0；lumoplank / Wikimedia Commons / CC0"
+    },
+    {
+      "id": "hangang-xmas-market-2026",
+      "name_zh": "浪漫汉江圣诞市集（纛岛汉江公园）",
+      "name_ko": "로맨틱 한강 크리스마스마켓",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 纛岛汉江公园",
+      "category": "event",
+      "desc": "只在圣诞周末前后开四天的汉江圣诞市集，地点在纛岛汉江公园「尺蠖」造型建筑（한강플플）和清潭大桥下方，有美食车、街头演出和拍照区。离圣水洞很近，可以和圣水咖啡街排在同一天。",
+      "transport": "地铁7号线自阳站（자양역）2号出口步行约5分钟到江边；从圣水站打车约5分钟。",
+      "tips": [
+        "只开 12月24–27日四天，每天 14:00–21:00。",
+        "江边风大，比市区冷，多穿一件。"
+      ],
+      "station": "자양역",
+      "hours": "2026年12月24日–27日，每天 14:00–21:00。",
+      "fee": "免费入场（美食车等另付）。",
+      "address": "서울 광진구 강변북로 139 (뚝섬한강공원)",
+      "map_query": "뚝섬한강공원",
+      "months": [
+        12
+      ],
+      "season": "winter",
+      "source_url": "https://news.seoul.go.kr/culture/archives/535603",
+      "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。로맨틱 한강 크리스마스마켓 2026-12-24~12-27 14:00~21:00，뚝섬한강공원 한강플플(자벌레) 및 청담대교 하부，푸드트럭、버스킹、포토존。地址与车站沿用站内已有纛岛汉江公园条目（강변북로 139，자양역 2号出口）。",
+      "cover": "/static/attraction-photos/hangang-xmas-market-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hangang-xmas-market-2026-cover.jpg"
+      ],
+      "photo_credit": "照片：Motoko C. K. / Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "id": "bosingak-bell-2026",
+      "name_zh": "普信阁跨年敲钟（2026→2027）",
+      "name_ko": "제야의 종 타종행사",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "钟路区 钟阁",
+      "category": "event",
+      "desc": "首尔每年最有代表性的跨年活动：12月31日深夜在钟路普信阁，由各界代表敲钟 33 下迎接新年。2027 年是丁未年「红羊年」，今年配合羊年主题做媒体立面、灯光和音响演出。现场人非常多，想看的话要提前到。",
+      "transport": "地铁1号线钟阁站（종각역）出站即到普信阁。",
+      "tips": [
+        "2026年12月31日 23:15 至 2027年1月1日 00:25。",
+        "人流管制时部分出口和道路会封闭，按现场指引走。",
+        "结束后地铁站拥挤，预留回程时间。"
+      ],
+      "station": "종각역",
+      "hours": "2026年12月31日 23:15 – 2027年1月1日 00:25。",
+      "fee": "免费",
+      "map_query": "보신각",
+      "months": [
+        12,
+        1
+      ],
+      "season": "winter",
+      "source_url": "https://news.seoul.go.kr/culture/archives/535603",
+      "source_note": "查阅 2026-12-09。首尔市「2026 서울윈터페스티벌」页面（修改日 2026-12-08）与首尔市英文站 2026 Winter Festival 页面。제야의 종 타종행사 2026-12-31 23:15~2027-01-01 00:25，보신각 일대，各界代表33次敲钟，2027丁未年붉은 양의 해主题媒体立面与光影音响演出。",
+      "cover": "/static/attraction-photos/bosingak-bell-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bosingak-bell-2026-cover.jpg",
+        "/static/attraction-photos/bosingak-bell-2026-bell.jpg"
+      ],
+      "photo_credit": "照片：YellowTurtle9 / Wikimedia Commons / CC BY-SA 4.0；Steve46814 / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "camellia-hill",
+      "name_zh": "山茶花之丘（Camellia Hill）",
+      "name_ko": "카멜리아힐",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面",
+      "category": "nature",
+      "desc": "济州西南部中山间的山茶花植物园，占地约17万平方米，种了约500个品种、6000多棵山茶树，还有棕榈、野花、草坪广场和生态池。韩国观光公社介绍说这里一年四季都好看，但冬天红色山茶花盛开时最漂亮，是济州冬季赏花的热门地。园内有传统草屋、观景台、咖啡馆，转一圈不赶的话要一个多小时。",
+      "transport": "位于中山间地区（병악로 166），公共交通不太方便，建议自驾或打车；可与山房山、龙头海岸排在同一天。",
+      "tips": [
+        "11–2月 08:30–18:00，闭园前 1 小时停止入场。",
+        "园内没有照明设施，日落早或天气差时可能提前限制入场，冬天别太晚去。",
+        "有免费停车场。"
+      ],
+      "hours": "11–2月 08:30–18:00；3–5月、9–10月 08:30–18:30；6–8月 08:30–19:00；闭园前1小时停止入场；全年无休。",
+      "fee": "成人 12,000 韩元；青少年及65岁以上 10,000 韩元；儿童（3–12岁）9,000 韩元；3岁以下免费。",
+      "address": "제주특별자치도 서귀포시 안덕면 병악로 166",
+      "map_query": "카멜리아힐",
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "season": "winter",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=83520",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Camellia Hill (카멜리아힐)」：172,000㎡，约500种6000棵山茶树；冬季红山茶最美；营业时间 11–2月08:30-18:00 / 3–5、9–10月08:30-18:30 / 6–8月08:30-19:00，闭园前1小时截止入场，无照明可能按日落限制；全年无休；成人12,000/青少年·老人10,000/儿童9,000韩元；地址병악로 166；电话 +82-64-759-0088。",
+      "cover": "/static/attraction-photos/camellia-hill-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/camellia-hill-cover.jpg",
+        "/static/attraction-photos/camellia-hill-2.jpg"
+      ],
+      "photo_credit": "照片：골뱅이 / Wikimedia Commons / CC BY-SA 3.0"
+    },
+    {
+      "id": "yongmeori-coast",
+      "name_zh": "龙头海岸",
+      "name_ko": "용머리해안",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面 沙溪里",
+      "category": "nature",
+      "desc": "山房山脚下伸进海里的砂岩海岸，远看像一条龙把头扎进海里，因此得名。层层叠叠的岩壁是几百万年堆积形成的，沿着海边步道绕一圈约半小时，能近看海蚀洞和层理。入口旁就是山房山，两处可以一起看。",
+      "transport": "在山房山南侧，与山房山同一停车区域；自驾或打车前往，公交需在 Kakao 地图上查询西南线班次。",
+      "tips": [
+        "步道只在退潮、风浪小时开放，即使是开放时间也可能临时关闭，出发当天先确认。",
+        "一般 09:00–17:00，16:30 停止入场。",
+        "礁石湿滑，穿防滑的鞋。"
+      ],
+      "hours": "09:00–17:00（16:30 停止入场）；全年开放，但按潮汐和天气临时调整或关闭。",
+      "fee": "成人 2,000 韩元；青少年及儿童 1,000 韩元。",
+      "address": "제주특별자치도 서귀포시 안덕면 사계리 112-3",
+      "map_query": "용머리해안",
+      "source_url": "https://spanish.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110115",
+      "source_note": "查阅 2026-12-12。VisitKorea（西语/德语站，韩国观光公社）「용머리해안」：山房山入海处形似龙头，砂岩数百万年堆积；09:00-17:00（16:30截止入场），全年开放；成人2,000、青少年儿童1,000韩元；地址사계리 112-3；电话064-760-6321。步道按潮汐、风浪开放的说明见 VisitJeju 相关介绍。",
+      "cover": "/static/attraction-photos/yongmeori-coast-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yongmeori-coast-cover.jpg",
+        "/static/attraction-photos/yongmeori-coast-2.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0 公有领域；Sadopaul / Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "id": "songjeong-beach",
+      "name_zh": "松亭海水浴场",
+      "name_ko": "송정해수욕장",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 松亭洞",
+      "category": "nature",
+      "desc": "海云台东边的沙滩，长约1.2公里，水浅，适合带小孩，也是冲浪的人常来的地方。沙滩北头是竹岛公园，松林里的步道可以走到山顶的松日亭看整片海滩，港口的红白灯塔是拍照点。周边生鱼片店多，冬天人比海云台少，适合安静看海。",
+      "transport": "东海线松亭站（송정역）下车步行可到；从海云台沿达迈之路方向打车也很近。",
+      "tips": [
+        "冬天风大，竹岛公园和防波堤上注意保暖、别靠近边缘。",
+        "全年开放；淋浴更衣设施以季节开放为准。"
+      ],
+      "hours": "全年开放。",
+      "fee": "免费",
+      "station": "송정역",
+      "address": "부산광역시 해운대구 송정해변로 62 (송정동 712-2)",
+      "map_query": "송정해수욕장",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110781",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Songjeong Beach (송정해수욕장)」：长1.2km、宽30–60m，水浅适合家庭；周边生鱼片店多；北侧竹岛公园、松日亭、红白灯塔；地址송정해변로 62；全年开放；电话 +82-51-749-5800。照片经 Commons 坐标（35.18N,129.20E）核对为釜山松亭，而非江陵同名海滩。",
+      "cover": "/static/attraction-photos/songjeong-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/songjeong-beach-cover.jpg",
+        "/static/attraction-photos/songjeong-beach-2.jpg"
+      ],
+      "photo_credit": "照片：Sgroey / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "gwangbok-tree-festival-2026",
+      "name_zh": "光复路冬日灯光圣诞树节（2026）",
+      "name_ko": "광복로 겨울빛 트리축제",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 光复路",
+      "category": "event",
+      "desc": "釜山中区每年冬天在光复路步行街办的圣诞树灯光节，大型圣诞树、街道灯饰和灯光造型从南浦洞一路亮到光复中央路，是釜山冬季最有代表性的夜景活动之一。白天逛札嘎其、国际市场、龙头山公园，傍晚留在这里看灯正合适。",
+      "transport": "地铁1号线南浦站（남포역）出站即到光复路。",
+      "tips": [
+        "2026年12月4日至2027年1月31日，每天 17:30–22:30 亮灯。",
+        "免费；周末和圣诞前后人很多，注意随身物品。"
+      ],
+      "hours": "2026年12月4日 – 2027年1月31日，17:30–22:30。",
+      "fee": "免费",
+      "station": "남포역",
+      "address": "부산광역시 중구 광복로 45 (광복로·광복중앙로 일원)",
+      "map_query": "광복로",
+      "months": [
+        12,
+        1
+      ],
+      "season": "winter",
+      "source_url": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6505",
+      "source_note": "查阅 2026-12-12。VisitBusan「2026 광복로 겨울빛 트리축제」：2026.12.04(金)~2027.01.31(日)，17:30~22:30；부산 중구 광복로/광복중앙로 일원；大型圣诞树、街道照明、灯光造型；主办·主管 중구。釜山市英文站活动日历同日期。",
+      "cover": "/static/attraction-photos/gwangbok-tree-festival-2026-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwangbok-tree-festival-2026-cover.jpg"
+      ],
+      "photo_credit": "照片：Appleysj / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "ojukheon",
+      "name_zh": "乌竹轩",
+      "name_ko": "오죽헌",
+      "city": "gangwon",
+      "city_zh": "江原",
+      "area": "江陵市 竹轩洞",
+      "category": "landmark",
+      "desc": "朝鲜大学者栗谷李珥和他的母亲申师任堂的故居，因屋旁长满黑竹得名。建于朝鲜初期，是韩国历史最悠久的木结构住宅之一，被定为宝物；栗谷就出生在其中的梦龙室。园区里还有文成祠、舍廊房、御制阁、栗谷纪念馆，并连着展出岭东地区民俗和出土文物的江陵市立博物馆。",
+      "transport": "位于江陵市区西北的栗谷路，从江陵站或市区乘公交或打车前往；可和镜浦台排在同一天。",
+      "tips": [
+        "售票 09:00–17:00，参观至 18:00，全年无休。",
+        "门票含乌竹轩和江陵市立博物馆。"
+      ],
+      "hours": "售票 09:00–17:00，参观 09:00–18:00；全年无休。",
+      "fee": "成人 3,000 韩元；青少年及军人 2,000 韩元；儿童 1,000 韩元（含市立博物馆）。",
+      "address": "강원특별자치도 강릉시 율곡로3139번길 24 (죽헌동)",
+      "map_query": "오죽헌",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110678",
+      "source_note": "查阅 2026-12-12。VisitKorea 繁中站「江陵市烏竹軒/市立博物館」：栗谷李珥出生于梦龙室，宝物；文成祠、舍廊房、御制阁、栗谷纪念馆；售票09:00~17:00、参观09:00~18:00，全年无休；成人3,000/青少年·军人2,000/儿童1,000韩元；地址율곡로3139번길 24；电话 +82-33-640-3301。黑竹得名、1963年指定宝物见 VisitKorea 繁中站「烏竹軒」页。",
+      "cover": "/static/attraction-photos/ojukheon-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ojukheon-cover.jpg",
+        "/static/attraction-photos/ojukheon-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "cheongchoho-lake",
+      "name_zh": "青草湖",
+      "name_ko": "청초호",
+      "city": "gangwon",
+      "city_zh": "江原",
+      "area": "束草市 市区",
+      "category": "nature",
+      "desc": "束草市中心的天然泻湖，周长约5公里，一边连着东海。湖中央的青草亭由75米长的桥连接，可以远眺雪岳山，是束草最有名的夜景点；湖边步道晚上有灯，还有1999年博览会留下的73.4米博览会塔。24小时免费开放，吃完束草中央市场的晚饭可以过来散步。",
+      "transport": "在束草市区内（엑스포로 140 一带），从市区打车很近；可与束草观光水产市场、阿拜村安排在同一天。",
+      "tips": [
+        "全天开放、免费。",
+        "湖边风大，冬天晚上散步注意保暖。"
+      ],
+      "hours": "24小时开放。",
+      "fee": "免费",
+      "address": "강원 속초시 엑스포로 140 (청호동 일대)",
+      "map_query": "청초호",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=107605",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Cheongchoho Lake (청초호)」：束草市中心天然泻湖，周长5km；湖中青草亭经75m桥连接，可望雪岳山，束草最佳夜景；湖边照明步道；73.4m博览会塔（1999江原国际观光博览会）；24小时开放、免费；地址140 Expo-ro。",
+      "cover": "/static/attraction-photos/cheongchoho-lake-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/cheongchoho-lake-cover.jpg",
+        "/static/attraction-photos/cheongchoho-lake-2.jpg"
+      ],
+      "photo_credit": "照片：Dr. Thomas Liptak / Wikimedia Commons / CC BY-SA 4.0；BBA97 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "incheon-jayu-park",
+      "name_zh": "仁川自由公园",
+      "name_ko": "자유공원 (인천)",
+      "city": "incheon",
+      "city_zh": "仁川",
+      "area": "济物浦区 中国城附近",
+      "category": "landmark",
+      "desc": "仁川开港五年后修建的韩国第一座西式公园，建在中国城后面的小山上，树多、视野开阔。山顶有1982年立的韩美建交百年纪念塔，园内还有麦克阿瑟将军铜像，春天樱花季很热闹，晚上可以看仁川港和市区夜景。逛完中国城、炸酱面博物馆，顺着坡往上走就到。",
+      "transport": "地铁1号线仁川站（인천역）出站，穿过中国城上坡步行前往。",
+      "tips": [
+        "24小时开放、免费。",
+        "坡道和台阶较多，穿好走的鞋。"
+      ],
+      "hours": "24小时开放。",
+      "fee": "免费",
+      "station": "인천역",
+      "address": "인천광역시 제물포구 제물량로232번길 46",
+      "map_query": "자유공원 인천",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=105439",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Incheon Jayu Park (자유공원 (인천))」：仁川开港5年后建成的韩国首个西式公园；1982年韩美修好100周年纪念塔、麦克阿瑟铜像；4月樱花节；夜景；24小时开放、免费；地址제물포구 제물량로232번길 46（2026年行政区调整后写法）；电话 +82-32-760-7597。",
+      "cover": "/static/attraction-photos/incheon-jayu-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/incheon-jayu-park-cover.jpg",
+        "/static/attraction-photos/incheon-jayu-park-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "jajangmyeon-museum",
+      "name_zh": "炸酱面博物馆（旧共和春）",
+      "name_ko": "짜장면박물관",
+      "city": "incheon",
+      "city_zh": "仁川",
+      "area": "济物浦区 中国城",
+      "category": "landmark",
+      "desc": "仁川中国城里的韩国第一座炸酱面主题博物馆，用国家登录遗产「善邻洞共和春」老楼改建，2012年开馆。共和春开港时期是给贸易商住宿吃饭的地方，后来成了有大宴会厅的有名中华料理店。馆内6个常设展厅讲华侨与炸酱面的诞生、1930年代共和春的接客室、1960年代的厨房和炸酱拉面的历史，适合中国游客边看边对比国内的炸酱面。",
+      "transport": "地铁1号线仁川站（인천역）1号出口步行约4分钟；公交2、15、26、45路仁川站下车。",
+      "tips": [
+        "周一休馆（周一逢公休日则次日休），1月1日、春节和中秋当天休馆。",
+        "09:00–18:00，17:30 停止入场。",
+        "看完可在中国城吃炸酱面，再上坡去自由公园。"
+      ],
+      "hours": "周二至周日 09:00–18:00（17:30 停止入场）；周一、1月1日、春节和中秋当天休馆。",
+      "station": "인천역",
+      "address": "인천광역시 제물포구 차이나타운로 56-14",
+      "map_query": "짜장면박물관",
+      "source_url": "https://www.jcf.or.kr/main/space/museum4.jsp",
+      "source_note": "查阅 2026-12-12。济物浦文化财团（运营方）「짜장면박물관」页：国家登录遗产第246号「선린동 공화춘」，2012年起作博物馆；6个常设展厅+1个企划展厅；周二~周日9:00~18:00（17:30截止入场），周一（逢假日次日）、1月1日、春节和中秋当天休馆；仁川站1号出口步行约4分钟；电话032-773-9812。门票价格页面未写，故不填。",
+      "cover": "/static/attraction-photos/jajangmyeon-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jajangmyeon-museum-cover.jpg",
+        "/static/attraction-photos/jajangmyeon-museum-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
     }
   ]
 }

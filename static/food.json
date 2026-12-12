@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -81,6 +81,11 @@
       "name": "韩国中小企业部 百年商店",
       "url": "https://www.sbiz.or.kr/hdst/main/ohndMarketListSmba.do",
       "checked": "2026-11-15"
+    },
+    {
+      "name": "Wikimedia Commons（照片，按各条 photo_credit 的 CC 许可署名）",
+      "url": "https://commons.wikimedia.org",
+      "checked": "2026-12-12"
     }
   ],
   "categories": [
@@ -3190,6 +3195,118 @@
         "/static/food-photos/naeho-naengmyeon-milmyeon.jpg"
       ],
       "photo_credit": "照片：Seefooddiet / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "sokcho-tourist-fishery-market",
+      "name_zh": "束草观光水产市场（中央市场）",
+      "name_ko": "속초관광수산시장",
+      "city": "sokcho",
+      "city_zh": "江原",
+      "area": "束草市 中央路",
+      "area_id": "sokcho-jungang",
+      "category": "seafood",
+      "cuisine": "活海鲜 / 炸鸡块 / 鱼干 / 阿拜血肠",
+      "desc": "束草最有名的传统市场，由一栋地下1层、地上2层的大楼和周边按品类分的小巷组成。地下的生鱼片中心卖新鲜活鱼海鲜，价格实在；外面有蔬果巷、辣椒巷、血肠巷、海鲜酱巷和炸鸡巷，炸鸡巷里一家挨一家卖甜辣的鸡块（닭강정），很多游客买一盒带走。巷子有遮雨棚，下雨下雪也能逛。",
+      "transport": "在束草市区中心（중앙로147번길），从束草市内打车或步行前往；附近有停车场。",
+      "tips": [
+        "市场 08:00–24:00，各店营业时间和休息日不同。",
+        "炸鸡块人多时要排队，可先买小盒试味道。",
+        "生鱼片按重量算价，下单前问清价格和加工费。"
+      ],
+      "hours": "08:00–24:00（各店不同）；休息日各店不同。",
+      "address": "강원특별자치도 속초시 중앙로147번길 12",
+      "map_query": "속초관광수산시장",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=75204",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Sokcho Tourist & Fishery Market (속초 관광수산시장)」：大楼地下1层地上2层，生鱼片中心；蔬果、辣椒、血肠、海鲜酱、炸鸡等专门小巷，炸鸡巷닭강정人气高；有遮雨设施和停车场；08:00-24:00（各店不同）；地址중앙로147번길 12；电话 +82-33-653-8433。",
+      "cover": "/static/food-photos/sokcho-tourist-fishery-market-cover.jpg",
+      "photos": [
+        "/static/food-photos/sokcho-tourist-fishery-market-cover.jpg",
+        "/static/food-photos/sokcho-tourist-fishery-market-2.jpg"
+      ],
+      "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "gangneung-jungang-market",
+      "name_zh": "江陵中央市场",
+      "name_ko": "강릉중앙시장",
+      "city": "gangneung",
+      "city_zh": "江原",
+      "area": "江陵市 金星路",
+      "area_id": "gangneung-jungang",
+      "category": "street",
+      "cuisine": "海鲜 / 鱼干 / 市场小吃",
+      "desc": "江原道有代表性的传统市场，1980年登记为常设市场，后来从大楼一直扩展到周边巷子和街道。卖当地新鲜鱼货、鱼干，也有衣服、韩服和日用品；逛江陵市区、去完镜浦台或安木咖啡街后，可以来这里吃市场小吃、买鱼干当伴手礼。",
+      "transport": "位于江陵市区金星路（금성로 21），从江陵站打车或乘市内公交前往。",
+      "tips": [
+        "参考营业时间 08:30–21:00，各店不同。",
+        "有停车场。"
+      ],
+      "hours": "08:30–21:00（各店不同）。",
+      "address": "강원특별자치도 강릉시 금성로 21",
+      "map_query": "강릉중앙시장",
+      "source_url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=66096",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Gangneung Jungang Market (강릉 중앙시장)」：江原道代表传统市场，1980年登记常设市场，扩展到周边巷子；鲜鱼、鱼干、服装、韩服、日用品；08:30-21:00（各店不同）；地址금성로 21；电话 +82-33-648-2285；有停车场。",
+      "cover": "/static/food-photos/gangneung-jungang-market-cover.jpg",
+      "photos": [
+        "/static/food-photos/gangneung-jungang-market-cover.jpg",
+        "/static/food-photos/gangneung-jungang-market-2.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons / CC BY-SA 4.0；Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "jumunjin-fish-market",
+      "name_zh": "注文津水产市场",
+      "name_ko": "주문진수산시장",
+      "city": "gangneung",
+      "city_zh": "江原",
+      "area": "江陵市 注文津邑",
+      "area_id": "jumunjin",
+      "category": "seafood",
+      "cuisine": "鱿鱼 / 螃蟹 / 生鱼片 / 鱼干",
+      "desc": "江陵北部注文津港旁的传统市场，1936年起形成，是韩国东海岸最大的鱼市场。综合市场、鱼干市场、生鱼片市场连成一片，主卖刚从东海捕上来的鱿鱼、青花鱼、明太鱼、秋刀鱼、螃蟹等，价格比一般市场低，还可以现场吃生鱼片。",
+      "transport": "位于江陵市北部注文津邑（시장길 38），从江陵市区乘公交或打车前往；自驾可停市场收费停车场。",
+      "tips": [
+        "平日 07:00–22:00，全年无休。",
+        "可刷卡；停车收费。",
+        "海鲜按时价，先问清价格和加工费再买。"
+      ],
+      "hours": "平日 07:00–22:00；全年无休。",
+      "address": "강원특별자치도 강릉시 주문진읍 시장길 38",
+      "map_query": "주문진수산시장",
+      "source_url": "https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90775",
+      "source_note": "查阅 2026-12-12。VisitKorea 中文站「江陵注文津水产市场」：临近注文津港，1936年形成；综合市场、干鱼市场、生鱼片市场，东海岸最大鱼市场；鱿鱼、秋刀鱼、生鱼片、冷冻鲜鱼等；平日07:00~22:00，全年无休；可刷卡；收费停车；地址시장길 38；电话 +82-33-661-7302。",
+      "cover": "/static/food-photos/jumunjin-fish-market-cover.jpg",
+      "photos": [
+        "/static/food-photos/jumunjin-fish-market-cover.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "sorae-port-fish-market",
+      "name_zh": "苏莱浦口综合鱼市场",
+      "name_ko": "소래포구 종합어시장",
+      "city": "incheon",
+      "city_zh": "仁川",
+      "area": "南洞区 苏莱浦口",
+      "area_id": "sorae",
+      "category": "seafood",
+      "cuisine": "虾酱 / 花蟹 / 生鱼片",
+      "desc": "首都圈离海最近、交通最方便的渔港市场之一。苏莱浦口从1930年代修铁路运盐开始发展，战后难民在这里捕虾、做虾酱谋生，至今仍以虾、海鲜酱和花蟹出名。港边重建的鱼市场地下1层到地上2层，约340家店，其中约300家是生鱼片和海鲜酱店；2楼可以把在市场买的生鱼片拿上去吃。旁边新建的21米高大虾塔展望台可以看港口。",
+      "transport": "水仁盆唐线苏莱浦口站（소래포구역）下车步行前往；从首尔坐地铁即可到达。",
+      "tips": [
+        "虾和花蟹当季时最新鲜（市场还会办庆典）。",
+        "生鱼片按重量算价，先问清价格和2楼加工、座位费用。"
+      ],
+      "station": "소래포구역",
+      "address": "인천광역시 남동구 포구로 2-6",
+      "map_query": "소래포구 종합어시장",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=139942",
+      "source_note": "查阅 2026-12-12。VisitKorea English「Sorae Port (소래포구)」：1930年代末为运盐修铁路而发展，战后难民捕虾做虾酱经水仁线贩卖；以虾、海鲜酱、花蟹出名；重建的鱼市场B1~2F约340家店，其中约300家生鱼片和海鲜酱店，2楼可吃在市场买的生鱼片；21m大虾塔展望台；地址포구로 2-6。页面未写营业时间和价格，故不填。",
+      "cover": "/static/food-photos/sorae-port-fish-market-cover.jpg",
+      "photos": [
+        "/static/food-photos/sorae-port-fish-market-cover.jpg"
+      ],
+      "photo_credit": "照片：LandAndTree / Wikimedia Commons / CC BY 4.0"
     }
   ],
   "areas": [
@@ -3336,6 +3453,30 @@
       "zh": "新浦·中国城",
       "city_zh": "仁川",
       "intro": "仁川站出来就是中国城和新浦市场，炸酱面和炸鸡块最常被提起。"
+    },
+    {
+      "id": "gangneung-jungang",
+      "zh": "江陵市区",
+      "city_zh": "江原",
+      "intro": "江陵站和中央市场一带，逛完镜浦台、乌竹轩后回市区吃饭最方便。"
+    },
+    {
+      "id": "jumunjin",
+      "zh": "注文津",
+      "city_zh": "江原",
+      "intro": "江陵北部的注文津港，东海岸最大的鱼市场在这里，适合专程来吃海鲜。"
+    },
+    {
+      "id": "sokcho-jungang",
+      "zh": "束草市区",
+      "city_zh": "江原",
+      "intro": "束草观光水产市场和青草湖一带，去雪岳山前后多在这里吃饭。"
+    },
+    {
+      "id": "sorae",
+      "zh": "苏莱浦口",
+      "city_zh": "仁川",
+      "intro": "首都圈坐地铁就能到的渔港，虾酱、花蟹和生鱼片最有名。"
     }
   ]
 }
