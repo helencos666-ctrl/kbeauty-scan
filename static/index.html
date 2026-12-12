@@ -479,6 +479,12 @@ body.is-home .disclaimer{display:none}
       <div style="text-align:center;margin:8px 0 0"><button type="button" class="btn ghost" id="playMore" style="display:none">加载更多</button></div>
     </section>
 
+    <!-- G. 点亮首尔 · 亮点（与旅韩助手同一账号、同一份亮点；接口关闭时不显示） -->
+    <a class="ld-bar" id="ldBar" href="/light-seoul" hidden style="align-items:center;gap:10px;margin:10px 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#0b1730,#24124a);color:#fff;text-decoration:none">
+      <img src="/static/light-seoul/brand/badge-64.png" alt="" width="40" height="40" style="border-radius:50%">
+      <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">点亮首尔 · 每天领亮点</b><small id="ldBarSub" style="opacity:.85">首期 10 亿亮点，全部开放给大家领 · 拍照打卡也能领</small></span>
+      <span id="ldBarBtn" style="background:#ff4f7b;border-radius:16px;padding:4px 10px;font-size:13px;white-space:nowrap">去点亮 ›</span>
+    </a>
     <!-- F. 开业活动条（默认 hidden，/api/opening-promo 开启后显示） -->
     <!-- feature:opening-promo --><a class="promo-bar" id="openPromo" href="/points" hidden></a><!-- /feature:opening-promo -->
   </section>
@@ -2274,6 +2280,17 @@ drawScenes();
     q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { var h = run(); if (h.length) { e.preventDefault(); var f = box.querySelector('a'); if (f) f.click(); } } });
     document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.search')) box.hidden = true; });
   }
+})();
+</script>
+<script>
+(function(){
+  fetch('/api/liangdian/summary', {credentials: 'same-origin', headers: {'x-lh': '1'}}).then(function(r){ return r.ok ? r.json() : null; }).then(function(s){
+    if (!s) return; var b = document.getElementById('ldBar'); if (!b) return; b.hidden = false; b.style.display = 'flex';
+    if (s.logged_in){
+      document.getElementById('ldBarSub').textContent = '我的亮点 ' + s.total + ' · 连续点亮 ' + s.streak + ' 天' + (s.checkins_left ? ' · 今天还能拍照打卡 ' + s.checkins_left + ' 次' : '');
+      document.getElementById('ldBarBtn').textContent = s.tapped_today ? '已点亮 ›' : '去点亮 ›';
+    }
+  }).catch(function(){});
 })();
 </script>
 </body>

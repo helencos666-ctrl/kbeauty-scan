@@ -59,6 +59,7 @@
     <a href="/coupons"><span class="ic" style="background:#fff1e0">🎫</span>我的卡券</a>
     <a href="/member#mine"><span class="ic" style="background:#f3ecff">📝</span>我的帖子</a>
     <a href="/points"><span class="ic" style="background:#0f1f3d"><img src="/static/travel-points/lvhan-points-256.webp" alt="" style="width:100%;height:100%;border-radius:50%"></span>我的旅韩积分</a>
+    <a href="/light-seoul" id="ldTile" hidden><span class="ic" style="background:#0b1730"><img src="/static/light-seoul/brand/badge-64.png" alt="" style="width:100%;height:100%;border-radius:50%"></span>点亮首尔 · 亮点<span class="new" id="ldNum" style="background:#ff4f7b;color:#fff;border-radius:8px;padding:0 4px;font-size:10px;width:auto;height:auto"></span></a>
     <a href="/consult"><span class="ic" style="background:#EAF6F4">💬</span>咨询<span class="new" id="consultDot" hidden></span></a>
     <a href="/community/messages"><span class="ic" style="background:#e6f7f7">✉️</span>私信<span class="new" id="msgDot" hidden></span></a>
     <a href="/deals"><span class="ic" style="background:#EAF6F4">🛍️</span>购物优惠</a>
@@ -294,5 +295,14 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script src="/static/pwa.js?v=111" defer></script>
+<script>
+/* 点亮首尔 · 亮点：与旅韩助手同一账号、同一份亮点（接口关闭时入口不显示） */
+(function(){
+  fetch('/api/liangdian/summary', {credentials: 'same-origin', headers: {'x-lh': '1'}}).then(function(r){ return r.ok ? r.json() : null; }).then(function(s){
+    if (!s) return; var t = document.getElementById('ldTile'); if (!t) return; t.hidden = false;
+    var n = document.getElementById('ldNum'); if (n) n.textContent = s.logged_in ? (s.total + ' 亮点') : '每天领';
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

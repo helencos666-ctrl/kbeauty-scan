@@ -122,6 +122,14 @@ MP_ALLOWED_PATHS = {
     "/api/community/report", # 举报帖子（审核要求的举报入口）
     "/api/promo/apply",     # 推广员申请（需登录；接口原有校验与限流不变）
     "/api/td/claim",        # 达人探店券领取（需登录）
+    # ---- 点亮首尔 / 亮点互通（独立小程序 + 旅韩助手 1.0.10）----
+    "/api/mp/link-code",    # 两个小程序互通：生成一次性互通码
+    "/api/ref/bind",        # 点亮首尔：48 小时内补填好友邀请码（只算一层）
+    "/api/liangdian/checkin",
+    "/api/light-seoul/tap",
+    "/api/light-seoul/redeem",
+    "/api/liangdian/earn",
+    "/api/liangdian/redeem",
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作

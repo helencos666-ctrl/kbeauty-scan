@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拍照打卡复核 · 管理后台</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/static/light-seoul/ls.css?v=2">
+<style>.ck{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:8px 0}.ck img{width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer}.ck .i{flex:1;min-width:0;font-size:13px}.ck button{white-space:nowrap}</style>
+</head>
+<body>
+<main style="max-width:760px;margin:0 auto">
+  <div class="bar" style="padding:10px 0"><a href="/admin">‹ 返回管理后台</a></div>
+  <h2>拍照打卡复核</h2>
+  <div class="msg" id="msg"></div>
+  <div class="row" style="justify-content:flex-start;gap:8px">
+    <select id="st"><option value="">全部</option><option value="granted">已发放</option><option value="revoked">已作废</option></select>
+    <button id="reload" type="button">刷新</button><span id="cnt" class="tip"></span>
+  </div>
+  <div id="list"><p class="tip">加载中…</p></div>
+</main>
+<script src="/static/light-seoul/ls.js?v=2"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function load(){
+    LS.api('/api/admin/liangdian/checkins?status=' + encodeURIComponent($('st').value)).then(function(d){
+      $('cnt').textContent = '今天 ' + d.today + ' 次打卡';
+      $('list').innerHTML = (d.checkins || []).map(function(c){
+        return '<div class="ck"><img src="' + c.photo + '" data-full="' + c.photo + '?size=full" alt="打卡照片"><div class="i"><b>' + LS.esc(c.place) + '</b>（' + LS.esc(c.area || '') + '）<br>' + LS.esc(c.nickname) + ' · ' + LS.esc(c.time) + ' · ' + LS.esc(c.merchant) + ' · +' + c.points + (c.status === 'revoked' ? '<br><span style="color:#c00">已作废：' + LS.esc(c.revoke_reason || '') + '</span>' : '') + '</div>' +
+          (c.status === 'granted' ? '<button type="button" data-rv="' + c.id + '">作废并扣回</button>' : '') + '</div>';
+      }).join('') || '<p class="tip">暂无打卡</p>';
+    }).catch(function(e){ $('list').innerHTML = '<p class="tip">' + LS.esc(e.message) + '（请先在 /admin 登录管理员）</p>'; });
+  }
+  $('reload').addEventListener('click', load);
+  $('st').addEventListener('change', load);
+  $('list').addEventListener('click', function(ev){
+    var t = ev.target;
+    if (t.tagName === 'IMG'){ window.open(t.getAttribute('data-full'), '_blank'); return; }
+    var id = t.getAttribute && t.getAttribute('data-rv'); if (!id) return;
+    var reason = prompt('作废原因（例如：非现场照片 / 重复照片）'); if (!reason) return;
+    LS.api('/api/admin/liangdian/checkins/' + id + '/revoke', {method: 'POST', body: {reason: reason}})
+      .then(function(r){ LS.msg('msg', '已作废，扣回 ' + (r.deducted || 0) + ' 亮点', 'ok'); load(); })
+      .catch(function(e){ LS.msg('msg', e.message); });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
