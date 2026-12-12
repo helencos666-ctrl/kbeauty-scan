@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -332,7 +332,13 @@
         "周末晚上行人很密，注意背包和手机。",
         "从车站走到商圈中心还要几分钟，跟着人群的方向即可。"
       ],
-      "station": "홍대입구역"
+      "station": "홍대입구역",
+      "cover": "/static/attraction-photos/hongdae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hongdae-cover.jpg",
+        "/static/attraction-photos/hongdae-street.jpg"
+      ],
+      "photo_credit": "照片：Striker9498 / Wikimedia Commons / CC0"
     },
     {
       "id": "insadong",
@@ -510,7 +516,12 @@
         "通道较窄，避开下班高峰会更从容。",
         "买完小吃可继续走到汉江边，从市场向南步行不远。"
       ],
-      "station": "망원역"
+      "station": "망원역",
+      "cover": "/static/attraction-photos/mangwon-market-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/mangwon-market-cover.jpg"
+      ],
+      "photo_credit": "照片：Enamoradadecorea / Wikimedia Commons / CC0"
     },
     {
       "id": "noryangjin",
@@ -647,7 +658,13 @@
         10,
         11
       ],
-      "season": "autumn"
+      "season": "autumn",
+      "cover": "/static/attraction-photos/haneul-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/haneul-park-cover.jpg",
+        "/static/attraction-photos/haneul-park-view.jpg"
+      ],
+      "photo_credit": "照片：U2em / Wikimedia Commons / CC BY-SA 3.0"
     },
     {
       "id": "ikseon-dong",
@@ -2145,7 +2162,13 @@
       ],
       "station": "홍대입구역",
       "hours": "公园全天开放（VisitSeoul 页面未标固定时间）；以现场公示为准。",
-      "fee": "免费"
+      "fee": "免费",
+      "cover": "/static/attraction-photos/gyeongui-forest-path-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gyeongui-forest-path-cover.jpg",
+        "/static/attraction-photos/gyeongui-forest-path-yeonnam.jpg"
+      ],
+      "photo_credit": "照片：Striker9498 / Wikimedia Commons / CC0；韩国观光公社 李范秀（Lee Bumsu）/ Wikimedia Commons / KOGL Type 1"
     },
     {
       "id": "mangwon-hangang-park",
@@ -2164,7 +2187,12 @@
       ],
       "station": "망원역",
       "hours": "VisitSeoul 写 24 小时开放、全年无休；以现场公示为准。",
-      "fee": "免费"
+      "fee": "免费",
+      "cover": "/static/attraction-photos/mangwon-hangang-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/mangwon-hangang-park-cover.jpg"
+      ],
+      "photo_credit": "照片：Brit in Seoul / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "seonjeongneung",
@@ -5324,6 +5352,177 @@
         "/static/attraction-photos/jajangmyeon-museum-2.jpg"
       ],
       "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
+    },
+    {
+      "id": "seoul-world-cup-stadium",
+      "name_zh": "首尔世界杯体育场",
+      "name_ko": "서울월드컵경기장",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 城山洞（上岩）",
+      "category": "landmark",
+      "desc": "2002 年韩日世界杯时建成的足球专用球场，现在是 FC 首尔的 K 联赛主场，韩国国家队也常在这里比赛，大型演唱会也会选在这里。屋顶造型取材自从前麻浦渡口来往帆船的帆，远看像一面展开的风筝。平时可以在场外广场走走，也可以参加体育场导览，看看看台和与世界杯有关的展示。周边就是世界杯公园，可以和和平公园、天空公园排在同一天。",
+      "transport": "地铁6号线世界杯体育场站（월드컵경기장역）出站即到；公交 710、7019、7715 等在「월드컵경기장 서측」站下车。",
+      "tips": [
+        "比赛日和演唱会当天人流很大，散场时地铁站要排队，建议错峰离开。",
+        "导览和开放区域在比赛、活动前后会调整，出发前看一下运营方公告。",
+        "附近有大型超市和电影院，雨天可以在室内解决吃饭。"
+      ],
+      "station": "월드컵경기장역",
+      "hours": "设施 09:00–18:00；比赛、演出日另行安排。",
+      "fee": "场外广场免费；体育场导览约 1,000 韩元（以现场为准）；比赛、演出另购票。",
+      "address": "서울 마포구 월드컵로 240 (성산동)",
+      "map_query": "서울월드컵경기장",
+      "cover": "/static/attraction-photos/seoul-world-cup-stadium-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-world-cup-stadium-cover.jpg",
+        "/static/attraction-photos/seoul-world-cup-stadium-inside.jpg"
+      ],
+      "photo_credit": "照片：Exj / Wikimedia Commons / CC BY-SA 4.0；Dan820526 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=105753",
+      "source_note": "查阅 2026-12-13。VisitKorea「Seoul World Cup Stadium」写：为 2002 年韩日世界杯建造，FC 首尔主场、国家队比赛场地；地址 월드컵로 240（성산동）；09:00–18:00；有停车场；附近有天空公园、和平公园。首尔市「서울의 밤」夜景页写：屋顶取材自麻浦渡口帆船的帆、方形风筝等意象；体育场导览 1,000 韩元，比赛、活动日另定。运营方首尔设施公团「찾아오시는길」页写：6 号线世界杯体育场站 2 号出口，公交 710、7019、7715 在 월드컵경기장 서측 站下车。"
+    },
+    {
+      "id": "pyeonghwa-park",
+      "name_zh": "和平公园（世界杯公园）",
+      "name_ko": "평화의공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 城山洞（世界杯公园）",
+      "category": "nature",
+      "desc": "世界杯公园里平地的一块，就在世界杯体育场对面。整片世界杯公园原本是难芝岛垃圾填埋场，1978–1993 年间堆起两座垃圾山，后来经过稳定化工程，2002 年 5 月改造成生态公园开放。和平公园里有引汉江水做成的难芝池塘、可以踩着石头过的小溪、联合国儿童基金会广场、野餐林和介绍难芝岛历史的展示馆，地势平，推婴儿车和带老人都方便。",
+      "transport": "地铁6号线世界杯体育场站（월드컵경기장역）1号出口，往体育场对面方向步行约 5–10 分钟。",
+      "tips": [
+        "世界杯公园开放时间：10–3 月 06:00–21:00，4–9 月 06:00–22:00；夜间为保护动植物不开放。",
+        "想看汉江和首尔城景，可以从这里走去天空公园，上坡要走一段台阶或搭园内电动车。",
+        "池塘边夏天有音乐会等活动，冬天草地较荒，主要是散步。"
+      ],
+      "station": "월드컵경기장역",
+      "hours": "世界杯公园开放时间：10–3 月 06:00–21:00，4–9 月 06:00–22:00；夜间为保护动植物不开放。",
+      "fee": "免费（停车另计）",
+      "address": "서울 마포구 월드컵로 243-60 (성산동)",
+      "map_query": "평화의공원",
+      "cover": "/static/attraction-photos/peace-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/peace-park-cover.jpg",
+        "/static/attraction-photos/peace-park-pond.jpg"
+      ],
+      "photo_credit": "照片：Jocelyndurrey / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://parks.seoul.go.kr/park/detailView.do?pIdx=6",
+      "source_note": "查阅 2026-12-13。首尔市「서울의 공원」월드컵공원页写：1978–1993 年难芝岛垃圾填埋，1996–2002 年稳定化工程，2002-05-01 开园；由和平公园、天空公园、晚霞公园、难芝川公园、难芝汉江公园组成；和平公园有联合国儿童基金会广场、引汉江水的难芝池塘、和平庭园、野餐林、展示馆；开放时间 1–3 月与 10–12 月 06:00–21:00、4–9 月 06:00–22:00，夜间禁止入内；管理处地址 월드컵로 243-60。"
+    },
+    {
+      "id": "nanji-hangang-park",
+      "name_zh": "难芝汉江公园",
+      "name_ko": "난지한강공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 上岩洞",
+      "category": "nature",
+      "desc": "世界杯公园南侧、沿汉江展开约 3 公里的江边公园，从弘济川桥一直延伸到市界的难芝桥。园内有露营场（普通露营、豪华露营、烧烤区等）、大片草坪和自行车道，并有天桥和晚霞公园、天空公园、和平公园连起来，可以从山上的公园一路走下来到江边。周末本地家庭来露营、烤肉的很多，适合想体验首尔人汉江周末的游客。",
+      "transport": "地铁6号线麻浦区厅站（마포구청역）7号出口，沿弘济川往汉江方向步行约 20 分钟；或从世界杯体育场站 1 号出口经和平公园、天空公园之间的连接桥步行约 30 分钟。",
+      "tips": [
+        "露营场要先在首尔市公共服务预约网站订位，每月第二个周二为环境整理日休场。",
+        "园内禁止吸烟和随意丢垃圾，带来的垃圾请带走。",
+        "周末开车容易堵，尽量坐地铁再步行。"
+      ],
+      "station": "마포구청역",
+      "hours": "公园全天开放；露营场等设施按各自时间运营。",
+      "fee": "免费（露营、停车另计）",
+      "address": "서울 마포구 한강난지로 162 (상암동)",
+      "map_query": "난지한강공원",
+      "cover": "/static/attraction-photos/nanji-hangang-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/nanji-hangang-park-cover.jpg"
+      ],
+      "photo_credit": "照片：JKD / Wikimedia Commons / CC BY 2.0 KR",
+      "source_url": "https://hangang.seoul.go.kr/archives/46777",
+      "source_note": "查阅 2026-12-13。首尔市未来汉江本部「난지한강공원 소개」写：位于弘济川桥至难芝桥之间，长 3.1km、约 77 万㎡；有通往晚霞公园、天空公园与和平公园的连接桥；难芝露营场分普通、自由、豪华露营、烧烤、营火区，需在首尔市公共服务预约网站预约，每月第二个周二定期休场；地址 한강난지로 162；遵守事项含禁烟、垃圾带走。「난지 오시는길」页写：麻浦区厅站 7 号出口沿弘济川约 1,300m（约 20 分钟）；世界杯体育场站 1 号出口经连接桥约 2,000m（约 30 分钟）。"
+    },
+    {
+      "id": "noeul-park",
+      "name_zh": "晚霞公园（世界杯公园）",
+      "name_ko": "노을공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 上岩洞（世界杯公园）",
+      "category": "nature",
+      "desc": "世界杯公园西侧的一座山顶公园，由难芝岛 1 号填埋场改造而来，原来规划成高尔夫球场，2008 年转成市民公园，2009 年又在草坪上放置雕塑作品。山顶是大片草地，有观景平台、风之广场、公园高尔夫场和家庭露营场，傍晚可以看汉江方向的日落。园里还有狍子、豹猫、貉等野生动物出没，是首尔城里少见的生态区。",
+      "transport": "地铁6号线世界杯体育场站（월드컵경기장역）出站，经和平公园往难芝川公园方向，再搭园内「맹꽁이 전기차」电动车上山；也可从难芝汉江公园走晚霞阶梯上去。",
+      "tips": [
+        "世界杯公园开放时间：10–3 月 06:00–21:00，4–9 月 06:00–22:00；夜间为保护动植物不开放。看日落要留意关门时间，冬天天黑得早。",
+        "山顶风大，冬天来带帽子手套。",
+        "山上餐饮少，带水和简单零食。"
+      ],
+      "station": "월드컵경기장역",
+      "hours": "世界杯公园开放时间：10–3 月 06:00–21:00，4–9 月 06:00–22:00；夜间为保护动植物不开放。",
+      "fee": "免费（电动车、露营、公园高尔夫另计）",
+      "address": "서울 마포구 상암동 481-6",
+      "map_query": "노을공원",
+      "cover": "/static/attraction-photos/noeul-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/noeul-park-cover.jpg"
+      ],
+      "photo_credit": "照片：IloveU4ever / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://parks.seoul.go.kr/park/detailView.do?pIdx=6",
+      "source_note": "查阅 2026-12-13。首尔市「서울의 공원」월드컵공원页「노을공원」段写：难芝岛 1 号填埋场约 34 万㎡；原建为带生态功能的公众高尔夫场，2008-11-01 改为公园重开，2009-07-26 开设雕塑公园；有观察平台、观景平台、风之广场、蚕生态体验场、露营场、公园高尔夫、雕塑 10 件；有狍子、豹猫、貉栖息；地址 상암동 481-6；园内电动车 2 号线往返难芝川公园与晚霞公园山顶；开放时间同世界杯公园。原文「서울에서 가장 아름다운」说法未沿用。"
+    },
+    {
+      "id": "korean-film-museum",
+      "name_zh": "韩国电影博物馆（韩国映像资料院）",
+      "name_ko": "한국영화박물관 (한국영상자료원)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 上岩洞 DMC",
+      "category": "hidden",
+      "desc": "设在上岩数字媒体城（DMC）的韩国映像资料院里，免费参观。博物馆用海报、剧照、服装道具和老设备讲韩国电影的历史，馆内可用手机扫码听语音导览。同一栋楼还有放映经典片、艺术片和独立电影的电影资料馆 KOFA，以及可以免费看片、查资料的影像图书馆。喜欢韩国电影或在附近广播公司一带逛的游客，可以安排一两个小时。",
+      "transport": "地铁6号线、京义中央线、机场铁路数字媒体城站（디지털미디어시티역）出站，按地图步行约 15–20 分钟，或换乘公交到 DMC 一带。",
+      "tips": [
+        "周二至周六开放，周日、周一不开，别白跑。",
+        "布展期间会临时闭馆，出发前看官网公告。",
+        "可以现场登记，也可以先在官网预约；10 人以上团体需预约。"
+      ],
+      "station": "디지털미디어시티역",
+      "hours": "周二至周六 10:30–19:00（闭馆前 30 分钟停止入场）；周日、周一、1 月 1 日、春节与中秋连休、1 月 18 日、5 月 1 日闭馆。",
+      "fee": "免费",
+      "address": "서울 마포구 월드컵북로 400 (상암동)",
+      "map_query": "한국영상자료원",
+      "cover": "/static/attraction-photos/korean-film-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/korean-film-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Jjw / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.koreafilm.or.kr/pages/PC_00000012",
+      "source_note": "查阅 2026-12-13。韩国映像资料院「한국영화박물관 이용안내」页写：周二至周六 10:30–19:00，闭馆前 30 分钟停止入场；周日、周一定期休馆，另有 1/1、春节与中秋连休、创立纪念日 1/18、劳动节 5/1；可预约或现场登记；10 人以上团体预约；有 QR 语音导览与解说机器人；免费入场；停车 2 小时免费；本院地址 월드컵북로 400。影像图书馆页写周二至周六开放、入场与阅览免费。"
+    },
+    {
+      "id": "sogang-university",
+      "name_zh": "西江大学",
+      "name_ko": "서강대학교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 新水洞",
+      "category": "hidden",
+      "desc": "1960 年由天主教耶稣会创办的私立大学，校园在麻浦区新水洞的小山坡上，离新村、弘大都不远。学校的韩国语教育院开设白天的一般目的课程（上午班、下午班）和晚间课程，不少外国人来这里读语学堂，自编教材《西江韩国语》也常被自学者使用。打算来首尔读语学堂或本科、研究生的同学，可以先来校园走一圈，感受周边的住宿和生活环境。",
+      "transport": "地铁6号线大兴站（대흥역）出站即到校门一带；或京义中央线西江大站（서강대역）、2号线新村站（신촌역）出站后步行约 10 分钟。",
+      "tips": [
+        "这是正在上课的校园，参观时不要进教室、实验楼，拍照避开学生。",
+        "入学、语学堂报名请以学校官网公告为准，不要相信中介的「包录取」说法。",
+        "学校周边的新村、大兴洞一带有很多学生餐厅，价格相对亲民。"
+      ],
+      "station": "대흥역",
+      "hours": "校园开放区域以学校规定为准；考试、活动期间可能限制出入。",
+      "fee": "免费（校园参观）",
+      "address": "서울 마포구 백범로 35 (신수동)",
+      "map_query": "서강대학교",
+      "cover": "/static/attraction-photos/sogang-university-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/sogang-university-cover.jpg",
+        "/static/attraction-photos/sogang-university-campus.jpg"
+      ],
+      "photo_credit": "照片：알로스 / Wikimedia Commons / CC0",
+      "source_url": "https://klec.sogang.ac.kr/?lang=eng/",
+      "source_note": "查阅 2026-12-13。西江大学韩国语教育院官网列出：一般目的课程上午班 KGP200、下午班 KAP200、晚间课程，以及暑期短期课程；教材《Sogang Korean》系列。韩文维基「서강대학교」写：1960-04-18 由耶稣会创办，校园位于麻浦区新水洞（大兴洞）。"
     }
   ]
 }
