@@ -56,11 +56,13 @@ NEW_ATTR = ["gyeonghuigung", "unhyeongung", "seodaemun-prison", "mmca-seoul", "n
             "seoul-botanic-park", "naksan-park", "gwanghwamun-market-2026", "seoul-plaza-skating-2026",
             "seoul-light-ddp-2026", "hangang-xmas-market-2026", "bosingak-bell-2026"]
 fi = {i["id"]: i for i in food["items"]}; ai = {i["id"]: i for i in attr["items"]}
-# 2026-12-09 批 12 家首尔饭店：上线时尚未找到能确认是该店本身的可用照片，按「每个地点都要有照片」暂不上线；
-# 补好照片后再加入，届时把下面的检查改回「存在且有官方来源」。
+# 2026-12-09 批 12 家首尔饭店：2026-12-12 用户决定「没有照片的等以后有了照片再补就行，先上架」，
+# 所以必须存在且有官方来源；没有照片只提示 WARN，不算失败。
 for x in NEW_FOOD:
-    i = fi.get(x)
-    check(f"12-09 饭店 {x} 暂缓上线（无照片不加）或已有照片", i is None or bool(i.get("cover")))
+    i = fi.get(x) or {}
+    check(f"12-09 饭店 {x} 存在且有官方来源", bool(i) and i.get("source_url", "").startswith("https://") and "查阅 2026-12-09" in i.get("source_note", ""))
+    if i and not i.get("cover"):
+        print(f"WARN 12-09 饭店 {x} 暂无照片，待以后补")
 for x in NEW_ATTR:
     i = ai.get(x) or {}
     check(f"新增景点 {x} 存在且有官方来源", bool(i) and i.get("source_url", "").startswith("https://") and "查阅 2026-12-09" in i.get("source_note", ""))
