@@ -27,6 +27,11 @@ def p_itineraries():
     return _page("itineraries.html", "/itineraries")
 
 
+@router.get("/voice-guide")
+def p_voice_guide():
+    return _page("voice-guide.html", "/voice-guide")
+
+
 @router.get("/trips")
 def p_trips():
     return _page("trips.html", "/trips")

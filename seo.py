@@ -179,6 +179,12 @@ PAGES = {
         "首尔自由行,首尔路线,旅韩助手",
         True,
     ),
+    "/voice-guide": (
+        "AI 语音导游｜蓝牙耳机边走边听 · 旅韩助手",
+        "用手机和蓝牙耳机收听中文景点讲解、提问站内资料、播放韩语生存句。内容来自旅韩助手景点与美食资料，使用手机自带语音。",
+        "语音导游,韩国景点,韩语,旅韩助手,首尔自由行",
+        True,
+    ),
     "/trips": (
         "行程安排 · 旅韩助手",
         "首尔和济州参考行程，可按天查看站点、交通方式和大致时间，也可自己增删改排序，并查看当天是否太赶。",
@@ -372,6 +378,7 @@ FILE_PATHS = {
     "tax-refund.html": "/tax-refund",
     "visa.html": "/visa",
     "itineraries.html": "/itineraries",
+    "voice-guide.html": "/voice-guide",
     "trips.html": "/trips",
     "local.html": "/local",
     "chicken.html": "/chicken",
@@ -432,6 +439,7 @@ SITEMAP_PATHS = [
     "/community", "/dazi", "/community/boards", "/community/rate", "/community/friends",
     "/rules", "/member", "/shops", "/pay", "/tax-refund", "/visa", "/itineraries", "/privacy", "/terms", "/promo/rules",
     "/services", "/partner", "/shops/join-guide", "/deals", "/festival", "/concerts", "/weather", "/opening", "/places", "/trips",
+    "/voice-guide",
 ]
 
 router = APIRouter()

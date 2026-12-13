@@ -31,6 +31,7 @@ PAGES = [  # path, 必须出现的文字
     ("/tips", "攻略"), ("/visa", "签证"), ("/tax-refund", "退税"), ("/faq", "常见问题"),
     ("/community", "韩友圈"), ("/community/rate", "汇率"), ("/shops", "商"), ("/login", "登录"),
     ("/me", "我的"), ("/dazi", "搭子"), ("/festival", "购物节"), ("/concerts", "演唱会"), ("/weather", "天气"), ("/trips", "行程"),
+    ("/voice-guide", "语音导游"),
 ]
 
 results = []
