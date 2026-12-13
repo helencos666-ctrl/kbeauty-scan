@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 语音导游 · 旅韩助手</title>
+<meta name="description" content="戴上蓝牙耳机，用手机收听旅韩助手的中文景点讲解和韩语生存句。内容来自站内景点与美食资料，使用手机自带语音，不另接付费接口。">
+<meta name="theme-color" content="#146E68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅韩助手">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=105">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<link rel="stylesheet" href="/static/voice-guide.css?v=105">
+</head>
+<body>
+<div class="top"><a class="back pback" href="/" aria-label="返回首页">‹</a>AI 语音导游</div>
+<main id="vgApp">
+  <p class="lead">戴上蓝牙耳机，打开本页边走边听。讲解来自站内已核对的景点和美食资料，用手机自带语音播放，不另接付费接口。</p>
+  <p class="banner" id="ttsNote" role="status"></p>
+  <div class="tabs" role="tablist">
+    <button type="button" id="tabGuide" role="tab" aria-selected="true" aria-controls="panelGuide" class="on">导览</button>
+    <button type="button" id="tabAsk" role="tab" aria-selected="false" aria-controls="panelAsk">提问</button>
+    <button type="button" id="tabKo" role="tab" aria-selected="false" aria-controls="panelKo">韩语</button>
+    <button type="button" id="tabTips" role="tab" aria-selected="false" aria-controls="panelTips">贴士</button>
+  </div>
+  <div class="rates" id="vgRates" aria-label="朗读速度"></div>
+
+  <section id="panelGuide" role="tabpanel">
+    <div class="chips" id="vgCities" aria-label="城市"></div>
+    <div class="chips" id="vgAreas" aria-label="区域"></div>
+    <div class="routes" id="vgRoutes" aria-label="步行路线"></div>
+    <article class="now" id="vgNow"><p class="empty" id="vgBoot">正在载入景点资料…</p></article>
+    <div class="spotlist" id="vgList"></div>
+    <p class="disc" id="vgDisc"></p>
+  </section>
+
+  <section id="panelAsk" role="tabpanel" hidden>
+    <p class="banner" id="micNote" role="status"></p>
+    <div class="askrow">
+      <input id="vgAsk" type="text" enterkeyhint="send" autocomplete="off" placeholder="问开放时间、交通或附近吃什么" aria-label="提问">
+      <button type="button" class="mic" id="btnMic" aria-pressed="false">语音</button>
+      <button type="button" id="btnAsk">提问</button>
+    </div>
+    <div class="chips" id="vgChips" aria-label="快捷问题"></div>
+    <div class="answer" id="vgAnswer" aria-live="polite"></div>
+    <button type="button" class="speak-ans" id="btnSpeakAnswer" hidden>朗读回答</button>
+  </section>
+
+  <section id="panelKo" role="tabpanel" hidden>
+    <p class="note">点一张卡片，用手机会说韩语。大字可以递给店员看。句子与站内常用句一致。</p>
+    <div id="vgPhrases"></div>
+  </section>
+
+  <section id="panelTips" role="tabpanel" hidden>
+    <p class="note">出行时用得到的短说明。数字和范围与本站攻略、支付页一致，出发前仍请再核对官方页面。</p>
+    <div id="vgTips"></div>
+  </section>
+</main>
+<nav class="tabbar" aria-label="底部导航">
+  <a href="/" data-nav="home"><i>🏠</i>首页</a>
+  <a href="/community?tab=follow" data-nav="follow"><i>❤️</i>关注</a>
+  <a href="/community/new" data-nav="post" class="pub"><span class="plus">＋</span>发布</a>
+  <a href="/festival" data-nav="festival" class="fest"><span class="fest-ico">🎁<em>冬季</em></span>购物节</a>
+  <!-- feature:business-services --><a href="/shops" data-nav="services" class="svc"><i>💼</i>商业服务</a><!-- /feature:business-services -->
+  <a href="/trips" data-nav="trips" class="loc"><i>🗓️</i>行程安排</a>
+  <a href="/me" data-nav="me" class="me"><i>👤</i>我的</a>
+</nav>
+<noscript><p style="padding:16px">请开启 JavaScript 后再使用语音导游。景点文字资料仍可在景点页查看。</p></noscript>
+<script src="/static/voice-guide.js?v=105" defer></script>
+<script src="/static/pwa.js?v=111" defer></script>
+</body>
+</html>

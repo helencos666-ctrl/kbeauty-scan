@@ -1,0 +1,274 @@
+{
+  "updated": "2026-12-13",
+  "note": "路线和筛选只引用 static/attractions.json 里已有的 id。讲解只使用这些条目的原文字段，不另编地点。",
+  "cities": [
+    {"id": "seoul", "zh": "首尔", "aliases": ["首尔市"]},
+    {"id": "busan", "zh": "釜山", "aliases": ["釜山市"]},
+    {"id": "jeju", "zh": "济州", "aliases": ["济州岛", "济州市"]},
+    {"id": "gyeongju", "zh": "庆州", "aliases": ["庆州市"]},
+    {"id": "incheon", "zh": "仁川", "aliases": ["仁川市"]}
+  ],
+  "areas": [
+    {
+      "id": "myeongdong",
+      "zh": "明洞",
+      "city": "seoul",
+      "aliases": ["明洞", "南大门"],
+      "food_area": "myeongdong",
+      "ids": ["myeongdong", "myeongdong-cathedral", "myeongdong-theater", "namdaemun", "sungnyemun", "bok-money-museum", "deoksugung", "seoul-plaza", "seoul-library", "hwangudan", "jeongdong-gil", "seoul-museum-of-art"]
+    },
+    {
+      "id": "gyeongbok",
+      "zh": "景福宫",
+      "city": "seoul",
+      "aliases": ["景福宫", "北村", "仁寺洞", "光化门"],
+      "food_area": "bukchon",
+      "ids": ["gyeongbokgung", "national-folk-museum", "gwanghwamun-square", "bukchon", "jogyesa", "insadong", "unhyeongung", "changdeokgung", "changgyeonggung", "jongmyo", "ikseon-dong", "mmca-seoul", "gyeonghuigung", "seochon", "tongin", "cheonggyecheon"]
+    },
+    {
+      "id": "namsan",
+      "zh": "南山",
+      "city": "seoul",
+      "aliases": ["南山", "南山塔", "首尔塔"],
+      "food_area": "",
+      "nearby_food": "myeongdong",
+      "nearby_note": "景点资料里没有把餐厅标在南山。下面是美食资料里归在明洞的店。",
+      "ids": ["namsan", "nseoul-tower", "namsan-cable-car", "namsangol-hanok", "ahn-junggeun-memorial-hall", "korea-house"]
+    },
+    {
+      "id": "hongdae",
+      "zh": "弘大",
+      "city": "seoul",
+      "aliases": ["弘大", "延南洞", "弘益大学"],
+      "food_area": "hongdae",
+      "ids": ["hongdae", "hongik-university", "hongdae-r1-red-market", "hongdae-r2-busking-street", "hongik-culture-park", "yeonnam-dong", "gyeongui-forest-path", "eoulmadang-ro", "ttaengttaeng-geori", "seogyo-art-experimental-center"]
+    },
+    {
+      "id": "seongsu",
+      "zh": "圣水洞",
+      "city": "seoul",
+      "aliases": ["圣水洞", "圣水", "首尔森林"],
+      "food_area": "seongsu",
+      "ids": ["seongsu-alley", "seongsu-shoes-street", "seoul-forest", "waterworks-museum", "seongsu-bridge", "eungbongsan", "salgoji-bridge"]
+    },
+    {
+      "id": "gangnam",
+      "zh": "江南",
+      "city": "seoul",
+      "aliases": ["江南", "COEX", "星空图书馆", "新沙洞", "奉恩寺"],
+      "food_area": "gangnam",
+      "ids": ["starfield-library", "coex-aquarium", "bongeunsa", "seonjeongneung", "garosugil", "dosan-park", "seorae-village"]
+    },
+    {
+      "id": "nampo",
+      "zh": "南浦·札嘎其",
+      "city": "busan",
+      "aliases": ["南浦", "札嘎其", "国际市场", "BIFF"],
+      "food_area": "nampo",
+      "ids": ["gukje-biff", "jagalchi", "yongdusan", "40-steps-theme-street", "bosu-dong-book-alley", "gwangbok-tree-festival-2026"]
+    },
+    {
+      "id": "haeundae",
+      "zh": "海云台",
+      "city": "busan",
+      "aliases": ["海云台", "冬柏岛"],
+      "food_area": "haeundae",
+      "ids": ["haeundae", "dongbaekseom", "haeundae-blueline-park", "busan-cinema-center", "songjeong-beach"]
+    },
+    {
+      "id": "gwangalli",
+      "zh": "广安里",
+      "city": "busan",
+      "aliases": ["广安里", "广安大桥"],
+      "food_area": "gwangalli",
+      "ids": ["gwangalli", "gwangandaegyo", "busan-fireworks"]
+    },
+    {
+      "id": "jejusi",
+      "zh": "济州市区",
+      "city": "jeju",
+      "aliases": ["济州市区", "东门市场", "龙头岩"],
+      "food_area": "jejusi",
+      "ids": ["dongmun-jeju", "gwandeokjeong", "samseonghyeol", "yongduam", "iho-tewoo-beach"]
+    },
+    {
+      "id": "seogwipo",
+      "zh": "西归浦",
+      "city": "jeju",
+      "aliases": ["西归浦", "正房瀑布"],
+      "food_area": "seogwipo",
+      "ids": ["jeongbang", "cheonjiyeon-falls", "saeyeongyo", "oedolgae"]
+    },
+    {
+      "id": "seongsan",
+      "zh": "城山",
+      "city": "jeju",
+      "aliases": ["城山", "城山日出峰", "涉地可支"],
+      "food_area": "seongsan",
+      "ids": ["seongsan", "seopjikoji", "woljeongri", "manjanggul", "udo"]
+    },
+    {
+      "id": "gyeongju-city",
+      "zh": "庆州市区",
+      "city": "gyeongju",
+      "aliases": ["瞻星台", "大陵苑", "东宫", "月池", "黄里檀"],
+      "food_area": "gyeongju",
+      "ids": ["cheomseongdae", "daereungwon", "donggung-wolji", "woljeonggyo", "gyochon", "hwangnidan"]
+    },
+    {
+      "id": "bulguk",
+      "zh": "佛国寺",
+      "city": "gyeongju",
+      "aliases": ["佛国寺", "石窟庵"],
+      "food_area": "gyeongju",
+      "nearby_note": "美食资料把庆州餐厅归在市区，不是佛国寺门口。",
+      "ids": ["bulguksa", "seokguram"]
+    },
+    {
+      "id": "incheon-port",
+      "zh": "开港·中国城",
+      "city": "incheon",
+      "aliases": ["中国城", "开港", "月尾岛", "新浦", "炸酱面博物馆"],
+      "food_area": "incheon-chinatown",
+      "ids": ["incheon-chinatown", "jajangmyeon-museum", "incheon-jayu-park", "open-port", "sinpo-market", "wolmido"]
+    }
+  ],
+  "routes": [
+    {
+      "id": "gyeongbok-bukchon",
+      "zh": "景福宫·北村",
+      "city": "seoul",
+      "area": "gyeongbok",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["gyeongbokgung", "national-folk-museum", "gwanghwamun-square", "bukchon", "jogyesa", "insadong", "unhyeongung"]
+    },
+    {
+      "id": "changdeok-ikseon",
+      "zh": "昌德宫·益善洞",
+      "city": "seoul",
+      "area": "gyeongbok",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["changdeokgung", "changgyeonggung", "jongmyo", "ikseon-dong", "mmca-seoul"]
+    },
+    {
+      "id": "md-namdaemun",
+      "zh": "明洞·南大门",
+      "city": "seoul",
+      "area": "myeongdong",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["myeongdong", "myeongdong-cathedral", "namdaemun", "sungnyemun", "deoksugung", "seoul-plaza"]
+    },
+    {
+      "id": "namsan-walk",
+      "zh": "南山",
+      "city": "seoul",
+      "area": "namsan",
+      "note": "从南山谷韩屋村听到南山和南山首尔塔。上山方式以各条交通说明为准。",
+      "ids": ["namsangol-hanok", "namsan-cable-car", "namsan", "nseoul-tower"]
+    },
+    {
+      "id": "hongdae-yeonnam",
+      "zh": "弘大·延南",
+      "city": "seoul",
+      "area": "hongdae",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["hongik-university", "hongdae", "eoulmadang-ro", "hongdae-r2-busking-street", "yeonnam-dong", "gyeongui-forest-path"]
+    },
+    {
+      "id": "seongsu-forest",
+      "zh": "圣水洞·首尔森林",
+      "city": "seoul",
+      "area": "seongsu",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["seongsu-shoes-street", "seongsu-alley", "seoul-forest", "waterworks-museum"]
+    },
+    {
+      "id": "coex-bongeun",
+      "zh": "COEX·奉恩寺",
+      "city": "seoul",
+      "area": "gangnam",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["starfield-library", "bongeunsa", "seonjeongneung", "coex-aquarium"]
+    },
+    {
+      "id": "sinsa-garosu",
+      "zh": "新沙林荫道",
+      "city": "seoul",
+      "area": "gangnam",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["garosugil", "dosan-park"]
+    },
+    {
+      "id": "busan-nampo",
+      "zh": "南浦·札嘎其",
+      "city": "busan",
+      "area": "nampo",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["yongdusan", "gukje-biff", "jagalchi", "bosu-dong-book-alley", "40-steps-theme-street"]
+    },
+    {
+      "id": "busan-haeundae",
+      "zh": "海云台·冬柏岛",
+      "city": "busan",
+      "area": "haeundae",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["haeundae", "dongbaekseom", "haeundae-blueline-park"]
+    },
+    {
+      "id": "busan-gwangalli",
+      "zh": "广安里",
+      "city": "busan",
+      "area": "gwangalli",
+      "note": "按资料里的景点顺序听。海边两点之间以各条交通说明为准。",
+      "ids": ["gwangalli", "gwangandaegyo"]
+    },
+    {
+      "id": "jeju-city",
+      "zh": "济州市区",
+      "city": "jeju",
+      "area": "jejusi",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["dongmun-jeju", "gwandeokjeong", "samseonghyeol", "yongduam"]
+    },
+    {
+      "id": "jeju-seogwipo",
+      "zh": "西归浦",
+      "city": "jeju",
+      "area": "seogwipo",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["jeongbang", "cheonjiyeon-falls", "saeyeongyo", "oedolgae"]
+    },
+    {
+      "id": "jeju-seongsan",
+      "zh": "城山日出峰",
+      "city": "jeju",
+      "area": "seongsan",
+      "note": "城山日出峰和涉地可支都在城山一带。两处之间请按各条交通说明前往。",
+      "ids": ["seongsan", "seopjikoji"]
+    },
+    {
+      "id": "gyeongju-downtown",
+      "zh": "庆州市区",
+      "city": "gyeongju",
+      "area": "gyeongju-city",
+      "note": "按资料里的景点顺序听。站与站怎么走，以每条交通说明为准。",
+      "ids": ["donggung-wolji", "woljeonggyo", "cheomseongdae", "daereungwon", "gyochon", "hwangnidan"]
+    },
+    {
+      "id": "gyeongju-bulguk",
+      "zh": "佛国寺·石窟庵",
+      "city": "gyeongju",
+      "area": "bulguk",
+      "note": "两处在吐含山，通常乘公交或出租车。请看各条交通说明。",
+      "ids": ["bulguksa", "seokguram"]
+    },
+    {
+      "id": "incheon-port",
+      "zh": "开港场·中国城",
+      "city": "incheon",
+      "area": "incheon-port",
+      "note": "按资料里的景点顺序听。月尾岛与中国城之间以交通说明为准。",
+      "ids": ["incheon-chinatown", "jajangmyeon-museum", "incheon-jayu-park", "open-port", "sinpo-market", "wolmido"]
+    }
+  ]
+}

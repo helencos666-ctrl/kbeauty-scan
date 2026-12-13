@@ -288,6 +288,14 @@ body.is-home .disclaimer{display:none}
 .cats a.cat-dazi i::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#FF2442;box-shadow:0 0 0 2px #fff}
 /* /feature:dazi */
 
+/* B3. AI 语音导游入口（不改三件套和吃喝玩乐宫格） */
+.vg-entry{display:flex;align-items:center;gap:12px;margin:2px 16px 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#146E68,#3D8F88);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(20,110,104,.22)}
+.vg-entry .vg-ico{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.vg-entry .vg-tx{flex:1;min-width:0}
+.vg-entry b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.vg-entry .vg-tx span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:#E6F3F1}
+.vg-entry em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 10px}
+
 /* C. 广告轮播 */
 .ads{margin:0 16px 12px}
 .ads-viewport{position:relative;overflow:hidden;border-radius:16px;background:#EAF6F4;height:0;padding-bottom:38%;touch-action:pan-y}
@@ -443,6 +451,11 @@ body.is-home .disclaimer{display:none}
       </div>
     </div>
 
+    <a class="vg-entry" href="/voice-guide">
+      <span class="vg-ico" aria-hidden="true">🎧</span>
+      <span class="vg-tx"><b>AI 语音导游</b><span>戴上蓝牙耳机，边走边听中文讲解</span></span>
+      <em>开始</em>
+    </a>
 
     <!-- B2. 今日旅韩速报：天气/汇率自动更新，活动与贴士按日期轮换（/api/daily-brief） -->
     <section class="brief" id="briefBlk" hidden>
@@ -571,6 +584,7 @@ body.is-home .disclaimer{display:none}
       <div id="qres" hidden></div>
     </div>
     <div class="grp"><h3>常用工具</h3><div class="ml">
+      <a href="/voice-guide" data-k="语音导游 耳机 讲解 导览 听 蓝牙 韩语 景点讲解"><i>🎧</i>AI 语音导游</a>
       <a href="/?tab=sub" data-go="sub" data-k="地铁 路线 换乘 站牌 公交 巴士 导航 subway bus"><i>🚇</i>地铁·公交路线</a>
       <a href="/?tab=card" data-go="card" data-k="翻译 沟通卡 韩语 说话 语音"><i>💬</i>中韩翻译</a>
       <a href="/?tab=ph" data-go="ph" data-k="常用句 韩语 明洞 朗读"><i>🗣️</i>常用韩语</a>
