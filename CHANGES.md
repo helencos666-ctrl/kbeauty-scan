@@ -1,3 +1,11 @@
+## 2026-12-14 首尔（江南·瑞草）内容日更：地点实景照片、补照片与官方帖
+
+- static/attractions.json 新增 6 条江南一带地点：国技院（국기원，landmark，江南区驿三洞）、大母山（대모산，nature，江南区开浦洞·逸院洞）、K-Star Road 韩流明星街（K-스타로드，landmark，狎鸥亭·清潭）、蚕院汉江公园（잠원한강공원，nature，瑞草区蚕院洞，新沙·狎鸥亭江边）、三光岛（세빛섬，landmark，盘浦汉江公园）、韩国国立中央图书馆（국립중앙도서관，hidden，瑞草区盘浦）。按国技院官网、VisitKorea、Visit Gangnam、未来汉江本部、国立中央图书馆官网核对地址、开放时间、交通与费用，文字为自写，6 条均带 source_url 与 source_note。
+- 新增 10 张实景照片（6 个新条目）；另给 3 个原来没有照片的江南一带已有条目补 6 张：奉恩寺（bongeunsa）2、COEX星空图书馆（starfield-library）2、盘浦汉江公园（banpo-hangang）2。均为 Wikimedia Commons 自由授权（CC0、CC BY 4.0、CC BY-SA 2.0、CC BY-SA 3.0、CC BY-SA 4.0）；长边 ≤1280px、JPEG <300KiB，沿用 photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食、咖啡与酒店：Commons 上江南一带餐厅、咖啡店缺少能核实当前营业状态的自由授权店面照，按规则跳过；food.json、shopping-stores.json 未改动；无酒店数据文件。江南观光信息中心的 Commons 图片实为人物照，未用、未加该条目。
+- scripts/gen_official_daily_images.py 新增两张 12-14 卡片（江南年末一日线、国立中央图书馆使用要点），新增配色「淡紫→薰衣草 + 深紫」与「薄荷→浅绿 + 深墨绿」，原有 52 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-14 两条官方帖：年末江南一日线与错峰（board: daily）、留学生用国立中央图书馆与签证手续走官方渠道（board: study）。
+
 ## 2026-12-13 首尔（弘大·麻浦）内容日更：地点实景照片、补照片与官方帖
 
 - static/attractions.json 新增 6 条麻浦区地点：首尔世界杯体育场（서울월드컵경기장，landmark，城山洞）、和平公园（평화의공원，nature，世界杯公园）、难芝汉江公园（난지한강공원，nature，上岩洞）、晚霞公园（노을공원，nature，世界杯公园）、韩国电影博物馆（한국영화박물관／한국영상자료원，hidden，上岩洞 DMC）、西江大学（서강대학교，hidden，新水洞）。地点按 VisitKorea、首尔市「서울의 공원」、未来汉江本部、韩国映像资料院、西江大学韩国语教育院页面核对，文字为自写。

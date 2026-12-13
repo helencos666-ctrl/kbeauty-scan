@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -370,7 +370,13 @@
         "图书馆免费进入，但请保持安静，不要占用读者座位拍照太久。",
         "周末人多，想拍到较空的画面可工作日早上到。"
       ],
-      "station": "봉은사역"
+      "station": "봉은사역",
+      "cover": "/static/attraction-photos/starfield-library-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/starfield-library-cover.jpg",
+        "/static/attraction-photos/starfield-library-shelves.jpg"
+      ],
+      "photo_credit": "照片：Dr. Thomas Liptak / Wikimedia Commons / CC BY-SA 4.0；Striker9498 / Wikimedia Commons / CC0"
     },
     {
       "id": "national-museum",
@@ -436,7 +442,13 @@
         "寺院免费进入，早晚课期间请勿打扰。",
         "从寺庙走到COEX只需几分钟，适合作为江南行程的起点。"
       ],
-      "station": "봉은사역"
+      "station": "봉은사역",
+      "cover": "/static/attraction-photos/bongeunsa-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bongeunsa-cover.jpg",
+        "/static/attraction-photos/bongeunsa-hall.jpg"
+      ],
+      "photo_credit": "照片：kallerna / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "namdaemun",
@@ -605,7 +617,13 @@
         "喷泉是否开启、几点表演以当日公园或市政公告为准，雨天可能取消。",
         "江边没有太多遮蔽，夏天注意防晒，晚上蚊虫也可能较多。"
       ],
-      "station": "동작역"
+      "station": "동작역",
+      "cover": "/static/attraction-photos/banpo-hangang-fountain-night.jpg",
+      "photos": [
+        "/static/attraction-photos/banpo-hangang-fountain-night.jpg",
+        "/static/attraction-photos/banpo-hangang-fountain.jpg"
+      ],
+      "photo_credit": "照片：Wvdp / Wikimedia Commons / CC0；Cookinu / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "seoul-forest",
@@ -5523,6 +5541,178 @@
       "photo_credit": "照片：알로스 / Wikimedia Commons / CC0",
       "source_url": "https://klec.sogang.ac.kr/?lang=eng/",
       "source_note": "查阅 2026-12-13。西江大学韩国语教育院官网列出：一般目的课程上午班 KGP200、下午班 KAP200、晚间课程，以及暑期短期课程；教材《Sogang Korean》系列。韩文维基「서강대학교」写：1960-04-18 由耶稣会创办，校园位于麻浦区新水洞（大兴洞）。"
+    },
+    {
+      "id": "kukkiwon",
+      "name_zh": "国技院（世界跆拳道总部）",
+      "name_ko": "국기원 (세계태권도본부)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 驿三洞",
+      "category": "landmark",
+      "desc": "1972 年建成的跆拳道总部，负责全世界跆拳道段位、品位的审核和证书发放，也培训教练、举办赛事。建筑是传统瓦顶样式，坐落在江南站和驿三站之间的小坡上。院内有展示跆拳道历史资料的纪念馆，平日可以免费参观；门前的国技院路一带还有江南区设置的跆拳道动作造型雕塑，晚上会亮灯。练过跆拳道或带孩子来的游客，顺路来看看很合适。",
+      "transport": "地铁2号线江南站（강남역）12号出口或驿三站（역삼역）4号出口，步行约 10 分钟；9号线新论岘站（신논현역）4、5号出口也可步行前往。",
+      "tips": [
+        "周末和公休日不开放，只能平日去。",
+        "有段位审核或赛事时人多，参观纪念馆按工作人员指引走。",
+        "中午 11:30–13:00 纪念馆午休，建议上午早点或下午去。"
+      ],
+      "station": "강남역",
+      "hours": "周一至周四 09:00–18:30，周五 09:00–16:00；纪念馆 09:00–17:30（11:30–13:00 午休）；周末、公休日休息。",
+      "fee": "免费",
+      "address": "서울 강남구 테헤란로7길 32 (역삼동)",
+      "map_query": "국기원",
+      "cover": "/static/attraction-photos/kukkiwon-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/kukkiwon-cover.jpg",
+        "/static/attraction-photos/kukkiwon-aerial.jpg"
+      ],
+      "photo_credit": "照片：LucaPagani7 / Wikimedia Commons / CC0；Seoul Institute / Wikimedia Commons / CC BY 4.0",
+      "source_url": "https://kukkiwon.or.kr/base/contents/view?contentsNo=44&menuLevel=2&menuNo=78",
+      "source_note": "查阅 2026-12-14。国技院官网「오시는 길」写：테헤란로7길 32；运营 周一至周四 09:00–18:30、周五 09:00–16:00，周末及公休日休息；2号线江南站 12 号、驿三站 4 号出口，9号线新论岘站 4、5 号出口。VisitKorea 中文页写：1972 年成立；纪念馆 09:00–17:30（午休 11:30–13:00）；免费。江南区《강남라이프》介绍国技院路跆拳道主题街与 LED 雕塑。"
+    },
+    {
+      "id": "daemosan",
+      "name_zh": "大母山",
+      "name_ko": "대모산",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 开浦洞·逸院洞",
+      "category": "nature",
+      "desc": "江南区南边一座海拔约 293 米的低山，比南山还略高一点。传说因山形像坐着的老奶奶，早年叫「할미산」，朝鲜太宗的献陵建在山南后改名大母山。山路坡度平缓，有沿山脊的登山路和绕山的环山步道，2021 年还修了坡度更低的无障碍步道。山顶可以望到江南一带的楼群和汉江方向，是当地人周末爬山、散步的地方，也可以接着走到旁边的九龙山。",
+      "transport": "地铁水仁·盆唐线大母山入口站（대모산입구역）或3号线、水仁·盆唐线水西站（수서역），出站后按「대모산」指示牌走到登山口；从水西站一侧到山顶单程约 3 公里。",
+      "tips": [
+        "冬天台阶和背阴处可能结冰，穿防滑的运动鞋或登山鞋。",
+        "山上没有商店，带水和保暖外套，天黑前下山。",
+        "周末上午登山的人多，走窄路时靠右，注意让行。"
+      ],
+      "station": "대모산입구역",
+      "hours": "全天可进入（夜间不建议登山）",
+      "fee": "免费",
+      "address": "서울 강남구 개포동·일원동 일대 (대모산)",
+      "map_query": "대모산",
+      "cover": "/static/attraction-photos/daemosan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/daemosan-cover.jpg"
+      ],
+      "photo_credit": "照片：Sadopaul / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://visitgangnam.net/en/places/daemosan-mountain-trail",
+      "source_note": "查阅 2026-12-14。Visit Gangnam「Daemosan Mountain Trail」写：海拔 293m，原称할미산，太宗献陵建成后赐名大母山；有山脊路与环山路、石塔与观景台；2021 年修建低坡度无障碍步道「자락길」。斗山百科与首尔市「내 손안에 서울」写：位于江南区开浦洞、逸院洞一带，常从水西站（大母山入口）出发，到山顶约 3km。"
+    },
+    {
+      "id": "k-star-road",
+      "name_zh": "K-Star Road 韩流明星街",
+      "name_ko": "K-스타로드",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 狎鸥亭·清潭",
+      "category": "landmark",
+      "desc": "从狎鸥亭罗德奥站往清潭十字路口方向、约 1 公里长的韩流主题街，2014 年由江南区设立。沿路摆着一排名为「江南Dol（GangnamDol）」的熊造型大玩偶雕塑，每只都按不同 K-pop 组合的形象设计，人行道上还铺着 K-STAR ROAD 的标识。附近有好几家娱乐公司和不少咖啡馆、品牌店，粉丝常来打卡合影，顺路可以逛狎鸥亭罗德奥街和清潭洞名品街。",
+      "transport": "地铁水仁·盆唐线狎鸥亭罗德奥站（압구정로데오역）2号出口出来就是起点，往清潭方向沿路步行。",
+      "tips": [
+        "雕塑放在人行道上，合影时别挡住行人和店门口。",
+        "雕塑和合作团体会不定期更换或调整位置，现场看到的可能和网上旧图不同。",
+        "这一带是住宅与商业混合区，晚上请保持安静。"
+      ],
+      "station": "압구정로데오역",
+      "hours": "街道全天开放",
+      "fee": "免费",
+      "address": "서울 강남구 압구정로 일대 (압구정로데오역~청담사거리)",
+      "map_query": "K스타로드",
+      "cover": "/static/attraction-photos/k-star-road-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/k-star-road-cover.jpg"
+      ],
+      "photo_credit": "照片：Matt Kieffer / Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://visitgangnam.net/en/places/k-star-road-hallyu-flowing-through-the-streets",
+      "source_note": "查阅 2026-12-14。Visit Gangnam「K-Star Road」写：从狎鸥亭罗德奥站到清潭十字路口、长约 1km 的主题街，2014 年设立。Korea360 等指南写：从狎鸥亭罗德奥站 2 号出口开始，沿路有 GangnamDol 偶像熊雕塑。照片为 2019-04 拍摄的人行道 K-STAR ROAD 标识。"
+    },
+    {
+      "id": "jamwon-hangang-park",
+      "name_zh": "蚕院汉江公园",
+      "name_ko": "잠원한강공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 蚕院洞（新沙·狎鸥亭江边）",
+      "category": "nature",
+      "desc": "新沙洞、狎鸥亭一带走路就能到的汉江公园，沿江南岸从永东大桥延伸到盘浦大桥（潜水桥）上游，长约 5.4 公里。江边是一整条自行车道和步道，还有足球场、篮球场、网球场和儿童游乐场，天气好时适合骑车或傍晚散步看江景。逛完林荫道（가로수길）或狎鸥亭，从新沙站走过来就能吹吹江风；顺着江往下游走，就是盘浦汉江公园和三光岛（세빛섬）。",
+      "transport": "地铁3号线新沙站（신사역）5、6号出口步行约 1 公里（经蚕院通道或汉南新村咖啡厅电梯下到江边）；或3号线狎鸥亭站（압구정역）1号出口步行约 800 米。",
+      "tips": [
+        "园内的蚕院游泳池正在整修，官方公告 2028 年以后才重新开放，夏天想游泳去纛岛或汝矣岛的游泳池。",
+        "冬天江边风很大，带帽子手套；自行车道上散步注意避让骑车的人。",
+        "吃的喝的可以在江边便利店买，垃圾请带走或丢到指定位置。"
+      ],
+      "station": "신사역",
+      "hours": "公园全天开放；体育设施按各自时间运营。",
+      "fee": "免费（停车与体育设施另计）",
+      "address": "서울 서초구 잠원로 221-124 (잠원동)",
+      "map_query": "잠원한강공원",
+      "cover": "/static/attraction-photos/jamwon-hangang-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jamwon-hangang-park-cover.jpg",
+        "/static/attraction-photos/jamwon-hangang-park-riverside.jpg"
+      ],
+      "photo_credit": "照片：Aspere / Wikimedia Commons / CC0",
+      "source_url": "https://hangang.seoul.go.kr/www/contents/657.do?mid=454",
+      "source_note": "查阅 2026-12-14。未来汉江本部「잠원한강공원 소개」写：位于永东大桥至盘浦大桥之间南岸，长 5.4km、474,213㎡；有体育设施、自行车道、儿童游乐场；地址 잠원로 221-124。「오시는길」页：新沙站 5 号出口约 1,000m、狎鸥亭站 1 号出口约 800m。设施页写蚕院游泳池因整修 2026 年不开放、2028 年以后开放。照片为 2024-12-30 冬季实景。"
+    },
+    {
+      "id": "some-sevit",
+      "name_zh": "三光岛（Some Sevit）",
+      "name_ko": "세빛섬",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦（盘浦汉江公园）",
+      "category": "landmark",
+      "desc": "漂在汉江上的一组建筑，位于盘浦大桥南端下游，由三座浮在水面上的「岛」——가빛、채빛、솔빛，加上有大屏幕的户外舞台예빛组成。岛上有咖啡馆、餐厅、自助餐和婚宴会场，外部观景空间可以免费走走。晚上建筑外墙亮灯，和旁边的盘浦大桥一起是看汉江夜景的热门地点；春天、冬天会办季节性灯光活动。",
+      "transport": "地铁3、7、9号线高速巴士客运站站（고속터미널역）8-1号出口，步行约 650 米（约 15 分钟），经潜水桥北侧地下通道到江边。",
+      "tips": [
+        "各餐厅、咖啡馆营业时间不同，有的周一休息，想吃饭先查好。",
+        "盘浦大桥月光彩虹喷泉只在每年春到秋季的固定时段开放，冬天一般不喷，以公园公告为准。",
+        "江边晚上风大，冬天看夜景多穿一点。"
+      ],
+      "station": "고속터미널역",
+      "hours": "整体约 11:00–22:00（各店不同）；外部观景空间可免费参观。",
+      "fee": "免费入场；餐饮与游船等另计",
+      "address": "서울 서초구 올림픽대로 2085-14 (반포동)",
+      "map_query": "세빛섬",
+      "cover": "/static/attraction-photos/some-sevit-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/some-sevit-cover.jpg"
+      ],
+      "photo_credit": "照片：Republic of Korea（韩国文化体育观光部）/ Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://hangang.seoul.go.kr/www/contents/804.do?mid=622",
+      "source_note": "查阅 2026-12-14。未来汉江本部「세빛섬 소개」写：位于盘浦汉江公园、盘浦大桥南端下游；由채빛섬、가빛섬、솔빛섬与户外舞台예빛섬组成；每天 11:00–22:00（各店不同），外部观景空间可免费参观；地址 올림픽대로 2085-14；高速巴士客运站站 8-1 号出口约 650m、步行约 15 分钟。官方宣传用语未沿用。"
+    },
+    {
+      "id": "national-library-of-korea",
+      "name_zh": "韩国国立中央图书馆",
+      "name_ko": "국립중앙도서관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦",
+      "category": "hidden",
+      "desc": "韩国的国家图书馆，1945 年开馆，收藏和保存韩国出版的各类图书、报刊和古籍。年满 16 岁、带身份证件就可以办理当日或定期使用证，进去查阅资料、看杂志报纸；藏书只能在馆内阅读，不能外借，也没有让人带自己书自习的普通阅览室。写论文、查韩国资料的留学生，或想安静看书的人可以来这里，地下还有书咖和便利店。",
+      "transport": "地铁2号线瑞草站（서초역）或3、7、9号线高速巴士客运站站（고속터미널역），出站后步行约 15–20 分钟。",
+      "tips": [
+        "初次去带护照或外国人登录证，先在官网注册会员，到 1 楼办使用证会更快。",
+        "每月第二、第四个周一和公休日闭馆（公休日遇周日照常开），出发前看官网休馆日公告。",
+        "除笔记本电脑、笔等，其他个人物品和自己的书要先放进储物柜。"
+      ],
+      "station": "서초역",
+      "hours": "资料室每天 09:00–18:00，周三延长到 21:00；每月第二、第四个周一及公休日（周日除外）闭馆。",
+      "fee": "免费",
+      "address": "서울 서초구 반포대로 201 (반포동)",
+      "map_query": "국립중앙도서관",
+      "cover": "/static/attraction-photos/national-library-of-korea-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/national-library-of-korea-cover.jpg",
+        "/static/attraction-photos/national-library-of-korea-front.jpg",
+        "/static/attraction-photos/national-library-of-korea-lobby.jpg"
+      ],
+      "photo_credit": "照片：Jinnanman / Wikimedia Commons / CC BY-SA 3.0；Christian Bolz / Wikimedia Commons / CC BY-SA 4.0；국립중앙도서관 / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://nl.go.kr/NL/contents/N40101000000.do",
+      "source_note": "查阅 2026-12-14。国立中央图书馆「이용시간」页写：资料室 周一至周日 09:00–18:00，周三夜间至 21:00；每月第二、第四个周一与公休日（周日除外）闭馆；使用对象为年满 16 岁者。「자주하는 질문」写：藏书仅限馆内阅读、不外借，不设带个人书自习的一般阅览室；首次使用需带身份证到 1 楼办理使用证。地址 반포대로 201。"
     }
   ]
 }
