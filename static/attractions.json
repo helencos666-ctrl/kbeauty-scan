@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -998,7 +998,13 @@
       "tips": [
         "必须走国立公园指定路线，出发前查看管制、关门时间和天气，顶峰路段常需提前考虑体力。",
         "山区气温明显低于海边，即使夏天也要带防风外套和足够的水。"
-      ]
+      ],
+      "cover": "/static/attraction-photos/hallasan-sunrise.jpg",
+      "photos": [
+        "/static/attraction-photos/hallasan-sunrise.jpg",
+        "/static/attraction-photos/hallasan-eorimok-trail.jpg"
+      ],
+      "photo_credit": "照片：제주영상문화산업진흥원 / Wikimedia Commons / KOGL Type 1（韩国公共著作物许可第 1 类）；Basile Morin / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "seongsan",
@@ -1014,7 +1020,13 @@
         "上台阶有一定运动量，预留时间看日出的人很多，风大时更明显。",
         "可与牛岛、涉地可支安排在岛东同一天，但不要排太满。"
       ],
-      "fee": "通常需购入场券，金额以现场公示为准。"
+      "fee": "通常需购入场券，金额以现场公示为准。",
+      "cover": "/static/attraction-photos/seongsan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seongsan-cover.jpg",
+        "/static/attraction-photos/seongsan-meadow.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0；Teemeah / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "seopjikoji",
@@ -1029,7 +1041,13 @@
       "tips": [
         "海岸风大，注意抓牢帽子和随身物品。",
         "部分园内设施或停车可能另行管理，步行沿海的公共路段以标识为准。"
-      ]
+      ],
+      "cover": "/static/attraction-photos/seopjikoji-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seopjikoji-cover.jpg",
+        "/static/attraction-photos/seopjikoji-coast.jpg"
+      ],
+      "photo_credit": "照片：Engin Cukuroglu / Wikimedia Commons / CC BY-SA 4.0；Lcarrion88 / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "udo",
@@ -1125,7 +1143,13 @@
       "tips": [
         "夏季请在安全区域内戏水，留意潮汐和防紫外线。",
         "附近还有翰林一带的海岸，不必一天排太多收费园区。"
-      ]
+      ],
+      "cover": "/static/attraction-photos/hyeopjae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hyeopjae-cover.jpg",
+        "/static/attraction-photos/hyeopjae-aerial.jpg"
+      ],
+      "photo_credit": "照片：Lcarrion88 / Wikimedia Commons / CC BY-SA 4.0；Naturehead / Wikimedia Commons / CC BY-SA 3.0"
     },
     {
       "id": "hamdeok",
@@ -5713,6 +5737,200 @@
       "photo_credit": "照片：Jinnanman / Wikimedia Commons / CC BY-SA 3.0；Christian Bolz / Wikimedia Commons / CC BY-SA 4.0；국립중앙도서관 / Wikimedia Commons / CC BY-SA 3.0",
       "source_url": "https://nl.go.kr/NL/contents/N40101000000.do",
       "source_note": "查阅 2026-12-14。国立中央图书馆「이용시간」页写：资料室 周一至周日 09:00–18:00，周三夜间至 21:00；每月第二、第四个周一与公休日（周日除外）闭馆；使用对象为年满 16 岁者。「자주하는 질문」写：藏书仅限馆内阅读、不外借，不设带个人书自习的一般阅览室；首次使用需带身份证到 1 楼办理使用证。地址 반포대로 201。"
+    },
+    {
+      "id": "jeju-national-museum",
+      "name_zh": "国立济州博物馆",
+      "name_ko": "국립제주박물관",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 建入洞（沙罗峰附近）",
+      "category": "landmark",
+      "desc": "2001 年开馆的国立博物馆，按时间顺序介绍济州从史前、耽罗国到高丽、朝鲜时代的历史，展出岛上各处遗址出土的文物，还有复原古代村落的大型模型。院子里摆着童子石等石像，另有儿童博物馆和图书室。常设展免费，下雨或刮大风、海边行程去不了的时候，在济州市区就能安排半天。",
+      "transport": "岛内无地铁。从济州市区（东门市场、济州港一带）乘市内公交或出租车约 10 分钟；离济州机场车程约 20 分钟。",
+      "tips": [
+        "每周一休馆（周一遇公休日顺延到次日），1 月 1 日和春节、中秋当天也闭馆。",
+        "常设展免费，部分特别展另收费。",
+        "馆内禁止使用闪光灯和三脚架，饮料零食不能带进展厅。"
+      ],
+      "hours": "周二至周日 09:00–18:00（17:30 停止入场），开放时间可能按季节调整，以官网为准。",
+      "fee": "常设展免费（收费特别展除外）",
+      "address": "제주특별자치도 제주시 일주동로 17 (건입동)",
+      "map_query": "국립제주박물관",
+      "cover": "/static/attraction-photos/jeju-national-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-national-museum-cover.jpg",
+        "/static/attraction-photos/jeju-national-museum-hall.jpg"
+      ],
+      "photo_credit": "照片：Republic of Korea（韩国文化体育观光部 / KOREA.NET）/ Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=ebfee039-8a41-465b-a807-67336db2a259",
+      "source_note": "查阅 2026-12-15。VisitKorea 无障碍旅游页（修改 2025-11-05）写：2001-06-15 开馆的考古·历史博物馆，展出史前至朝鲜时代济州遗物；地址 일주동로 17 (건입동)；每周一、1 月 1 日、春节与中秋当天休馆；09:00–18:00（17:30 停止入场）；免费（收费特别展除外）。VisitKorea 英文页另列周末延长开放时段与儿童博物馆、图书室等设施。照片为 2014-11-29 拍摄的正门与展厅村落模型。"
+    },
+    {
+      "id": "geomunoreum",
+      "name_zh": "拒文岳（世界自然遗产中心）",
+      "name_ko": "거문오름 (세계자연유산센터)",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 朝天邑 善屹里",
+      "category": "nature",
+      "desc": "济州火山岛与熔岩洞窟群世界自然遗产的组成部分，是万丈窟等熔岩洞的「源头」火山丘，林子茂密、颜色发暗，因此得名。平时必须提前预约，由解说员带队在指定路线上走：山顶路线约 2.1 公里（约 1 小时），火山口路线约 5 公里（约 2 小时 30 分），全程约 6.7 公里（约 3 小时 30 分）。登山口旁的济州世界自然遗产中心有展示济州火山地质的展厅，可以一起参观。",
+      "transport": "从济州市乘往城山、旧左方向的东部线公交到善屹二里一带下车，再步行约 20 分钟到探访咨询处；自驾或出租车导航「거문오름 탐방안내소」。",
+      "tips": [
+        "每周二是「自然休息日」不开放，春节、中秋和天气恶劣时也会全面管制。",
+        "预约从探访前一个月 1 日 09:00 开放到前一天 17:00，先到先得；当天只接受剩余名额的现场登记。",
+        "禁穿拖鞋、高跟鞋，不能带食物（糖果、巧克力除外）、宠物、雨伞和登山杖；路上没有厕所，出发前先解决。"
+      ],
+      "hours": "探访出发 09:00–14:00，每 30 分钟一批（13:30、14:00 场不走全程路线）；每周二休息。",
+      "fee": "以探访咨询处现场公示为准",
+      "address": "제주특별자치도 제주시 조천읍 선교로 569-36",
+      "map_query": "거문오름 탐방안내소",
+      "cover": "/static/attraction-photos/geomunoreum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/geomunoreum-cover.jpg",
+        "/static/attraction-photos/geomunoreum-heritage-center.jpg"
+      ],
+      "photo_credit": "照片：강동희 / Wikimedia Commons / 公有领域（Public domain）；Republic of Korea（韩国文化体育观光部）/ Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://www.jeju.go.kr/wnhcenter/black/visit.htm",
+      "source_note": "查阅 2026-12-15。济州世界自然遗产中心「탐방안내」写：位置 선교로 569-36；探访出发 09:00–14:00、每 30 分钟一批，每天 11 次、每次限 50 人；每周二自然休息日、春节中秋不开放，恶劣天气全面管制；电话及网上预约为探访前一个月 1 日 09:00 至前一天 17:00；禁止拖鞋高跟鞋、食物（应急糖果巧克力除外）、宠物，途中无厕所；山顶 2.1km（约 1 小时）、火山口 5.0km（约 2 小时 30 分）、全程 6.7km（约 3 小时 30 分）。「탐방예약」页写 13:30、14:00 不走全程与自由探访。"
+    },
+    {
+      "id": "jeju-folklore-museum",
+      "name_zh": "济州特别自治道民俗自然史博物馆",
+      "name_ko": "제주특별자치도민속자연사박물관",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 一徒二洞（三姓穴旁）",
+      "category": "hidden",
+      "desc": "1984 年开馆的公立博物馆，把济州的民俗和自然放在一起介绍：自然史展厅有济州形成过程、各种火山岩、汉拿山植物垂直分布和大型鲸鱼骨骼标本；民俗展厅用实物和人偶还原海女、渔农生活和济州传统民居。户外有石磨、童子石等石器展示。紧挨三姓穴，适合在济州市区安排一两个小时。",
+      "transport": "岛内无地铁。从济州市区乘公交到三姓穴、民俗自然史博物馆一带下车；离东门市场和济州机场都是十几分钟车程。",
+      "tips": [
+        "每周一休馆（周一遇公休日或补休日，顺延到下一个非公休日），1 月 1 日、春节、中秋和每年两次熏蒸消毒期间也闭馆。",
+        "每天 10:00、11:00、13:00、14:00、15:00、16:00 有定时讲解，只提供韩语。",
+        "可以和隔壁的三姓穴一起逛。"
+      ],
+      "hours": "09:00–18:00（售票 09:00–17:30）；每周一休馆。",
+      "fee": "成人 2,000 韩元、青少年 1,000 韩元；12 岁以下儿童免费（以现场公示为准）",
+      "address": "제주특별자치도 제주시 삼성로 40 (일도이동)",
+      "map_query": "제주특별자치도민속자연사박물관",
+      "cover": "/static/attraction-photos/jeju-folklore-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-folklore-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：-제주농in- / Wikimedia Commons / CC BY 3.0",
+      "source_url": "https://www.jeju.go.kr/museum/guidance.htm",
+      "source_note": "查阅 2026-12-15。博物馆官网「관람안내」与「자주하는질문」写：09:00–18:00、售票 09:00–17:30；1 月 1 日、春节、中秋、每周一（遇公休日/补休日顺延）、上下半年熏蒸消毒期间休馆；岛外个人成人 2,000 韩元、青少年 1,000 韩元，12 岁以下免费；定时讲解每天 6 次、仅韩语；不需预约。韩国博物馆协会页：1984 年开馆，地址 삼성로 40（일도이동）。济州道厅介绍页：自然史展厅、民俗展厅、户外石物展示等。照片为 2023-06 拍摄的入口。"
+    },
+    {
+      "id": "jungmun-saekdal-beach",
+      "name_zh": "中文穑达海水浴场",
+      "name_ko": "중문색달해수욕장",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 穑达洞（中文旅游区）",
+      "category": "nature",
+      "desc": "在中文旅游区下方的一片弯月形沙滩，长约 560 米，背后是悬崖和酒店区，海边有棕榈树，风景很有南国感。这里浪比较大，夏天常有人冲浪、玩水上运动；冬天来不能下水，可以沿着沙滩和上面的步道看海、拍照。济州偶来 8 号路线经过这一带，和天帝渊瀑布、中文柱状节理带离得不远，可以排在同一天。",
+      "transport": "岛内无地铁。从济州机场乘往中文旅游区方向的机场巴士，或从西归浦市区乘公交到中文旅游区一带，再步行下到海边。",
+      "tips": [
+        "浪大且有离岸流，非开放季节不要下水；开放期间也只在指定游泳区活动。",
+        "冬天海风很大，带防风外套，下沙滩的台阶注意防滑。",
+        "开放期间宠物不能进入指定游泳区，现场可能有限制，以管理人员指引为准。"
+      ],
+      "hours": "沙滩全天可进入；游泳仅限夏季开放期间的规定时间。",
+      "fee": "免费",
+      "address": "제주특별자치도 서귀포시 중문관광로72번길 100 일대 (색달동)",
+      "map_query": "중문색달해수욕장",
+      "cover": "/static/attraction-photos/jungmun-saekdal-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jungmun-saekdal-beach-cover.jpg",
+        "/static/attraction-photos/jungmun-saekdal-beach-dusk.jpg"
+      ],
+      "photo_credit": "照片：Jisoo-U / Wikimedia Commons / CC BY-SA 4.0；Giuseppe Milo / Wikimedia Commons / CC BY 2.0",
+      "source_url": "https://www.visitjeju.net/zh/detail/view?contentsid=CONT_000000000500604",
+      "source_note": "查阅 2026-12-15。Visit Jeju 中文页「中文穑达海水浴场」写：济州偶来 8 号路线经过；地址 中文旅游路 72 号街 100 号；开放期间指定游泳区禁止宠物入水。VisitKorea 无障碍旅游页（修改 2026-11-10）写：位于中文旅游区，与天帝渊瀑布、大浦柱状节理相连；弓形白沙滩长约 560 米，水上运动游客多。照片为 2016-06 沙滩与 2018-04 海岸礁石。"
+    },
+    {
+      "id": "gwakji-beach",
+      "name_zh": "郭支海水浴场（郭支果勿海边）",
+      "name_ko": "곽지해수욕장 (곽지과물해변)",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 涯月邑 郭支里",
+      "category": "nature",
+      "desc": "济州西北涯月一带的沙滩，长约 350 米、宽约 70 米，平均水深约 1.5 米、坡度平缓，夏天很受家庭和团体游客欢迎。沙滩一侧有用涌泉水做的露天淡水浴池「과물」。从这里往东是长约 1.2 公里的涯月汉潭海岸散步路，沿着黑色玄武岩海岸一直走到涯月港，路边就是涯月一带的咖啡馆，适合看海散步、找家店坐坐。",
+      "transport": "岛内无地铁。从济州市乘往翰林方向的西部线公交到郭支一带下车；从济州机场打车约 30 分钟。",
+      "tips": [
+        "冬天不能下水，可以走汉潭海岸散步路看海；风大时注意浪花打上步道。",
+        "露天淡水浴池多在夏季使用，其他季节以现场为准。",
+        "涯月一带咖啡馆周末人多、停车紧张，建议错开中午。"
+      ],
+      "hours": "沙滩全天可进入；游泳仅限夏季开放期间。",
+      "fee": "免费",
+      "address": "제주특별자치도 제주시 애월읍 곽지리 1565",
+      "map_query": "곽지해수욕장",
+      "cover": "/static/attraction-photos/gwakji-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwakji-beach-cover.jpg"
+      ],
+      "photo_credit": "照片：Jeong seolah / Wikimedia Commons / CC0",
+      "source_url": "https://www.korearank.com/tour/tour_detail.php?uid=29270",
+      "source_note": "查阅 2026-12-15。韩国观光公社数据（经 korearank 转载，更新 2026-11-04）写：地址 애월읍 곽지리 1565；入地便利、团体游客多；郭支里曾发现史前贝冢。Visit Jeju 数据（여기유 转载）写：沙滩长 350m、宽 70m，平均水深 1.5m，坡度 5–8 度。ontrip / VisitKorea 无障碍页写：汉潭海岸散步路（곽금올레길）从涯月港到郭支果勿海边，全长 1.2km。照片为 2022-07 夏季实景。"
+    },
+    {
+      "id": "jeju-folk-village",
+      "name_zh": "济州民俗村",
+      "name_ko": "제주민속촌",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 表善面（表善海边）",
+      "category": "landmark",
+      "desc": "再现 19 世纪济州生活的民俗村，把一百多栋济州传统民居迁建、修复在一起，分成山村、中山间村、渔村、巫俗信仰村和济州官衙等区域。草顶石墙的房子里摆着当年的生活用具和农渔具，还能看到济州黑猪，体验推石磨、投壶等民俗游戏。电视剧《大长今》曾在这里取景。紧挨表善海边，可以和表善海水浴场、城邑民俗村一起安排。",
+      "transport": "岛内无地铁。从济州市或西归浦乘往表善方向的公交到表善一带下车，再步行或打车前往。",
+      "tips": [
+        "冬季（10 月至次年 2 月）17:00 闭园，售票到闭园前 1 小时，下午别去太晚。",
+        "园区大、多为土路和石子路，穿好走的鞋。",
+        "门票价格不同渠道写法不一，以现场售票处公示为准。"
+      ],
+      "hours": "10 月–2 月 08:30–17:00；3 月 08:30–17:30；4 月–9 月 08:30–18:00（售票至闭园前 1 小时）；全年无休。",
+      "fee": "收费，以现场公示为准",
+      "address": "제주특별자치도 서귀포시 표선면 민속해안로 631-34",
+      "map_query": "제주민속촌",
+      "cover": "/static/attraction-photos/jeju-folk-village-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-folk-village-cover.jpg",
+        "/static/attraction-photos/jeju-folk-village-seaweed.jpg",
+        "/static/attraction-photos/jeju-folk-village-kitchen.jpg"
+      ],
+      "photo_credit": "照片：karendotcom127 / Wikimedia Commons / CC BY 2.0",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=95243",
+      "source_note": "查阅 2026-12-15。VisitKorea 繁体中文页「濟州民俗村」写：重现 19 世纪济州，100 多栋传统住宅修复迁建；有黑猪、民俗游戏与官衙刑罚体验、《大长今》迷你主题公园；地址 민속해안로 631-34；10/1–2/28 08:30–17:00、3 月 08:30–17:30、4/1–9/30 08:30–18:00，售票至闭园前 1 小时；全年无休；免费停车。韩国博物馆协会页列出山村、中山间村、渔村、土俗信仰村、济州官衙等分区。两处票价不一致，未写具体金额。照片为 2007-04 拍摄的院落、晒海带与灶间。"
+    },
+    {
+      "id": "gimnyeong-maze-park",
+      "name_zh": "金宁迷路公园",
+      "name_ko": "김녕미로공원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 旧左邑 金宁（万丈窟附近）",
+      "category": "hidden",
+      "desc": "位于万丈窟和金宁蛇窟之间的树墙迷宫公园，由在济州大学任教的美国学者 Dustin 教授和英国迷宫设计师合作设计，1995 年开始对外开放。约 3 米高的莱兰柏常绿树墙一年四季都是绿色，地面铺着济州火山渣「송이」，走到终点可以敲钟。园里还住着几十只猫，很受带孩子的家庭欢迎。参观万丈窟时可以顺路来玩一小时左右。",
+      "transport": "岛内无地铁。从济州市乘往城山方向的东部线公交到金宁一带，再换乘或打车前往；离万丈窟车程只有几分钟。",
+      "tips": [
+        "入场截止时间按季节变化，冬天下午建议 16:00 前到。",
+        "园里的猫请别随便喂食和抱起，按园方指引体验。",
+        "下雨后地面会有积水，穿防滑的鞋。"
+      ],
+      "hours": "约 09:00–17:50（入场一般截至 17:00，按季节调整）；全年无休。",
+      "fee": "收费，以现场公示为准",
+      "address": "제주특별자치도 제주시 구좌읍 만장굴길 122",
+      "map_query": "김녕미로공원",
+      "cover": "/static/attraction-photos/gimnyeong-maze-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gimnyeong-maze-park-cover.jpg"
+      ],
+      "photo_credit": "照片：골뱅이 / Wikimedia Commons（Panoramio）/ CC BY-SA 3.0",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500005",
+      "source_note": "查阅 2026-12-15。Visit Jeju「제주김녕미로공원」写：地址 만장굴길 122；09:00–17:50（基本 9 时–17 时，17:50 闭园，按季节不同）；莱兰柏树墙、地面火山渣송이；约 50 只猫；由美国 Dustin 教授构想。VisitKorea 无障碍页（修改 2026-11-10）写：位于万丈窟与金宁蛇窟之间，1983 年起与英国迷宫设计师 Adrian Fisher 合作设计，1987 年种树，1995 年开始运营；全年无休。票价各处不一致，未写具体金额；「首个迷宫公园」宣传语未沿用。"
     }
   ]
 }

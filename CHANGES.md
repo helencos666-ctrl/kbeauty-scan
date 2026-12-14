@@ -1,3 +1,11 @@
+## 2026-12-15 济州岛内容日更：地点实景照片、补照片与官方帖
+
+- static/attractions.json 新增 7 条济州地点：国立济州博物馆（국립제주박물관，landmark，济州市建入洞）、拒文岳（거문오름／世界自然遗产中心，nature，朝天邑善屹里）、济州特别自治道民俗自然史博物馆（제주특별자치도민속자연사박물관，hidden，济州市一徒二洞）、中文穑达海水浴场（중문색달해수욕장，nature，西归浦市穑达洞）、郭支海水浴场（곽지해수욕장，nature，涯月邑）、济州民俗村（제주민속촌，landmark，表善面）、金宁迷路公园（김녕미로공원，hidden，旧左邑）。按 VisitKorea、Visit Jeju、济州世界自然遗产中心、民俗自然史博物馆官网与韩国博物馆协会页面核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；票价各处不一致的写「以现场公示为准」，「首个」等宣传语未沿用。
+- 新增 12 张实景照片（7 个新条目）；另给 4 个原来没有照片的济州已有条目补 8 张：汉拿山（hallasan）2、城山日出峰（seongsan）2、涉地可支（seopjikoji）2、挟才海水浴场（hyeopjae）2。均为 Wikimedia Commons 上的公有领域、CC0、KOGL Type 1、CC BY 2.0、CC BY 3.0、CC BY-SA 2.0、CC BY-SA 3.0、CC BY-SA 4.0 图片；长边 ≤1280px、JPEG <300KiB，photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食、咖啡与酒店：Commons 上济州餐厅、咖啡店缺少能核实当前营业状态的自由授权店面照，按规则跳过；food.json、shopping-stores.json 未改动；无酒店数据文件。汉拿树木园只有一张夜间招牌照，不足以代表景点，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-15 卡片（济州冬季出行两件事、首尔冬季庆典逛法），新增配色「浅青→湖绿 + 深青」与「浅杏→淡珊瑚 + 酒红」，原有 54 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-15 两条官方帖：济州免签只限岛内与雨天大风改行程（board: daily）、首尔冬季庆典错峰逛法（board: daily）。
+
 ## 2026-12-14 首尔（江南·瑞草）内容日更：地点实景照片、补照片与官方帖
 
 - static/attractions.json 新增 6 条江南一带地点：国技院（국기원，landmark，江南区驿三洞）、大母山（대모산，nature，江南区开浦洞·逸院洞）、K-Star Road 韩流明星街（K-스타로드，landmark，狎鸥亭·清潭）、蚕院汉江公园（잠원한강공원，nature，瑞草区蚕院洞，新沙·狎鸥亭江边）、三光岛（세빛섬，landmark，盘浦汉江公园）、韩国国立中央图书馆（국립중앙도서관，hidden，瑞草区盘浦）。按国技院官网、VisitKorea、Visit Gangnam、未来汉江本部、国立中央图书馆官网核对地址、开放时间、交通与费用，文字为自写，6 条均带 source_url 与 source_note。
