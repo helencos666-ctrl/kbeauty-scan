@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -778,7 +778,13 @@
         "夏季游泳请只在救生员值守的划定水域，并注意当天海况旗。",
         "海边风大，傍晚较凉；贵重物品不要放在沙滩上离开。"
       ],
-      "station": "해운대역"
+      "station": "해운대역",
+      "cover": "/static/attraction-photos/haeundae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/haeundae-cover.jpg",
+        "/static/attraction-photos/haeundae-lct-dusk.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0；A Fun Couple / Wikimedia Commons / CC BY 2.0"
     },
     {
       "id": "gwangalli",
@@ -810,7 +816,13 @@
         "入口常有导览地图，先找观景台再往下走，少走回头路。",
         "不要进入住家或用无人机低飞，窄巷让路给当地人。"
       ],
-      "station": "토성역"
+      "station": "토성역",
+      "cover": "/static/attraction-photos/gamcheon-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gamcheon-cover.jpg",
+        "/static/attraction-photos/gamcheon-sunset.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon / Wikimedia Commons / CC0；Basile Morin / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "jagalchi",
@@ -826,7 +838,12 @@
         "先问清以斤还是以条计价，以及是否另收加工费。",
         "如果不吃海鲜，也可以只逛一楼再去旁边的国际市场。"
       ],
-      "station": "자갈치역"
+      "station": "자갈치역",
+      "cover": "/static/attraction-photos/jagalchi-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jagalchi-cover.jpg"
+      ],
+      "photo_credit": "照片：Mosbatho / Wikimedia Commons / CC BY 4.0"
     },
     {
       "id": "gukje-biff",
@@ -842,7 +859,13 @@
         "市场内部像迷宫，先记住靠近BIFF广场的出口方向。",
         "砍价要礼貌，先问价再决定；熟食注意座位和打包方式。"
       ],
-      "station": "남포역"
+      "station": "남포역",
+      "cover": "/static/attraction-photos/gukje-market-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gukje-market-cover.jpg",
+        "/static/attraction-photos/gukje-market-night.jpg"
+      ],
+      "photo_credit": "照片：Hankook12 / Wikimedia Commons / CC0；Ahmed / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "haedong-yonggungsa",
@@ -857,7 +880,13 @@
       "tips": [
         "台阶多且靠近海岸，穿防滑鞋，下雨或浪高时不要靠近护栏外侧。",
         "早上来人相对少；礼佛区域请勿喧哗。"
-      ]
+      ],
+      "cover": "/static/attraction-photos/haedong-yonggungsa-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/haedong-yonggungsa-cover.jpg",
+        "/static/attraction-photos/haedong-yonggungsa-path.jpg"
+      ],
+      "photo_credit": "照片：VaneTrz20 / Wikimedia Commons / CC0；Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "taejongdae",
@@ -872,7 +901,13 @@
       "tips": [
         "园区内有巡回观光车，是否收费以现场为准；步道本身通常可步行进入。",
         "悬崖边一定走标明的步道，不要翻越护栏拍照。"
-      ]
+      ],
+      "cover": "/static/attraction-photos/taejongdae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/taejongdae-cover.jpg",
+        "/static/attraction-photos/taejongdae-observatory.jpg"
+      ],
+      "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0；螺钉 / Wikimedia Commons / CC BY-SA 3.0"
     },
     {
       "id": "songdo-skywalk",
@@ -903,7 +938,13 @@
         "开放时间和是否需要等候以现场为准，恶劣天气可能暂停。",
         "周边还有沿海步道，不一定只走玻璃段。"
       ],
-      "station": "경성대부경대역"
+      "station": "경성대부경대역",
+      "cover": "/static/attraction-photos/oryukdo-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/oryukdo-cover.jpg",
+        "/static/attraction-photos/oryukdo-skywalk.jpg"
+      ],
+      "photo_credit": "照片：S099001 / Wikimedia Commons / CC BY-SA 4.0；Choi2451 / Wikimedia Commons / CC0"
     },
     {
       "id": "huinnyeoul",
@@ -950,7 +991,13 @@
         "从地铁站到山门还有一段路，预留时间，不要只按站名估计。",
         "山路有石阶，穿防滑鞋，雨天更要小心。"
       ],
-      "station": "범어사역"
+      "station": "범어사역",
+      "cover": "/static/attraction-photos/beomeosa-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/beomeosa-cover.jpg",
+        "/static/attraction-photos/beomeosa-path.jpg"
+      ],
+      "photo_credit": "照片：Basile Morin / Wikimedia Commons / CC BY-SA 4.0；Mobius6 / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "yongdusan",
@@ -5931,6 +5978,206 @@
       "photo_credit": "照片：골뱅이 / Wikimedia Commons（Panoramio）/ CC BY-SA 3.0",
       "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500005",
       "source_note": "查阅 2026-12-15。Visit Jeju「제주김녕미로공원」写：地址 만장굴길 122；09:00–17:50（基本 9 时–17 时，17:50 闭园，按季节不同）；莱兰柏树墙、地面火山渣송이；约 50 只猫；由美国 Dustin 教授构想。VisitKorea 无障碍页（修改 2026-11-10）写：位于万丈窟与金宁蛇窟之间，1983 年起与英国迷宫设计师 Adrian Fisher 合作设计，1987 年种树，1995 年开始运营；全年无休。票价各处不一致，未写具体金额；「首个迷宫公园」宣传语未沿用。"
+    },
+    {
+      "id": "sea-life-busan-aquarium",
+      "name_zh": "SEA LIFE 釜山水族馆",
+      "name_ko": "씨라이프 부산아쿠아리움",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 中洞（海云台海水浴场中段）",
+      "category": "landmark",
+      "desc": "就建在海云台沙滩边上，入口在地面，展区在地下一到三层，共 8 个主题展区，有海底隧道、鲨鱼区、魟鱼浅滩和海马区，还有乘透明船在鲨鱼池上方游览、VR 体验等收费项目。每天按时段安排喂食和讲解。冬天海边风大、下雨天不适合在沙滩久待的时候，可以把这里排进海云台半天行程，逛完出门就是海滩。",
+      "transport": "地铁 2 号线海云台站（해운대역）出站后往海边方向步行约 10 分钟，到沙滩中段即可看到入口。",
+      "tips": [
+        "官网和购票平台常有提前预订价，现场买票通常更贵，出发前先比较。",
+        "喂食和讲解场次每天不同，进馆先看场次表再安排路线。",
+        "馆内不能带食物和气球，宠物不能入内。"
+      ],
+      "station": "해운대역",
+      "hours": "周一至周五 10:00–19:00，周六日 10:00–20:00；闭馆前 1 小时停止入场，全年无休（以官网为准）。",
+      "fee": "收费，票价以官网和现场公示为准",
+      "address": "부산 해운대구 해운대해변로 266",
+      "map_query": "씨라이프 부산아쿠아리움",
+      "cover": "/static/attraction-photos/sea-life-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/sea-life-busan-cover.jpg",
+        "/static/attraction-photos/sea-life-busan-ray.jpg"
+      ],
+      "photo_credit": "照片：Ryan Bodenstein / Wikimedia Commons / CC BY 2.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=58140",
+      "source_note": "查阅 2026-12-16。VisitKorea 英文页写：地下 1–3 层、8 个展区，有鲨鱼透明船、VR 体验区；2014 年改造新增魟鱼海岸、海马幼儿园、Shark Walk；地址 해운대해변로 266；平日 10:00–19:00、周末 10:00–20:00，闭馆前 1 小时停止入场；全年无休。官网「운영 시간」页与此一致。票价各处不一致，未写具体金额。照片为 2015 年馆内魟鱼。"
+    },
+    {
+      "id": "nurimaru-apec-house",
+      "name_zh": "Nurimaru APEC 会议馆",
+      "name_ko": "누리마루 APEC하우스",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 佑洞（冬柏岛）",
+      "category": "landmark",
+      "desc": "2005 年 APEC 领导人会议的会场，建在冬柏岛海边的礁石上，屋顶仿照韩国传统亭子和冬柏岛的山脊线。馆内开放会议厅和纪念展区，可以看到当年会议的座位布置、各国领导人穿过的韩式长袍和晚宴模型。馆外平台正对广安大桥和海云台高楼，傍晚到夜里灯光亮起时适合拍照。从海云台沙滩西端沿冬柏岛环岛步道走过来，一圈散步加参观约一个半小时。",
+      "transport": "地铁 2 号线冬柏站（동백역）1 号出口步行约 15 分钟；也可从海云台海水浴场西端沿冬柏岛步道步行。",
+      "tips": [
+        "每月首个周一闭馆，如有国际会议或活动也可能临时不开放，出发前看官网公告。",
+        "周末和节假日周边停车位紧张，尽量坐地铁或公交。",
+        "环岛步道部分路段靠近礁石，风浪大时不要越过栏杆。"
+      ],
+      "station": "동백역",
+      "hours": "09:00–18:00（入场至 17:00）；每月首个周一闭馆。",
+      "fee": "免费",
+      "address": "부산 해운대구 동백로 116",
+      "map_query": "누리마루 APEC하우스",
+      "cover": "/static/attraction-photos/nurimaru-apec-house-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/nurimaru-apec-house-cover.jpg",
+        "/static/attraction-photos/nurimaru-apec-house-hall.jpg"
+      ],
+      "photo_credit": "照片：Mobius6 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.busan.go.kr/nurimaru/Design/sub0201.jsp",
+      "source_note": "查阅 2026-12-16。釜山市 Nurimaru 官网「관람안내」写：每天 09:00–18:00（入场 09:00–17:00），每月首个周一定期闭馆，免费；2 号线冬柏站 1 号出口、1003 路冬柏岛入口；2005-11-19 APEC 领导人会议举办地，展区有领导人长袍、晚宴模型等。VisitBusan 页写冬柏站 1 号出口步行 14 分钟、地址 동백로 116。官网自述的夸赞性评价未沿用。照片为 2020-05-22 拍摄的外观与会议厅。"
+    },
+    {
+      "id": "national-maritime-museum-korea",
+      "name_zh": "国立海洋博物馆",
+      "name_ko": "국립해양박물관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "影岛区 东三洞（影岛东岸海边）",
+      "category": "landmark",
+      "desc": "2012 年开馆的国立综合海洋博物馆，外形像一滴水，建在影岛东边海岸。馆内分 4 层：1 楼是海洋图书馆，2 楼有儿童博物馆和企划展，3 楼是海洋历史、渔村生活、船舶展区和带隧道的水族箱，4 楼讲海洋领土、海洋科学和海洋产业，另有 4D 影院。常设展免费，下雨天也能待上半天，顺路可以去附近的太宗台或白浅滩文化村。",
+      "transport": "没有直达地铁。可从地铁 1 号线南浦站一带乘往影岛东三洞方向的公交（如 17、186 路）到国立海洋博物馆站，约 30 分钟；从太宗台打车约 10 分钟。",
+      "tips": [
+        "每周一闭馆（周一遇公休日顺延到次日）。",
+        "4D 影院和部分特别展单独收费，儿童博物馆需要提前在官网预约。",
+        "展厅内禁止使用三脚架和闪光灯，馆内不能吃东西。"
+      ],
+      "hours": "周二至周五 09:00–18:00；周六、周日及公休日 09:00–19:00（夏季周六可能延长）；以官网为准。",
+      "fee": "常设展免费（4D 影院、收费特别展除外）",
+      "address": "부산 영도구 해양로301번길 45",
+      "map_query": "국립해양박물관",
+      "cover": "/static/attraction-photos/national-maritime-museum-aquarium.jpg",
+      "photos": [
+        "/static/attraction-photos/national-maritime-museum-aquarium.jpg",
+        "/static/attraction-photos/national-maritime-museum-library.jpg"
+      ],
+      "photo_credit": "照片：VN.NguyenDucDuy / Wikimedia Commons / CC BY-SA 4.0；이강철 / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=79080",
+      "source_note": "查阅 2026-12-16。VisitKorea 英文页写：外形仿水滴；1F 海洋图书馆与大讲堂、2F 企划展与儿童博物馆、3F 海洋历史/文化/生物/体验与水族馆、船舶、4F 海洋领土/科学/产业与 4D 影院；地址 해양로301번길 45；平日 09:00–18:00，周六、周日及公休日 09:00–19:00；周一休（遇公休日次日休）；免费（4D 影院与特别展除外）。韩国观光公社资料写 2012-05 开馆。「国内第三大」等说法未沿用。照片为馆内水族箱（2026-04）与海洋图书馆入口（2018）。"
+    },
+    {
+      "id": "busan-museum-of-art",
+      "name_zh": "釜山市立美术馆",
+      "name_ko": "부산시립미술관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 佑洞（BEXCO 旁）",
+      "category": "landmark",
+      "desc": "1998 年开馆的市立美术馆，就在 BEXCO 会展中心旁边，以韩国和亚洲现当代美术为主，常年轮换企划展和馆藏展，偶数年还是釜山双年展的主场馆之一。旁边的别馆「李禹焕空间」专门展示李禹焕的作品。院子里有阶梯花园和户外雕塑，秋天树叶变色时很好看。离新世界百货 Centum City 店步行几分钟，可以和购物安排在同一天。",
+      "transport": "地铁 2 号线 BEXCO（市立美术馆）站（벡스코역）5 号出口步行约 5 分钟；也可从 Centum City 站 1 号出口步行。",
+      "tips": [
+        "每周一和 1 月 1 日闭馆（周一遇公休日顺延到次日）。",
+        "本馆和李禹焕空间的收费方式按展览不同，出发前看官网当期展览。",
+        "部分展品不能拍照，进展厅先看现场标识。"
+      ],
+      "station": "벡스코역",
+      "hours": "周二至周日 10:00–18:00（本馆 17:00、李禹焕空间 17:30 停止入场）；以官网为准。",
+      "fee": "按展览收费或免费，以官网为准",
+      "address": "부산 해운대구 APEC로 58",
+      "map_query": "부산시립미술관",
+      "cover": "/static/attraction-photos/busan-museum-of-art-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/busan-museum-of-art-cover.jpg",
+        "/static/attraction-photos/busan-museum-of-art-autumn.jpg"
+      ],
+      "photo_credit": "照片：Bubbahotepblues / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://art.busan.go.kr/index.nm",
+      "source_note": "查阅 2026-12-16。官网首页「관람안내」写本馆、李禹焕空间均正常运营；本馆周二至周日 10:00–18:00、17:00 停止入场，李禹焕空间 17:30 停止入场；周一与 1 月 1 日休馆（周一遇公休日次日休）。VisitBusan 页写地址 APEC로 58、2 号线 BEXCO（市立美术馆）站 5 号出口步行 5 分钟；VisitKorea 英文页写 1998-03-20 开馆、偶数年举办双年展。VisitBusan 页仍有「本馆长期休馆」旧提示，与官网不符，以官网为准；收费各处说法不一，未写金额。照片为 2018-11 拍摄的阶梯花园与秋季步道。"
+    },
+    {
+      "id": "moca-busan",
+      "name_zh": "釜山现代美术馆",
+      "name_ko": "부산현대미술관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "沙下区 下端洞（乙淑岛）",
+      "category": "hidden",
+      "desc": "2018 年开馆的公立美术馆，在洛东江入海口的乙淑岛上，以当代艺术、新媒体和自然生态主题展为主。建筑外墙种满植物，是植物学家设计的「垂直花园」，远看像整面绿墙。地下有儿童图书空间和游戏区，适合带孩子。周围是乙淑岛生态公园和候鸟栖息地，冬天常能看到水鸟，可以和多大浦日落一起安排在釜山西边的半天。",
+      "transport": "地铁 1 号线下端站（하단역）3 号出口，在站前换乘公交（如 3、55、58、61 路等）到釜山现代美术馆站，下车步行约 1 分钟。",
+      "tips": [
+        "每周一和 1 月 1 日闭馆（周一遇公休日改为周二闭馆）；换展期间可能临时闭馆。",
+        "多数展览免费，部分企划展收费；儿童阅读空间需要提前预约。",
+        "乙淑岛风大，冬天去生态公园散步记得带帽子手套。"
+      ],
+      "station": "하단역",
+      "hours": "周二至周日 10:00–18:00（17:30 停止入场）；以官网为准。",
+      "fee": "多数展览免费，部分企划展另收费",
+      "address": "부산 사하구 낙동남로 1191",
+      "map_query": "부산현대미술관",
+      "cover": "/static/attraction-photos/moca-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/moca-busan-cover.jpg"
+      ],
+      "photo_credit": "照片：Jiihyun0313 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=1671&lang_cd=ko",
+      "source_note": "查阅 2026-12-16。VisitBusan「부산현대미술관」写：2018-06 开馆，位于乙淑岛文化会馆后方；建筑外墙作品名「垂直花园」；地下 1 层至地上 2 层展示当代美术，地下有儿童图书馆和游乐区；地址 낙동남로 1191；周一（遇公休日改周二）与 1 月 1 日休；周二至周日 10:00–18:00（17:30 停止入场）；免费（部分企划展收费）；1 号线下端站 3 号出口换乘公交到釜山现代美术馆站。照片为 2018 年釜山双年展期间的外观绿墙。"
+    },
+    {
+      "id": "sajik-baseball-stadium",
+      "name_zh": "社稷棒球场（乐天巨人主场）",
+      "name_ko": "사직야구장",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东莱区 社稷洞（釜山社稷综合运动场内）",
+      "category": "landmark",
+      "desc": "1985 年建成、1986 年起作为 KBO 职业棒球乐天巨人队主场的棒球场，约 2.3 万个座位。釜山球迷的加油方式很有名：全场跟唱队歌、挥报纸彩球、比赛后段集体戴上橙色塑料袋，就算不懂棒球也能感受到气氛。正门旁有球队周边商店。韩国职业棒球常规赛大致在 3 月底到 10 月，冬天没有比赛，只能在外面看看球场。",
+      "transport": "地铁 3 号线社稷站（사직역）或综合运动场站（종합운동장역）出站后步行约 10 分钟。",
+      "tips": [
+        "比赛日热门场次门票很快售完，通过球队官方渠道或指定售票平台提前买。",
+        "可以带外卖和啤酒进场（禁止玻璃瓶等，按现场规定），周边炸鸡店赛前排队很长。",
+        "球场有重建计划，未来主场可能临时搬到别处，出发前看球队官网的赛程和场馆信息。"
+      ],
+      "station": "사직역",
+      "hours": "按比赛日程开放，非比赛日不开放看台。",
+      "fee": "按比赛和座位收费，以球队官网为准",
+      "address": "부산 동래구 사직로 45",
+      "map_query": "사직야구장",
+      "cover": "/static/attraction-photos/sajik-baseball-stadium-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/sajik-baseball-stadium-cover.jpg",
+        "/static/attraction-photos/sajik-baseball-stadium-stands.jpg"
+      ],
+      "photo_credit": "照片：Rienzi / Wikimedia Commons / CC0；Cheolstar / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://www.giantsclub.com/html?pcode=207",
+      "source_note": "查阅 2026-12-16。乐天巨人官网「사직야구장」写：地址 사직로 45，1985-10 建成，约 23,200 个座位，左右外野 95m、中外野 118m。VisitKorea 德文页写 1986 年起为乐天巨人主场、原为多用途运动场，正门右侧有 Giants 官方商店；开放时间、票价按比赛不同。重建与临时主场：韩联社 2026-06-01 报道亚运会主体育场改作 3 年临时球场的设计方案，2026-11 当地媒体报道重建进度推迟，未写具体日期。照片为 2025-08 与 2008-07 拍摄的比赛日看台。"
+    },
+    {
+      "id": "hwangnyeongsan",
+      "name_zh": "黄岭山烽燧台展望台",
+      "name_ko": "황령산 봉수전망대",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "釜山镇区 田浦洞（西面与广安里之间的山顶）",
+      "category": "nature",
+      "desc": "位于釜山市中心的黄岭山山顶，海拔约 400 米，从展望台能同时看到广安大桥、海云台高楼、西面市区和釜山港，是本地人看日落和夜景常去的地方。山顶有朝鲜时代用烟火传递军情的烽燧台复原遗址，从展望台再往上走几分钟就到。车可以开到山顶附近的停车场，再步行约 10 分钟上观景平台；春天山路两旁樱花盛开。",
+      "transport": "没有直达地铁和公交到山顶。一般从地铁西面站或门岘站一带打车上山，约 15–20 分钟；体力好也可以从田浦洞、门岘洞的登山口步行上山。",
+      "tips": [
+        "晚上下山打车不容易，上山前先想好回程，可以和司机约好时间或结伴。",
+        "山顶风很大，冬天傍晚体感比市区冷很多，带防风外套。",
+        "起雾或空气差时视野会大打折扣，出发前看天气。"
+      ],
+      "hours": "户外展望台，全天开放；夜间注意安全。",
+      "fee": "免费",
+      "address": "부산 부산진구 전포동 산50-18",
+      "map_query": "황령산 봉수전망대",
+      "cover": "/static/attraction-photos/hwangnyeongsan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hwangnyeongsan-cover.jpg",
+        "/static/attraction-photos/hwangnyeongsan-cherry-path.jpg"
+      ],
+      "photo_credit": "照片：Choi2451 / Wikimedia Commons / CC0；Dionitius Jonathan / Wikimedia Commons / CC BY-SA 3.0",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=2551&lang_cd=ko",
+      "source_note": "查阅 2026-12-16。VisitBusan「황령산봉수전망대」写：可俯瞰广安大桥、海云台、釜山港，适合看夜景；可走登山路或开车到山顶附近，下车后步行约 10 分钟；山顶有朝鲜时代烽燧台；地址 전포동 산50-18。海拔约 427m 据韩国民族文化大百科，正文写「约 400 米」。照片为 2019-06 从黄岭山眺望市区与 2017-04 樱花山路。"
     }
   ]
 }

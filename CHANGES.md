@@ -1,3 +1,11 @@
+## 2026-12-16 釜山内容日更：地点实景照片、补照片与官方帖
+
+- static/attractions.json 新增 7 条釜山地点：SEA LIFE 釜山水族馆（씨라이프 부산아쿠아리움，landmark，海云台区中洞）、Nurimaru APEC 会议馆（누리마루 APEC하우스，landmark，冬柏岛）、国立海洋博物馆（국립해양박물관，landmark，影岛区东三洞）、釜山市立美术馆（부산시립미술관，landmark，海云台区佑洞）、釜山现代美术馆（부산현대미술관，hidden，沙下区乙淑岛）、社稷棒球场（사직야구장，landmark，东莱区社稷洞）、黄岭山烽燧台展望台（황령산 봉수전망대，nature，釜山镇区田浦洞）。按 VisitKorea、VisitBusan、Nurimaru 官网、釜山市立美术馆官网、乐天巨人官网核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；票价各处不一致的写「以官网／现场公示为准」，宣传性评价未沿用。社稷棒球场注明有重建计划、主场可能临时变更。
+- 新增 13 张实景照片（7 个新条目）；另给 8 个原来没有照片的釜山已有条目补 15 张：海云台海水浴场（haeundae）2、甘川文化村（gamcheon）2、札嘎其市场（jagalchi）1、海东龙宫寺（haedong-yonggungsa）2、太宗台（taejongdae）2、国际市场与BIFF广场（gukje-biff）2、梵鱼寺（beomeosa）2、五六岛天空步道（oryukdo）2。均为 Wikimedia Commons 上的 CC0、CC BY 2.0、CC BY 4.0、CC BY-SA 3.0、CC BY-SA 4.0 图片；长边 ≤1280px、JPEG <300KiB，photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增美食、咖啡与酒店：Commons 上釜山餐厅、咖啡店缺少能核实当前营业状态的自由授权店面照，按规则跳过；food.json、shopping-stores.json 未改动；无酒店数据文件。国立水产科学馆开放时间没有找到官方页面，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-16 卡片（免签游客两条红线、釜山雨天室内行程），新增配色「浅奶灰→暖灰褐 + 深砖红」与「浅苔绿→鼠尾草绿 + 深橄榄」，原有 56 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-16 两条官方帖：免签游客不要拍军用设施、不能打工（board: visa）、釜山 16–17 日下雨时的室内行程（board: daily）。
+
 ## 2026-12-15 济州岛内容日更：地点实景照片、补照片与官方帖
 
 - static/attractions.json 新增 7 条济州地点：国立济州博物馆（국립제주박물관，landmark，济州市建入洞）、拒文岳（거문오름／世界自然遗产中心，nature，朝天邑善屹里）、济州特别自治道民俗自然史博物馆（제주특별자치도민속자연사박물관，hidden，济州市一徒二洞）、中文穑达海水浴场（중문색달해수욕장，nature，西归浦市穑达洞）、郭支海水浴场（곽지해수욕장，nature，涯月邑）、济州民俗村（제주민속촌，landmark，表善面）、金宁迷路公园（김녕미로공원，hidden，旧左邑）。按 VisitKorea、Visit Jeju、济州世界自然遗产中心、民俗自然史博物馆官网与韩国博物馆协会页面核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；票价各处不一致的写「以现场公示为准」，「首个」等宣传语未沿用。
