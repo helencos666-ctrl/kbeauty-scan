@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS c_wx_accounts (
 );
 CREATE INDEX IF NOT EXISTS c_wx_accounts_user_idx ON c_wx_accounts(user_id);
 CREATE INDEX IF NOT EXISTS c_wx_accounts_union_idx ON c_wx_accounts(unionid_hash) WHERE unionid_hash IS NOT NULL;
+-- 哪个小程序的 openid（旅韩助手 / 点亮首尔）；同一网站账号可同时绑两个小程序各一个微信身份
+ALTER TABLE c_wx_accounts ADD COLUMN IF NOT EXISTS app TEXT NOT NULL DEFAULT 'lvhan';
 ALTER TABLE c_users ADD COLUMN IF NOT EXISTS wx_only BOOLEAN NOT NULL DEFAULT FALSE;
 CREATE TABLE IF NOT EXISTS c_mp_bind_codes (
   code_hash TEXT PRIMARY KEY,
@@ -67,12 +69,48 @@ BIND_CODE_TTL_MIN = 10                       # 绑定码有效分钟数
 _BIND_CODE_RE = re.compile(r"\d{6}")
 
 
-def _appid() -> str:
+# 同一公司主体下的多个小程序共用网站账号：旅韩助手（默认）+ 点亮首尔（独立小程序）。
+# 点亮首尔的 AppID / AppSecret 只从环境变量 LIGHT_SEOUL_MP_APPID / LIGHT_SEOUL_MP_SECRET 读取；没配就不开放它的微信登录。
+# 两个小程序绑在同一个微信开放平台账号下时，code2session 会返回同一个 unionid → 自动对应同一个网站账号。
+MP_APPS = ("lvhan", "light_seoul")
+
+
+def _appid(app: str = "lvhan") -> str:
+    if app == "light_seoul":
+        return (os.environ.get("LIGHT_SEOUL_MP_APPID") or "").strip()
     return (os.environ.get("WX_MP_APPID") or PUBLIC_APPID).strip()
 
 
-def wx_login_configured() -> bool:
+def _secret(app: str = "lvhan") -> str:
+    if app == "light_seoul":
+        return (os.environ.get("LIGHT_SEOUL_MP_SECRET") or "").strip()
+    return (os.environ.get("WX_MP_SECRET") or "").strip()
+
+
+def wx_login_configured(app: str = "lvhan") -> bool:
+    if app == "light_seoul":
+        return bool(_appid("light_seoul") and _secret("light_seoul"))
     return bool((os.environ.get("WX_MP_SECRET") or "").strip())
+
+
+def mp_app_of(req, d=None) -> str:
+    """判断请求来自哪个小程序：请求体 / 查询参数 app=light_seoul，或 Referer 里的 AppID 是点亮首尔的 AppID。"""
+    v = ""
+    if isinstance(d, dict):
+        v = str(d.get("app") or "")
+    if not v:
+        try:
+            v = str(req.query_params.get("app") or "")
+        except Exception:  # noqa: BLE001
+            v = ""
+    if v in MP_APPS:
+        return v
+    ls_id = _appid("light_seoul")
+    ref = (req.headers.get("referer") or "") if hasattr(req, "headers") else ""
+    m = re.match(r"^https://servicewechat\.com/([A-Za-z0-9_]+)/", ref)
+    if ls_id and m and m.group(1) == ls_id:
+        return "light_seoul"
+    return "lvhan"
 
 
 def _h(v: str) -> str:
@@ -92,10 +130,10 @@ def _require_mp(req: Request):
         raise HTTPException(403, "请在旅韩助手小程序内使用")
 
 
-async def code2session(code: str) -> dict:
+async def code2session(code: str, app: str = "lvhan") -> dict:
     """调用微信 code2session。只返回 openid / unionid，session_key 丢弃。测试里可 monkeypatch。"""
     import httpx
-    params = {"appid": _appid(), "secret": (os.environ.get("WX_MP_SECRET") or "").strip(),
+    params = {"appid": _appid(app), "secret": (os.environ.get("WX_MP_SECRET") or "").strip() if app == "lvhan" else _secret(app),
               "js_code": code, "grant_type": "authorization_code"}
     try:
         async with httpx.AsyncClient(timeout=8) as c:
@@ -291,9 +329,9 @@ def _new_wx_user(conn):
 
 
 @router.get("/api/mp/login/status")
-def mp_login_status():
-    """小程序据此决定是否显示「微信登录」按钮；不暴露任何配置值。"""
-    return {"enabled": wx_login_configured()}
+def mp_login_status(req: Request):
+    """小程序据此决定是否显示「微信登录」按钮；不暴露任何配置值。点亮首尔小程序带 ?app=light_seoul。"""
+    return {"enabled": wx_login_configured(mp_app_of(req))}
 
 
 @router.post("/api/mp/login")
@@ -302,13 +340,14 @@ async def mp_login(req: Request):
     _require_mp(req)
     csrf(req)
     limit("mplogin:" + ip_of(req), 20, 600, "登录太频繁，请稍后再试")
-    if not wx_login_configured():
-        raise HTTPException(503, "微信登录暂未开通")
     d = await _json(req)
+    app = mp_app_of(req, d)
+    if not wx_login_configured(app):
+        raise HTTPException(503, "微信登录暂未开通")
     code = str(d.get("code") or "").strip()
     if not re.fullmatch(r"[A-Za-z0-9_\-]{8,128}", code):
         raise HTTPException(400, "登录参数不正确，请重试")
-    wx = await code2session(code)
+    wx = await (code2session(code) if app == "lvhan" else code2session(code, app))
     oh = _h(wx["openid"])
     uh = _h(wx["unionid"]) if wx["unionid"] else None
     is_new = False
@@ -320,8 +359,8 @@ async def mp_login(req: Request):
             acc = q(conn, """SELECT a.user_id, u.is_banned FROM c_wx_accounts a JOIN c_users u ON u.id=a.user_id
                              WHERE a.unionid_hash=%s ORDER BY a.created_at LIMIT 1""", (uh,), one=True)
             if acc:
-                q(conn, "INSERT INTO c_wx_accounts(openid_hash,unionid_hash,user_id,created_via_wx) VALUES (%s,%s,%s,FALSE)",
-                  (oh, uh, acc["user_id"]))
+                q(conn, "INSERT INTO c_wx_accounts(openid_hash,unionid_hash,user_id,created_via_wx,app) VALUES (%s,%s,%s,FALSE,%s)",
+                  (oh, uh, acc["user_id"], app))
         if acc and acc["is_banned"]:
             raise HTTPException(403, "该账号已被封禁")
         if acc:
@@ -330,7 +369,7 @@ async def mp_login(req: Request):
             q(conn, "UPDATE c_users SET last_login=now() WHERE id=%s", (uid,))
         else:
             uid = _new_wx_user(conn)
-            q(conn, "INSERT INTO c_wx_accounts(openid_hash,unionid_hash,user_id,last_login) VALUES (%s,%s,%s,now())", (oh, uh, uid))
+            q(conn, "INSERT INTO c_wx_accounts(openid_hash,unionid_hash,user_id,last_login,app) VALUES (%s,%s,%s,now(),%s)", (oh, uh, uid, app))
             is_new = True
             # 隐藏推荐：只有新建账号才记；老用户再次登录不改已有推荐人
             apply_ref(conn, req, uid, parse_ref(d))
@@ -353,13 +392,14 @@ def _do_bind(conn, me, target_id):
     """把当前微信临时账号 me 绑定到网站账号 target_id（密码绑定与绑定码绑定共用）。
     调用方已校验过：me 是微信账号、target 是正常（未封禁、非系统）账号。"""
     from community import q
-    rows = q(conn, "SELECT openid_hash FROM c_wx_accounts WHERE user_id=%s", (me["id"],))
+    rows = q(conn, "SELECT openid_hash, app FROM c_wx_accounts WHERE user_id=%s", (me["id"],))
     if not rows:
         raise HTTPException(400, "请先用微信登录")
     if target_id == me["id"]:
         return {"ok": True, "already": True, "user": _user_view(conn, me["id"])}
-    other = q(conn, "SELECT 1 AS x FROM c_wx_accounts WHERE user_id=%s AND openid_hash <> ALL(%s) LIMIT 1",
-              (target_id, [r["openid_hash"] for r in rows]), one=True)
+    # 只有「同一个小程序」里已绑了别的微信才算冲突；旅韩助手与点亮首尔各绑一个微信身份是允许的（两边互通）
+    other = q(conn, "SELECT 1 AS x FROM c_wx_accounts WHERE user_id=%s AND openid_hash <> ALL(%s) AND app = ANY(%s) LIMIT 1",
+              (target_id, [r["openid_hash"] for r in rows], list({r["app"] or "lvhan" for r in rows})), one=True)
     if other:
         raise HTTPException(409, "这个网站账号已绑定了另一个微信，请先在原微信里解除绑定")
     inherit_ref(conn, me["id"], target_id)   # 网站账号没有推荐人时，沿用微信临时账号的推荐人
@@ -396,6 +436,36 @@ async def mp_bind_code_create(req: Request):
                 break
         if not code:
             raise HTTPException(503, "暂时生成不了绑定码，请稍后再试")
+        exp = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=BIND_CODE_TTL_MIN)
+        q(conn, "INSERT INTO c_mp_bind_codes(code_hash,user_id,expires_at) VALUES (%s,%s,%s)", (_code_h(code), me["id"], exp))
+    return {"ok": True, "code": code, "expires_in": BIND_CODE_TTL_MIN * 60}
+
+
+@router.post("/api/mp/link-code")
+async def mp_link_code_create(req: Request):
+    """旅韩助手 / 点亮首尔两个小程序之间互通：任一边已登录（含纯微信账号）都可生成一次性 6 位互通码，
+    在另一个小程序「登录与互通」里输入（POST /api/mp/bind {code}），两边就是同一个账号、同一份亮点。
+    与网站绑定码共用 c_mp_bind_codes（10 分钟有效、用过即失效、再次生成旧码失效）。"""
+    from community import csrf, current_user, db, limit, q
+    csrf(req)
+    with db() as conn:
+        me = current_user(conn, req)
+        if not me:
+            raise HTTPException(401, "请先登录")
+        u = q(conn, "SELECT is_bot, is_banned FROM c_users WHERE id=%s", (me["id"],), one=True)
+        if not u or u["is_bot"] or u["is_banned"]:
+            raise HTTPException(400, "这个账号不能生成互通码")
+        limit("mpbindcode-new:" + str(me["id"]), 10, 600, "生成太频繁，请稍后再试")
+        q(conn, "DELETE FROM c_mp_bind_codes WHERE created_at < now() - interval '1 day'")
+        q(conn, "UPDATE c_mp_bind_codes SET expires_at=now() WHERE user_id=%s AND used_at IS NULL AND expires_at>now()", (me["id"],))
+        code = None
+        for _ in range(20):
+            c = "%06d" % secrets.randbelow(1000000)
+            if not q(conn, "SELECT 1 AS x FROM c_mp_bind_codes WHERE code_hash=%s", (_code_h(c),), one=True):
+                code = c
+                break
+        if not code:
+            raise HTTPException(503, "暂时生成不了互通码，请稍后再试")
         exp = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=BIND_CODE_TTL_MIN)
         q(conn, "INSERT INTO c_mp_bind_codes(code_hash,user_id,expires_at) VALUES (%s,%s,%s)", (_code_h(code), me["id"], exp))
     return {"ok": True, "code": code, "expires_in": BIND_CODE_TTL_MIN * 60}

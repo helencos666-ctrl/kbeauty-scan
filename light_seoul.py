@@ -456,7 +456,8 @@ def history_core(conn, req):
                      "ls_quiz": "每日问答", "ls_route": "集章路线奖励",
                      "ld_guide_read": "阅读攻略", "ld_review": "写点评", "ld_shop_visit": "到店扫码",
                      "ld_booking": "完成预约",
-                     "ld_promo_content": "推广员·原创内容", "ld_promo_shop_visit": "推广员·到店核销"})
+                     "ld_promo_content": "推广员·原创内容", "ld_promo_shop_visit": "推广员·到店核销",
+                     "ld_photo_checkin": "拍照打卡", "ld_photo_checkin_revoke": "拍照打卡作废"})
         return {"unit": UNIT, "history": [{
             "id": r["id"], "merchant_id": r["merchant_id"], "merchant": r["merchant"], "kind": r["kind"],
             "label": labels.get(r["kind"], r["kind"]), "points": int(r["points"]), "note": r["note"],
@@ -822,3 +823,6 @@ router.include_router(_shared_router)
 
 from liangdian_promoter import router as _promoter_router, MIGRATE_LD_PROMOTER   # noqa: E402,F401
 router.include_router(_promoter_router)
+
+from liangdian_bridge import router as _bridge_router, MIGRATE_LD_BRIDGE   # noqa: E402,F401
+router.include_router(_bridge_router)
