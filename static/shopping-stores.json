@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-17",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -557,7 +557,13 @@
       "map_query": "롯데백화점 본점",
       "tax_refund": "服务台可咨询退税办理",
       "source_note": "查阅 2026-11-19。首尔市官方旅游网站 VisitSeoul 门店页（页面更新 2026-07-06）：地址南大门路81号，营业时间、外语服务台与9–10层免税店说明；当日营业与休息安排以乐天百货官网为准。",
-      "source_url": "https://korean.visitseoul.net/area/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90-%EB%B3%B8%EC%A0%90/KOP000217"
+      "source_url": "https://korean.visitseoul.net/area/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90-%EB%B3%B8%EC%A0%90/KOP000217",
+      "cover": "/static/shop-photos/lotte-dept-myeongdong-cover.jpg",
+      "photos": [
+        "/static/shop-photos/lotte-dept-myeongdong-cover.jpg",
+        "/static/shop-photos/lotte-dept-myeongdong-night.jpg"
+      ],
+      "photo_credit": "照片：Abasaa / Wikimedia Commons / Public domain；서울연구원 / Wikimedia Commons / CC BY 4.0"
     },
     {
       "id": "kakaofriends-hongdae",
@@ -1078,6 +1084,35 @@
         "/static/shop-photos/lotte-dept-jamsil.jpg"
       ],
       "photo_credit": "照片：Pectus Solentis / Wikimedia Commons / CC BY-SA 2.0 kr"
+    },
+    {
+      "id": "daiso-myeongdong",
+      "name_zh": "大创 DAISO（明洞站店）",
+      "name_ko": "다이소 명동역점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 南山洞（明洞站旁）",
+      "area_id": "myeongdong",
+      "category": "beauty",
+      "desc": "明洞站旁一整栋 12 层的大创，楼顶有红色大招牌，从远处就能认出来。按楼层分护肤彩妆、生活杂货、文具玩具、收纳厨房、食品和伴手礼等，价格大多是几千韩元的定价商品，适合买平价护肤小样、面膜、旅行用品和带回去分的小礼物。可以办理事后退税，结账时带上护照。",
+      "transport": "地铁 4 号线明洞站（명동역）出站后沿退溪路（퇴계로）走几分钟即到，楼顶招牌很显眼。",
+      "tips": [
+        "楼层多，先在一楼看楼层导览，护肤彩妆和伴手礼楼层通常人最多。",
+        "傍晚和周末结账排队长，赶时间就上午去。",
+        "想退税的话结账时出示护照，按店内说明办理。"
+      ],
+      "station": "명동역",
+      "hours": "10:00–22:00；春节、中秋当天休息（以官网为准）。",
+      "address": "서울 중구 퇴계로 134-1",
+      "map_query": "다이소 명동역점",
+      "tax_refund": "事后退税店，结账时出示护照办理",
+      "source_note": "查阅 2026-12-17。VisitKorea 英文页「DAISO Myeongdong Station Branch [Tax Refund Shop]」写：地址 퇴계로 134-1（남산동3가）；10:00–22:00，每天营业，春节与中秋休息；可刷卡、无停车场；商品类别含服饰、化妆品、文具玩具、食品与伴手礼等；标注为退税店。1–12 层的楼层规模据 Konest 门店页（退溪路 134-1，1～12F）。照片为 2026-06 门店外观。",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=146975",
+      "cover": "/static/shop-photos/daiso-myeongdong-cover.jpg",
+      "photos": [
+        "/static/shop-photos/daiso-myeongdong-cover.jpg"
+      ],
+      "photo_credit": "照片：Izzatfikry99 / Wikimedia Commons / CC BY 4.0"
     }
   ]
 }

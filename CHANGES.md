@@ -1,3 +1,11 @@
+## 2026-12-17 明洞内容日更：地点实景照片、补照片与官方帖
+
+- static/attractions.json 新增 4 条明洞／南山一带地点：威斯汀朝鲜酒店（웨스틴 조선 서울，landmark，中区小公洞；站内暂无酒店数据文件，作为历史酒店收在地标里）、邮票博物馆（우표박물관，landmark，首尔中央邮局地下二层）、乙支路3街 工具·瓷砖·印刷老街（을지로3가 특화거리，hidden）、南山烽燧台（남산봉수대，hidden，含首尔市烽火仪式时间）。static/shopping-stores.json 新增大创明洞站店（다이소 명동역점，beauty）。按 VisitKorea、VisitSeoul、首尔市南山烽燧仪式官网、韩国民族文化大百科核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；宣传性评价未沿用，价格未写。
+- 新增 8 张实景照片（5 个新条目）；另补 12 张：明洞（myeongdong）2、明洞天主教堂（myeongdong-cathedral）2、南山首尔塔（nseoul-tower）2、南山谷韩屋村（namsangol-hanok）2、南大门市场（namdaemun）2、乐天百货本店（shop: lotte-dept-myeongdong）2，以及乙支路啤酒巷（food: euljiro-nogari）1。均为 Wikimedia Commons 上的公有领域、CC0、KOGL Type 1、CC BY 2.0、CC BY 3.0、CC BY 4.0、CC BY-SA 2.0、CC BY-SA 4.0 图片；长边 ≤1280px、JPEG <300KiB，photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增餐厅与咖啡店：Commons 上明洞餐厅、咖啡店的自由授权店面照多为多年前旧照（如丸龟制面明洞店 2021 年已撤出韩国），无法核实当前营业状态，按规则跳过。南山图书馆只有路牌照片、明洞旅游信息中心只有所在大楼照片，未加。
+- scripts/gen_official_daily_images.py 新增两张 12-17 卡片（K-ETA 网站被攻击防钓鱼、首尔降温明洞行程），新增配色「浅冰蓝→灰蓝 + 深海军蓝」与「浅米黄→浅驼 + 深咖」，原有 58 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-17 两条官方帖：K-ETA 网站被攻击后的防钓鱼提醒（board: visa）、首尔周末降温时明洞一带的室内外行程（board: daily）。
+
 ## 2026-12-16 釜山内容日更：地点实景照片、补照片与官方帖
 
 - static/attractions.json 新增 7 条釜山地点：SEA LIFE 釜山水族馆（씨라이프 부산아쿠아리움，landmark，海云台区中洞）、Nurimaru APEC 会议馆（누리마루 APEC하우스，landmark，冬柏岛）、国立海洋博物馆（국립해양박물관，landmark，影岛区东三洞）、釜山市立美术馆（부산시립미술관，landmark，海云台区佑洞）、釜山现代美术馆（부산현대미술관，hidden，沙下区乙淑岛）、社稷棒球场（사직야구장，landmark，东莱区社稷洞）、黄岭山烽燧台展望台（황령산 봉수전망대，nature，釜山镇区田浦洞）。按 VisitKorea、VisitBusan、Nurimaru 官网、釜山市立美术馆官网、乐天巨人官网核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；票价各处不一致的写「以官网／现场公示为准」，宣传性评价未沿用。社稷棒球场注明有重建计划、主场可能临时变更。

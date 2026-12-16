@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -203,7 +203,13 @@
         "夜间景色更亮，下山班车或步道照明情况请以当日现场为准。"
       ],
       "station": "명동역",
-      "fee": "南山公园可免费进入；缆车和塔内展望台通常需另购票，请以现场为准。"
+      "fee": "南山公园可免费进入；缆车和塔内展望台通常需另购票，请以现场为准。",
+      "cover": "/static/attraction-photos/nseoul-tower-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/nseoul-tower-cover.jpg",
+        "/static/attraction-photos/nseoul-tower-sunset.jpg"
+      ],
+      "photo_credit": "照片：TWNB / Wikimedia Commons / CC0；Rtflakfizer / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "ddp",
@@ -316,7 +322,13 @@
         "退税流程因店而异，付款前先问清是当场退还是机场退。",
         "小巷摊贩多为现金或现场付款，先看价格再点。"
       ],
-      "station": "명동역"
+      "station": "명동역",
+      "cover": "/static/attraction-photos/myeongdong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/myeongdong-cover.jpg",
+        "/static/attraction-photos/myeongdong-christmas.jpg"
+      ],
+      "photo_credit": "照片：SKTakek / Wikimedia Commons / CC0；Ken Eckert / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "hongdae",
@@ -464,7 +476,13 @@
         "摊位营业时间不一，有的很早、有的下午才开，不必按商场点来。",
         "通道窄、货物多，背包建议提到身前，付款前先问价。"
       ],
-      "station": "회현역"
+      "station": "회현역",
+      "cover": "/static/attraction-photos/namdaemun-market-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/namdaemun-market-cover.jpg",
+        "/static/attraction-photos/namdaemun-market-night.jpg"
+      ],
+      "photo_credit": "照片：Smiley.toerist / Wikimedia Commons / CC BY-SA 4.0；Matt Kieffer / Wikimedia Commons / CC BY-SA 2.0"
     },
     {
       "id": "gwangjang",
@@ -2213,7 +2231,13 @@
       ],
       "station": "명동역",
       "hours": "VisitSeoul 写周二至周六 09:00–19:00，周日 07:00–21:00，周一不开放；以现场公示为准。",
-      "fee": "免费"
+      "fee": "免费",
+      "cover": "/static/attraction-photos/myeongdong-cathedral-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/myeongdong-cathedral-cover.jpg",
+        "/static/attraction-photos/myeongdong-cathedral-christmas.jpg"
+      ],
+      "photo_credit": "照片：Sean Young (@assanges) / Wikimedia Commons / CC BY 4.0；Nat4Eben / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "namsangol-hanok",
@@ -2232,7 +2256,13 @@
       ],
       "station": "충무로역",
       "hours": "VisitSeoul 写 4–10月 09:00–21:00，11–3月 09:00–20:00，传统庭院 24 小时开放，周一休园。",
-      "fee": "免费"
+      "fee": "免费",
+      "cover": "/static/attraction-photos/namsangol-hanok-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/namsangol-hanok-cover.jpg",
+        "/static/attraction-photos/namsangol-hanok-night.jpg"
+      ],
+      "photo_credit": "照片：Schölla Schwarz / Wikimedia Commons / CC BY 3.0；최광모 / Wikimedia Commons / CC0"
     },
     {
       "id": "gyeongui-forest-path",
@@ -6178,6 +6208,120 @@
       "photo_credit": "照片：Choi2451 / Wikimedia Commons / CC0；Dionitius Jonathan / Wikimedia Commons / CC BY-SA 3.0",
       "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=2551&lang_cd=ko",
       "source_note": "查阅 2026-12-16。VisitBusan「황령산봉수전망대」写：可俯瞰广安大桥、海云台、釜山港，适合看夜景；可走登山路或开车到山顶附近，下车后步行约 10 分钟；山顶有朝鲜时代烽燧台；地址 전포동 산50-18。海拔约 427m 据韩国民族文化大百科，正文写「约 400 米」。照片为 2019-06 从黄岭山眺望市区与 2017-04 樱花山路。"
+    },
+    {
+      "id": "westin-josun-seoul",
+      "name_zh": "威斯汀朝鲜酒店（首尔）",
+      "name_ko": "웨스틴 조선 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 小公洞（市厅与明洞之间）",
+      "category": "landmark",
+      "desc": "1914 年以「朝鲜酒店」之名开业的老牌酒店，现在的楼是后来重建的，酒店院子里保留着圜丘坛的皇穹宇和石鼓。位置在市厅、明洞、德寿宫之间，步行去明洞购物街、首尔广场和清溪川都不远，适合想住在市中心、晚上逛完走回酒店的行程。不住店也可以顺路进院子看圜丘坛，或在一楼大堂附近的餐厅、面包房坐坐。",
+      "transport": "地铁 1、2 号线市厅站（시청역）6 号出口步行约 3 分钟；2 号线乙支路入口站（을지로입구역）步行约 5 分钟。",
+      "tips": [
+        "入住 15:00、退房 12:00 为一般规定，以预订确认单为准。",
+        "年末节假日房价和餐厅座位都紧张，尽早预订并看清取消条款。",
+        "院内办婚宴或活动时部分区域会临时围起，看圜丘坛时跟着现场指示走。"
+      ],
+      "station": "시청역",
+      "hours": "酒店全天营业；入住 15:00、退房 12:00（以预订确认为准）。",
+      "fee": "住宿与餐饮价格按日期和房型变化，以官方预订页面为准",
+      "address": "서울 중구 소공로 106",
+      "map_query": "웨스틴 조선 서울",
+      "cover": "/static/attraction-photos/westin-josun-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/westin-josun-seoul-cover.jpg",
+        "/static/attraction-photos/westin-josun-seoul-hwangudan.jpg"
+      ],
+      "photo_credit": "照片：Ourdigital / Wikimedia Commons / CC BY-SA 4.0；Ajtnk0707 / Wikimedia Commons / Public domain",
+      "source_url": "https://japanese.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=100530",
+      "source_note": "查阅 2026-12-17。VisitKorea 日文页「ウェスティン朝鮮 ソウル」写：地址 소공로 106、462 间客房、入住 15:00、退房 12:00、餐厅与设施列表；韩国民族文化大百科「웨스틴조선호텔」写 1914 年以「朝鲜酒店」开业；VisitSeoul「환구단」写圜丘坛遗址在酒店院内。官网与媒体中的夸赞性宣传语未沿用。照片为 2021-06 酒店外观与院内皇穹宇夜景。"
+    },
+    {
+      "id": "korea-postage-stamp-museum",
+      "name_zh": "邮票博物馆（首尔中央邮局）",
+      "name_ko": "우표박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 忠武路1街（会贤站与明洞之间）",
+      "category": "landmark",
+      "desc": "设在首尔中央邮局（Post Tower）地下二层的小型博物馆，展出韩国邮政历史、各年代的邮票和集邮知识，还有可以动手的邮票体验区。馆不大，半小时到一小时就能看完，免费，适合逛明洞、新世界百货时顺路进去躲雨避寒。邮局正门外立着首任邮政总办洪英植的铜像，楼上就是正常营业的邮局，想给家里寄明信片可以顺便办。",
+      "transport": "地铁 4 号线会贤站（회현역）7 号出口步行约 3 分钟，与新世界百货总店隔路相对；从明洞站步行约 7 分钟。",
+      "tips": [
+        "周一和法定节假日闭馆。",
+        "周末参观需要先在官网预约，平日可直接去。",
+        "整点有约 50 分钟的讲解场次，想听讲解就按整点到。"
+      ],
+      "station": "회현역",
+      "hours": "09:00–17:00；周一、法定节假日闭馆（以官网为准）。",
+      "fee": "免费",
+      "address": "서울 중구 소공로 70 지하2층 (서울중앙우체국)",
+      "map_query": "우표박물관",
+      "cover": "/static/attraction-photos/korea-postage-stamp-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/korea-postage-stamp-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Minseong Kim / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=94674",
+      "source_note": "查阅 2026-12-17。VisitKorea 英文页「Korea Postage Stamp Museum」写：소공로 70 地下 2 层；09:00–17:00，整点讲解约 50 分钟；周一与公休日闭馆；免费；周末参观需官网预约；展区有邮政历史、邮票体验、集邮教室。照片为 2014-11 首尔中央邮局（Post Tower）入口与洪英植像。"
+    },
+    {
+      "id": "euljiro-craft-streets",
+      "name_zh": "乙支路3街 工具·瓷砖·印刷老街",
+      "name_ko": "을지로3가 특화거리 (타일·공구·인쇄골목)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 乙支路3街 一带",
+      "category": "hidden",
+      "desc": "首尔市中心保留老城样子的一片街区。战后重建时期五金、工具店在这里聚集，后来又有瓷砖陶器街和印刷胡同，中区把它们定为特色产业街道。白天能看到三层老楼一栋挨一栋、门口堆着货的工具店和灯具店，巷子里印刷机在运转；傍晚以后往巷子深处走，就是以烤明太鱼干配啤酒出名的老啤酒巷，旧楼里也开了不少咖啡馆和小店，被年轻人叫作「힙지로」。适合喜欢拍街景、看老城市生活的人。",
+      "transport": "地铁 2、3 号线乙支路3街站（을지로3가역）2、3 号出口出来就是瓷砖街，往巷子里走是印刷胡同和啤酒巷；从明洞步行约 15 分钟。",
+      "tips": [
+        "这里是正在营业的工作街区，小货车、手推车进出多，走路靠边，别挡店门。",
+        "拍店铺和工人前先打招呼，对方不愿意就不要拍。",
+        "店铺多按工作日作息营业，想看街区开工的样子就工作日白天去；晚上来主要是喝酒和咖啡。"
+      ],
+      "station": "을지로3가역",
+      "hours": "街道全天开放；店铺营业时间各不相同。",
+      "fee": "免费（消费另计）",
+      "address": "서울 중구 을지로3가 일대",
+      "map_query": "을지로3가 인쇄골목",
+      "cover": "/static/attraction-photos/euljiro-craft-streets-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/euljiro-craft-streets-cover.jpg",
+        "/static/attraction-photos/euljiro-craft-streets-led.jpg"
+      ],
+      "photo_credit": "照片：Aaaatu / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitseoul.net/editorspicks/seoul-streetside-architecture-3_/39527",
+      "source_note": "查阅 2026-12-17。VisitSeoul「A Tour of Seoul’s Streetside Architecture (3)」（2026-08-13 更新）写：战后重建时期五金零售在乙支路聚集，中区将其定为特色产业街；乙支路3街站 2、3 号出口有约 80 家瓷砖陶器店；工具街从水标桥到观水桥南端约 350m；印刷胡同在仁岘洞一带，1960 年代末起形成；啤酒巷源自 1980 年开的小酒馆，2015 年列入首尔未来遗产；「힙지로」的复古咖啡馆。照片为 2021-10 印刷厂与灯具店。"
+    },
+    {
+      "id": "namsan-bongsudae",
+      "name_zh": "南山烽燧台（木觅山烽燧台址）",
+      "name_ko": "남산봉수대 (목멱산 봉수대 터)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 艺场洞（南山山顶，首尔塔下）",
+      "category": "hidden",
+      "desc": "朝鲜时代全国各地的烽火都汇集到南山，再报告给王城。这里的烽燧从 1394 年设置、一直用到 1895 年，现在山顶看到的五座砖砌烟台是按旧址复原的，列为首尔市纪念物。首尔市在这里办「南山烽燧台烽火仪式」，身穿传统军服的队伍点火、交接，除周一外每天上午举行；下午在首尔塔八角亭广场还有传统表演。上首尔塔的时候顺路就能看到。",
+      "transport": "坐南山缆车或南山循环巴士到首尔塔一带，烽燧台在塔下广场旁边；也可以从南山公园沿城墙步道走上去。",
+      "tips": [
+        "烽火仪式 11:00–12:10，周一休息；酷暑、严寒、下雨等天气可能当天取消，出发前看官网公告（12 月 16 日就因雨取消过）。",
+        "传统表演 15:00–15:40 在首尔塔八角亭广场，周一休息。",
+        "山顶风大，冬天去记得带帽子手套。"
+      ],
+      "station": "명동역",
+      "hours": "遗址全天可看；烽火仪式 11:00–12:10、传统表演 15:00–15:40，周一休息，天气不佳可能取消。",
+      "fee": "免费",
+      "address": "서울 중구 예장동 8-1",
+      "map_query": "남산봉수대",
+      "cover": "/static/attraction-photos/namsan-bongsudae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/namsan-bongsudae-cover.jpg"
+      ],
+      "photo_credit": "照片：Andrew Currie / Wikimedia Commons / CC BY 2.0",
+      "source_url": "https://namsanbongsu.kr/",
+      "source_note": "查阅 2026-12-17。首尔市「남산봉수의식 등 전통문화행사」官网写：南山烽燧台烽火仪式 11:00–12:10、周一休，酷暑严寒下雨等可取消；传统表演 15:00–15:40 在 N 首尔塔八角亭广场；地址 중구 예장동 8-1；公告栏有「12 月 16 日（三）因雨取消」。韩国文化信息院「경봉수(남산봉수)」写 1394–1895 年运营；首尔市 120 问答写为首尔市纪念物第 14 号「목멱산봉수대터」。照片为 2007-01 烽燧台烟台。"
     }
   ]
 }
