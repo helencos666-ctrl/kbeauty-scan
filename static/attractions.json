@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -2111,7 +2111,13 @@
         10,
         11
       ],
-      "season": "autumn"
+      "season": "autumn",
+      "cover": "/static/attraction-photos/haneul-silvergrass-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/haneul-silvergrass-cover.jpg",
+        "/static/attraction-photos/haneul-silvergrass-field.jpg"
+      ],
+      "photo_credit": "照片：Ji-soo Seo / Wikimedia Commons / CC BY-SA 4.0"
     },
     {
       "id": "seoul-lantern",
@@ -6322,6 +6328,151 @@
       "photo_credit": "照片：Andrew Currie / Wikimedia Commons / CC BY 2.0",
       "source_url": "https://namsanbongsu.kr/",
       "source_note": "查阅 2026-12-17。首尔市「남산봉수의식 등 전통문화행사」官网写：南山烽燧台烽火仪式 11:00–12:10、周一休，酷暑严寒下雨等可取消；传统表演 15:00–15:40 在 N 首尔塔八角亭广场；地址 중구 예장동 8-1；公告栏有「12 月 16 日（三）因雨取消」。韩国文化信息院「경봉수(남산봉수)」写 1394–1895 年运营；首尔市 120 问答写为首尔市纪念物第 14 号「목멱산봉수대터」。照片为 2007-01 烽燧台烟台。"
+    },
+    {
+      "id": "ewha-womans-university",
+      "name_zh": "梨花女子大学（ECC 校园）",
+      "name_ko": "이화여자대학교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "西大门区 大岘洞（梨大站／新村一带）",
+      "category": "landmark",
+      "desc": "1886 年创办的女子大学，校园在梨大站和新村之间。很多游客专门来看 ECC（梨花校园复合楼）：法国建筑师多米尼克·佩罗设计，把原来的操场往下挖，两侧是玻璃墙，中间一条宽台阶慢慢往下走，像一道「峡谷」。从正门进来走到 ECC 台阶顶端拍照，再往里看看 1935 年建成的本馆（Pfeiffer Hall）石楼，半小时到一小时足够。校门外的梨大前街有服饰、饰品小店和平价餐馆，可以连着逛。",
+      "transport": "地铁 2 号线梨大站（이대역）2、3 号出口步行约 5–8 分钟到正门；从新村站步行约 15 分钟。",
+      "tips": [
+        "这里是正在上课的大学：教室和研究区域不对外，ECC 内部访客一般只能到 B4 层，按校内指示走。",
+        "拍照时别对着学生拍，商业拍摄需要另外申请。",
+        "校方提示晚上 22:00 后校园不对访客开放；考试周和活动日可能临时限制，以学校公告为准。"
+      ],
+      "station": "이대역",
+      "hours": "校园白天可参观，22:00 后不对访客开放；楼内区域受限制（以学校公告为准）。",
+      "fee": "免费（博物馆特展等以现场为准）",
+      "address": "서울 서대문구 이화여대길 52",
+      "map_query": "이화여자대학교 ECC",
+      "cover": "/static/attraction-photos/ewha-womans-university-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ewha-womans-university-cover.jpg",
+        "/static/attraction-photos/ewha-womans-university-autumn.jpg"
+      ],
+      "photo_credit": "照片：LWYang / Wikimedia Commons / CC BY 2.0；Hyeonyoung Lee 21 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=174329",
+      "source_note": "查阅 2026-12-18。VisitKorea 英文页「Ewha Womans University」写：1886 年由传教士创办、地址 이화여대길 52、校门前梨大站 2、3 号出口方向为购物街；VisitSeoul「ECC(Ewha Campus Complex)」（2025-09-19 修订）写：多米尼克·佩罗设计、挖操场建成、梨大站 3 号出口约 500m；梨花女大校园地图（官网 PDF）写：访客限 ECC B4、22:00 后校园不对访客开放、请勿拍摄学生，本馆 1935 年建成。规模排名类表述未沿用。照片为 2019-09 ECC 与 2020-11 校园秋景。"
+    },
+    {
+      "id": "yonsei-university",
+      "name_zh": "延世大学（新村校区）",
+      "name_ko": "연세대학교 신촌캠퍼스",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "西大门区 新村洞",
+      "category": "landmark",
+      "desc": "新村站北边的老牌大学校园。从正门沿着两侧种满银杏的白杨路（백양로）一直往里走，尽头是 1920 年代建成的石造老楼：正中是爬满常春藤的安德伍德馆（언더우드관），左右是斯汀森馆和亚扁薛罗馆，三栋都是国家指定史迹，楼前小花园中间立着创办人安德伍德的铜像，是校园里大家常来拍照的地方。秋天银杏变黄时白杨路很好看；冬天人少，适合安静散步。逛完往南下坡就是新村的餐馆和咖啡街。",
+      "transport": "地铁 2 号线新村站（신촌역）2、3 号出口，沿延世路往北走约 10–15 分钟到正门；也可坐公交到「연세대학교 정문」站。",
+      "tips": [
+        "教学楼和行政楼内部一般不开放，参观以户外校园和史迹建筑外观为主。",
+        "VisitSeoul 写校园开放时间为周一至周六 9:00–17:00，学校活动或考试期间可能调整。",
+        "拍照时注意不要拍到正在上课、学习的学生正脸。"
+      ],
+      "station": "신촌역",
+      "hours": "校园户外区域周一至周六 9:00–17:00 一般可参观（学校内部情况可能调整）。",
+      "fee": "免费",
+      "address": "서울 서대문구 연세로 50",
+      "map_query": "연세대학교 언더우드관",
+      "cover": "/static/attraction-photos/yonsei-university-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yonsei-university-cover.jpg",
+        "/static/attraction-photos/yonsei-university-baekyangro.jpg"
+      ],
+      "photo_credit": "照片：Striker9498 / Wikimedia Commons / CC BY-SA 3.0；Striker9498 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://korean.visitseoul.net/attractions/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90-%EC%8A%A4%ED%8C%80%EC%8A%A8%EA%B4%80%EC%96%B8%EB%8D%94%EC%9A%B0%EB%93%9C%EA%B4%80%EC%95%84%ED%8E%9C%EC%A0%A4%EB%9F%AC%EA%B4%80_/2435",
+      "source_note": "查阅 2026-12-18。VisitSeoul「연세대학교 스팀슨관&언더우드관&아펜젤러관」（2025-11-09 修订）写：三栋均为史迹，楼间英式花园中心有安德伍德铜像，연세로 50，开放 周一至周六 9:00–17:00（视校内情况），新村站 2 号出口约 1.2km；国家遗产门户「서울 연세대학교 언더우드관」写 1981-09-25 指定为史迹；延世大学官网「신촌캠퍼스 소개」介绍白杨路与三栋老楼位置、「오시는 길」写新村站 2、3 号出口。照片为 2023-06 安德伍德馆与白杨路。"
+    },
+    {
+      "id": "sinchon-yonsei-ro",
+      "name_zh": "新村 延世路（周日步行街）",
+      "name_ko": "신촌 연세로",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "西大门区 沧川洞（新村站—延世大学）",
+      "category": "hidden",
+      "desc": "从新村站一带一直通到延世大学门口的约 550 米大街，两边是餐馆、咖啡店、服饰店和练歌房，是新村学生天天经过的一条路。2014 年起这里做过十多年的「公交专用区」，2025 年 1 月起恢复一般车辆通行，同时改成每周日白天到晚上封路变成步行街，常有街头表演、市集和大学庆典活动。适合和延世大学、梨花女大连成半天行程，晚上留在新村吃饭。",
+      "transport": "地铁 2 号线新村站（신촌역）2、3 号出口出来就是延世路南端；往北走到底就是延世大学正门。",
+      "tips": [
+        "西大门区公布的步行街时间为每周日 09:00–22:00（新村转盘至延世大三岔路口约 550m），活动或天气可能调整，以现场公告为准。",
+        "周日封路期间公交绕行，坐公交来的话留意站牌上的绕行通知。",
+        "周末晚上人多，背包放前面，注意手机钱包。"
+      ],
+      "station": "신촌역",
+      "hours": "街道全天可走；步行街为每周日 09:00–22:00（以西大门区公告为准）。",
+      "fee": "免费",
+      "address": "서울 서대문구 연세로 (신촌로터리~연세대삼거리)",
+      "map_query": "신촌 연세로",
+      "cover": "/static/attraction-photos/sinchon-yonsei-ro-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/sinchon-yonsei-ro-cover.jpg",
+        "/static/attraction-photos/sinchon-yonsei-ro-festival.jpg"
+      ],
+      "photo_credit": "照片：Striker9498 / Wikimedia Commons / CC0",
+      "source_url": "https://news.seoul.go.kr/traffic/archives/513420",
+      "source_note": "查阅 2026-12-18。首尔市交通新闻「연세로 대중교통전용지구 지정 해제」写：2014-01 起实施的公交专用区自 2025-01-01 解除、并推进每周日「无车街」；韩联社 2025-01-13（서대문구发布）写：自 2025-01-19 起每周日 09:00–22:00、新村转盘—延世大三岔路口 550m 全面步行化、16 条公交线路绕行。2026 年未见停止的公告，仍提示以现场为准。照片为 2024-09 延世路与庆典期间街景。"
+    },
+    {
+      "id": "trickeye-museum-hongdae",
+      "name_zh": "弘大 Trickeye 错觉美术馆",
+      "name_ko": "트릭아이뮤지엄 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞（弘大入口站与弘大正门之间）",
+      "category": "hidden",
+      "desc": "在弘大商圈一栋楼的地下二层，用「错觉画」（trompe-l’oeil）做成的拍照体验馆：墙上、地上的画按指定角度拍，人就像坐在半空、被怪兽咬住或掉进水里。适合朋友、情侣和带孩子的家庭，下雨或天冷时可以在里面待一两个小时。馆内还提供配合手机 App 的 AR 互动作品。入口不在路面，找到大楼后坐电梯或走楼梯下到 B2。",
+      "transport": "地铁 2 号线弘大入口站（홍대입구역）9 号出口，往弘大方向步行约 5–7 分钟，进入홍익로3길后找서교프라자大楼地下二层。",
+      "tips": [
+        "官网写营业时间 11:00–19:00、18:00 停止入场；第三方票务平台写的时间不一致，出发前以官网为准。",
+        "每幅画旁边有建议拍摄位置的地面标记，按标记站位效果更好。",
+        "门票价格常有线上优惠，以官网和正规平台当天显示为准；馆内禁止饮食。"
+      ],
+      "station": "홍대입구역",
+      "hours": "11:00–19:00（18:00 停止入场，以官网为准）",
+      "fee": "收费，票价以官网为准",
+      "address": "서울 마포구 홍익로3길 20 서교프라자 B2",
+      "map_query": "트릭아이뮤지엄 홍대",
+      "cover": "/static/attraction-photos/trickeye-museum-hongdae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/trickeye-museum-hongdae-cover.jpg",
+        "/static/attraction-photos/trickeye-museum-hongdae-mural.jpg"
+      ],
+      "photo_credit": "照片：Republic of Korea（Korea.net / 韩国文化体育观光部）/ Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://trickeye.com/seoul/en/Visit",
+      "source_note": "查阅 2026-12-18。Trickeye 官网 Visit 页写：开放 11am–7pm、6pm 停止入场、咨询电话（未写入）；地址 홍익로3길 20 서교프라자 B2 据多家售票平台一致（9 号出口步行）；Seoul PASS／Trazy 写 09:00–22:00，与官网不一致，按官网写并提示核对。「世界首家」类宣传语未沿用，价格未写。照片为 2014-04 Korea.net 拍摄的馆内作品（展品可能已更换）。"
+    },
+    {
+      "id": "lotte-city-hotel-mapo",
+      "name_zh": "乐天城市酒店 麻浦（孔德站）",
+      "name_ko": "롯데시티호텔 마포",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 孔德洞（孔德站上方）",
+      "category": "landmark",
+      "desc": "2009 年开业的商务型酒店，在孔德站上方的乐天城堡高楼里，地下通道直接连着地铁站。孔德站有机场铁路、5 号线、6 号线和京义中央线，坐机场铁路往西一站多就是弘大入口站，往东能到首尔站，往仁川、金浦机场也不用换乘，适合想住在弘大附近但希望安静一点、行李多的人。楼下有超市和餐饮，晚上去孔德市场一带吃猪脚、煎饼也方便。站内没有专门的酒店栏目，这里先作为交通方便的住宿点收进来。",
+      "transport": "机场铁路、地铁 5／6 号线、京义中央线孔德站（공덕역）2 号出口方向与酒店内部通道相连；到弘大入口站坐机场铁路约 1 站多。",
+      "tips": [
+        "入住 15:00 起；退房时间各平台写法不一（11:00／12:00），以预订确认单为准。",
+        "房价按日期浮动，订之前看清含不含早餐和取消规则。",
+        "从仁川机场来可坐机场铁路普通车直达孔德站，不用换乘。"
+      ],
+      "station": "공덕역",
+      "hours": "酒店全天营业；入住 15:00 起（退房以预订确认为准）。",
+      "fee": "住宿价格按日期和房型变化，以官方预订页面为准",
+      "address": "서울 마포구 마포대로 109",
+      "map_query": "롯데시티호텔 마포",
+      "cover": "/static/attraction-photos/lotte-city-hotel-mapo-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/lotte-city-hotel-mapo-cover.jpg",
+        "/static/attraction-photos/lotte-city-hotel-mapo-towers.jpg"
+      ],
+      "photo_credit": "照片：Brit in Seoul / Wikimedia Commons / CC BY-SA 4.0；ccfarmer / Wikimedia Commons / CC BY 3.0",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86266",
+      "source_note": "查阅 2026-12-18。VisitKorea 英文页「Lotte City Hotel Mapo」写：2009 年开业、284 间客房、入住 15:00、地址 마포대로 109（공덕동）、近机场铁路，可去弘大、首尔站、汝矣岛；酒店预订平台（NOL 等）写孔德站 2 号出口与酒店内部通道相连、退房 11:00（VisitKorea 写 12:00），故提示以确认单为准。「5 星级设施」等宣传语未沿用，价格未写。照片为 2018-04 与 2011-12 酒店外观。"
     }
   ]
 }

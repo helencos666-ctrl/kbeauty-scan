@@ -1,3 +1,11 @@
+## 2026-12-18 弘大内容日更：地点实景照片、补照片与官方帖
+
+- static/attractions.json 新增 5 条弘大／新村／麻浦一带地点：梨花女子大学（이화여자대학교，landmark，ECC 校园）、延世大学新村校区（연세대학교 신촌캠퍼스，landmark）、新村延世路周日步行街（신촌 연세로，hidden）、弘大 Trickeye 错觉美术馆（트릭아이뮤지엄 서울，hidden）、乐天城市酒店麻浦（롯데시티호텔 마포，landmark；站内暂无酒店数据文件，作为交通方便的住宿点收在地标里）。按 VisitKorea、VisitSeoul、梨花女大校园地图、延世大学官网、国家遗产门户、首尔市交通新闻、韩联社与 Trickeye 官网核对地址、开放时间与费用，文字为自写，各条均带 source_url 与 source_note；宣传性评价未沿用，价格未写；各处时间不一致的写「以官网／确认单为准」。
+- 新增 10 张实景照片（5 个新条目），另给天空公园芒草季（haneul-silvergrass）补 2 张。均为 Wikimedia Commons 上的 CC0、CC BY 2.0、CC BY 3.0、CC BY-SA 2.0、CC BY-SA 3.0、CC BY-SA 4.0 图片；长边 ≤1280px、JPEG <300KiB，photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。
+- 本轮未新增餐厅与咖啡店：Commons 上弘大一带餐厅、咖啡店的自由授权照多为 2012 年前后旧照（如 Snow Spoon 咖啡），无法核实当前营业状态，站内已有的弘大／合井／新村餐厅在 Commons 上找不到照片，按规则跳过。
+- scripts/gen_official_daily_images.py 新增两张 12-18 卡片（年底签证提醒、周末雨雪弘大新村行程），新增配色「浅桃粉→玫瑰灰 + 深梅紫」与「浅沙金→杏黄 + 深靛蓝」，原有 60 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-18 两条官方帖：换发护照与团体电子签证年底提醒（board: visa）、周末雨雪时弘大新村一带的室内外行程（board: daily）。
+
 ## 2026-12-17 明洞内容日更：地点实景照片、补照片与官方帖
 
 - static/attractions.json 新增 4 条明洞／南山一带地点：威斯汀朝鲜酒店（웨스틴 조선 서울，landmark，中区小公洞；站内暂无酒店数据文件，作为历史酒店收在地标里）、邮票博物馆（우표박물관，landmark，首尔中央邮局地下二层）、乙支路3街 工具·瓷砖·印刷老街（을지로3가 특화거리，hidden）、南山烽燧台（남산봉수대，hidden，含首尔市烽火仪式时间）。static/shopping-stores.json 新增大创明洞站店（다이소 명동역점，beauty）。按 VisitKorea、VisitSeoul、首尔市南山烽燧仪式官网、韩国民族文化大百科核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；宣传性评价未沿用，价格未写。
