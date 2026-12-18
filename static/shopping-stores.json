@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "title": "明洞逛街店铺",
   "disclaimer": "下列店铺根据实地照片和公开资料整理。营业时间、楼层和退税办理可能变化，请以店门口公示和店内说明为准。未核对到来源的退税信息不会写进介绍。",
   "categories": [
@@ -1113,6 +1113,36 @@
         "/static/shop-photos/daiso-myeongdong-cover.jpg"
       ],
       "photo_credit": "照片：Izzatfikry99 / Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "id": "goto-mall-gangnam",
+      "name_zh": "高速巴士客运站地下商街 GOTO MALL",
+      "name_ko": "고속터미널 지하상가 고투몰",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦洞（高速巴士客运站地下）",
+      "area_id": "gangnam",
+      "category": "fashion",
+      "desc": "紧挨着首尔高速巴士客运站与新世界百货江南店的长条形地下商街，地下通道直接连通地铁 3、7、9 号线高速巴士客运站。通道两侧排列着数百家独立小店，主打平价女装、鞋包、饰品、家居软装、鲜花与小百货，东西两端还分布着快餐与咖啡区。全部在室内，冬天刮风下雪或夏天闷热时都很适合来逛，预算亲民，走完全程一般需要 1–2 小时。",
+      "transport": "地铁 3／7／9 号线高速巴士客运站（고속터미널역）8-1、8-2 号出口方向直通地下商街。",
+      "tips": [
+        "常见营业时间约为 10:00–22:00（餐饮与花市时段略有不同，春节、中秋当天多休息，各小店收摊时间也可能提前，以现场为准）。",
+        "不少平价小店对现金或韩国本地转账价格更友好，刷卡或换货规则结账前先问清楚。",
+        "商街通道很长，看到喜欢的款式记得拍下店铺编号（如 A/B/C/D 区与数字号），不然回头不好找。"
+      ],
+      "station": "고속터미널역",
+      "hours": "约 10:00–22:00（各门店与餐饮区略有差异；春节、中秋当天多休业，以现场为准）。",
+      "address": "서울 서초구 신반포로 200 지하",
+      "map_query": "고속터미널 고투몰",
+      "tax_refund": "多数个体小店不支持退税，百货专柜与部分连锁店以结账时确认为准",
+      "source_note": "查阅 2026-12-19。VisitKorea「Goto Mall（高速巴士客运站地下街）」及公开旅游页写：地址 신반포로 200（瑞草区盘浦洞，高速巴士客运站地下），连通 3/7/9 号线高速巴士客运站，常见营业时间 10:00–22:00（各小店有差异）。照片为 2022-08 夜间打烊后的地下通道实景（无店面人员）与 2023-04 地面高速巴士客运站建筑外观。",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=88312",
+      "cover": "/static/shop-photos/goto-mall-gangnam-cover.jpg",
+      "photos": [
+        "/static/shop-photos/goto-mall-gangnam-cover.jpg",
+        "/static/shop-photos/goto-mall-gangnam-terminal.jpg"
+      ],
+      "photo_credit": "照片：Tildin Han / Wikimedia Commons / CC BY-SA 4.0；Sharon Hahn Darlin / Wikimedia Commons / CC BY 2.0"
     }
   ]
 }

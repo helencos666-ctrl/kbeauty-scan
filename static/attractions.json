@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -6473,6 +6473,179 @@
       "photo_credit": "照片：Brit in Seoul / Wikimedia Commons / CC BY-SA 4.0；ccfarmer / Wikimedia Commons / CC BY 3.0",
       "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=86266",
       "source_note": "查阅 2026-12-18。VisitKorea 英文页「Lotte City Hotel Mapo」写：2009 年开业、284 间客房、入住 15:00、地址 마포대로 109（공덕동）、近机场铁路，可去弘大、首尔站、汝矣岛；酒店预订平台（NOL 等）写孔德站 2 号出口与酒店内部通道相连、退房 11:00（VisitKorea 写 12:00），故提示以确认单为准。「5 星级设施」等宣传语未沿用，价格未写。照片为 2018-04 与 2011-12 酒店外观。"
+    },
+    {
+      "id": "gangnam-daero",
+      "name_zh": "江南大路·江南站商圈",
+      "name_ko": "강남대로·강남역",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 驿三洞／瑞草区 瑞草洞交界（江南站—新论岘站）",
+      "category": "landmark",
+      "desc": "从地铁 2 号线、新盆唐线江南站一直往北延伸到新论岘站的大道与周边街区，是江南一带人流密集的商业主干道。路面两侧汇集大型美妆店、品牌旗舰店、连锁咖啡店与皮肤科诊所，往东西两侧小巷走则有大量烤肉店、居酒屋和深夜餐馆；江南站地下还连着江南站地下购物中心，冬天风大或下雨时可以直接走地下避风。傍晚到夜间灯光很亮，适合把逛街、吃晚饭和看江南街景安排在一起。",
+      "transport": "地铁 2 号线、新盆唐线江南站（강남역）10、11 号出口出来就是江南大路主街；也可坐 9 号线、新盆唐线到新论岘站（신논현역）往南步行。",
+      "tips": [
+        "江南站出口多且地下通道长，和朋友约见面提前说清几号出口（常用 10、11 号出口）。",
+        "工作日下班高峰和周五、周六晚间人车都很密集，过马路和上公交车留出余量。",
+        "天冷或雨雪天可以先逛江南站地下商街，再从靠近目的地的出口上路面。"
+      ],
+      "station": "강남역",
+      "hours": "街区全天开放；商户营业时间一般为 10:00–22:00 左右（各店不同，餐饮多营业至深夜）。",
+      "fee": "免费",
+      "address": "서울 강남구 강남대로 일대 (강남역~신논현역)",
+      "map_query": "강남역 강남대로",
+      "cover": "/static/attraction-photos/gangnam-daero-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gangnam-daero-cover.jpg",
+        "/static/attraction-photos/gangnam-daero-night.jpg"
+      ],
+      "photo_credit": "照片：Christophe95 / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitseoul.net/",
+      "source_note": "查阅 2026-12-19。江南站（2 号线／新盆唐线）至新论岘站（9 号线／新盆唐线）间 강남대로 商圈与地下商街位置为首尔市公开地理与地铁信息；商户营业时间依各门店而异。照片为 2018-10 江南大路日景与夜景。"
+    },
+    {
+      "id": "world-trade-center-seoul",
+      "name_zh": "韩国综合贸易中心·贸易塔",
+      "name_ko": "한국종합무역센터·트레이드타워",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 三成洞（三成站／奉恩寺站之间）",
+      "category": "landmark",
+      "desc": "位于三成洞永东大路西侧的大型商务与会展建筑群，核心地标是外观呈阶梯状的 55 层贸易塔（Trade Tower），周围连着 COEX 会展中心、星空 COEX 购物中心、帕纳斯塔、都心机场航站楼与大型百货。COEX 东门外的 K-POP 广场有大面积曲面 LED 屏幕（COEX Crown Media）和江南 Style 铜手雕塑，常有市民和游客驻足拍照；从马路对面的奉恩寺院内往南望，也能同时拍到古寺屋檐与贸易塔高楼同框的画面。",
+      "transport": "地铁 2 号线三成站（삼성역）5、6 号出口步行即达南侧入口；地铁 9 号线奉恩寺站（봉은사역）7 号出口靠近北侧与 COEX 东门广场。",
+      "tips": [
+        "贸易塔主体为写字楼，常规参观以室外广场、K-POP 广场大屏、COEX 公共空间和连廊为主。",
+        "想拍传统寺庙与现代高楼同框，过永东大路到奉恩寺内往南看视角很好。",
+        "地下通道连接商场与地铁站，冬天冷风大时几乎可以全程在室内穿行。"
+      ],
+      "station": "삼성역",
+      "hours": "室外广场全天开放；COEX 商场与展馆按各设施开放时间运营（以官网为准）。",
+      "fee": "室外广场免费",
+      "address": "서울 강남구 영동대로 511",
+      "map_query": "트레이드타워 코엑스",
+      "cover": "/static/attraction-photos/world-trade-center-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/world-trade-center-seoul-cover.jpg",
+        "/static/attraction-photos/world-trade-center-seoul-screen.jpg"
+      ],
+      "photo_credit": "照片：S h y numis / Wikimedia Commons / CC BY-SA 4.0；Shinhee Kim / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitkorea.or.kr/",
+      "source_note": "查阅 2026-12-19。韩国综合贸易中心与贸易塔地址 영동대로 511（三成洞），邻近 2 号线三成站与 9 号线奉恩寺站，建筑群含 COEX 与外墙大屏广场。照片为 2020-01 从奉恩寺远眺三成洞贸易塔天际线与 2021-05 COEX 外墙大屏。"
+    },
+    {
+      "id": "hyundai-motorstudio-seoul",
+      "name_zh": "现代汽车工作室 首尔",
+      "name_ko": "현대 모터스튜디오 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 论岘洞（岛山大路十字路口旁）",
+      "category": "hidden",
+      "desc": "位于岛山大路与彦州路交口一栋五层玻璃建筑内的品牌体验与汽车文化空间，步行几分钟就是岛山公园。馆内不是传统 4S 店，而是把汽车设计、复古车型、出行艺术装置、汽车主题图书区和咖啡空间整合在一起，2025 年秋季完成全面翻新后重新开放。免费入场、室内暖气充足，适合喜欢工业设计、汽车文化，或逛新沙、狎鸥亭一带时顺路进来避寒歇脚的游客。",
+      "transport": "地铁 7 号线鹤洞站（학동역）10 号出口步行约 10 分钟，或 3 号线狎鸥亭站（압구정역）3 号出口步行约 15 分钟，位于岛山大路十字路口旁。",
+      "tips": [
+        "官网写营业时间为 09:00–21:00，各楼层体验区或咖啡区时间可能略有不同，且每月首周一及元旦、春节、中秋休息，出发前先看官网公告。",
+        "常规展区免费参观，特定导览或互动项目可能需要现场或线上预约。",
+        "可与附近的岛山公园、新沙洞林荫道排成半天江南步行动线。"
+      ],
+      "station": "학동역",
+      "hours": "09:00–21:00；每月首周一、元旦、春节及中秋当天与次日休馆（以官网为准）。",
+      "fee": "免费入场（咖啡与特定体验另计）",
+      "address": "서울 강남구 언주로 738",
+      "map_query": "현대 모터스튜디오 서울",
+      "cover": "/static/attraction-photos/hyundai-motorstudio-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hyundai-motorstudio-seoul-cover.jpg"
+      ],
+      "photo_credit": "照片：Chu / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://motorstudio.hyundai.com/seoul/cotn/at/utzInfo.do?strgCd=02&lang=en",
+      "source_note": "查阅 2026-12-19。现代汽车工作室首尔官网使用信息页写：开放 09:00–21:00（各空间时间可能不同）；Visit Gangnam（2026-12-17）与 Konest 写地址 언주로 738（江南区论岘洞）、每月首周一及元旦/春节/中秋休馆；现代汽车全球官网 2025-10-27 报道其五层空间完成翻新重新开放。照片为 2015-07 建筑外观。"
+    },
+    {
+      "id": "national-gugak-museum",
+      "name_zh": "国立国乐博物馆",
+      "name_ko": "국립국악박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 瑞草洞（国立国乐院内，首尔艺术殿堂旁）",
+      "category": "hidden",
+      "desc": "位于瑞草洞国立国乐院院区内的韩国传统音乐专题博物馆，就在首尔艺术殿堂西侧，免费向公众开放。馆藏约六千件与韩国传统音乐相关的乐器、古乐谱、宫廷礼乐文物和影音资料，设有六个主题常设展厅，可以近距离看到伽倻琴、玄鹤琴、编钟、长鼓等传统乐器，并通过多媒体听不同乐器的音色。展馆安静、暖和、人不多，冬天去首尔艺术殿堂看展或听音乐会时很适合顺路安排 40–60 分钟。",
+      "transport": "地铁 3 号线南部客运站（남부터미널역）5 号出口步行约 15 分钟（约 1.2 公里），或出站换乘绿色支线公交 4429、瑞草 22 路到「국립국악원·예술의전당」站下车即到。",
+      "tips": [
+        "开放时间为 10:00–18:00（17:30 停止入场），每周一及元旦闭馆，出发前确认节假日安排。",
+        "馆内禁止饮食，拍照请关闭闪光灯，不要触摸展品乐器。",
+        "旁边就是首尔艺术殿堂和国立国乐院剧场，可以一并安排半天文化室内行程。"
+      ],
+      "station": "남부터미널역",
+      "hours": "10:00–18:00（17:30 停止入场）；每周一、元旦休馆（以官网为准）。",
+      "fee": "免费",
+      "address": "서울 서초구 남부순환로 2364",
+      "map_query": "국립국악박물관",
+      "cover": "/static/attraction-photos/national-gugak-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/national-gugak-museum-cover.jpg",
+        "/static/attraction-photos/national-gugak-museum-gayageum.jpg"
+      ],
+      "photo_credit": "照片：User:Piotrus / Wikimedia Commons / CC BY-SA 3.0；Notamusic.ale / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://english.visitseoul.net/attractions/National-Gugak-Museum_/11896",
+      "source_note": "查阅 2026-12-19。VisitSeoul「National Gugak Museum」（2026-09-18 修订）写：约 6,000 件藏品、6 个主题展厅、免费入场、每日 10:00–18:00（17:30 停止入场）、周一及元旦闭馆、地址 남부순환로 2364、南部客运站 5 号出口约 1.2km、禁饮食/禁闪光灯/勿触展品。宣传排名词未沿用。照片为 2014-04 展馆外观与 2020-07 馆藏伽倻琴。"
+    },
+    {
+      "id": "montmartre-park",
+      "name_zh": "蒙马特公园",
+      "name_ko": "몽마르뜨공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦洞（西来村上方、韩国国立中央图书馆旁）",
+      "category": "nature",
+      "desc": "位于瑞草区西来村与韩国国立中央图书馆之间的小山坡公园。早年建公园时因紧邻法国侨民聚居的西来村，经瑞草区与法国方面沟通定名为「蒙马特公园」，入口处能看到带巴黎铁塔剪影的法韩双语路牌。园内有平缓的林间步道、草坪和木质阶梯，常能遇到附近居民散步遛狗；走天桥就能连到西来村的烘焙店和咖啡馆，或者顺路去旁边的国立中央图书馆。",
+      "transport": "地铁 3／7／9 号线高速巴士客运站（고속터미널역）5 号出口步行约 10–15 分钟，或 2 号线瑞草站（서초역）6 号出口步行约 12 分钟。",
+      "tips": [
+        "公园为坡地步道，穿防滑好走的鞋子；冬季雨雪后石阶和林荫处容易结冰，注意脚下。",
+        "公园本身不大，30 分钟左右就能走完，适合与西来村、国立中央图书馆或高速巴士客运站一带连着逛。",
+        "周边为安静住宅区，早晚散步注意控制音量。"
+      ],
+      "station": "고속터미널역",
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "서울 서초구 반포대로37길 59",
+      "map_query": "몽마르뜨공원 서초구",
+      "cover": "/static/attraction-photos/montmartre-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/montmartre-park-cover.jpg",
+        "/static/attraction-photos/montmartre-park-sign.jpg"
+      ],
+      "photo_credit": "照片：Clément Chevallier / Wikimedia Commons / CC BY-SA 4.0；InSapphoWeTrust / Wikimedia Commons / CC BY-SA 2.0",
+      "source_url": "https://culture.seoul.go.kr/en/culture/bbs/B0000001/view.do?nttId=4605&menuNo=200051&pageIndex=600",
+      "source_note": "查阅 2026-12-19。首尔文化门户报道及公共旅游数据（TourAPI）写：位于瑞草区西来村上方、地址 반포대로37길 59、免费全天开放。照片为 2018-04 公园入口标牌与 2008-11 蒙马特公园指示牌。"
+    },
+    {
+      "id": "park-hyatt-seoul",
+      "name_zh": "首尔柏悦酒店（三成站）",
+      "name_ko": "파크 하얏트 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 大峙洞（德黑兰路与永东大路交口，三成站 1 号出口）",
+      "category": "landmark",
+      "desc": "位于三成站 1 号出口正对面的高层玻璃幕墙酒店，地处德黑兰路和永东大路交汇处，过一条马路就是 COEX 会展中心、星空图书馆和现代百货贸易中心店。大堂设在高层，落地窗视野正对三成洞高楼群与贸易塔；酒店与地铁 2 号线直接相邻，往返江南商务区、蚕室和机场大巴站都很顺手。站内暂无专门的酒店栏目，这里作为江南三成洞一带交通方便的住宿地标收进来。",
+      "transport": "地铁 2 号线三成站（삼성역）1 号出口出来即到酒店正门；附近永东大路一侧有机场大巴停靠站。",
+      "tips": [
+        "入住与退房时间、含早与取消政策依预订渠道和房型而异，以官方确认单为准。",
+        "非住客若想去高层酒廊或餐厅用餐、下午茶，建议提前在官网确认开放时段并预约。",
+        "跨过永东大路即可进入 COEX 地下通道，天冷时去三成洞一带吃饭购物不用长时间吹风。"
+      ],
+      "station": "삼성역",
+      "hours": "酒店全天营业（餐厅与酒廊按各门店营业时间运营，以官网为准）。",
+      "fee": "住宿与餐饮价格按日期和房型变动，以官方预订页面为准",
+      "address": "서울 강남구 테헤란로 606",
+      "map_query": "파크 하얏트 서울",
+      "cover": "/static/attraction-photos/park-hyatt-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/park-hyatt-seoul-cover.jpg",
+        "/static/attraction-photos/park-hyatt-seoul-view.jpg"
+      ],
+      "photo_credit": "照片：kallerna / Wikimedia Commons / CC BY-SA 4.0",
+      "source_url": "https://visitgangnam.net/en/places/park-hyatt-seoul",
+      "source_note": "查阅 2026-12-19。Visit Gangnam（2026-12-17）与凯悦官网信息页写：地址 테헤란로 606（江南区大峙洞，三成站 1 号出口旁）。星级宣传语与房价未写。照片为 2022-12 德黑兰路与永东大路交口外观及从酒店望向三成洞的城景。"
     }
   ]
 }

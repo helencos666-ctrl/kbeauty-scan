@@ -1,3 +1,11 @@
+## 2026-12-19 江南内容日更：地点实景照片与官方帖
+
+- static/attractions.json 新增 6 条江南／瑞草一带地点：江南大路·江南站商圈（강남대로·강남역，landmark）、韩国综合贸易中心·贸易塔（한국종합무역센터·트레이드타워，landmark）、现代汽车工作室 首尔（현대 모터스튜디오 서울，hidden，岛山大路）、国立国乐博物馆（국립국악박물관，hidden，瑞草洞国立国乐院内）、蒙马特公园（몽마르뜨공원，nature，盘浦洞西来村上方）、首尔柏悦酒店（파크 하얏트 서울，landmark，三成站 1 号出口旁；站内暂无酒店数据文件，作为交通方便的住宿地标收在地标里）。static/shopping-stores.json 新增高速巴士客运站地下商街 GOTO MALL（고속터미널 지하상가 고투몰，fashion，area_id=gangnam）。按 VisitKorea、VisitSeoul、Visit Gangnam、现代汽车工作室首尔官网与首尔文化门户核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；宣传排名词与房价未写。
+- 新增 13 张实景照片（7 个新条目：attractions 11 张、shopping-stores 2 张）。均为 Wikimedia Commons 上的 CC BY 2.0、CC BY-SA 2.0、CC BY-SA 3.0、CC BY-SA 4.0 图片；长边 ≤1280px、JPEG <300KiB，photo_credit 标注作者与许可；没有新增界面，缓存参数与 Service Worker 缓存名保持不变。江南／瑞草在 attractions.json 中原有条目均已有实景照，无需补照。
+- 本轮未新增美食与咖啡店：Commons 上江南／瑞草餐厅与咖啡店缺少可核实当前营业状态的自由授权店面照，站内已有无照餐厅（串堂、三园花园、凌晨家、珍味平壤冷面等）在 Commons 上搜不到照片，按规则跳过；food.json 未改动。
+- scripts/gen_official_daily_images.py 新增两张 12-19 卡片（电子入境卡维护改填纸质卡提醒、首尔早晨零下4度江南周末室内外动线），新增配色「浅薄荷绿→冰玉青 + 深松绿」与「浅薰衣草→淡紫灰 + 深靛紫」，原有 62 张卡片重跑后字节不变。
+- official_daily.json 追加 2026-12-19 两条官方帖：韩国电子入境卡维护至 1 月 6 日改填纸质卡与免填人群说明（board: visa）、首尔早晨零下 4 度江南一带室内外逛法及周末滑冰/灯光节提醒（board: daily）。
+
 ## 2026-12-18 弘大内容日更：地点实景照片、补照片与官方帖
 
 - static/attractions.json 新增 5 条弘大／新村／麻浦一带地点：梨花女子大学（이화여자대학교，landmark，ECC 校园）、延世大学新村校区（연세대학교 신촌캠퍼스，landmark）、新村延世路周日步行街（신촌 연세로，hidden）、弘大 Trickeye 错觉美术馆（트릭아이뮤지엄 서울，hidden）、乐天城市酒店麻浦（롯데시티호텔 마포，landmark；站内暂无酒店数据文件，作为交通方便的住宿点收在地标里）。按 VisitKorea、VisitSeoul、梨花女大校园地图、延世大学官网、国家遗产门户、首尔市交通新闻、韩联社与 Trickeye 官网核对地址、开放时间与费用，文字为自写，各条均带 source_url 与 source_note；宣传性评价未沿用，价格未写；各处时间不一致的写「以官网／确认单为准」。
