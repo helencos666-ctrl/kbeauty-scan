@@ -1,3 +1,7 @@
+## 2026-12-20 — 济州岛日常内容更新 + 2 篇官方号日常帖
+- static/attractions.json（updated 2026-12-20，278 → 285 条）：新增 7 处济州岛实景地点（如美地植物园、济州航空宇宙博物馆、Nexon 电脑博物馆、方舟教会、龙渊溪谷与云桥、马罗岛、济州华美达广场酒店），配套 13 张 Wikimedia Commons 自由授权实景照（≤1280px、<300KB，含作者与许可署名）。
+- official_daily.json（64 → 66 条）与 scripts/gen_official_daily_images.py：新增 2 篇「旅韩助手小编」2026-12-20 原创帖（医美与购物退税规则区分 pit；济州汉拿山降雪与室内外动线 daily）及 2 张 1080×1350 PIL 信息卡。
+
 ## 2026-12-19 江南内容日更：地点实景照片与官方帖
 
 - static/attractions.json 新增 6 条江南／瑞草一带地点：江南大路·江南站商圈（강남대로·강남역，landmark）、韩国综合贸易中心·贸易塔（한국종합무역센터·트레이드타워，landmark）、现代汽车工作室 首尔（현대 모터스튜디오 서울，hidden，岛山大路）、国立国乐博物馆（국립국악박물관，hidden，瑞草洞国立国乐院内）、蒙马特公园（몽마르뜨공원，nature，盘浦洞西来村上方）、首尔柏悦酒店（파크 하얏트 서울，landmark，三成站 1 号出口旁；站内暂无酒店数据文件，作为交通方便的住宿地标收在地标里）。static/shopping-stores.json 新增高速巴士客运站地下商街 GOTO MALL（고속터미널 지하상가 고투몰，fashion，area_id=gangnam）。按 VisitKorea、VisitSeoul、Visit Gangnam、现代汽车工作室首尔官网与首尔文化门户核对地址、开放时间、休息日与费用，文字为自写，各条均带 source_url 与 source_note；宣传排名词与房价未写。

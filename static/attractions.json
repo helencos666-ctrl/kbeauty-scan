@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -6646,6 +6646,201 @@
       "photo_credit": "照片：kallerna / Wikimedia Commons / CC BY-SA 4.0",
       "source_url": "https://visitgangnam.net/en/places/park-hyatt-seoul",
       "source_note": "查阅 2026-12-19。Visit Gangnam（2026-12-17）与凯悦官网信息页写：地址 테헤란로 606（江南区大峙洞，三成站 1 号出口旁）。星级宣传语与房价未写。照片为 2022-12 德黑兰路与永东大路交口外观及从酒店望向三成洞的城景。"
+    },
+    {
+      "id": "yeomiji-botanical-garden",
+      "name_zh": "如美地植物园",
+      "name_ko": "여미지식물원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 中文观光团地（穑达洞）",
+      "category": "nature",
+      "desc": "位于西归浦中文观光团地内的大型植物园，以宽敞的室内玻璃温室和户外多国主题庭院闻名。室内温室按生态分成热带果树、水生植物、多肉仙人掌、神秘花木等展区，即便济州冬季刮风下雨或山地降雪，也能在温暖明亮的温室里从容逛完；中央观景塔可登高远眺中文海岸与汉拿山方向。天气晴朗时还可以顺路漫步户外的韩式、日式、法式与意式庭院。",
+      "transport": "岛内无地铁。从济州国际机场乘 600 路机场大巴在中文观光团地入口下车步行可达；从西归浦市区可乘市区公交或打车前往。",
+      "tips": [
+        "室内温室恒温偏暖，冬季入园建议穿方便穿脱的外套，避免进出温差着凉。",
+        "园区紧邻天帝渊瀑布与中文穑达海滩，可串联成西归浦中文半日或一日路线。",
+        "入场截止时间与展望台开放时段可能随季节调整，出发前建议核对现场公示。"
+      ],
+      "hours": "约 09:00–18:00（入场一般截至 17:30，具体以现场公示为准）；全年无休。",
+      "fee": "收费，以现场公示为准",
+      "address": "제주특별자치도 서귀포시 중문관광로 93",
+      "map_query": "여미지식물원",
+      "cover": "/static/attraction-photos/yeomiji-botanical-garden-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yeomiji-botanical-garden-cover.jpg",
+        "/static/attraction-photos/yeomiji-botanical-garden-2.jpg"
+      ],
+      "photo_credit": "照片：WSTAY.com / Wikimedia Commons（CC BY 3.0）；Ron Clausen / Wikimedia Commons（CC BY-SA 4.0）",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=104259",
+      "source_note": "查阅 2026-12-20。VisitKorea 与 Visit Jeju 载：地址 제주특별자치도 서귀포시 중문관광로 93，含大型室内温室与户外主题庭院，09:00–18:00，收费未写具体金额。"
+    },
+    {
+      "id": "jeju-aerospace-museum",
+      "name_zh": "济州航空宇宙博物馆",
+      "name_ko": "제주항공우주박물관",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面（神话历史公园与绿茶博物馆附近）",
+      "category": "landmark",
+      "desc": "位于西归浦安德面、由济州国际自由城市开发中心运营的大型航空与航天主题室内博物馆，2014 年开馆。馆内一楼集中展示多架真实退役飞机与航空发展史，抬头可见悬挂在挑高大厅中的机身；二楼为天文与宇宙探索展区，并配有球幕影院与互动体验装置，户外草坪也停放着大型实体机。全室内空间宽敞，很适合亲子游或在济州雨雪大风天气作为备用室内行程。",
+      "transport": "岛内无地铁。从济州市外巴士客运站乘往安德、英语教育城方向公交在博物馆站下车；自驾或包车从绿茶博物馆过来仅需几分钟。",
+      "tips": [
+        "每月第三个周一通常休馆（遇公休日可能调整），出发前先核对官网公告。",
+        "与旁边的 O'Sulloc 绿茶博物馆、方舟教会距离很近，适合排在西南部同一天行程里。",
+        "球幕影院与部分体验项目有固定场次，入馆后可先看当天时刻表。"
+      ],
+      "hours": "约 09:00–18:00（入场截至 17:00，每月第三个周一休馆，以官网公示为准）。",
+      "fee": "收费，以现场公示为准",
+      "address": "제주특별자치도 서귀포시 안덕면 녹차분재로 218",
+      "map_query": "제주항공우주박물관",
+      "cover": "/static/attraction-photos/jeju-aerospace-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-aerospace-museum-cover.jpg",
+        "/static/attraction-photos/jeju-aerospace-museum-2.jpg"
+      ],
+      "photo_credit": "照片：Hunini / Wikimedia Commons（CC BY-SA 3.0）",
+      "source_url": "https://www.jdc-jam.com/",
+      "source_note": "查阅 2026-12-20。公开资料载：2014 年 4 月开馆，地址 서귀포시 안덕면 녹차분재로 218，展示实机与宇宙主题展区，约 09:00–18:00。"
+    },
+    {
+      "id": "nexon-computer-museum",
+      "name_zh": "Nexon 电脑博物馆",
+      "name_ko": "넥슨컴퓨터박물관",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 老衡洞（汉拿树木园附近）",
+      "category": "hidden",
+      "desc": "位于济州市老衡洞、2013 年开馆的电脑与电子游戏主题室内博物馆。展区按楼层梳理从早期个人电脑、经典主机到网络游戏的演变历程，不少老式电脑与街机支持观众实际上手操作体验；地下一层设有游戏互动空间与纪念品店。距离济州机场和济州市区都不算远，遇到海风大或雨雪天时，很适合安排两三个小时在室内慢慢逛。",
+      "transport": "岛内无地铁。从济州国际机场或济州市区乘公交到汉拿树木园、老衡洞一带下车步行约 5–10 分钟，打车约 15–20 分钟。",
+      "tips": [
+        "目前多采用分时段预约入场制，出发前建议先在官网确认是否需要提前预约。",
+        "每周一及春节、中秋节当天通常休馆，规划行程时注意避开。",
+        "离汉拿树木园很近，天气允许的话可以两个地方连着走。"
+      ],
+      "hours": "周二至周日约 10:00–18:00（周一及法定节假日休馆，具体以官网预约页面为准）。",
+      "fee": "收费，以官网及现场公示为准",
+      "address": "제주특별자치도 제주시 1100로 3198-8",
+      "map_query": "넥슨컴퓨터박물관",
+      "cover": "/static/attraction-photos/nexon-computer-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/nexon-computer-museum-cover.jpg",
+        "/static/attraction-photos/nexon-computer-museum-2.jpg"
+      ],
+      "photo_credit": "照片：Jinho Jung / Wikimedia Commons（CC BY-SA 2.0）",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=77389",
+      "source_note": "查阅 2026-12-20。VisitKorea 载：2013 年 7 月开馆，地址 제주특별자치도 제주시 1100로 3198-8，周二至周日开放、周一休馆。"
+    },
+    {
+      "id": "bangju-church",
+      "name_zh": "方舟教会（伊丹润建筑）",
+      "name_ko": "방주교회",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面（山麓南路一带）",
+      "category": "landmark",
+      "desc": "位于西归浦安德面丘陵草地间的现代建筑地标，由建筑师伊丹润以「诺亚方舟」为灵感设计。教堂外围环绕浅水池，天气清朗时金属与木质屋顶倒映在水面上，仿佛浮在水中的小船；周边视野开阔，能望见济州山野与远海。这里同时是实际举行礼拜的宗教场所，游客多在水池外围与步道欣赏建筑线条与倒影。",
+      "transport": "岛内无地铁。公共交通班次较少，建议自驾、包车或从西归浦中文、安德一带打车前往。",
+      "tips": [
+        "属于正常运作的宗教场所，周日礼拜及教会活动期间内部与草坪区域不对外参观，请保持安静。",
+        "严禁踩踏水池边缘或越过围栏拍照，阴雨风大时周边石阶偏滑，注意脚下安全。",
+        "周边有葡萄美术馆、本态博物馆与济州航空宇宙博物馆，可串成西南部建筑与艺术线。"
+      ],
+      "hours": "外部庭院白天开放（礼拜时段及内部参观时间依教会现场公告为准）。",
+      "fee": "外部参观免费",
+      "address": "제주특별자치도 서귀포시 안덕면 산록남로762번길 113",
+      "map_query": "방주교회",
+      "cover": "/static/attraction-photos/bangju-church-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bangju-church-cover.jpg",
+        "/static/attraction-photos/bangju-church-2.jpg"
+      ],
+      "photo_credit": "照片：Thomas Housieaux / Wikimedia Commons（CC BY-SA 4.0）",
+      "source_url": "https://www.tripinfo.co.kr/info.html?content_type_id=12&content_id=2663244",
+      "source_note": "查阅 2026-12-20。公开旅游信息载：地址 제주특별자치도 서귀포시 안덕면 산록남로762번길 113，建筑师伊丹润设计，外部开放、礼拜期间不开放内部与草坪。"
+    },
+    {
+      "id": "yongyeon-valley",
+      "name_zh": "龙渊溪谷与云桥",
+      "name_ko": "용연·용연구름다리",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 龙潭二洞（龙头岩东侧步行可达）",
+      "category": "nature",
+      "desc": "位于济州市龙潭洞海口处的一段玄武岩峡谷溪潭，因山溪淡水与海水在此交汇，水面常呈现清澈的碧绿色，也是济州偶来 17 号路线的途经点。横跨两岸峭壁的「龙渊云桥」是一座行人吊桥，站在桥上可俯瞰深潭与黑色火山岩崖壁；入夜后桥身与岩壁亮起柔和灯光，与白天的景致各有韵味。距离济州机场和龙头岩都很近，适合落地后或返程前抽半小时散步。",
+      "transport": "岛内无地铁。从济州国际机场打车约 10 分钟；从龙头岩沿海岸步道向东步行约 5–8 分钟即可到达云桥入口。",
+      "tips": [
+        "吊桥行走时会有轻微晃动，冬季海风较大，建议拉好帽子与随身物品。",
+        "雨雪过后玄武岩台阶湿滑，拍照时不要翻越栏杆靠近崖边。",
+        "可与龙头岩、塔洞海滨广场和东门市场串成济州市区海岸半日线。"
+      ],
+      "hours": "全天开放（夜间照明时段随季节微调）",
+      "fee": "免费",
+      "address": "제주특별자치도 제주시 흥운길 73 (용담이동)",
+      "map_query": "용연구름다리",
+      "cover": "/static/attraction-photos/yongyeon-valley-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yongyeon-valley-cover.jpg",
+        "/static/attraction-photos/yongyeon-valley-2.jpg"
+      ],
+      "photo_credit": "照片：Abasaa / Wikimedia Commons（Public domain）",
+      "source_url": "https://ktourmap.com/spotDetails.jsp?contentId=2738692",
+      "source_note": "查阅 2026-12-20。公开旅游资料载：地址 제주특별자치도 제주시 흥운길 73 (용담이동)，济州偶来 17 号路线节点，全天免费开放。"
+    },
+    {
+      "id": "marado-island",
+      "name_zh": "马罗岛",
+      "name_ko": "마라도",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 大静邑（韩国国土南端离岛）",
+      "category": "nature",
+      "desc": "位于济州本岛西南海域的小型火山台地离岛，是韩国国土南端有人居住的岛屿。全岛地势平缓开阔，绕岛一圈步行大约一小时左右，沿途能看到海蚀崖壁、白色马罗岛灯塔、小教堂和立在南侧草坡上的石碑；码头周边也有几家供应海鲜炸酱面的小店。岛上几乎没有遮挡物，晴天视野极为通透，适合安排半天从西归浦大静乘船往返。",
+      "transport": "岛内无地铁。需先到西归浦市大静邑运真港（摹瑟浦港一带）或松岳山码头，凭护照现场购票或提前预约搭乘定期客船，单程航程约 25–30 分钟。",
+      "tips": [
+        "登船必须出示本人有效护照，且船班高度受风浪天气影响，冬季寒潮或大风日可能临时停航，出发前务必先查当天航运通知。",
+        "往返船票通常限定在岛停留时间，下船后留意返程开船时刻，别误了末班船。",
+        "岛上海风明显强于本岛市区，冬季登岛建议穿防风保暖外套与防滑徒步鞋。"
+      ],
+      "hours": "全天开放（往返客船按季节与当日海况发班，冬季末班船较早）",
+      "fee": "登岛免费，往返客船票价以码头现场公示为准",
+      "address": "제주특별자치도 서귀포시 대정읍 마라로",
+      "map_query": "마라도",
+      "cover": "/static/attraction-photos/marado-island-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/marado-island-cover.jpg",
+        "/static/attraction-photos/marado-island-2.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon / Wikimedia Commons（CC BY-SA 4.0）",
+      "source_url": "https://www.visitjeju.net/",
+      "source_note": "查阅 2026-12-20。Visit Jeju 与公开航运信息载：西归浦市大静邑马罗里，从运真港/松岳山码头乘定期客船往返，需携护照，船班视海况调整。"
+    },
+    {
+      "id": "ramada-plaza-jeju",
+      "name_zh": "济州华美达广场酒店（塔洞海滨）",
+      "name_ko": "라마다프라자 제주호텔",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 三徒二洞（塔洞海滨广场旁）",
+      "category": "landmark",
+      "desc": "位于济州市塔洞海滨一线的大型临海酒店，建筑外观借鉴游轮造型，推窗或走出正门就是海堤步道与海景。酒店距离济州国际机场车程约 10–15 分钟，步行或短途打车即可到达东门传统市场、黑猪肉一条街、龙渊云桥和龙头岩，对早晚航班衔接或不想频繁换酒店的旅客都很方便。站内暂无单独的酒店栏目，先作为济州市区海滨住宿地标收进来。",
+      "transport": "岛内无地铁。从济州国际机场打车约 10–15 分钟，或乘市区公交至塔洞海滨一带下车步行可达。",
+      "tips": [
+        "入住退房时间、是否含早及海景/市景房型差异以预订平台或官网确认单为准。",
+        "冬季海滨风大，晚间在塔洞海堤散步记得多添一件防风外套。",
+        "步行至东门市场逛夜市很顺路，但带大件行李前往机场仍建议预留充裕打车时间。"
+      ],
+      "hours": "酒店全天营业（前台、餐厅与休闲设施按各营业时段开放）",
+      "fee": "住宿及餐饮费用以官网或预订渠道公示为准",
+      "address": "제주특별자치도 제주시 탑동로 66",
+      "map_query": "라마다프라자 제주호텔",
+      "cover": "/static/attraction-photos/ramada-plaza-jeju-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ramada-plaza-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：Abasaa / Wikimedia Commons（Public domain）",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=98752",
+      "source_note": "查阅 2026-12-20。VisitKorea 载：地址 제주특별자치도 제주시 탑동로 66，位于济州市塔洞海滨，临近济州国际机场与东门市场。"
     }
   ]
 }
