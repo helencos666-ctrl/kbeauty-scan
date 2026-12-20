@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -6841,6 +6841,174 @@
       "photo_credit": "照片：Abasaa / Wikimedia Commons（Public domain）",
       "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=98752",
       "source_note": "查阅 2026-12-20。VisitKorea 载：地址 제주특별자치도 제주시 탑동로 66，位于济州市塔洞海滨，临近济州国际机场与东门市场。"
+    },
+    {
+      "id": "cheonggyecheon-museum",
+      "name_zh": "清溪川博物馆",
+      "name_ko": "청계천박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 马场洞（清溪川下游沿岸）",
+      "category": "hidden",
+      "desc": "坐落在首尔城东区清溪川下游南岸的专题博物馆，建筑造型宛如漂浮在水道上的长条玻璃盒。馆内按时间线展示清溪川从朝鲜时代开溪、近代加盖高架道路到2005年复原通水的城市变迁，常设展模型细致，并保留了旧式板房街景复原区。冬日户外风大时很适合来这里室内慢逛，再顺着清溪川步道往圣水或马场方向散步。",
+      "transport": "地铁2号线新踏站（신답역）或龙踏站（용답역）步行约10分钟，也可从5号线马场站（마장역）换乘社区公交到达。",
+      "tips": [
+        "常设展免费参观，周一及元旦（1月1日）闭馆，出发前留意官网公告。",
+        "展馆动线从顶层往下逐层参观，逛完可顺路在门口清溪川木栈道散步。",
+        "距马场畜产品市场与往十里商圈都不远，可串联安排半日行程。"
+      ],
+      "hours": "周二至周日 09:00–18:00（闭馆前30分钟停止入场；周一、1月1日休馆）",
+      "fee": "免费",
+      "address": "서울특별시 성동구 청계천로 530",
+      "map_query": "청계천박물관",
+      "cover": "/static/attraction-photos/cheonggyecheon-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/cheonggyecheon-museum-cover.jpg",
+        "/static/attraction-photos/cheonggyecheon-museum-2.jpg"
+      ],
+      "photo_credit": "照片：Korea.net / Korean Culture and Information Service / Wikimedia Commons（CC BY-SA 2.0）",
+      "source_url": "https://museum.seoul.go.kr/cgcm/index.do",
+      "source_note": "查阅 2026-12-21。首尔历史博物馆分馆清溪川博物馆官网载：地址 서울특별시 성동구 청계천로 530，周二至周日 09:00–18:00，免费入场，周一与1月1日闭馆。"
+    },
+    {
+      "id": "daehyeonsan-park",
+      "name_zh": "大现山配水池公园",
+      "name_ko": "대현산배수지공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 金湖洞·杏堂洞",
+      "category": "nature",
+      "desc": "建在首尔城东区山脊旧配水池上方的开阔山顶公园，视野开阔，可以同时远眺南山首尔塔、鹰峰山与城东区街景。园内有平坦环形跑道、草坪、羽毛球场与林荫步道，山坡一侧还建有方便居民与游客上山的斜行单轨电梯。相比热门景区人少安静，很适合傍晚来散步看晚霞。",
+      "transport": "地铁5号线杏堂站（행당역）或3号线金湖站（금호역）出站后步行上坡约12–15分钟，也可搭乘城东区社区小巴在公园入口下车。",
+      "tips": [
+        "公园全天免费开放，山顶风势偏大，冬季傍晚看夜景记得穿防风外套。",
+        "若不想徒步爬陡坡，可先查询山脚斜行单轨电梯的当日运行与维护时段。",
+        "往南步行可衔接鹰峰山八角亭，适合喜欢首尔社区山景步道的游客。"
+      ],
+      "hours": "全天开放（斜行单轨电梯按区厅公示时段运行）",
+      "fee": "免费",
+      "address": "서울특별시 성동구 독서당로63길 48",
+      "map_query": "대현산배수지공원",
+      "cover": "/static/attraction-photos/daehyeonsan-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/daehyeonsan-park-cover.jpg",
+        "/static/attraction-photos/daehyeonsan-park-2.jpg"
+      ],
+      "photo_credit": "照片：kepper / Wikimedia Commons（CC BY 4.0）",
+      "source_url": "https://www.sd.go.kr/tour/index.do",
+      "source_note": "查阅 2026-12-21。城东区文化观光门户载：位于 서울특별시 성동구 독서당로63길 48 一带，免费开放。"
+    },
+    {
+      "id": "hanyang-university-seoul",
+      "name_zh": "汉阳大学首尔校区",
+      "name_ko": "한양대학교 서울캠퍼스",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 杏堂洞（汉阳大站·往十里旁）",
+      "category": "landmark",
+      "desc": "坐落在首尔城东区杏堂洞山坡上的综合性大学校园，地铁2号线汉阳大站2号出口直接通往校内广场，交通衔接十分顺手。校园依山而建，老本馆、博物馆与各学院楼错落分布，高处平台可远望清溪川与中浪川交汇处。出校门便是往十里与汉阳大前学生街，平价餐馆与咖啡馆集中，从圣水洞坐地铁只需几站。",
+      "transport": "地铁2号线汉阳大站（한양대역）2号出口直达校园内部，或从往十里站（왕십리역）步行约10分钟。",
+      "tips": [
+        "校园为正常教学场所，参观户外建筑与校园步道时请保持安静，勿随意进入教室与实验室。",
+        "校内坡道与台阶较多，穿防滑舒适的平底鞋走起来更省力。",
+        "汉阳大学博物馆开放时段以学校官网公告为准，通常周末及法定节假日休馆。"
+      ],
+      "hours": "校园户外区域日间开放（校内博物馆等场馆按官网时段开放）",
+      "fee": "校园户外免费参观",
+      "address": "서울특별시 성동구 왕십리로 222",
+      "map_query": "한양대학교 서울캠퍼스",
+      "cover": "/static/attraction-photos/hanyang-university-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hanyang-university-seoul-cover.jpg",
+        "/static/attraction-photos/hanyang-university-seoul-2.jpg"
+      ],
+      "photo_credit": "照片：최광모（CC BY-SA 4.0）；Piotrus（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.hanyang.ac.kr/web/www/seoul-campus",
+      "source_note": "查阅 2026-12-21。汉阳大学官网载：首尔校区地址 서울특별시 성동구 왕십리로 222，地铁2号线汉阳大站直达。"
+    },
+    {
+      "id": "dongho-bridge-oksu",
+      "name_zh": "东湖大桥与玉水汉江观景带",
+      "name_ko": "동호대교·옥수 한강변",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 玉水洞（汉江北岸）",
+      "category": "landmark",
+      "desc": "连接首尔城东区玉水洞与江南区狎鸥亭洞的跨江大桥，中间层供地铁3号线列车通行，两侧为机动车道与人行道。每到日落与入夜时分，桥身灯光、穿梭而过的橘色地铁车厢与远处南山首尔塔同框，是汉江沿岸经典的城市夜景画面。从玉水站下车即可走到江边步道，往东一路可接圣水大桥与首尔森林方向。",
+      "transport": "地铁3号线及京义中央线玉水站（옥수역）步行约5–8分钟可达江边步道与桥头区域。",
+      "tips": [
+        "桥面与汉江边风大温低，冬季傍晚拍摄夜景务必做好防风保暖。",
+        "人行道与江边自行车道相邻，停步拍照时留意避让骑行者。",
+        "想看3号线列车过桥与南山塔同框，可选择玉水江边步道或附近汉江公园开阔处取景。"
+      ],
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "서울특별시 성동구 옥수동 동호대교 일대",
+      "map_query": "동호대교",
+      "cover": "/static/attraction-photos/dongho-bridge-oksu-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/dongho-bridge-oksu-cover.jpg",
+        "/static/attraction-photos/dongho-bridge-oksu-2.jpg"
+      ],
+      "photo_credit": "照片：Jpbarrass；Ox1997cow / Wikimedia Commons（Public domain）",
+      "source_url": "https://english.visitseoul.net/",
+      "source_note": "查阅 2026-12-21。首尔市观光门户与地图核对：东湖大桥北端位于城东区玉水洞，临近地铁3号线与京义中央线玉水站。"
+    },
+    {
+      "id": "maebongsan-park-seongdong",
+      "name_zh": "梅峰山公园（城东区段）",
+      "name_ko": "매봉산공원",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 玉水洞·金湖洞山脊",
+      "category": "nature",
+      "desc": "位于首尔城东区玉水洞与金湖洞交界处的城市森林山丘公园，与南山步道相连，是本地居民常走的轻徒步路线。沿着林间木栈道登上山顶八角亭，可以俯瞰城东区层叠的住宅天际线、汉江水道以及圣水与江南方向的建筑群，晴天视野通透，适合想避开拥挤观景台的游客。",
+      "transport": "地铁3号线金湖站（금호역）或玉水站（옥수역）、6号线波堤岭站（버티고개역）步行约15–20分钟可衔接登山步道入口。",
+      "tips": [
+        "冬季山道背阴处可能结霜或积雪，建议穿抓地力较好的运动鞋，避开深夜独行。",
+        "山顶八角亭周围无便利店，上山前可在地铁站附近自备饮用水。",
+        "体力充沛时可沿城东山脊步道往南山或大现山方向继续徒步。"
+      ],
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "서울특별시 성동구 옥수동 산1-1 일대",
+      "map_query": "매봉산공원 성동구",
+      "cover": "/static/attraction-photos/maebongsan-park-seongdong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/maebongsan-park-seongdong-cover.jpg",
+        "/static/attraction-photos/maebongsan-park-seongdong-2.jpg"
+      ],
+      "photo_credit": "照片：kallerna / Wikimedia Commons（CC BY-SA 4.0）",
+      "source_url": "https://www.sd.go.kr/tour/index.do",
+      "source_note": "查阅 2026-12-21。城东区文化观光门户与首尔公园信息核对：梅峰山公园位于城东区玉水洞与金湖洞山脊一带，全天免费开放。"
+    },
+    {
+      "id": "seoul-forest-gallery-plaza",
+      "name_zh": "首尔林画廊广场·圣水高层天际线地标",
+      "name_ko": "서울숲 갤러리아포레·아크로 서울포레스트",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 圣水洞1街（首尔森林站旁）",
+      "category": "landmark",
+      "desc": "矗立在首尔森林北侧与圣水大桥桥头的现代高层综合建筑群，包括 Galleria Foret 与 Acro Seoul Forest D-Tower 一带，已成为圣水洞1街辨识度很高的城市天际线。裙楼与地下空间聚集了 D-Museum 迪美术馆、The Seouliteum 展览馆以及多家设计品牌与咖啡餐饮，从水仁盆唐线首尔森林站出站即可直达，阴雨或寒潮天逛圣水时很适合在这里安排室内看展与歇脚。",
+      "transport": "地铁水仁盆唐线首尔森林站（서울숲역）4、5号出口步行约2–5分钟即达，从2号线纛岛站（뚝섬역）步行约8分钟。",
+      "tips": [
+        "D-Museum 与 The Seouliteum 各期特展需分别购票或提前预约，具体展期与闭馆日以各场馆官网为准。",
+        "高层住宅部分为私人社区，游客仅限在公共商业裙楼、美术馆及周边街道参观消费。",
+        "逛完展览步行数分钟即可进入首尔森林或圣水洞咖啡巷弄，动线衔接顺畅。"
+      ],
+      "hours": "公共商业与展览空间按各场馆营业时间开放（多为 10:00/11:00–20:00）",
+      "fee": "公共街区免费，室内特展门票按各主办方公示为准",
+      "address": "서울특별시 성동구 서울숲2길 32-14 / 왕십리로 83-21 일대",
+      "map_query": "아크로 서울포레스트",
+      "cover": "/static/attraction-photos/seoul-forest-gallery-plaza-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-forest-gallery-plaza-cover.jpg",
+        "/static/attraction-photos/seoul-forest-gallery-plaza-2.jpg"
+      ],
+      "photo_credit": "照片：Ox1997cow（CC BY-SA 4.0）；lazy fri13th（CC BY 2.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitseoul.net/",
+      "source_note": "查阅 2026-12-21。首尔市观光门户与场馆官网核对：位于城东区圣水洞1街首尔森林站旁，含 D-Museum 与 The Seouliteum 等室内文化空间。"
     }
   ]
 }
