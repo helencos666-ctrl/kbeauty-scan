@@ -924,3 +924,7 @@
 - `security.MP_ALLOWED_PATHS` 加 `/api/mp/login`、`/api/mp/bind`、`/api/mp/logout`、`/api/mp/unbind`、`/api/mp/account/delete`（仍需 X-LH + servicewechat.com Referer/Origin），接口内再校验一次。
 - 需要 Render 环境变量：`WX_MP_SECRET`（必填，小程序 AppSecret），`WX_MP_APPID`（可选，默认 wx8945b6772e6cbe0c）。未设置时 /api/mp/login 返回 503「微信登录暂未开通」，小程序不显示登录入口。
 - 测试：`python test/test_mp_auth.py`（需本机 Postgres，见文件头）。
+
+### 2026-12-22 每日内容更新（釜山）
+- 吃喝玩乐新增 7 处釜山地点（static/food.json 2 处：Waveon Coffee 机张海景咖啡馆、影岛海女村；static/attractions.json 5 处：东莱温泉露天足浴场、新世界 Centum City（含 Spa Land）、海云台马林城·釜山电影大道、釜山天堂酒店、釜山农心酒店·虚心厅温泉），共 12 张 Wikimedia Commons 自由授权实景照（已压至 ≤1280px、<300KB，逐条附作者与协议署名）。
+- 官方号「旅韩助手小编」新增 2 篇 2026-12-22 原创帖（圣诞跨年釜山灯光节与温泉动线、2026年底韩国购物退税避坑）及 2 张原创信息卡配图，并修正 2026-12-21 留学生时薪帖标题长度至 ≤40 字。

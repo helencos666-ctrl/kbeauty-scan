@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3592,6 +3592,65 @@
       "map_query": "팔도밀방 강남본점",
       "source_url": "https://korean.visitseoul.net/restaurants/Paldo-Milbang-Gangnam/KOPdn21ou",
       "source_note": "查阅 2026-12-09。VisitSeoul「팔도밀방 강남본점」（页面更新 2026-12-01）：午餐칼국수、돈까스、비빔밥，晚餐전골、파전、뼈찜韩式套餐；点餐机有日文、中文翻译；11:00~22:00（最后点餐21:00），周日休息；地址강남대로94길 11 2층，江南站11/12号出口169米。"
+    },
+    {
+      "id": "waveon-coffee-gijang",
+      "name_zh": "Waveon Coffee 机张海景咖啡馆",
+      "name_ko": "웨이브온 커피",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "机张郡 长安邑海岸",
+      "area_id": "other",
+      "category": "cafe",
+      "cuisine": "手冲咖啡 / 烘焙甜点 / 海景露台",
+      "desc": "位于釜山东北侧机张郡月内里海崖边的建筑风海景咖啡馆，清水混凝土与大面积落地窗面向东海，室内外露台和草坪懒人沙发区都可直面海浪。建筑本身曾获韩国建筑文化相关奖项，晴天午后与日落时段人气很高，适合把海云台与机张海岸线串成半日休闲行程。",
+      "transport": "乘东海线电铁至月内站（월내역）或日光站（일광역）后转乘当地公交或出租车约10–15分钟；自驾或包车从海云台出发约35–45分钟。",
+      "tips": [
+        "海边风大，冬季建议以室内靠窗座位为主，外出拍照注意防风保暖。",
+        "周末与节假日午后容易满座，建议上午开门后或工作日前来，部分户外区域对低龄儿童有安全提示。",
+        "具体营业时间与公休日以门店现场及官方公示为准。"
+      ],
+      "station": "월내역",
+      "hours": "10:00–24:00（截单 23:00，以门店当日公告为准）",
+      "address": "부산광역시 기장군 장안읍 해맞이로 286",
+      "map_query": "웨이브온 커피",
+      "cover": "/static/food-photos/waveon-coffee-gijang-cover.jpg",
+      "photos": [
+        "/static/food-photos/waveon-coffee-gijang-cover.jpg"
+      ],
+      "photo_credit": "照片：Choi2451（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitbusan.net/",
+      "source_note": "查阅 2026-12-22。釜山观光公开信息与地图核对：位于机张郡长安邑海迎路286号，临海建筑风咖啡馆。"
+    },
+    {
+      "id": "yeongdo-haenyeochon",
+      "name_zh": "影岛海女村",
+      "name_ko": "영도 해녀촌",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "影岛区 中里海岸",
+      "area_id": "other",
+      "category": "seafood",
+      "cuisine": "海胆紫菜包饭 / 海鲜拉面 / 现剖贝类",
+      "desc": "紧邻影岛中里海边与影岛海女文化展示馆的海产现吃区，由当地海女社区经营。坐在岸边可以一边听海浪声，一边品尝海胆紫菜包饭、鲍鱼海鲜拉面、现切海鞘与海参等当季海味，氛围朴实接地气，常与白浅滩文化村、太宗台排在同一天的影岛环线里。",
+      "transport": "从釜山地铁1号线南浦站（남포역）6号出口换乘7、71或508路公交至影岛海女文化展示馆／中里海边站下车步行约3分钟；从南浦打车约15分钟。",
+      "tips": [
+        "海产供应与开档情况受天气、海况和季节影响，大风浪或雨雪天建议先确认是否正常营业。",
+        "点单前先看清现场时价标牌与份量说明，岸边风大冬季注意穿防风外套。",
+        "1楼现吃区旁边即影岛海女文化展示馆，可顺路了解釜山海女历史。"
+      ],
+      "station": "남포역",
+      "hours": "约 09:00–18:00（受海况与季节影响，售完可能提前收摊）",
+      "address": "부산광역시 영도구 중리남로 2-35",
+      "map_query": "영도 해녀촌",
+      "cover": "/static/food-photos/yeongdo-haenyeochon-cover.jpg",
+      "photos": [
+        "/static/food-photos/yeongdo-haenyeochon-cover.jpg",
+        "/static/food-photos/yeongdo-haenyeochon-2.jpg"
+      ],
+      "photo_credit": "照片：Christophe95（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000202008001000&uc_seq=2097&lang_cd=ko",
+      "source_note": "查阅 2026-12-22。Visit Busan 影岛海女文化展示馆与海女村介绍核对：位于影岛区中里南路海岸，可品尝现捞海产与海鲜拉面。"
     }
   ],
   "areas": [

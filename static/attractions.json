@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7009,6 +7009,145 @@
       "photo_credit": "照片：Ox1997cow（CC BY-SA 4.0）；lazy fri13th（CC BY 2.0）/ Wikimedia Commons",
       "source_url": "https://english.visitseoul.net/",
       "source_note": "查阅 2026-12-21。首尔市观光门户与场馆官网核对：位于城东区圣水洞1街首尔森林站旁，含 D-Museum 与 The Seouliteum 等室内文化空间。"
+    },
+    {
+      "id": "dongnae-hotspring-footbath",
+      "name_zh": "东莱温泉露天足浴场",
+      "name_ko": "동래온천 노천족탕",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东莱区 温泉洞",
+      "category": "hidden",
+      "desc": "坐落于历史悠久的釜山东莱温泉街区中心，是面向市民与游客免费开放的公共露天温泉足浴空间。泉水引自东莱地区弱碱性天然温泉，池边设有龙首出水口与休息遮棚，冬日逛完釜山景点后来这里泡脚驱寒非常舒缓，周边街道还聚集了不少传统东莱葱饼与老字号餐馆。",
+      "transport": "釜山地铁1号线温泉场站（온천장역）1号或3号出口步行约10分钟即达。",
+      "tips": [
+        "入池前需在旁边的洗脚区将双脚冲洗干净，建议自备擦脚小毛巾。",
+        "每周三、周五及遇雨雪或酷暑寒潮检修时可能暂停开放，出发前建议留意现场或区厅公告。",
+        "可与附近的金刚公园、虚心厅温泉及东莱葱饼老店安排在同一半日行程。"
+      ],
+      "hours": "10:00–17:00（每周三、周五及恶劣天气休场，以东莱区厅公告为准）",
+      "fee": "免费开放",
+      "address": "부산광역시 동래구 금강공원로26번길 21",
+      "map_query": "동래온천 노천족탕",
+      "cover": "/static/attraction-photos/dongnae-hotspring-footbath-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/dongnae-hotspring-footbath-cover.jpg",
+        "/static/attraction-photos/dongnae-hotspring-footbath-2.jpg"
+      ],
+      "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
+      "source_url": "https://www.visitbusan.net/",
+      "source_note": "查阅 2026-12-22。釜山观光与东莱区公开资料核对：位于东莱区金刚公园路26号街21，为免费公共露天温泉足浴设施。"
+    },
+    {
+      "id": "shinsegae-centum-city",
+      "name_zh": "新世界 Centum City（含 Spa Land）",
+      "name_ko": "신세계 센텀시티·스파랜드",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 佑洞（Centum City）",
+      "category": "landmark",
+      "desc": "位于釜山海云台 Centum City 核心商圈的大型综合百货与休闲地标，馆内涵盖百货购物、餐饮美食广场、室内滑冰场、书店以及人气很高的 Spa Land 汗蒸温泉馆。地铁直连且全室内恒温，冬季海风凛冽或雨雪天来釜山时，很适合把购物、吃饭与汗蒸泡汤一站式安排在这里。",
+      "transport": "釜山地铁2号线 Centum City 站（센텀시티역）地下通道直连百货B2层。",
+      "tips": [
+        "Spa Land 位于百货1楼，通常按单次入场时长计费（含不同温度汗蒸房与天然温泉汤池），周末下午人流较多建议错峰。",
+        "百货内支持外籍旅客退税服务，大额消费可携带护照前往指定退税柜台核对办理方式。",
+        "相邻即釜山电影殿堂与 BEXCO 展馆，步行数分钟即可串游。"
+      ],
+      "hours": "百货 10:30–20:00（周五至周日延至 20:30）；Spa Land 约 09:00–22:00（以官网公示为准）",
+      "fee": "百货免费入场；Spa Land 需另购入场券",
+      "address": "부산광역시 해운대구 센텀남대로 35",
+      "map_query": "신세계백화점 센텀시티점",
+      "cover": "/static/attraction-photos/shinsegae-centum-city-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/shinsegae-centum-city-cover.jpg",
+        "/static/attraction-photos/shinsegae-centum-city-2.jpg"
+      ],
+      "photo_credit": "照片：Modamoda（CC BY-SA 3.0）；Prime number（CC BY 4.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/",
+      "source_note": "查阅 2026-12-22。韩国观光公社与百货官网核对：位于海云台区 Centum 南大路35号，地铁2号线直连，内设 Spa Land。"
+    },
+    {
+      "id": "haeundae-marine-city-cine-road",
+      "name_zh": "海云台马林城·釜山电影大道",
+      "name_ko": "해운대 마린시티 영화의 거리",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 佑洞（马林城海岸）",
+      "category": "landmark",
+      "desc": "沿着海云台马林城摩天楼群前海岸延伸的景观步道，全长约800米，路面与护栏沿线融入了釜山取景电影的主题雕塑与手印纪念区。站在防波堤步道上可正对广安大桥全景与水营湾游艇码头，傍晚落日到入夜亮灯时段视野开阔，是拍摄釜山现代海滨天际线的热门机位。",
+      "transport": "釜山地铁2号线冬柏站（동백역）3号出口步行约12–15分钟；或从海云台海水浴场沿冬柏岛海岸步道步行顺游。",
+      "tips": [
+        "海边无遮挡，秋冬傍晚拍摄夜景时风力偏大，建议备好防风羽绒服与手套。",
+        "步道周边聚集了多家海景咖啡馆与简餐厅，看夜景前可先在室内歇脚。",
+        "广安大桥晚间整点有景观灯光秀，可配合亮灯时间拍照。"
+      ],
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "부산광역시 해운대구 마린시티1로 일대",
+      "map_query": "부산 영화의 거리",
+      "cover": "/static/attraction-photos/haeundae-marine-city-cine-road-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/haeundae-marine-city-cine-road-cover.jpg",
+        "/static/attraction-photos/haeundae-marine-city-cine-road-2.jpg"
+      ],
+      "photo_credit": "照片：Jinho Jung（CC BY-SA 2.0）；thomas park（CC BY 2.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=184378",
+      "source_note": "查阅 2026-12-22。VisitKorea「Busan Cine Road」页面核对：位于海云台马林城海岸步道，可远眺广安大桥与水营湾。"
+    },
+    {
+      "id": "paradise-hotel-busan",
+      "name_zh": "釜山天堂酒店",
+      "name_ko": "파라다이스 호텔 부산",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 中洞（海云台海滩前）",
+      "category": "landmark",
+      "desc": "紧贴海云台海水浴场东侧沙滩的海滨度假酒店，分本馆与新馆，下楼步行即可踏上沙滩，距离海云台灯光节主街、传统市场及海云台蓝线公园尾浦站都很近。酒店以面向海面的露天温泉水疗池 Cimer 与海景无边泳池闻名，冬季也能在温热泉水中远眺海云台海岸线。",
+      "transport": "釜山地铁2号线海云台站（해운대역）3号或5号出口步行约8–10分钟；金海国际机场有机场巴士直达海云台一带。",
+      "tips": [
+        "露天温泉 Cimer 与海景泳池主要面向住客开放，部分房型或时段可能需按酒店规则预约或另行收费，预订前请核对房型权益。",
+        "圣诞与跨年海云台灯光节期间房态紧张，建议提前规划入住日期。",
+        "酒店周边步行可达海云台市场、龟南路与迎月路入口，逛吃动线很顺。"
+      ],
+      "hours": "全天营业（入住/退房及水疗池开放时间以酒店官方公示为准）",
+      "fee": "住宿及设施费用按官网实时公示为准",
+      "address": "부산광역시 해운대구 해운대해변로 296",
+      "map_query": "파라다이스 호텔 부산",
+      "cover": "/static/attraction-photos/paradise-hotel-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/paradise-hotel-busan-cover.jpg",
+        "/static/attraction-photos/paradise-hotel-busan-2.jpg"
+      ],
+      "photo_credit": "照片：Junho Jung（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.busanparadisehotel.co.kr/front/notice/location?language=EN",
+      "source_note": "查阅 2026-12-22。釜山天堂酒店官网交通位置页核对：位于海云台区海云台海边路296号，直面海云台海水浴场。"
+    },
+    {
+      "id": "hotel-nongshim-hurshimchung",
+      "name_zh": "釜山农心酒店·虚心厅温泉",
+      "name_ko": "호텔농심·허심청",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东莱区 温泉洞",
+      "category": "landmark",
+      "desc": "坐落在釜山东莱温泉核心地带的经典温泉酒店，通过连廊直通当地知名度很高的室内大型天然温泉浴场「虚心厅（허심청）」。相比海云台海滨酒店，这里氛围更安静生活化，适合秋冬来釜山想专门体验传统温泉、爬金井山或带长辈轻松度假的旅客，酒店一层还附设自酿啤酒餐厅。",
+      "transport": "釜山地铁1号线温泉场站（온천장역）1号或3号出口步行约8–10分钟。",
+      "tips": [
+        "虚心厅温泉既接待住客也对外开放日归泡汤，入场需遵守韩国公共汤池不穿泳衣的规定。",
+        "住客通常可享温泉折扣或含券礼遇，具体以预订房型说明为准。",
+        "步行数分钟即可到东莱温泉露天足浴场与金刚公园缆车入口。"
+      ],
+      "hours": "酒店全天营业；虚心厅温泉约 05:30–22:00（以官网公告为准）",
+      "fee": "住宿与温泉门票按官网公示为准",
+      "address": "부산광역시 동래구 금강공원로20번길 23",
+      "map_query": "호텔농심",
+      "cover": "/static/attraction-photos/hotel-nongshim-hurshimchung-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hotel-nongshim-hurshimchung-cover.jpg"
+      ],
+      "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=100489",
+      "source_note": "查阅 2026-12-22。韩国观光公社 VisitKorea 农心饭店页面核对：位于东莱区金刚公园路20号街23，与虚心厅温泉相连。"
     }
   ]
 }
