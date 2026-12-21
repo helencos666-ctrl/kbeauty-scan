@@ -50,7 +50,7 @@ _UNIFIED_POINTS_BLOCK = (
 
 
 # 默认隐藏首页/导航里的「找搭子」入口。恢复：HIDE_DAZI=false
-HIDE_DAZI_DEFAULT = True
+HIDE_DAZI_DEFAULT = False   # 2026-12-21 用户要求网页版重新展示「在韩约饭／拼单／探店搭子」；设 HIDE_DAZI=true 可再次隐藏
 _DAZI_BLOCK = (
     r"<!--\s*feature:dazi\s*-->"
     r".*?"

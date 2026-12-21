@@ -1,4 +1,4 @@
-"""公开页隐藏找搭子、商业服务、韩国生活、开业活动入口。默认开启，环境变量设为 false 可恢复。不删任何数据。"""
+"""公开页隐藏商业服务、韩国生活、开业活动入口（找搭子 2026-12-21 起网页版默认重新展示，HIDE_DAZI=true 可再隐藏）。默认开启，环境变量设为 false 可恢复。不删任何数据。"""
 from __future__ import annotations
 
 import os, sys
@@ -31,15 +31,15 @@ def main():
     c = TestClient(app)
     r = c.get("/api/site-flags")
     flags = r.json() if r.status_code == 200 else {}
-    check("flags 默认隐藏三个入口",
-          r.status_code == 200 and flags.get("hide_dazi") is True
+    check("flags 默认隐藏商业服务/韩国生活/开业活动，找搭子默认展示",
+          r.status_code == 200 and flags.get("hide_dazi") is False
           and flags.get("hide_business_services") is True
           and flags.get("hide_korea_life") is True
           and flags.get("hide_opening_promo") is True, r.text[:200])
 
     home = c.get("/").text
     cats = home.split('<div class="cats">', 1)[1].split("</div>", 1)[0] if '<div class="cats">' in home else ""
-    check("首页宫格无找搭子", 'href="/dazi"' not in cats and "找搭子" not in cats, cats)
+    check("首页宫格重新显示找搭子", 'href="/dazi"' in cats and "找搭子" in cats, cats)
     check("首页宫格仍有美食购物景点酒店", all(w in cats for w in ["/food", "/shopping", "/attractions", "/places?category=hotel"]))
     nav = home.split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0] if '<nav class="tabbar"' in home else ""
     check("首页底栏无商业服务", "商业服务" not in nav and 'data-nav="services"' not in nav, nav[:300])
@@ -50,11 +50,10 @@ def main():
     check("全部功能仍保留我是商家", "我是商家 · 入驻并发布服务" in home)
 
     me = c.get("/me").text
-    check("我的页无找搭子入口", 'id="daziRow"' not in me and 'href="/dazi"' not in me)
+    check("我的页重新显示找搭子入口", 'href="/dazi"' in me)
 
     comm = c.get("/community").text
-    check("韩友圈顶栏无找搭子", 'href="/dazi"' not in comm.split('id="tabs"', 1)[-1].split("</div>", 1)[0] if 'id="tabs"' in comm else False)
-    check("韩友圈话题无找搭子卡片", 'href="/dazi"' not in comm)
+    check("韩友圈重新显示找搭子", 'href="/dazi"' in comm)
 
     shops = c.get("/shops").text
     check("商家页无韩国生活区块", 'id="localTitle"' not in shops and "韩国生活" not in shops)
@@ -96,6 +95,12 @@ def main():
     finally:
         for k in ("HIDE_DAZI", "HIDE_BUSINESS_SERVICES", "HIDE_KOREA_LIFE", "HIDE_OPENING_PROMO"):
             os.environ.pop(k, None)
+
+    os.environ["HIDE_DAZI"] = "true"
+    try:
+        check("HIDE_DAZI=true 仍可隐藏找搭子入口", 'href="/dazi"' not in c.get("/").text)
+    finally:
+        os.environ.pop("HIDE_DAZI", None)
 
     print("%s passed, %s failed" % (ok, fail))
     if fail:

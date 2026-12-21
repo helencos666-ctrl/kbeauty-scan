@@ -128,6 +128,10 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
 .cp-login{text-align:center;padding:40px 10px}
 .cp-login p{font-size:15px;color:#4A5560;margin:0 0 14px}
 .cp-login .cp-go{display:inline-block;min-height:44px;line-height:44px;padding:0 26px;border-radius:22px;background:#146E68;color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.dz-joinbtn.on{background:#EAF6F4;color:#146E68}
+.mine-join{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E7F0EE;font-size:14px}
+.mine-joins{margin-top:6px}
+#fArea,#fScene{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -149,6 +153,7 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
   <div id="tabs" class="dz-tabs">
     <button type="button" data-tab="personal" class="on">找搭子</button>
     <button type="button" data-tab="merchant">商家服务</button>
+    <button type="button" data-tab="mine">我的搭子</button>
   </div>
   <p id="tabNote" class="tabnote">个人发布，优先展示</p>
 
@@ -159,6 +164,10 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     <div id="fCity" class="prow"></div>
     <div class="f-lab">类型</div>
     <div id="fKind" class="prow"></div>
+    <div class="f-lab" id="fAreaLab" hidden>首尔商圈</div>
+    <div id="fArea" class="prow" hidden></div>
+    <div class="f-lab">在韩组局</div>
+    <div id="fScene" class="prow"></div>
     <div class="dz-frow">
       <input type="date" id="fDate" class="f-in" aria-label="出发日期">
       <select id="fGender" class="f-in" aria-label="性别要求"></select>
@@ -166,6 +175,10 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     <input id="fKw" class="f-in" type="search" placeholder="搜：首尔搭子 / 三人团签" aria-label="关键词搜索">
   </div>
 
+  <div id="mineWrap" class="mine-wrap" hidden>
+    <div class="dz-tabs" id="mineTabs"><button type="button" data-mine="created" class="on">我发起的</button><button type="button" data-mine="joined">我报名的</button></div>
+    <div id="mineList"></div>
+  </div>
   <div id="list"></div>
   <button type="button" id="moreBtn" class="more-btn" hidden>加载更多</button>
 
@@ -201,6 +214,8 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
       <div class="cchips" id="cpCity" name="city" data-field="city"></div>
       <div class="cp-lab">类型<i>*</i></div>
       <div class="cchips" id="cpKind" name="kind" data-field="kind"></div>
+      <div class="cp-lab" id="cpAreaLab" hidden>首尔商圈（选填）</div>
+      <div class="cchips" id="cpArea" data-field="area" hidden></div>
       <div class="cp-lab">开始日期<i>*</i></div>
       <input type="date" id="cFrom" class="f-in">
       <div class="cp-lab">结束日期（选填）</div>
@@ -252,10 +267,11 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     hot_words: [], safety_tips: FALLBACK.safety_tips.slice(), notice: FALLBACK.notice,
     report_reasons: FALLBACK.report_reasons.slice()
   };
-  var state = {tab:'personal', city:'', kind:'', date:'', gender:'', kw:'', offset:0};
+  var state = {tab:'personal', city:'', kind:'', date:'', gender:'', kw:'', offset:0, area:'', scene:''};
+  var mineTab = 'created';
   var me = null, optErr = '', hotSel = null, loading = false, seq = 0, kwTimer = null;
   var sheetPost = null, sheetUid = '';
-  var cp = {city:'', kind:'', gender:'any', ptype:'personal'};
+  var cp = {city:'', kind:'', gender:'any', ptype:'personal', area:''};
   var cpImgs = [], cpPosting = false, checkTimer = null, checkSeq = 0;
 
   /* ---------- 小工具 ---------- */
@@ -289,6 +305,9 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     state.tab = q.get('tab') === 'merchant' ? 'merchant' : 'personal';
     state.city = q.get('city') || '';
     state.kind = q.get('kind') || '';
+    state.area = q.get('area') || '';
+    state.scene = q.get('scene') || '';
+    if (q.get('tab') === 'mine') state.tab = 'mine';
     state.date = q.get('date') || '';
     state.gender = q.get('gender') || '';
     state.kw = q.get('kw') || '';
@@ -298,6 +317,8 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     q.set('tab', state.tab);
     q.set('city', state.city || '');
     q.set('kind', state.kind || '');
+      q.set('area', state.area || '');
+      q.set('scene', state.scene || '');
     q.set('date', state.date || '');
     q.set('gender', state.gender || '');
     q.set('kw', state.kw || '');
@@ -318,6 +339,15 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     (opts.kinds || []).forEach(function(k){ kind.push(pill(k.key, k.name, 'kind')); });
     $('#fKind').innerHTML = kind.join('');
 
+    var showArea = !state.city || state.city === 'seoul';
+    var ar = [pill('', '全部商圈', 'area')];
+    (opts.areas || []).forEach(function(a){ ar.push(pill(a.key, a.name, 'area')); });
+    $('#fArea').innerHTML = ar.join('');
+    $('#fArea').hidden = !showArea; $('#fAreaLab').hidden = !showArea;
+    var sc = [pill('', '全部', 'scene')];
+    (opts.scenes || []).forEach(function(x){ sc.push(pill(x.key, x.name, 'scene')); });
+    $('#fScene').innerHTML = sc.join('');
+
     var gs = ['<option value="">性别要求：全部</option>'];
     (opts.genders || []).forEach(function(g){ gs.push('<option value="' + esc(g.key) + '">' + esc(g.name) + '</option>'); });
     $('#fGender').innerHTML = gs.join('');
@@ -337,11 +367,14 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
 
   function syncAll(){
     $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === state.tab); });
+    if (state.tab === 'mine'){ showMine(true); }
     $('#tabNote').textContent = state.tab === 'merchant'
       ? '中介/商家发布的团签、包车、地陪等服务，已认证商家带✔'
       : '个人发布，优先展示';
     $$('#fCity button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-val') || '') === (state.city || '')); });
     $$('#fKind button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-val') || '') === (state.kind || '')); });
+    $$('#fArea button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-val') || '') === (state.area || '')); });
+    $$('#fScene button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-val') || '') === (state.scene || '')); });
     var dEl = $('#fDate'); if (dEl.value !== (state.date || '')) dEl.value = state.date || '';
     var gEl = $('#fGender'); if (gEl.value !== (state.gender || '')) gEl.value = state.gender || '';
     var kEl = $('#fKw'); if (kEl.value !== (state.kw || '')) kEl.value = state.kw || '';
@@ -360,10 +393,132 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
   }
 
   function setTab(tab){
-    state.tab = tab === 'merchant' ? 'merchant' : 'personal';
+    state.tab = tab === 'merchant' ? 'merchant' : (tab === 'mine' ? 'mine' : 'personal');
     hotSel = null;
     onFilterChange();
     window.scrollTo(0, 0);
+  }
+
+
+  /* ---------- 商圈 / 报名 / 我的搭子（在韩约饭·拼单·探店） ---------- */
+  function syncCpArea(){
+    var show = cp.city === 'seoul';
+    var box = $('#cpArea'), lab = $('#cpAreaLab');
+    if (box) box.hidden = !show;
+    if (lab) lab.hidden = !show;
+    if (!show) cp.area = '';
+    $$('#cpArea .cchip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-val') === cp.area); });
+  }
+  document.addEventListener('click', function(ev){
+    var chip = ev.target && ev.target.closest && ev.target.closest('#composer .cchip');
+    if (chip) setTimeout(syncCpArea, 0);
+  });
+
+  function joinBtnHtml(p){
+    var j = p.join || {};
+    if (j.is_owner) return '<button type="button" class="dz-msg dz-joinbtn" data-id="' + esc(p.id) + '" data-owner="1">报名 ' + esc(j.pending || 0) + ' 待确认</button>';
+    if (j.my_status === 'pending' || j.my_status === 'accepted')
+      return '<button type="button" class="dz-msg dz-joinbtn on" data-id="' + esc(p.id) + '" data-cancel="1">' + (j.my_status === 'accepted' ? '已加入 · 取消' : '已申请 · 取消') + '</button>';
+    if (j.full) return '<button type="button" class="dz-msg dz-joinbtn" disabled>已满</button>';
+    return '<button type="button" class="dz-msg dz-joinbtn" data-id="' + esc(p.id) + '">申请加入</button>';
+  }
+
+  async function onJoinBtn(b){
+    var id = b.getAttribute('data-id');
+    var u = await ensureMe();
+    if (!u){ location.href = loginNext(); return; }
+    if (b.getAttribute('data-owner') === '1'){ state.tab = 'mine'; mineTab = 'created'; writeUrl(); syncAll(); loadMine(id); return; }
+    try {
+      if (b.getAttribute('data-cancel') === '1'){
+        var r = await LH.api('POST', '/api/dazi/posts/' + encodeURIComponent(id) + '/join/cancel', {});
+        LH.toast((r && r.message) || '已取消报名', 'ok');
+      } else {
+        var note = prompt('给发起人留言（选填，不要留微信、电话）', '') ;
+        if (note === null) return;
+        var r2 = await LH.api('POST', '/api/dazi/posts/' + encodeURIComponent(id) + '/join', {note: String(note).slice(0, 100)});
+        LH.toast((r2 && r2.message) || '已申请加入', 'ok');
+      }
+      load(true);
+    } catch(e){ LH.toast((e && e.message) || '操作失败'); }
+  }
+
+  function showMine(on){
+    $('#mineWrap').hidden = !on;
+    $('#list').hidden = on;
+    $('#filters').hidden = on;
+    $('#hotWords').hidden = on || !$('#hotWords').innerHTML;
+    if (on) $('#moreBtn').hidden = true;
+  }
+
+  function dzLine(d){
+    if (!d) return '';
+    return [d.scene_name, d.kind_name, d.area_name || d.city_name, d.date_from].filter(Boolean).join(' · ');
+  }
+
+  async function loadMine(openId){
+    showMine(true);
+    $$('#mineTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mine') === mineTab); });
+    var box = $('#mineList');
+    var u = await ensureMe();
+    if (!u){ box.innerHTML = '<div class="empty">登录后查看我发起和报名的搭子。<a href="' + loginNext() + '">去登录</a></div>'; return; }
+    box.innerHTML = LH.skel(2);
+    try {
+      var d = await LH.api('GET', '/api/dazi/mine');
+      var h = '';
+      if (mineTab === 'joined'){
+        var js = d.joined || [];
+        if (!js.length) h = '<div class="empty">还没有报名的搭子，去列表里点「申请加入」</div>';
+        js.forEach(function(x){
+          h += '<div class="dz-card"><div class="dz-txt"><h3 class="dz-title"><a href="/community/post/' + esc(x.id) + '">' + esc(x.title) + '</a></h3>' +
+            '<div class="dz-date">' + esc(dzLine(x.dazi)) + '</div>' +
+            '<div class="dz-date">发起人：' + esc(x.owner || '') + ' · 状态：' + esc(x.my_status_name || '') + '</div></div>' +
+            (x.my_status === 'pending' || x.my_status === 'accepted' ? '<div class="dz-foot"><span></span><button type="button" class="dz-msg" data-cancel="' + esc(x.id) + '">取消报名</button></div>' : '') +
+            '</div>';
+        });
+      } else {
+        var cs = d.created || [];
+        if (!cs.length) h = '<div class="empty">还没有发起的搭子，点右上角「＋ 发帖」</div>';
+        cs.forEach(function(x){
+          h += '<div class="dz-card" id="mine-' + esc(x.id) + '"><div class="dz-txt"><h3 class="dz-title"><a href="/community/post/' + esc(x.id) + '">' + esc(x.title) + '</a></h3>' +
+            '<div class="dz-date">' + esc(dzLine(x.dazi)) + '</div>' +
+            '<div class="dz-date">👥 已有 ' + esc(x.joined) + ' 人' + (x.dazi && x.dazi.people ? ' / ' + esc(x.dazi.people) + ' 人' : '') + ' · ' + esc(x.pending) + ' 人待确认' + (x.post_status === 'pending' ? ' · 审核中' : '') + '</div></div>' +
+            '<div class="dz-foot"><span></span><button type="button" class="dz-msg" data-view="' + esc(x.id) + '">查看报名</button></div>' +
+            '<div class="mine-joins" id="joins-' + esc(x.id) + '"></div></div>';
+        });
+      }
+      box.innerHTML = h;
+      if (openId) viewJoins({getAttribute: function(){ return openId; }});
+    } catch(e){ box.innerHTML = '<div class="empty">' + esc((e && e.message) || '加载失败') + '</div>'; }
+  }
+
+  async function viewJoins(b){
+    var id = b.getAttribute('data-view');
+    var box = $('#joins-' + id);
+    if (!box) return;
+    box.innerHTML = '<div class="sub">加载中…</div>';
+    try {
+      var d = await LH.api('GET', '/api/dazi/posts/' + encodeURIComponent(id) + '/joins');
+      var js = d.joins || [];
+      if (!js.length){ box.innerHTML = '<div class="dz-date">还没有人报名</div>'; return; }
+      box.innerHTML = js.map(function(j){
+        return '<div class="mine-join"><span>' + esc(j.nick || '用户') + ' · ' + esc(j.status_name) + (j.note ? '<br><small>' + esc(j.note) + '</small>' : '') + '</span>' +
+          (j.status === 'pending' ? '<span><button type="button" class="dz-msg" data-decide="accept" data-pid="' + esc(id) + '" data-uid="' + esc(j.user_id) + '">接受</button> ' +
+          '<button type="button" class="dz-msg" data-decide="decline" data-pid="' + esc(id) + '" data-uid="' + esc(j.user_id) + '">婉拒</button></span>' : '') + '</div>';
+      }).join('');
+    } catch(e){ box.innerHTML = '<div class="dz-date">' + esc((e && e.message) || '加载失败') + '</div>'; }
+  }
+
+  async function decideJoin(b){
+    try {
+      await LH.api('POST', '/api/dazi/posts/' + encodeURIComponent(b.getAttribute('data-pid')) + '/joins/' + encodeURIComponent(b.getAttribute('data-uid')), {action: b.getAttribute('data-decide')});
+      await loadMine();
+      viewJoins({getAttribute: function(){ return b.getAttribute('data-pid'); }});
+    } catch(e){ LH.toast((e && e.message) || '操作失败'); }
+  }
+
+  async function cancelJoin(id){
+    try { var r = await LH.api('POST', '/api/dazi/posts/' + encodeURIComponent(id) + '/join/cancel', {}); LH.toast((r && r.message) || '已取消报名', 'ok'); loadMine(); }
+    catch(e){ LH.toast((e && e.message) || '操作失败'); }
   }
 
   /* ---------- 列表 ---------- */
@@ -379,6 +534,7 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     if (p.author_official) tags += '<span class="dz-tag off">官方</span>';
     if (d.kind_name) tags += '<span class="dz-tag">' + esc(d.kind_name) + '</span>';
     if (d.city_name) tags += '<span class="dz-tag">' + esc(d.city_name) + '</span>';
+    if (d.area_name) tags += '<span class="dz-tag area">📍 ' + esc(d.area_name) + '</span>';
     if (d.gender === 'female') tags += '<span class="dz-tag fem">' + esc(d.gender_name || '仅限女生') + '</span>';
     else if (d.gender === 'male') tags += '<span class="dz-tag male">' + esc(d.gender_name || '仅限男生') + '</span>';
     if (exp) tags += '<span class="dz-tag exp">已过期</span>';
@@ -391,6 +547,14 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
       dateLine = '<div class="dz-date">' + esc(txt) + '</div>';
     } else if (d.people){
       dateLine = '<div class="dz-date">👥 ' + esc(d.people) + '人</div>';
+    }
+    if (p.join && !p.is_biz && !p.pinned){
+      var jt = '👥 已有 ' + p.join.joined + ' 人' + (p.join.capacity ? ' / ' + p.join.capacity + ' 人' : '');
+      if (p.join.full) jt += ' · 已满';
+      if (p.join.pending && p.join.is_owner) jt += ' · ' + p.join.pending + ' 人待确认';
+      if (p.join.my_status === 'pending') jt += ' · 我已申请，待确认';
+      else if (p.join.my_status === 'accepted') jt += ' · 我已加入';
+      dateLine += '<div class="dz-date dz-join">' + esc(jt) + '</div>';
     }
 
     var cover = p.cover
@@ -410,12 +574,15 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
           '<span class="dz-time">' + esc(LH.relTime(p.time)) + '</span></span>' +
         '<span class="dz-acts">' +
           '<button type="button" class="dz-msg" data-id="' + esc(p.id) + '" data-biz="' + (p.is_biz ? '1' : '0') + '">' + (p.is_biz ? '咨询' : '私信') + '</button>' +
+          (p.is_biz || p.pinned || exp ? '' : joinBtnHtml(p)) +
           '<button type="button" class="dz-more" data-id="' + esc(p.id) + '" data-uid="' + esc(p.author_id) + '">···</button>' +
         '</span>' +
       '</div></a>';
   }
 
   async function load(reset){
+    if (state.tab === 'mine'){ showMine(true); loadMine(); return; }
+    showMine(false);
     if (loading && !reset) return;
     loading = true;
     var my = ++seq;
@@ -429,6 +596,8 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     q.set('tab', state.tab);
     q.set('city', state.city || '');
     q.set('kind', state.kind || '');
+      q.set('area', state.area || '');
+      q.set('scene', state.scene || '');
     q.set('date', state.date || '');
     q.set('gender', state.gender || '');
     q.set('kw', state.kw || '');
@@ -605,6 +774,8 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     buildChips('#cpCity', opts.cities);
     buildChips('#cpKind', opts.kinds);
     buildChips('#cpGender', opts.genders);
+    buildChips('#cpArea', opts.areas);
+    syncCpArea();
     syncAll();
   }
   function renderPreviews(){
@@ -702,6 +873,7 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
       fd.append('people', String($('#cPeople').value || '').trim());
       fd.append('gender', cp.gender || 'any');
       fd.append('post_type', cp.ptype === 'merchant' ? 'merchant' : 'personal');
+      fd.append('area', cp.city === 'seoul' ? (cp.area || '') : '');
       fd.append('title', $('#cTitle').value.trim());
       fd.append('body', $('#cBody').value.trim());
       cpImgs.forEach(function(it){ fd.append('images', it.file, 'img.jpg'); });
@@ -726,7 +898,7 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     }
   }
   function resetComposer(){
-    cp.city = ''; cp.kind = ''; cp.gender = 'any'; cp.ptype = 'personal';
+    cp.city = ''; cp.kind = ''; cp.gender = 'any'; cp.ptype = 'personal'; cp.area = '';
     $('#cFrom').value = ''; $('#cTo').value = ''; $('#cPeople').value = '';
     $('#cTitle').value = ''; $('#cBody').value = '';
     showWarn('');
@@ -785,6 +957,39 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
       hotSel = null;
       onFilterChange();
     });
+    $('#fArea').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-val]');
+      if (!b) return;
+      state.area = b.getAttribute('data-val') || '';
+      if (state.area && !state.city) state.city = 'seoul';
+      hotSel = null;
+      onFilterChange();
+    });
+    $('#fScene').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-val]');
+      if (!b) return;
+      state.scene = b.getAttribute('data-val') || '';
+      hotSel = null;
+      onFilterChange();
+    });
+    $('#mineTabs').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-mine]');
+      if (!b) return;
+      mineTab = b.getAttribute('data-mine');
+      loadMine();
+    });
+    $('#mineList').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-decide]');
+      if (b){ ev.preventDefault(); decideJoin(b); return; }
+      var v = ev.target.closest('button[data-view]');
+      if (v){ ev.preventDefault(); viewJoins(v); return; }
+      var c = ev.target.closest('button[data-cancel]');
+      if (c){ ev.preventDefault(); cancelJoin(c.getAttribute('data-cancel')); return; }
+    });
+    $('#fCity').addEventListener('click', function(ev){
+      var b = ev.target.closest('button[data-val]');
+      if (b && (b.getAttribute('data-val') || '') && b.getAttribute('data-val') !== 'seoul') state.area = '';
+    });
     $('#fKind').addEventListener('click', function(ev){
       var b = ev.target.closest('button[data-val]');
       if (!b) return;
@@ -830,6 +1035,8 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
       if (goM){ ev.preventDefault(); setTab('merchant'); return; }
       var empty = t.closest('#emptyNew');
       if (empty){ ev.preventDefault(); openComposer(); return; }
+      var jb = t.closest('.dz-joinbtn');
+      if (jb){ ev.preventDefault(); ev.stopPropagation(); onJoinBtn(jb); return; }
       var msg = t.closest('.dz-msg');
       if (msg){
         ev.preventDefault(); ev.stopPropagation();
@@ -924,7 +1131,7 @@ textarea.f-in{min-height:120px;resize:vertical;line-height:1.6}
     try {
       var o = await LH.api('GET', '/api/dazi/options');
       if (o && typeof o === 'object'){
-        ['cities', 'kinds', 'genders', 'hot_words', 'safety_tips', 'report_reasons'].forEach(function(k){
+        ['cities', 'kinds', 'genders', 'hot_words', 'safety_tips', 'report_reasons', 'areas', 'scenes'].forEach(function(k){
           if (Array.isArray(o[k]) && o[k].length) opts[k] = o[k];
         });
         if (typeof o.notice === 'string' && o.notice) opts.notice = o.notice;

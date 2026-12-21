@@ -130,6 +130,12 @@ MP_ALLOWED_PATHS = {
     "/api/light-seoul/redeem",
     "/api/liangdian/earn",
     "/api/liangdian/redeem",
+    # ---- 在韩约饭 / 拼单 / 探店搭子（需登录；接口自身的联系方式拦截、限流、拉黑校验不变）----
+    "/api/dazi/posts",
+    "/api/dazi/report",
+    "/api/dazi/check",
+    "/api/mp/buddy/posts",
+    "/api/mp/buddy/report",
 }
 MP_ALLOWED_PATTERNS = (
     # 预约：小程序「预约到店」先建会话，再提交预约；只允许这两类，不含 stream / 设置 / 店方操作
@@ -145,6 +151,10 @@ MP_ALLOWED_PATTERNS = (
     # 小程序 1.0.9：关注作者 / 点赞 / 收藏 / 评论（均需登录，接口自身限流不变）
     re.compile(r"^/api/community/follow/[0-9]{1,12}$"),
     re.compile(r"^/api/community/posts/[0-9]{1,12}/(like|favorite|comments)$"),
+    # 搭子报名 / 取消 / 发起人处理报名；拉黑
+    re.compile(r"^/api/(mp/buddy|dazi)/posts/[0-9]{1,12}/(join|cancel|join/cancel)$"),
+    re.compile(r"^/api/(mp/buddy|dazi)/posts/[0-9]{1,12}/joins/[0-9]{1,12}$"),
+    re.compile(r"^/api/(mp/buddy/block|friends/block)/[0-9]{1,12}$"),
 )
 MP_REFERER_HOST = "servicewechat.com"
 

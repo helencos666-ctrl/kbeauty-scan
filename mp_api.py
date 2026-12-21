@@ -69,3 +69,119 @@ def mp_merchants(req: Request, board: str = ""):
                       "verified": bool(p.get("author_verified")), "nick": p.get("author") or "",
                       "url": "https://lvhanzhushou.com/community/post/%s" % p["id"]})
     return {"items": items}
+
+
+# ---------------- 小程序：在韩约饭 / 拼单 / 探店搭子（JSON；登录用 Bearer 会话） ----------------
+def _mp_item(p):
+    m = p.get("dazi") or {}
+    j = p.get("join") or {}
+    total = int(m.get("people") or 0)
+    return {"id": p["id"], "title": p.get("title") or "", "excerpt": p.get("excerpt") or "",
+            "date": m.get("date_from") or (p.get("time") or "")[:10], "date_to": m.get("date_to"),
+            "city": m.get("city") or "", "city_name": m.get("city_name") or p.get("area") or "",
+            "area": m.get("area"), "area_name": m.get("area_name"),
+            "kind": m.get("kind"), "kind_name": m.get("kind_name"),
+            "scene": m.get("scene"), "scene_name": m.get("scene_name"),
+            "people": total or None, "joined": j.get("joined", 1), "full": bool(j.get("full")),
+            "need": max(0, total - int(j.get("joined", 1))) if total else None,
+            "gender": m.get("gender") or "any", "gender_name": m.get("gender_name") or "不限",
+            "my_status": j.get("my_status"), "is_owner": bool(j.get("is_owner")),
+            "nick": p.get("author") or "", "author_id": p.get("author_id"),
+            "cover": p.get("cover")}
+
+
+@router.get("/api/mp/buddy/options")
+def mp_buddy_options():
+    from dazi import api_options
+    from seoul_explore import api_options as ex_options
+    o = api_options()
+    return {"cities": o["cities"], "kinds": o["kinds"], "scenes": o["scenes"], "areas": ex_options()["areas"],
+            "genders": o["genders"], "safety_tips": o["safety_tips"], "notice": o["notice"],
+            "report_reasons": o["report_reasons"]}
+
+
+@router.get("/api/mp/buddy/feed")
+def mp_buddy_feed(req: Request, city: str = "", area: str = "", scene: str = "", kind: str = "",
+                  date: str = "", offset: int = 0):
+    """按 城市 / 首尔商圈 × 场景（约饭·拼单·探店）浏览搭子。"""
+    from dazi import api_list, CITY_D
+    code = CITY_ZH2CODE.get((city or "").strip(), (city or "").strip())
+    if code and code not in CITY_D:
+        code = ""
+    if area and not code:
+        code = "seoul"
+    res = api_list(req, tab="personal", city=code, kind=(kind or "").strip(), date=(date or "").strip()[:10],
+                   gender="", kw="", offset=offset, limit_n=30, area=(area or "").strip(), scene=(scene or "").strip())
+    items = [_mp_item(p) for p in res.get("posts") or [] if not (p.get("expired") or (p.get("dazi") or {}).get("expired"))
+             and not p.get("pinned")]
+    return {"items": items, "more": res.get("more"), "next_offset": res.get("next_offset")}
+
+
+@router.post("/api/mp/buddy/posts")
+async def mp_buddy_create(req: Request):
+    from dazi import api_new
+    d = await _mp_json(req)
+    g = lambda k, dflt="": str(d.get(k) if d.get(k) is not None else dflt)
+    return await api_new(req, title=g("title"), body=g("body"), city=g("city", "seoul"), kind=g("kind"),
+                         date_from=g("date_from"), date_to=g("date_to"), people=g("people"),
+                         gender=g("gender", "any"), post_type="personal", area=g("area"), images=[])
+
+
+async def _mp_json(req: Request):
+    try:
+        d = await req.json()
+    except Exception:
+        d = {}
+    return d if isinstance(d, dict) else {}
+
+
+def _mp_forward_json(req: Request, d: dict):
+    """把整理后的 JSON 交给 dazi 接口读取（Request.json 会缓存第一次解析的结果）。"""
+    req._json = d
+    return req
+
+
+@router.post("/api/mp/buddy/posts/{pid}/join")
+async def mp_buddy_join(pid: int, req: Request):
+    from dazi import api_join
+    d = await _mp_json(req)
+    return await api_join(pid, _mp_forward_json(req, {"note": str(d.get("note") or "")}))
+
+
+@router.post("/api/mp/buddy/posts/{pid}/cancel")
+def mp_buddy_cancel(pid: int, req: Request):
+    from dazi import api_join_cancel
+    return api_join_cancel(pid, req)
+
+
+@router.get("/api/mp/buddy/posts/{pid}/joins")
+def mp_buddy_joins(pid: int, req: Request):
+    from dazi import api_joins
+    return api_joins(pid, req)
+
+
+@router.post("/api/mp/buddy/posts/{pid}/joins/{uid}")
+async def mp_buddy_decide(pid: int, uid: int, req: Request):
+    from dazi import api_join_decide
+    d = await _mp_json(req)
+    return await api_join_decide(pid, uid, _mp_forward_json(req, {"action": str(d.get("action") or "")}))
+
+
+@router.get("/api/mp/buddy/mine")
+def mp_buddy_mine(req: Request):
+    from dazi import api_mine
+    return api_mine(req)
+
+
+@router.post("/api/mp/buddy/report")
+async def mp_buddy_report(req: Request):
+    from dazi import api_report
+    d = await _mp_json(req)
+    return await api_report(_mp_forward_json(req, {"post_id": d.get("post_id"), "reason": d.get("reason"),
+                                                   "note": d.get("note")}))
+
+
+@router.post("/api/mp/buddy/block/{uid}")
+def mp_buddy_block(uid: int, req: Request):
+    from friends import api_block
+    return api_block(req, uid)

@@ -664,7 +664,9 @@ app.include_router(shop_partners_router)
 from daily_brief import router as daily_brief_router  # noqa: E402
 app.include_router(daily_brief_router)
 from mp_api import router as mp_api_router  # noqa: E402
+from seoul_explore import router as seoul_explore_router  # noqa: E402
 app.include_router(mp_api_router)
+app.include_router(seoul_explore_router)
 from mp_auth import router as mp_auth_router  # noqa: E402
 app.include_router(mp_auth_router)
 from ai_shop_chat import router as ai_shop_chat_router  # noqa: E402

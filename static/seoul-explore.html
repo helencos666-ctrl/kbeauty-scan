@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>首尔商圈 × 场景｜明洞·弘大·圣水·江南按美食、探店、购物、景点筛选 · 旅韩助手</title>
+<meta name="description" content="按首尔生活圈（明洞、弘大、圣水、江南、东大门、新村、梨泰院·龙山等）和场景（美食、探店、购物、景点）组合筛选首尔吃喝玩买地点。">
+<meta name="theme-color" content="#146E68">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=105">
+<link rel="stylesheet" href="/static/pwa.css?v=105">
+<style>
+[hidden]{display:none !important}
+body{margin:0;background:#F7FBFA;color:#1A2330;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.6}
+a{color:#146E68;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px calc(30px + env(safe-area-inset-bottom))}
+.hd{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 0 6px;position:sticky;top:0;background:#F7FBFA;z-index:5}
+.hd h1{font-size:19px;margin:0}
+.hd p{margin:0;font-size:12.5px;color:#5B6B70}
+.back{font-size:26px;line-height:1;padding:0 4px}
+.lab{font-size:12.5px;color:#5B6B70;margin:10px 0 6px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chips button{flex:none;min-height:34px;border:1px solid #D5E4E1;background:#fff;border-radius:17px;padding:0 13px;font:inherit;font-size:13.5px;color:#1A2330;cursor:pointer}
+.chips button.on{border-color:#146E68;background:#146E68;color:#fff;font-weight:700}
+.search{width:100%;box-sizing:border-box;min-height:40px;margin-top:10px;border:1px solid #D5E4E1;border-radius:12px;padding:0 12px;font:inherit;background:#fff}
+.count{font-size:13px;color:#5B6B70;margin:12px 0 8px}
+.card{display:flex;gap:10px;background:#fff;border:1px solid #E7F0EE;border-radius:14px;padding:10px;margin-bottom:10px;color:inherit;box-shadow:0 2px 8px rgba(20,110,104,.05)}
+.card img{flex:none;width:84px;height:84px;border-radius:10px;object-fit:cover;background:#E3EEEC}
+.nm{font-weight:700;font-size:15.5px}
+.ko{font-size:12.5px;color:#5B6B70;margin-left:4px;font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tag{font-size:12px;border-radius:8px;padding:1px 7px;background:#EAF6F4;color:#146E68}
+.desc{font-size:13px;color:#4A5560;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{font-size:12.5px;color:#5B6B70;margin-top:3px}
+.more{display:block;width:100%;min-height:42px;border:1px solid #D5E4E1;border-radius:12px;background:#fff;color:#146E68;font:inherit;font-weight:600}
+.empty{padding:30px 10px;text-align:center;color:#5B6B70}
+.dz{display:block;margin-top:14px;padding:12px;border-radius:14px;background:#fff;border:1px solid #E7F0EE}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <a href="/" class="back" aria-label="返回首页">‹</a>
+    <div><h1>首尔商圈 × 场景</h1><p>先选商圈，再选美食、探店、购物或景点</p></div>
+  </header>
+
+  <div class="lab">首尔生活圈</div>
+  <div class="chips" id="areas"></div>
+  <div class="lab">场景</div>
+  <div class="chips" id="scenes"></div>
+  <input class="search" id="kw" type="search" placeholder="搜店名、景点" aria-label="关键词">
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  <button type="button" class="more" id="more" hidden>加载更多</button>
+  <!-- feature:dazi --><a class="dz" id="dzLink" href="/dazi?city=seoul">🙋 想找人一起？看看这个商圈的在韩约饭 · 拼单 · 探店搭子 ›</a><!-- /feature:dazi -->
+  <p class="st">地点信息来自公开资料整理，营业时间和价格请以现场为准。</p>
+</div>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var st = {area:'', scene:'', kw:'', offset:0};
+  var opts = {areas:[], scenes:[]};
+  var q0 = new URLSearchParams(location.search);
+  st.area = q0.get('area') || ''; st.scene = q0.get('scene') || '';
+
+  function chip(val, label, field, on){ return '<button type="button" data-f="' + field + '" data-v="' + esc(val) + '"' + (on ? ' class="on"' : '') + '>' + esc(label) + '</button>'; }
+  function renderChips(){
+    $('#areas').innerHTML = chip('', '全部商圈', 'area', !st.area) + opts.areas.map(function(a){ return chip(a.key, a.name, 'area', st.area === a.key); }).join('');
+    $('#scenes').innerHTML = chip('', '全部', 'scene', !st.scene) + opts.scenes.map(function(s){ return chip(s.key, (s.icon || '') + ' ' + s.name, 'scene', st.scene === s.key); }).join('');
+    var dl = $('#dzLink');
+    if (dl) dl.href = '/dazi?city=seoul' + (st.area && st.area !== 'other' ? '&area=' + encodeURIComponent(st.area) : '');
+  }
+  function card(x){
+    var img = x.cover ? '<img loading="lazy" alt="" src="' + esc(x.cover) + '" data-hide="1">' : '';
+    return '<a class="card" href="' + esc(x.url) + '">' + img + '<div>' +
+      '<div class="nm">' + esc(x.name) + (x.ko ? '<span class="ko">' + esc(x.ko) + '</span>' : '') + '</div>' +
+      '<div class="tags"><span class="tag">📍 ' + esc(x.area_name) + '</span>' + (x.scene_names || []).map(function(n){ return '<span class="tag">' + esc(n) + '</span>'; }).join('') + '</div>' +
+      (x.desc ? '<div class="desc">' + esc(x.desc) + '</div>' : '') +
+      (x.station ? '<div class="st">🚇 ' + esc(x.station) + '</div>' : '') +
+      '</div></a>';
+  }
+  var seq = 0;
+  async function load(reset){
+    var my = ++seq;
+    if (reset){ st.offset = 0; $('#list').innerHTML = '<div class="empty">加载中…</div>'; }
+    var q = new URLSearchParams({area: st.area, scene: st.scene, kw: st.kw, offset: String(st.offset), limit_n: '30'});
+    try {
+      var r = await fetch('/api/seoul/explore?' + q.toString());
+      var d = await r.json();
+      if (my !== seq) return;
+      if (!r.ok) throw new Error(d.detail || '加载失败');
+      var html = (d.items || []).map(card).join('');
+      if (reset) $('#list').innerHTML = html || '<div class="empty">这个组合暂时没有收录的地点，换个商圈或场景试试</div>';
+      else $('#list').insertAdjacentHTML('beforeend', html);
+      $('#count').textContent = (d.total || 0) + ' 个地点';
+      st.offset = d.next_offset || 0;
+      $('#more').hidden = !d.more;
+      var u = new URLSearchParams(); if (st.area) u.set('area', st.area); if (st.scene) u.set('scene', st.scene);
+      try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString() : '')); } catch(e){}
+    } catch(e){ if (my === seq && reset) $('#list').innerHTML = '<div class="empty">' + esc(e.message || '加载失败') + '</div>'; }
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('.chips button');
+    if (!b) return;
+    st[b.getAttribute('data-f')] = b.getAttribute('data-v') || '';
+    renderChips(); load(true);
+  });
+  $('#list').addEventListener('error', function(ev){ if (ev.target && ev.target.tagName === 'IMG') ev.target.style.visibility = 'hidden'; }, true);
+  var t = null;
+  $('#kw').addEventListener('input', function(){ clearTimeout(t); var v = this.value; t = setTimeout(function(){ st.kw = v.trim(); load(true); }, 250); });
+  $('#more').addEventListener('click', function(){ load(false); });
+  fetch('/api/seoul/explore/options').then(function(r){ return r.json(); }).then(function(o){ opts = o; renderChips(); load(true); })
+    .catch(function(){ $('#list').innerHTML = '<div class="empty">加载失败，请稍后重试</div>'; });
+})();
+</script>
+</body>
+</html>

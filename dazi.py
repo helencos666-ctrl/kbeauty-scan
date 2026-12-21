@@ -33,8 +33,17 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 
 # 词条全部取自小红书/抖音真实说法（见调研样本），键名存库不要改
 CITIES = [("seoul", "首尔"), ("busan", "釜山"), ("jeju", "济州岛"), ("other", "其他")]
-KINDS = [("food", "饭搭子·逛吃"), ("visa", "团签拼人"), ("room", "拼房"), ("concert", "演唱会拼车"),
-         ("car", "包车拼车·接送机"), ("day", "一日游拼团"), ("local", "在韩搭子"), ("other", "其他")]
+KINDS = [("food", "饭搭子·逛吃"), ("deal", "拼单搭子"), ("tandian", "探店搭子"), ("visa", "团签拼人"), ("room", "拼房"),
+         ("concert", "演唱会拼车"), ("car", "包车拼车·接送机"), ("day", "一日游拼团"), ("local", "在韩搭子"), ("other", "其他")]
+# 在韩轻组局场景（约饭 / 拼单 / 探店）：按原有类型归类，不改老数据
+SCENES = [("meal", "约饭", ["food"]), ("deal", "拼单", ["deal"]), ("tandian", "探店", ["tandian"])]
+SCENE_D = {k: n for k, n, _ in SCENES}
+SCENE_KINDS = {k: ks for k, _, ks in SCENES}
+KIND_SCENE = {kk: k for k, _, ks in SCENES for kk in ks}
+# 首尔生活圈（与 /seoul-explore 同一套商圈）
+from seoul_explore import AREAS as _SEOUL_AREAS, AREA_D as SEOUL_AREA_D, area_from_text  # noqa: E402
+SEOUL_AREAS = [(k, n) for k, n, _ in _SEOUL_AREAS] + [("other", "首尔其他")]
+SEOUL_AREA_D = dict(SEOUL_AREA_D, other="首尔其他")
 GENDERS = [("any", "不限"), ("female", "仅限女生"), ("male", "仅限男生")]
 CITY_D, KIND_D, GENDER_D = dict(CITIES), dict(KINDS), dict(GENDERS)
 CITY_WORDS = {"seoul": ["首尔", "明洞", "弘大", "江南", "圣水"], "busan": ["釜山"], "jeju": ["济州"]}
@@ -81,6 +90,19 @@ CREATE TABLE IF NOT EXISTS c_dazi_meta (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS c_dazi_meta_city_idx ON c_dazi_meta(city, kind);
+-- 首尔商圈（可空；老帖为空时按标题/正文里的地名归类）
+ALTER TABLE c_dazi_meta ADD COLUMN IF NOT EXISTS area TEXT;
+-- 报名 / 申请加入：一个人一条，可取消后重新申请；发起人可接受或婉拒
+CREATE TABLE IF NOT EXISTS c_dazi_joins (
+  post_id BIGINT NOT NULL REFERENCES c_posts(id) ON DELETE CASCADE,
+  user_id BIGINT NOT NULL REFERENCES c_users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'pending',
+  note TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (post_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS c_dazi_joins_user_idx ON c_dazi_joins(user_id, status);
 -- 一次性数据修正（每个 key 只执行一次，之后管理员手动改动不会被覆盖）
 CREATE TABLE IF NOT EXISTS c_dazi_once (k TEXT PRIMARY KEY, done_at TIMESTAMPTZ NOT NULL DEFAULT now());
 -- 帖子 53：商家账号发的个人找搭子帖，归为个人帖（只改分类字段，不动内容）
@@ -143,8 +165,16 @@ def meta_out(m, created_at=None):
         return None
     today = _today()
     end = m.get("date_to") or m.get("date_from")
+    area = m.get("area") or ""
+    if not area and m.get("city") == "seoul":
+        area = area_from_text(m.get("_text") or "")
+        if area and area not in SEOUL_AREA_D:
+            area = ""
+    sc = KIND_SCENE.get(m["kind"])
     return {"city": m["city"], "city_name": CITY_D.get(m["city"], "其他"),
             "kind": m["kind"], "kind_name": KIND_D.get(m["kind"], "其他"),
+            "area": area or None, "area_name": SEOUL_AREA_D.get(area) if area else None,
+            "scene": sc, "scene_name": SCENE_D.get(sc) if sc else None,
             "date_from": str(m["date_from"]) if m.get("date_from") else None,
             "date_to": str(m["date_to"]) if m.get("date_to") else None,
             "people": m.get("people"), "gender": m.get("gender") or "any",
@@ -173,6 +203,8 @@ def api_options():
             "kinds": [{"key": k, "name": n} for k, n in KINDS],
             "genders": [{"key": k, "name": n} for k, n in GENDERS],
             "hot_words": HOT_WORDS, "safety_tips": SAFETY_TIPS, "notice": NOTICE,
+            "areas": [{"key": k, "name": n} for k, n in SEOUL_AREAS],
+            "scenes": [{"key": k, "name": n} for k, n, _ in SCENES],
             "report_reasons": REPORT_REASONS, "require_member": dazi_require_member(),
             "daily_cap": DAZI_DAILY_CAP}
 
@@ -193,7 +225,8 @@ async def api_check(req: Request):
 
 @router.get("/api/dazi/posts")
 def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = "", date: str = "",
-             gender: str = "", kw: str = "", offset: int = 0, limit_n: int = 20):
+             gender: str = "", kw: str = "", offset: int = 0, limit_n: int = 20,
+             area: str = "", scene: str = ""):
     limit_n = max(1, min(limit_n, 30))
     offset = max(0, min(offset, 2000))
     if city and city not in CITY_D:
@@ -202,6 +235,11 @@ def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = ""
         raise HTTPException(400, "类型不存在")
     if gender and gender not in GENDER_D:
         raise HTTPException(400, "性别要求不存在")
+    area = (area or "").strip(); scene = (scene or "").strip()
+    if area and area not in SEOUL_AREA_D:
+        raise HTTPException(400, "商圈不存在")
+    if scene and scene not in SCENE_D:
+        raise HTTPException(400, "场景不存在")
     d = _parse_date(date, "日期")
     kw = (kw or "").strip()[:20]
     with db() as conn:
@@ -231,6 +269,30 @@ def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = ""
                 cond.append("(m.kind=%s OR (m.post_id IS NULL AND p.board = ANY(%s)))"); args += [kind, bks]
             else:
                 cond.append("m.kind=%s"); args.append(kind)
+        txt = "(p.title || ' ' || p.body || ' ' || COALESCE(p.area,'') || ' ' || COALESCE(p.place,''))"
+        if area:
+            # 商圈筛选只看首尔：填了商圈的按商圈；老帖没填商圈的按标题/正文里的地名
+            from seoul_explore import AREA_WORDS
+            # 只看首尔的帖子：有 meta 按 meta 城市；老帖按文字里有没有首尔或商圈地名
+            seoul_words = "|".join(re.escape(w) for w in CITY_WORDS["seoul"])
+            cond.append("(m.city=%s OR (m.post_id IS NULL AND " + txt + " ~* %s))")
+            args += ["seoul", seoul_words]
+            if area == "other":
+                known = "|".join(re.escape(w) for ws in AREA_WORDS.values() for w in ws)
+                cond.append("((m.area IS NOT NULL AND m.area='other') OR ((m.area IS NULL OR m.area='') AND " + txt + " !~* %s))")
+                args.append(known)
+            else:
+                words = "|".join(re.escape(w) for w in AREA_WORDS.get(area, [SEOUL_AREA_D[area]]))
+                cond.append("(m.area=%s OR ((m.area IS NULL OR m.area='') AND " + txt + " ~* %s))")
+                args += [area, words]
+        if scene:
+            ks = SCENE_KINDS[scene]
+            if scene == "meal":
+                # 老的商家/个人「饭搭子」也算约饭
+                cond.append("(m.kind = ANY(%s) OR (m.post_id IS NULL AND %s ~* '饭搭子|约饭|吃饭|逛吃'))" % ("%s", txt))
+                args.append(ks)
+            else:
+                cond.append("m.kind = ANY(%s)"); args.append(ks)
         if gender:
             cond.append("m.gender=%s"); args.append(gender)
         if d:
@@ -245,7 +307,7 @@ def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = ""
                  (au.merchant_until IS NOT NULL AND au.merchant_until>now()) AS au_merchant,
                  COALESCE(au.verified,FALSE) AS au_verified,
                  m.post_id AS m_pid, m.city AS m_city, m.kind AS m_kind, m.date_from AS m_from, m.date_to AS m_to,
-                 m.people AS m_people, m.gender AS m_gender,
+                 m.people AS m_people, m.gender AS m_gender, m.area AS m_area,
                  COALESCE({exp_sql}, FALSE) AS is_expired,
                  {IMG_COLS}
                  FROM c_posts p JOIN c_users au ON au.id=p.user_id
@@ -262,7 +324,9 @@ def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = ""
         o["excerpt"] = mask_contacts(o.get("excerpt") or "")
         if r["m_pid"]:
             o["dazi"] = meta_out({"city": r["m_city"], "kind": r["m_kind"], "date_from": r["m_from"],
-                                  "date_to": r["m_to"], "people": r["m_people"], "gender": r["m_gender"]})
+                                  "date_to": r["m_to"], "people": r["m_people"], "gender": r["m_gender"],
+                                  "area": r["m_area"],
+                                  "_text": " ".join(str(r.get(k) or "") for k in ("title", "body", "area", "place"))})
         else:
             k = BOARD_KIND.get(r["board"])
             o["dazi"] = {"kind": k, "kind_name": KIND_D.get(k)} if k else None
@@ -270,6 +334,7 @@ def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = ""
         o["is_biz"] = bool(r.get("is_merchant")) or r["board"] in MERCHANT_BOARDS
         o["biz_verified"] = o["is_biz"] and bool(r["au_merchant"] or r["au_verified"])
         out.append(o)
+    _attach_joins(out, u["id"] if u else None)
     return {"tab": tab, "posts": out, "more": more, "next_offset": offset + len(out)}
 
 
@@ -277,7 +342,7 @@ def api_list(req: Request, tab: str = "personal", city: str = "", kind: str = ""
 async def api_new(req: Request, title: str = Form(""), body: str = Form(""), city: str = Form(""),
                   kind: str = Form(""), date_from: str = Form(""), date_to: str = Form(""),
                   people: str = Form(""), gender: str = Form("any"), post_type: str = Form("personal"),
-                  images: list[UploadFile] = File(default=[])):
+                  area: str = Form(""), images: list[UploadFile] = File(default=[])):
     csrf(req)
     city = (city or "").strip(); kind = (kind or "").strip(); gender = (gender or "any").strip() or "any"
     if city not in CITY_D:
@@ -286,6 +351,9 @@ async def api_new(req: Request, title: str = Form(""), body: str = Form(""), cit
         raise HTTPException(400, "请选择搭子类型")
     if gender not in GENDER_D:
         raise HTTPException(400, "性别要求不对")
+    area = (area or "").strip()
+    if area and (city != "seoul" or area not in SEOUL_AREA_D):
+        raise HTTPException(400, "商圈不对，请选择首尔的商圈")
     post_type = (post_type or "personal").strip() or "personal"
     if post_type not in POST_TYPES:
         raise HTTPException(400, "请选择发帖类型")
@@ -344,9 +412,9 @@ async def api_new(req: Request, title: str = Form(""), body: str = Form(""), cit
     pid = res.get("id")
     if pid:
         with db() as conn:
-            q(conn, """INSERT INTO c_dazi_meta(post_id,city,kind,date_from,date_to,people,gender)
-                       VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (post_id) DO NOTHING""",
-              (pid, city, kind, df, dt, pn, gender))
+            q(conn, """INSERT INTO c_dazi_meta(post_id,city,kind,date_from,date_to,people,gender,area)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (post_id) DO NOTHING""",
+              (pid, city, kind, df, dt, pn, gender, area or None))
     return res
 
 
@@ -385,3 +453,192 @@ async def api_report(req: Request):
         q(conn, "INSERT INTO c_reports(target_type,target_id,user_id,reason) VALUES ('post',%s,%s,%s)",
           (pid, u["id"], ("[搭子区] " + reason + ("：" + note if note else ""))[:200]))
     return {"ok": True, "message": "已收到举报，管理员会尽快处理。遇到诈骗请同时保留聊天记录并报警（112）。"}
+
+
+# ---------------- 报名 / 申请加入（站内，不留外部联系方式） ----------------
+JOIN_NOTE_MAX = 100
+JOIN_STATUS_NAME = {"pending": "待发起人确认", "accepted": "已加入", "declined": "未通过", "cancelled": "已取消"}
+
+
+def _attach_joins(out, uid):
+    """给列表里的帖子补上报名人数、是否已满、我的报名状态。"""
+    ids = [o["id"] for o in out if o.get("id")]
+    if not ids:
+        return
+    with db() as conn:
+        rows = q(conn, """SELECT post_id, count(*) FILTER (WHERE status='accepted') AS acc,
+                                 count(*) FILTER (WHERE status='pending') AS pend
+                          FROM c_dazi_joins WHERE post_id = ANY(%s) GROUP BY post_id""", (ids,))
+        mine = {}
+        owners = {r["id"]: r["user_id"] for r in q(conn, "SELECT id,user_id FROM c_posts WHERE id = ANY(%s)", (ids,))}
+        if uid:
+            mine = {r["post_id"]: r["status"] for r in
+                    q(conn, "SELECT post_id,status FROM c_dazi_joins WHERE user_id=%s AND post_id = ANY(%s)", (uid, ids))}
+    st = {r["post_id"]: r for r in rows}
+    for o in out:
+        r = st.get(o["id"]) or {}
+        acc = int(r.get("acc") or 0)
+        total = int(((o.get("dazi") or {}).get("people")) or 0)
+        joined = 1 + acc
+        o["join"] = {"accepted": acc, "pending": int(r.get("pend") or 0), "joined": joined,
+                     "capacity": total or None,
+                     "full": bool(total and joined >= total),
+                     "my_status": mine.get(o["id"]),
+                     "is_owner": bool(uid and owners.get(o["id"]) == uid)}
+
+
+def _list_uid(req):
+    try:
+        with db() as conn:
+            u = current_user(conn, req)
+            return u["id"] if u else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+async def _json(req):
+    try:
+        d = await req.json()
+    except Exception:
+        d = {}
+    return d if isinstance(d, dict) else {}
+
+
+def _post_for_join(conn, pid):
+    p = q(conn, """SELECT p.id, p.user_id, p.board, p.is_merchant, p.status, m.people, m.date_from, m.date_to
+                   FROM c_posts p LEFT JOIN c_dazi_meta m ON m.post_id=p.id
+                   WHERE p.id=%s AND NOT p.deleted AND p.status='published'""", (pid,), one=True)
+    if not p or (p["board"] != BOARD and not p["is_merchant"]):
+        raise HTTPException(404, "这条搭子帖不存在或已下架")
+    return p
+
+
+@router.post("/api/dazi/posts/{pid}/join")
+async def api_join(pid: int, req: Request):
+    """申请加入 / 报名。登录即可；留言里不能留站外联系方式。"""
+    csrf(req)
+    d = await _json(req)
+    note = clean_text(str(d.get("note") or ""), JOIN_NOTE_MAX, "留言", 0)
+    with db() as conn:
+        u = need_user(conn, req)
+        limit("dazi-join:" + str(u["id"]), 30, 3600, "操作太频繁，请稍后再试")
+        if u.get("buddy_banned_until") and u["buddy_banned_until"] > datetime.datetime.now(datetime.timezone.utc):
+            raise HTTPException(403, "你的搭子功能暂时被限制，如有疑问请联系管理员")
+        p = _post_for_join(conn, pid)
+        if p["user_id"] == u["id"]:
+            raise HTTPException(400, "这是你自己发起的，不用报名")
+        if q(conn, """SELECT 1 FROM c_blocks WHERE (blocker_id=%s AND blocked_id=%s) OR (blocker_id=%s AND blocked_id=%s)""",
+            (u["id"], p["user_id"], p["user_id"], u["id"]), one=True):
+            raise HTTPException(403, "无法报名这条搭子")
+        end = p.get("date_to") or p.get("date_from")
+        if end and end < _today():
+            raise HTTPException(400, "这条搭子已经过期了")
+        hits = contact_hits(note)
+        if hits:
+            raise HTTPException(400, "留言里请勿留微信、电话、二维码等站外联系方式，联系请用站内私信。")
+        cur = q(conn, "SELECT status FROM c_dazi_joins WHERE post_id=%s AND user_id=%s", (pid, u["id"]), one=True)
+        if cur and cur["status"] in ("pending", "accepted"):
+            return {"ok": True, "status": cur["status"], "message": JOIN_STATUS_NAME[cur["status"]]}
+        if cur and cur["status"] == "declined":
+            raise HTTPException(400, "发起人没有通过你的申请")
+        acc = q(conn, "SELECT count(*) AS n FROM c_dazi_joins WHERE post_id=%s AND status='accepted'", (pid,), one=True)["n"]
+        if p.get("people") and 1 + int(acc) >= int(p["people"]):
+            raise HTTPException(400, "人数已满")
+        q(conn, """INSERT INTO c_dazi_joins(post_id,user_id,status,note) VALUES (%s,%s,'pending',%s)
+                   ON CONFLICT (post_id,user_id) DO UPDATE SET status='pending', note=EXCLUDED.note, updated_at=now()""",
+          (pid, u["id"], note))
+    return {"ok": True, "status": "pending", "message": "已申请加入，等发起人确认。确认后请用站内私信联系，不要交换微信电话。"}
+
+
+@router.post("/api/dazi/posts/{pid}/join/cancel")
+def api_join_cancel(pid: int, req: Request):
+    csrf(req)
+    with db() as conn:
+        u = need_user(conn, req)
+        q(conn, """UPDATE c_dazi_joins SET status='cancelled', updated_at=now()
+                   WHERE post_id=%s AND user_id=%s AND status IN ('pending','accepted')""", (pid, u["id"]))
+    return {"ok": True, "status": "cancelled", "message": "已取消报名"}
+
+
+@router.get("/api/dazi/posts/{pid}/joins")
+def api_joins(pid: int, req: Request):
+    """发起人查看报名列表（只有发起人能看到留言）。"""
+    with db() as conn:
+        u = need_user(conn, req)
+        p = q(conn, "SELECT id,user_id FROM c_posts WHERE id=%s AND NOT deleted", (pid,), one=True)
+        if not p:
+            raise HTTPException(404, "帖子不存在")
+        if p["user_id"] != u["id"]:
+            raise HTTPException(403, "只有发起人能查看报名列表")
+        rows = q(conn, """SELECT j.user_id, j.status, j.note, j.updated_at, u.nickname
+                          FROM c_dazi_joins j JOIN c_users u ON u.id=j.user_id
+                          WHERE j.post_id=%s AND j.status IN ('pending','accepted')
+                            AND NOT EXISTS (SELECT 1 FROM c_blocks b WHERE (b.blocker_id=%s AND b.blocked_id=j.user_id)
+                                                                      OR (b.blocker_id=j.user_id AND b.blocked_id=%s))
+                          ORDER BY j.status='accepted', j.updated_at""", (pid, u["id"], u["id"]))
+    return {"joins": [{"user_id": r["user_id"], "nick": r["nickname"], "status": r["status"],
+                       "status_name": JOIN_STATUS_NAME.get(r["status"], r["status"]),
+                       "note": mask_contacts(r["note"] or "")} for r in rows]}
+
+
+@router.post("/api/dazi/posts/{pid}/joins/{uid}")
+async def api_join_decide(pid: int, uid: int, req: Request):
+    """发起人接受 / 婉拒报名。接受时检查人数。"""
+    csrf(req)
+    d = await _json(req)
+    action = str(d.get("action") or "").strip()
+    if action not in ("accept", "decline"):
+        raise HTTPException(400, "操作不对")
+    with db() as conn:
+        u = need_user(conn, req)
+        p = _post_for_join(conn, pid)
+        if p["user_id"] != u["id"]:
+            raise HTTPException(403, "只有发起人能处理报名")
+        j = q(conn, "SELECT status FROM c_dazi_joins WHERE post_id=%s AND user_id=%s", (pid, uid), one=True)
+        if not j or j["status"] not in ("pending", "accepted"):
+            raise HTTPException(404, "没有这条报名")
+        if action == "accept":
+            acc = q(conn, "SELECT count(*) AS n FROM c_dazi_joins WHERE post_id=%s AND status='accepted' AND user_id<>%s",
+                    (pid, uid), one=True)["n"]
+            if p.get("people") and 1 + int(acc) >= int(p["people"]):
+                raise HTTPException(400, "人数已满，不能再接受")
+        st = "accepted" if action == "accept" else "declined"
+        q(conn, "UPDATE c_dazi_joins SET status=%s, updated_at=now() WHERE post_id=%s AND user_id=%s", (st, pid, uid))
+    return {"ok": True, "status": st}
+
+
+@router.get("/api/dazi/mine")
+def api_mine(req: Request):
+    """我的搭子：我发起的（含待确认报名数）和我报名的。"""
+    with db() as conn:
+        u = need_user(conn, req)
+        created = q(conn, """SELECT p.id, p.title, p.status, p.created_at, m.city, m.kind, m.area, m.date_from, m.date_to, m.people, m.gender,
+                                    (SELECT count(*) FROM c_dazi_joins j WHERE j.post_id=p.id AND j.status='pending') AS pend,
+                                    (SELECT count(*) FROM c_dazi_joins j WHERE j.post_id=p.id AND j.status='accepted') AS acc
+                             FROM c_posts p LEFT JOIN c_dazi_meta m ON m.post_id=p.id
+                             WHERE p.user_id=%s AND p.board=%s AND NOT p.deleted ORDER BY p.id DESC LIMIT 50""", (u["id"], BOARD))
+        joined = q(conn, """SELECT p.id, p.title, p.user_id AS owner_id, au.nickname AS owner, j.status AS jstatus,
+                                   m.city, m.kind, m.area, m.date_from, m.date_to, m.people, m.gender, p.deleted
+                            FROM c_dazi_joins j JOIN c_posts p ON p.id=j.post_id JOIN c_users au ON au.id=p.user_id
+                            LEFT JOIN c_dazi_meta m ON m.post_id=p.id
+                            WHERE j.user_id=%s AND j.status IN ('pending','accepted','declined') AND NOT p.deleted
+                            ORDER BY j.updated_at DESC LIMIT 50""", (u["id"],))
+
+    def brief(r):
+        m = meta_out({"city": r["city"], "kind": r["kind"], "area": r["area"], "date_from": r["date_from"],
+                      "date_to": r["date_to"], "people": r["people"], "gender": r["gender"], "_text": r["title"]}) if r.get("city") else None
+        return {"id": r["id"], "title": mask_contacts(r["title"] or ""), "dazi": m}
+
+    out_c = []
+    for r in created:
+        o = brief(r)
+        o.update({"post_status": r["status"], "pending": int(r["pend"] or 0), "accepted": int(r["acc"] or 0),
+                  "joined": 1 + int(r["acc"] or 0)})
+        out_c.append(o)
+    out_j = []
+    for r in joined:
+        o = brief(r)
+        o.update({"owner_id": r["owner_id"], "owner": r["owner"], "my_status": r["jstatus"],
+                  "my_status_name": JOIN_STATUS_NAME.get(r["jstatus"], r["jstatus"])})
+        out_j.append(o)
+    return {"created": out_c, "joined": out_j}
