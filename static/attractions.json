@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7148,6 +7148,201 @@
       "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
       "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=100489",
       "source_note": "查阅 2026-12-22。韩国观光公社 VisitKorea 农心饭店页面核对：位于东莱区金刚公园路20号街23，与虚心厅温泉相连。"
+    },
+    {
+      "id": "aloft-seoul-myeongdong",
+      "name_zh": "首尔明洞雅乐轩酒店",
+      "name_ko": "알로프트 서울 명동",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 明洞·南大门路",
+      "category": "landmark",
+      "desc": "位于明洞核心西侧南大门路上的现代设计风格连锁酒店，隔街即达乐天百货、新世界百货本馆与明洞主步行街，步行几分钟也能到乙支路入口站与会贤站。对于想把明洞购物、圣诞灯光秀夜游和南大门市场排在同一片区的自由行旅客，这里交通换乘顺手，夜间回酒店路线明亮好走。",
+      "transport": "首尔地铁2号线乙支路入口站（을지로입구역）6号出口步行约5分钟，或4号线明洞站5号出口步行约7分钟。",
+      "tips": [
+        "酒店正对南大门路主干道，去仁川机场可在周边步行距离内乘坐机场大巴，具体停靠站点以当季时刻表为准。",
+        "圣诞与跨年期间新世界百货外墙灯光秀周边人流密集，晚间出入可走乙支路入口方向分流。",
+        "入住与退房时间及含早政策以预订平台或酒店官网确认单为准。"
+      ],
+      "hours": "全天营业（前台24小时）",
+      "fee": "住宿费用以官网或预订平台实时公示为准",
+      "address": "서울특별시 중구 남대문로 56",
+      "map_query": "알로프트 서울 명동",
+      "cover": "/static/attraction-photos/aloft-seoul-myeongdong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/aloft-seoul-myeongdong-cover.jpg"
+      ],
+      "photo_credit": "照片：Tristan Surtel（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.marriott.com/en-us/hotels/selal-aloft-seoul-myeongdong/overview/",
+      "source_note": "查阅 2026-12-23。酒店官方页面核对：位于首尔中区南大门路56，紧邻明洞与乙支路入口站。"
+    },
+    {
+      "id": "the-shilla-seoul",
+      "name_zh": "首尔新罗酒店",
+      "name_ko": "서울신라호텔",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 奖忠洞（南山北麓）",
+      "category": "landmark",
+      "desc": "坐落在中区奖忠洞南山北麓高地上的老牌地标酒店，背靠南山城郭绿意，园区内保留了传统韩式建筑迎宾馆与雕塑庭院，距离东大入口站和明洞商圈都很近。除了住宿与餐饮，周边的新罗免税店首尔店与奖忠坛公园也常被旅客排进同一段半日行程。",
+      "transport": "首尔地铁3号线东大入口站（동대입구역）5号出口步行约5–8分钟（有免费接驳车往返地铁站口与酒店大堂）。",
+      "tips": [
+        "酒店位于缓坡之上，携带大件行李或冬季地面湿滑时可善用东大入口站5号出口旁的酒店接驳车。",
+        "庭院雕塑公园与南山城郭步道相邻，天气晴朗时适合顺路散步眺望首尔塔。",
+        "客房、自助餐与下午茶多需提前预约，营业时间与消费标准以官网公告为准。"
+      ],
+      "hours": "酒店全天营业（各餐厅与设施时间以官网为准）",
+      "fee": "住宿与餐饮费用以官网公示为准",
+      "address": "서울특별시 중구 동호로 249",
+      "map_query": "서울신라호텔",
+      "cover": "/static/attraction-photos/the-shilla-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/the-shilla-seoul-cover.jpg",
+        "/static/attraction-photos/the-shilla-seoul-2.jpg"
+      ],
+      "photo_credit": "照片：kenjiro soma（Public domain）、Pkccccj（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.shilla.net/seoul/index.do",
+      "source_note": "查阅 2026-12-23。首尔新罗酒店官网核对：位于首尔中区东湖路249，靠近地铁3号线东大入口站。"
+    },
+    {
+      "id": "jungmyeongjeon",
+      "name_zh": "德寿宫重明殿",
+      "name_ko": "덕수궁 중명전",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 贞洞",
+      "category": "hidden",
+      "desc": "隐藏在德寿宫石墙路西侧贞洞静谧巷弄里的两层红砖西洋建筑，建于大韩帝国时期，原为皇室图书馆与外交接见场所，也是近代历史上多起重要事件的见证地。如今修缮为常设历史展馆对外免费开放，人流比明洞主街安静许多，很适合搭配德寿宫、首尔市立美术馆一起慢逛。",
+      "transport": "首尔地铁1、2号线市厅站（시청역）1号或12号出口步行约8分钟，或5号线西大门站5号出口步行约8分钟。",
+      "tips": [
+        "展馆内部可免费入内参观，每周一休馆（遇公休日可能顺延，出行前建议核对德寿宫官网公告）。",
+        "部分时段提供韩语历史解说，冬季室内有暖气，适合作为贞洞散步途中的室内停靠点。",
+        "从德寿宫大汉门沿石墙路步行前往约6–8分钟，沿途咖啡馆与历史建筑密集。"
+      ],
+      "hours": "周二至周日 09:30–17:30（17:00停止入场；周一休馆）",
+      "fee": "免费参观",
+      "address": "서울특별시 중구 정동길 41-11",
+      "map_query": "덕수궁 중명전",
+      "cover": "/static/attraction-photos/jungmyeongjeon-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jungmyeongjeon-cover.jpg",
+        "/static/attraction-photos/jungmyeongjeon-2.jpg"
+      ],
+      "photo_credit": "照片：HiHoHo（CC BY-SA 4.0）、RYU Cheol（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://royal.khs.go.kr/ENG/contents/E104010000.do",
+      "source_note": "查阅 2026-12-23。韩国国家遗产厅宫陵遗迹本部德寿宫页面核对：重明殿位于中区贞洞街41-11，周二至周日免费开放。"
+    },
+    {
+      "id": "jangchungdan-park",
+      "name_zh": "奖忠坛公园·水标桥",
+      "name_ko": "장충단공원·수표교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 奖忠洞",
+      "category": "nature",
+      "desc": "位于南山东北麓、东大入口站旁的闹中取静城市公园，园内保留着从清溪川迁建而来的朝鲜时代石桥「水标桥」、奖忠坛碑以及石亭溪流景观。比起热门商圈，这里更多是本地居民晨练与散步的日常气息，逛完明洞或吃过奖忠洞猪蹄街后，来这里沿着小溪走一段十分惬意。",
+      "transport": "首尔地铁3号线东大入口站（동대입구역）6号出口出站即达公园入口。",
+      "tips": [
+        "公园全天免费开放，无须预约，从东大入口站6号口出来即可看到水标桥与林荫步道。",
+        "冬季部分人工溪流与瀑布可能因防冻暂停放水，但石桥、亭台与雪景依旧适合散步拍照。",
+        "出公园步行数分钟即可衔接奖忠洞猪蹄一条街、太极堂老牌面包店或南山北侧循环步道。"
+      ],
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "서울특별시 중구 동호로 257",
+      "map_query": "장충단공원",
+      "cover": "/static/attraction-photos/jangchungdan-park-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jangchungdan-park-cover.jpg",
+        "/static/attraction-photos/jangchungdan-park-2.jpg"
+      ],
+      "photo_credit": "照片：Oleg Kurtsev（CC BY-SA 3.0）、Jtm71（CC BY-SA 2.0 kr）/ Wikimedia Commons",
+      "source_url": "https://english.visitseoul.net/nature/Jangchungdan-Park_/156",
+      "source_note": "查阅 2026-12-23。VisitSeoul 奖忠坛公园页面核对：位于中区东湖路257，东大入口站6号出口旁，园内有水标桥等历史遗迹。"
+    },
+    {
+      "id": "national-theater-of-korea",
+      "name_zh": "韩国国立剧场",
+      "name_ko": "국립극장",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 奖忠洞（南山东麓）",
+      "category": "landmark",
+      "desc": "坐落在南山东侧山脚下的韩国代表性国家级表演艺术场馆，包含日出剧场、月升剧场、天空剧场等多个演出厅，常年上演国乐、唱剧、现代舞与传统乐舞作品。即便不看晚场演出，白天也可以从东大入口站乘公交上来逛文化广场、在剧场咖啡区小坐，并直接衔接南山循环步道。",
+      "transport": "首尔地铁3号线东大入口站（동대입구역）2号或6号出口换乘01A/01B路南山循环公交，或420路公交至国立剧场站下车。",
+      "tips": [
+        "演出票需通过国立剧场官网或合作售票平台提前预订，部分剧目提供中英文字幕场次，购票前可留意标注。",
+        "剧场正门广场就是南山循环公交停靠点，看完表演或散步后坐循环车去首尔塔或明洞很方便。",
+        "演出日开场前约1小时停车场与入口较忙，建议提前预留换票与入场时间。"
+      ],
+      "hours": "园区与大堂按演出与展馆安排开放（票务中心通常为 09:00–18:00，演出日延长）",
+      "fee": "户外广场免费参观；演出门票按剧目定价",
+      "address": "서울특별시 중구 장충단로 59",
+      "map_query": "국립극장",
+      "cover": "/static/attraction-photos/national-theater-of-korea-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/national-theater-of-korea-cover.jpg",
+        "/static/attraction-photos/national-theater-of-korea-2.jpg"
+      ],
+      "photo_credit": "照片：Korea.net / KOCIS（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://www.ntok.go.kr/en/Main/Index",
+      "source_note": "查阅 2026-12-23。韩国国立剧场官网核对：位于首尔中区奖忠坛路59，包含日出剧场、月升剧场等演出空间。"
+    },
+    {
+      "id": "gwangtonggwan",
+      "name_zh": "广通馆（大韩天一银行旧址）",
+      "name_ko": "광통관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 南大门路（乙支路入口）",
+      "category": "hidden",
+      "desc": "矗立在南大门路与清溪川交汇处附近的红砖配花岗岩穹顶近代建筑，始建于1909年，是首尔市指定纪念物，至今仍作为银行营业网点持续使用。从明洞乐天百货步行几分钟就能路过这里，复古圆顶与周边玻璃幕墙写字楼同框，是拍摄首尔老城近代建筑风貌的好机位。",
+      "transport": "首尔地铁2号线乙支路入口站（을지로입구역）2号或3号出口步行约4分钟，或1号线钟阁站5号出口步行约4分钟。",
+      "tips": [
+        "建筑目前仍为正常营业的银行支行，日常可免费欣赏外观并在营业时间内安静礼貌地参观大堂，请勿影响柜台办理业务或拍摄顾客。",
+        "紧邻清溪川广通桥，傍晚逛完明洞可顺路走过来衔接清溪川灯光步道。",
+        "马路对面人行道视野开阔，适合拍出整座红砖建筑与双圆顶立面。"
+      ],
+      "hours": "外观全天可看；银行内部仅工作日白天营业（约 09:00–16:00，周末及公休日关闭）",
+      "fee": "免费参观外观",
+      "address": "서울특별시 중구 남대문로 118",
+      "map_query": "광통관",
+      "cover": "/static/attraction-photos/gwangtonggwan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwangtonggwan-cover.jpg",
+        "/static/attraction-photos/gwangtonggwan-2.jpg"
+      ],
+      "photo_credit": "照片：Emeraldnabi（CC BY-SA 3.0）、DtSeoul（CC0）/ Wikimedia Commons",
+      "source_url": "https://english.visitseoul.net/attractions/Gwangtonggwan-Building/1428",
+      "source_note": "查阅 2026-12-23。VisitSeoul 广通馆页面核对：位于中区南大门路118，始建于1909年的近代银行建筑，紧邻清溪川与明洞商圈。"
+    },
+    {
+      "id": "dongguk-university-seoul",
+      "name_zh": "东国大学首尔校区",
+      "name_ko": "동국대학교 서울캠퍼스",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 笔洞（忠武路·东大入口）",
+      "category": "landmark",
+      "desc": "依南山北坡而建的开放式大学校园，夹在忠武路站与东大入口站之间，从明洞步行或坐一站地铁即可到达。校内八正道广场、传统建筑风格的法堂与高低错落的红砖教学楼很有层次感，站在高处还能望见南山首尔塔，适合对韩国大学校园氛围或留学实地探校感兴趣的访客。",
+      "transport": "首尔地铁3号线东大入口站（동대입구역）6号出口步行约5分钟，或3、4号线忠武路站1号出口步行约8分钟。",
+      "tips": [
+        "校园道路为免费开放区域，但教学楼、图书馆与宿舍仅供师生使用，参观时请保持安静勿打扰上课。",
+        "校内依山而建坡道与台阶较多，建议穿防滑舒适的步行鞋，冬季雨雪天留意台阶结冰。",
+        "逛完可从后门衔接南山北侧散步路，或下山去忠武路老街与明洞用餐。"
+      ],
+      "hours": "校园户外区域白天免费开放（各展馆与博物馆以校方公告为准）",
+      "fee": "免费",
+      "address": "서울특별시 중구 필동로1길 30",
+      "map_query": "동국대학교 서울캠퍼스",
+      "cover": "/static/attraction-photos/dongguk-university-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/dongguk-university-seoul-cover.jpg",
+        "/static/attraction-photos/dongguk-university-seoul-2.jpg"
+      ],
+      "photo_credit": "照片：Oliver Kloss 等（CC BY 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.dongguk.edu/eng/main",
+      "source_note": "查阅 2026-12-23。东国大学官网核对：首尔校区位于中区笔洞路1街30，邻近东大入口站与忠武路站。"
     }
   ]
 }
