@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3651,6 +3651,66 @@
       "photo_credit": "照片：Christophe95（CC BY-SA 4.0）/ Wikimedia Commons",
       "source_url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000202008001000&uc_seq=2097&lang_cd=ko",
       "source_note": "查阅 2026-12-22。Visit Busan 影岛海女文化展示馆与海女村介绍核对：位于影岛区中里南路海岸，可品尝现捞海产与海鲜拉面。"
+    },
+    {
+      "id": "ixchel-hapjeong",
+      "name_zh": "Ixchel 墨西哥餐厅（合井本店）",
+      "name_ko": "익스첼 합정본점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 合井（望远·上水方向）",
+      "area_id": "hongdae",
+      "category": "traditional",
+      "cuisine": "墨西哥塔可 / 布里亚 / 玉米片",
+      "desc": "开在合井洞土亭路一带的现代墨西哥餐厅，主打塔可、布里亚炖肉和玉米片配酱，酱料与玉米饼多在店内自己制作。店外有带遮阳伞的小露台，室内是靠窗的木质座位，从弘大、上水方向散步过来不远，适合想换换口味、吃一顿轻松午餐或晚餐的人。",
+      "transport": "地铁2号线、6号线合井站（합정역）或6号线望远站（망원역）出站后，按土亭路33-1号（토정로 33-1）步行前往。",
+      "tips": [
+        "饭点与周末傍晚可能需要现场等位，可错开用餐高峰。",
+        "辣度因菜品而异，不太能吃辣可先向店员询问。",
+        "营业时间与菜单可能调整，以门店当日公示为准。"
+      ],
+      "station": "합정역",
+      "hours": "公开餐饮资料写每天 11:00–21:00（以门店当日公示为准）",
+      "address": "서울 마포구 토정로 33-1 (합정동)",
+      "map_query": "익스첼 합정본점",
+      "cover": "/static/food-photos/ixchel-hapjeong-cover.jpg",
+      "photos": [
+        "/static/food-photos/ixchel-hapjeong-cover.jpg",
+        "/static/food-photos/ixchel-hapjeong-2.jpg",
+        "/static/food-photos/ixchel-hapjeong-3.jpg"
+      ],
+      "photo_credit": "照片：myplog（CC BY 2.0 KR）/ Wikimedia Commons",
+      "source_url": "https://www.siksinhot.com/P/1606728",
+      "source_note": "查阅 2026-12-24。公开餐饮资料（식신、뽈레等）核对：合井本店位于麻浦区土亭路33-1号，墨西哥料理，门店页显示每天 11:00–21:00；Commons 店面照摄于 2025 年 4 月。"
+    },
+    {
+      "id": "snow-spoon-hongdae",
+      "name_zh": "Snow Spoon 酸奶冰淇淋咖啡店（弘大店）",
+      "name_ko": "스노우스푼 홍대점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞（弘大）",
+      "area_id": "hongdae",
+      "category": "cafe",
+      "cuisine": "自选酸奶冰淇淋 / 咖啡 / 蛋糕",
+      "desc": "弘大主街转角的两层甜品咖啡店，以自选酸奶冰淇淋出名：自己选杯型、口味和坚果、棉花糖等配料，再按重量结账，也卖咖啡、蛋糕和造型冰棒。临街是弧形玻璃窗，逛街逛累了可以上楼坐一会儿，冬天店内暖和，适合作为弘大购物路线中的休息点。",
+      "transport": "地铁2号线、机场铁路、京义中央线弘大入口站（홍대입구역）出站后，沿弘大主街（어울마당로一带）步行前往西桥洞364-15号。",
+      "tips": [
+        "自选冰淇淋按重量计价，装之前先想好杯型和配料量。",
+        "店面在街角，招牌写有 Coffee & Cake，按地图定位找更稳。",
+        "营业时间以门店当日公示为准。"
+      ],
+      "station": "홍대입구역",
+      "hours": "旅游资料写平日 11:00–次日 01:00、周末 11:00–次日 02:00（以门店当日公示为准）",
+      "address": "서울시 마포구 서교동 364-15",
+      "map_query": "스노우스푼 홍대점",
+      "cover": "/static/food-photos/snow-spoon-hongdae-cover.jpg",
+      "photos": [
+        "/static/food-photos/snow-spoon-hongdae-cover.jpg"
+      ],
+      "photo_credit": "照片：Michaela den（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.travelnote.tw/seoul/food/snowspoon",
+      "source_note": "查阅 2026-12-24。旅游资料页（2026 年仍在更新）核对：位于麻浦区西桥洞364-15号，自选酸奶冰淇淋店，附营业时间；Commons 店面照摄于 2012 年。"
     }
   ],
   "areas": [

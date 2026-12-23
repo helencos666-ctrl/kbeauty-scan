@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7343,6 +7343,145 @@
       "photo_credit": "照片：Oliver Kloss 等（CC BY 4.0）/ Wikimedia Commons",
       "source_url": "https://www.dongguk.edu/eng/main",
       "source_note": "查阅 2026-12-23。东国大学官网核对：首尔校区位于中区笔洞路1街30，邻近东大入口站与忠武路站。"
+    },
+    {
+      "id": "ktng-sangsangmadang-hongdae",
+      "name_zh": "KT&G 想像广场 弘大店",
+      "name_ko": "KT&G 상상마당 홍대",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 西桥洞（弘大）",
+      "category": "landmark",
+      "desc": "KT&G 在弘大开设的复合文化空间，2007 年开馆，外形是层层起伏的弧形立面，在弘大街区里很容易认出来。楼内有独立电影影院、现场演出厅、设计商店、展览空间和咖啡区，常有独立音乐演出、影像放映与设计展览，对韩国独立音乐和设计感兴趣的访客可以顺路看看当日节目。",
+      "transport": "地铁2号线、机场铁路、京义中央线弘大入口站（홍대입구역）出站后，沿어울마당로步行数分钟至 65 号。",
+      "tips": [
+        "演出与展览日程经常更换，想看特定节目先查官方公告。",
+        "建筑外观适合拍照，门口是人流较多的街道，注意避让行人。",
+        "各楼层营业时间不同，以现场公示为准。"
+      ],
+      "hours": "韩国旅游发展局介绍写 11:00–21:00（各空间不同，以现场公示为准）",
+      "fee": "公共区域可自由进出，演出与展览另按项目收费",
+      "address": "서울특별시 마포구 어울마당로 65 (서교동)",
+      "map_query": "KT&G 상상마당 홍대",
+      "cover": "/static/attraction-photos/ktng-sangsangmadang-hongdae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ktng-sangsangmadang-hongdae-cover.jpg"
+      ],
+      "photo_credit": "照片：Daugilas（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=95603",
+      "source_note": "查阅 2026-12-24。VISITKOREA 日文页与韩文维基核对：位于麻浦区어울마당로 65，2007 年 9 月开馆，含影院、演出厅、设计空间、展览与咖啡区。"
+    },
+    {
+      "id": "st-nicholas-cathedral-seoul",
+      "name_zh": "首尔圣尼古拉斯正教大教堂",
+      "name_ko": "정교회 성 니콜라스 대성당",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 阿岘洞（孔德·阿岘）",
+      "category": "landmark",
+      "desc": "韩国正教会的主教座堂，位于麻浦区阿岘洞的坡道旁。名字延续自 1906 年俄国正教传教士在贞洞建立的圣尼古拉斯教堂，后来在现址重建。入口上方有圣尼古拉斯马赛克圣像，堂内是蓝金色调的壁画与圣像画，气氛安静，适合对宗教建筑和拜占庭风格艺术感兴趣的人参观。",
+      "transport": "地铁5号线阿岘站（애오개역）出站后步行前往麻浦大路18街 43 号（마포대로18길 43）。",
+      "tips": [
+        "这里是礼拜场所，参观时请保持安静，礼拜期间不要走动拍照。",
+        "堂内能否拍照以现场告示和工作人员指引为准。",
+        "周边是坡道和住宅街，冬季路面结冰时注意脚下。"
+      ],
+      "hours": "参观时间以教堂公告为准",
+      "fee": "以教堂公告为准",
+      "address": "서울특별시 마포구 마포대로18길 43 (아현동)",
+      "map_query": "정교회 성 니콜라스 대성당",
+      "cover": "/static/attraction-photos/st-nicholas-cathedral-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/st-nicholas-cathedral-seoul-cover.jpg",
+        "/static/attraction-photos/st-nicholas-cathedral-seoul-2.jpg"
+      ],
+      "photo_credit": "照片：Himuka tachibana（CC BY-SA 3.0）、Gre regiment（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EA%B5%90%ED%9A%8C_%EC%84%B1_%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%8A%A4_%EB%8C%80%EC%84%B1%EB%8B%B9",
+      "source_note": "查阅 2026-12-24。韩文维基核对：位于麻浦区마포대로18길 43，延续 1906 年贞洞圣尼古拉斯教堂之名在阿岘洞新建；交通为 5 号线阿岘站。"
+    },
+    {
+      "id": "mapo-bridge",
+      "name_zh": "麻浦大桥与汉江江景",
+      "name_ko": "마포대교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 桃花洞·龙江洞（麻浦站）",
+      "category": "landmark",
+      "desc": "连接麻浦区与汝矣岛的汉江大桥，两侧有人行道，步行过桥可以一路看到汉江江面、远处的南山和汝矣岛高楼群。桥下两端接着麻浦与汝矣岛的汉江公园，桥身夜间有暖色景观照明，适合傍晚散步或从江边拍城市天际线。",
+      "transport": "地铁5号线麻浦站（마포역）出站后步行至桥北端；南端可接汝矣岛汉江公园与汝矣渡口站（여의나루역）。",
+      "tips": [
+        "桥上风大，冬季步行注意防风保暖。",
+        "人行道与自行车道相邻，步行时靠内侧行走。",
+        "夜间江边气温更低，散步后可就近到麻浦站或汝矣岛站乘地铁。"
+      ],
+      "hours": "全天开放（人行道）",
+      "fee": "免费",
+      "address": "서울특별시 마포구 도화동·용강동 ~ 영등포구 여의도동",
+      "map_query": "마포대교",
+      "cover": "/static/attraction-photos/mapo-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/mapo-bridge-cover.jpg",
+        "/static/attraction-photos/mapo-bridge-2.jpg"
+      ],
+      "photo_credit": "照片：TurnOnTheNight（CC BY-SA 4.0）、Youngjin（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%ED%8F%AC%EB%8C%80%EA%B5%90",
+      "source_note": "查阅 2026-12-24。韩文维基与首尔市夜景介绍核对：连接麻浦区与永登浦区汝矣岛洞的汉江桥梁，桥身设暖色景观照明。"
+    },
+    {
+      "id": "bulgwangcheon-stream",
+      "name_zh": "佛光川溪畔散步路",
+      "name_ko": "불광천",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 城山洞 ~ 西大门·恩平方向",
+      "category": "nature",
+      "desc": "从恩平区流经西大门区、在麻浦区城山洞一带汇入弘济川方向的城市溪流，全长约 9.2 公里。两岸是分开的步道和自行车道，春天樱花沿溪开放，平时多是附近居民散步、跑步的地方。从弘大、上岩往北走可以接到溪边，适合当作避开商圈人潮的轻松散步路线。",
+      "transport": "地铁6号线世界杯体育场站（월드컵경기장역）、缯山站（증산역）等出站即近溪边；从弘大方向可乘地铁或步行前往。",
+      "tips": [
+        "步道与自行车道分开，步行时不要占用自行车道。",
+        "溪边冬季风大，早晚注意保暖。",
+        "缯山站附近的해담는다리是步道上的行人桥，可顺路看看。"
+      ],
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "서울특별시 마포구 성산동 ~ 서대문구·은평구 일대",
+      "map_query": "불광천",
+      "cover": "/static/attraction-photos/bulgwangcheon-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bulgwangcheon-cover.jpg",
+        "/static/attraction-photos/bulgwangcheon-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://korean.visitseoul.net/nature/%EB%B6%88%EA%B4%91%EC%B2%9C/KOP002257",
+      "source_note": "查阅 2026-12-24。VisitSeoul 佛光川页（2026-10-19 修订）核对：流经恩平、西大门、麻浦区城山洞，长约 9.21km，两岸有自行车道与步道，全天开放。"
+    },
+    {
+      "id": "best-western-premier-seoul-garden-hotel",
+      "name_zh": "Best Western Premier 首尔花园酒店",
+      "name_ko": "베스트웨스턴 프리미어 서울가든호텔",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 桃花洞（麻浦站）",
+      "category": "landmark",
+      "desc": "位于麻浦大路、紧邻地铁 5 号线麻浦站的老牌商务酒店，1979 年开始营业，楼内有商务中心和健身等配套。5 号线可直达金浦机场，去汝矣岛、南大门一带也方便，适合把住处放在弘大与市中心之间、看重交通的旅客。",
+      "transport": "地铁5号线麻浦站（마포역）旁，沿麻浦大路 58 号（마포대로 58）即到。",
+      "tips": [
+        "入住与退房时间、早餐是否包含以预订确认单为准。",
+        "5 号线可换乘去弘大、光化门方向，出门前用地图确认路线。",
+        "圣诞跨年期间客房紧张，建议提前确认预订。"
+      ],
+      "hours": "入住与退房时间以酒店及预订确认为准",
+      "fee": "住宿收费（以预订页面为准）",
+      "address": "서울특별시 마포구 마포대로 58 (도화동)",
+      "map_query": "베스트웨스턴 프리미어 서울가든호텔",
+      "cover": "/static/attraction-photos/best-western-premier-seoul-garden-hotel-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/best-western-premier-seoul-garden-hotel-cover.jpg",
+        "/static/attraction-photos/best-western-premier-seoul-garden-hotel-2.jpg"
+      ],
+      "photo_credit": "照片：Woodarelaisku（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=99704",
+      "source_note": "查阅 2026-12-24。VISITKOREA 中文页与公开营业登记资料核对：位于麻浦区麻浦大路 58 号，邻近 5 号线麻浦站，1979 年登记营业。"
     }
   ]
 }

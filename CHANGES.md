@@ -1,3 +1,8 @@
+## 2026-12-24 — 弘大／麻浦日常内容更新 + 2 篇官方号日常帖
+- static/food.json（updated 2026-12-24，145 → 147 条）：新增 Ixchel 墨西哥餐厅（合井本店）、Snow Spoon 酸奶冰淇淋咖啡店（弘大店），配 4 张 Wikimedia Commons 自由授权实景照。
+- static/attractions.json（updated 2026-12-24，303 → 308 条）：新增 KT&G 想像广场 弘大店、首尔圣尼古拉斯正教大教堂、麻浦大桥与汉江江景、佛光川溪畔散步路、Best Western Premier 首尔花园酒店（酒店），配 9 张 Wikimedia Commons 自由授权实景照。
+- official_daily.json（72 → 74 条）与 scripts/gen_official_daily_images.py：新增 2 篇「旅韩助手小编」2026-12-24 原创帖（圣诞夜逛弘大避人潮攻略 daily；中国团队游客赴韩免签延至2027年底核对要点 visa）及 2 张 1080×1350 PIL 信息卡。
+
 ## 2026-12-23 — 明洞／中区日常内容更新 + 2 篇官方号日常帖
 - static/attractions.json（updated 2026-12-23，296 → 303 条）：新增 7 处明洞／中区实景地点（首尔明洞雅乐轩酒店、首尔新罗酒店、德寿宫重明殿、奖忠坛公园·水标桥、韩国国立剧场、广通馆、东国大学首尔校区），配套 13 张 Wikimedia Commons 自由授权实景照（≤1280px、<270KB，含作者与许可署名）。
 - official_daily.json（70 → 72 条）与 scripts/gen_official_daily_images.py：修正 2026-12-22 两条记录的 image 为纯文件名以便自动补发，并新增 2 篇「旅韩助手小编」2026-12-23 原创帖（圣诞跨年夜明洞与普信阁人潮管控及周边安静去处攻略 daily；韩国集中查处外国人违规送外卖与留学生寒假兼职避雷清单 study）及 2 张 1080×1350 PIL 信息卡。
