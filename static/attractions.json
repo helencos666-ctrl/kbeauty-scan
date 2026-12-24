@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7482,6 +7482,200 @@
       "photo_credit": "照片：Woodarelaisku（CC BY-SA 3.0）/ Wikimedia Commons",
       "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=99704",
       "source_note": "查阅 2026-12-24。VISITKOREA 中文页与公开营业登记资料核对：位于麻浦区麻浦大路 58 号，邻近 5 号线麻浦站，1979 年登记营业。"
+    },
+    {
+      "id": "imperial-palace-seoul",
+      "name_zh": "首尔皇宫酒店",
+      "name_ko": "임피리얼 팰리스 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 论岘洞（鹤洞站·江南区厅站之间）",
+      "category": "landmark",
+      "desc": "位于江南区彦州路的欧式风格老牌酒店，经翻新后重新开放，结合酒店客房与服务式公寓房型。大堂装潢偏古典宫廷风，馆内配有餐厅、宴会厅与健身设施，前往清潭洞、狎鸥亭与新沙林荫道都较为方便，适合计划住在江南核心区的旅客。",
+      "transport": "地铁7号线鹤洞站（학동역）1号出口步行约5分钟，或乘7号线／水仁盆唐线江南区厅站步行前往。",
+      "tips": [
+        "入住、退房时间及早餐与设施使用规则以预订确认单为准。",
+        "酒店靠近彦州路与岛山大路交界一带，打车可直接定位韩文店名。",
+        "年末及节假日江南酒店房态偏紧，建议提前核对预订详情。"
+      ],
+      "hours": "入住与退房时间以酒店及预订确认为准",
+      "fee": "住宿收费（以预订页面为准）",
+      "address": "서울특별시 강남구 언주로 640 (논현동)",
+      "map_query": "임피리얼 팰리스 서울",
+      "cover": "/static/attraction-photos/imperial-palace-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/imperial-palace-seoul-cover.jpg"
+      ],
+      "photo_credit": "照片：최광모（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://dorojuso.kr/1168010800102480007006672/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EA%B0%95%EB%82%A8%EA%B5%AC-%EC%96%B8%EC%A3%BC%EB%A1%9C-640-%EB%85%BC%ED%98%84%EB%8F%99",
+      "source_note": "查阅 2026-12-25。韩国道路名地址资料与公开新闻核对：位于江南区彦州路 640 号，翻新后恢复营业并增设服务式公寓。"
+    },
+    {
+      "id": "apple-garosugil",
+      "name_zh": "Apple 林荫道旗舰店",
+      "name_ko": "애플 가로수길",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 新沙洞（林荫道）",
+      "category": "landmark",
+      "desc": "位于新沙洞林荫道主街的直营旗舰门店，采用整面通透玻璃幕墙与挑高木质天花板设计，室内外绿植相互呼应，是江南一带颇具辨识度的现代商业建筑地标。逛林荫道时既能体验产品与创意讲座，也适合作为街区步行的室内停靠点。",
+      "transport": "地铁3号线／新盆唐线新沙站（신사역）8号出口出站，沿林荫道（가로수길）步行约8分钟。",
+      "tips": [
+        "如需办理售后维修或参加门店课程，建议提前在官方渠道预约时段。",
+        "冬季逛林荫道风较大，可与周边咖啡馆、买手店串联成室内外穿插路线。",
+        "营业时间在公休日可能调整，出发前以门店公示为准。"
+      ],
+      "hours": "10:00–22:00（公休日及特殊日期以门店公示为准）",
+      "fee": "免费入内参观体验",
+      "address": "서울특별시 강남구 가로수길 43 (신사동)",
+      "map_query": "애플 가로수길",
+      "cover": "/static/attraction-photos/apple-garosugil-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/apple-garosugil-cover.jpg",
+        "/static/attraction-photos/apple-garosugil-2.jpg"
+      ],
+      "photo_credit": "照片：revi（CC BY 2.0 kr）/ Wikimedia Commons",
+      "source_url": "https://dorojuso.kr/1168010700105340018000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EA%B0%95%EB%82%A8%EA%B5%AC-%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8-43-%EC%8B%A0%EC%82%AC%EB%8F%99",
+      "source_note": "查阅 2026-12-25。韩国道路名地址资料核对：位于江南区林荫道 43 号（新沙洞），公开营业中。"
+    },
+    {
+      "id": "cheongdam-bridge",
+      "name_zh": "清潭大桥",
+      "name_ko": "청담대교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 清潭洞 ~ 广津区 紫阳洞",
+      "category": "landmark",
+      "desc": "横跨汉江的双层结构大桥，连接江南区清潭洞与江北广津区紫阳洞，上层为机动车高架道，下层供首尔地铁7号线列车通行。傍晚与入夜后桥身灯光倒映江面，从纛岛汉江公园一侧或搭乘地铁7号线过江时都能欣赏开阔的汉江与江南天际线。",
+      "transport": "可乘地铁7号线在紫阳站（자양역）与清潭站（청담역）之间过江观景，或在紫阳站出站步行至纛岛汉江公园江畔远眺桥景。",
+      "tips": [
+        "桥面以车行与地铁为主，拍摄全景建议前往紫阳站旁的纛岛汉江公园江边步道。",
+        "冬季江边风力较强，傍晚拍夜景务必戴好帽子与手套。",
+        "搭乘地铁7号线过江时，靠窗座位可近距离看到汉江两岸灯火。"
+      ],
+      "hours": "全天开放观景（地铁通行按首尔地铁7号线运营时间）",
+      "fee": "免费观景",
+      "address": "서울특별시 강남구 청담동 ~ 광진구 자양동 일대",
+      "map_query": "청담대교",
+      "cover": "/static/attraction-photos/cheongdam-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/cheongdam-bridge-cover.jpg",
+        "/static/attraction-photos/cheongdam-bridge-2.jpg"
+      ],
+      "photo_credit": "照片：Motoko C. K.（CC BY 4.0）；Kaitak89（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%B2%AD%EB%8B%B4%EB%8C%80%EA%B5%90",
+      "source_note": "查阅 2026-12-25。维基百科与公开市政资料核对：连接江南区清潭洞与广津区紫阳洞的双层公路铁路桥，下层通行首尔地铁7号线。"
+    },
+    {
+      "id": "guryongsan",
+      "name_zh": "九龙山与国守峰观景台",
+      "name_ko": "구룡산",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 廉谷洞·江南区 开浦洞一带",
+      "category": "nature",
+      "desc": "位于江南区与瑞草区南侧的城市近郊山地，海拔约306米，与大母山山脊相连。山道坡度相对平缓，沿途林木茂密，登上国守峰观景台后可向北眺望江南高楼群、汉江与远处的南山及北岳山轮廓，是本地居民周末常去的轻徒步路线。",
+      "transport": "乘地铁水仁盆唐线九龙站（구룡역）或开浦洞站（개포동역）出站后，步行或换乘社区巴士前往九龙隧道十字路口登山口。",
+      "tips": [
+        "冬季山径阴面容易结霜或积雪，务必穿防滑登山鞋并留意天黑时间。",
+        "体力充沛时可与邻近的大母山连走，注意沿指示牌辨认下山出口。",
+        "山上补给点少，建议自备饮用水与保暖外套。"
+      ],
+      "hours": "全天开放（建议白天视线良好时段登山）",
+      "fee": "免费",
+      "address": "서울특별시 서초구 염곡동·강남구 개포동 일대",
+      "map_query": "구룡산 국수봉",
+      "cover": "/static/attraction-photos/guryongsan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/guryongsan-cover.jpg",
+        "/static/attraction-photos/guryongsan-2.jpg"
+      ],
+      "photo_credit": "照片：Sadopaul（CC BY-SA 4.0）；Ojye00（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EB%A3%A1%EC%82%B0_(%EC%84%9C%EC%9A%B8)",
+      "source_note": "查阅 2026-12-25。维基百科与首尔徒步资料核对：跨瑞草区与江南区的近郊山体，国守峰设有首尔市区观景台。"
+    },
+    {
+      "id": "baekam-art-hall",
+      "name_zh": "白岩艺术厅",
+      "name_ko": "백암아트홀",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 三成洞（三成站旁）",
+      "category": "hidden",
+      "desc": "坐落在三成洞德黑兰路旁的中小型专业剧场，长期上演韩国原创音乐剧、话剧、室内乐与艺人小型见面会。剧场距 COEX 与三成站很近，观演视野紧凑清晰，适合来江南顺道体验一场韩国本地剧场演出的游客。",
+      "transport": "地铁2号线三成站（삼성역）8号出口步行约3分钟，位于白岩大厦内。",
+      "tips": [
+        "演出排期与购票规则随剧目变动，需提前通过正规票务平台查询并预留取票时间。",
+        "剧场内通常禁止饮食与演出期间拍照录像，入场前留意现场提示。",
+        "散场后步行可达 COEX 商圈及地铁2号线，晚间返程交通便利。"
+      ],
+      "hours": "按各场演出时间开放入场",
+      "fee": "凭演出门票入场（以各场次票务公告为准）",
+      "address": "서울특별시 강남구 테헤란로113길 7 (삼성동)",
+      "map_query": "백암아트홀",
+      "cover": "/static/attraction-photos/baekam-art-hall-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/baekam-art-hall-cover.jpg",
+        "/static/attraction-photos/baekam-art-hall-2.jpg"
+      ],
+      "photo_credit": "照片：Exj（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=100180",
+      "source_note": "查阅 2026-12-25。VISITKOREA 官方页面与剧场官网核对：位于江南区三成洞德黑兰路113街7号，常规上演音乐剧与舞台演出。"
+    },
+    {
+      "id": "gt-tower-east",
+      "name_zh": "GT Tower East",
+      "name_ko": "GT타워 (서초 가락타워 동관)",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 瑞草洞（江南站附近）",
+      "category": "landmark",
+      "desc": "矗立在瑞草大路与江南大路交叉口附近的现代高层办公建筑，以层层起伏的波浪形玻璃幕墙闻名，设计灵感源自韩国传统陶器的柔和曲线。不同角度仰望建筑立面都会呈现光影变化，是江南站周边极具辨识度的城市建筑打卡点。",
+      "transport": "地铁2号线／新盆唐线江南站（강남역）9号或10号出口出站，沿瑞草大路方向步行约3分钟。",
+      "tips": [
+        "主体为办公大楼，游客通常在建筑外围广场与人行道欣赏拍摄外观即可，请勿打扰办公区。",
+        "晴天下午或黄昏玻璃反光层次丰富，可与江南站商圈步行顺路参观。",
+        "路口车流密集，在人行道拍摄时注意来往行人与安全。"
+      ],
+      "hours": "建筑外观全天可见",
+      "fee": "免费参观外观",
+      "address": "서울특별시 서초구 서초대로 411 (서초동)",
+      "map_query": "서초 GT타워",
+      "cover": "/static/attraction-photos/gt-tower-east-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gt-tower-east-cover.jpg"
+      ],
+      "photo_credit": "照片：LittleT889（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://dorojuso.kr/1165010800113170027000001/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%84%9C%EC%B4%88%EA%B5%AC-%EC%84%9C%EC%B4%88%EB%8C%80%EB%A1%9C-411-%EC%84%9C%EC%B4%88%EB%8F%99",
+      "source_note": "查阅 2026-12-25。韩国道路名地址与建筑资料核对：位于瑞草区瑞草大路 411 号，江南站周边波浪幕墙地标建筑。"
+    },
+    {
+      "id": "seoul-express-bus-terminal",
+      "name_zh": "首尔高速巴士客运站",
+      "name_ko": "서울고속버스터미널",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦洞（高速巴士客运站）",
+      "category": "landmark",
+      "desc": "位于瑞草区盘浦洞的大型长途客运枢纽，京釜线与岭东线开往釜山、大邱、江陵、束草等韩国主要城市的高速巴士大多在此发车。站体与地铁3、7、9号线无缝连通，周边衔接地下商街与百货商圈，冬季安排江原道滑雪或跨城行程时常作为出发点。",
+      "transport": "地铁3号线、7号线、9号线高速巴士客运站（고속터미널역）出站按站内「경부·영동선（京釜·岭东线）」指示牌直达候车大厅。",
+      "tips": [
+        "京釜·岭东线（首尔高速巴士客运站）与湖南线（Central City 客运站）分属相邻建筑，购票和登车前务必核对乘车楼层与站台。",
+        "周末、元旦与寒假前往江原道或釜山方向车票紧张，建议提前在线或到站自助机购票。",
+        "站内及地下通道商铺、餐饮和寄存柜齐全，候车时无需在室外受冻。"
+      ],
+      "hours": "按各条高速巴士线路首末班时间开放",
+      "fee": "入站免费（车票按目的地与车型计费）",
+      "address": "서울특별시 서초구 신반포로 194 (반포동)",
+      "map_query": "서울고속버스터미널",
+      "cover": "/static/attraction-photos/seoul-express-bus-terminal-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-express-bus-terminal-cover.jpg",
+        "/static/attraction-photos/seoul-express-bus-terminal-2.jpg"
+      ],
+      "photo_credit": "照片：Korea Tourism Organization / Lee Bumsu（KOGL Type 1）；Sharon Hahn Darlin（CC BY 2.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EA%B3%A0%EC%86%8D%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90",
+      "source_note": "查阅 2026-12-25。维基百科与客运站公开资料核对：位于瑞草区新盘浦路 194 号，连通地铁 3、7、9 号线。"
     }
   ]
 }
