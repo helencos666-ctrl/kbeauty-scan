@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7676,6 +7676,172 @@
       "photo_credit": "照片：Korea Tourism Organization / Lee Bumsu（KOGL Type 1）；Sharon Hahn Darlin（CC BY 2.0）/ Wikimedia Commons",
       "source_url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EA%B3%A0%EC%86%8D%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90",
       "source_note": "查阅 2026-12-25。维基百科与客运站公开资料核对：位于瑞草区新盘浦路 194 号，连通地铁 3、7、9 号线。"
+    },
+    {
+      "id": "dodubong",
+      "name_zh": "道头峰",
+      "name_ko": "도두봉",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 道头一洞（济州国际机场北侧海岸）",
+      "category": "nature",
+      "desc": "济州国际机场北边道头洞海岸旁的一座低矮小火山丘，坡度平缓，从入口慢慢走到山顶不用太久。南坡多是草地和零散的海松，北坡则是杉树与落叶树混生的林子。沿路和山顶能看到飞机在机场跑道起降，远处是蓝色海面；山顶附近还有树木枝叶相接、形状像巧克力的拍照点，常被称作「Kisses 区」。适合航班前后有空档、想轻松散步看海的旅客。",
+      "transport": "岛内无地铁。从济州国际机场打车约 10 分钟，或乘往道头洞方向的市区公交，在道头港一带下车后步行前往道头港街（도두항길）。",
+      "tips": [
+        "山顶风大，冬季看飞机起降时注意保暖。",
+        "步道部分路段是土路或碎石，雨后注意防滑。",
+        "可与附近的梨湖 Tewoo 海边、道头港安排在同一段行程。"
+      ],
+      "hours": "全天开放（建议白天前往）",
+      "fee": "免费",
+      "address": "제주특별자치도 제주시 도두항길 4-17 (도두일동)",
+      "map_query": "도두봉",
+      "cover": "/static/attraction-photos/dodubong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/dodubong-cover.jpg",
+        "/static/attraction-photos/dodubong-2.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500143",
+      "source_note": "查阅 2026-12-26。VisitJeju 核对：地址济州市道头港街 4-17，机场旁的低矮火山丘，可看飞机起降与海景；Commons 照片摄于 2026 年 4 月。"
+    },
+    {
+      "id": "suwolbong",
+      "name_zh": "水月峰与地质步道",
+      "name_ko": "수월봉",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 翰京面 高山里（济州西端）",
+      "category": "nature",
+      "desc": "济州岛西端翰京面高山里海边的一座小山峰，海拔约 77 米，是火山灰与海水作用形成的凝灰岩环。山顶有六角亭「水月亭」，西侧海岸悬崖露出一层层火山碎屑岩地层，沿崖下的地质步道可以边走边看地层纹理、黑色沙滩和旧坑道遗迹。从峰顶和步道能望见海上的遮归岛，傍晚看西边海面落日的人也很多。",
+      "transport": "岛内无地铁。从济州市区或济州国际机场乘往翰京面、高山方向的公交，在水月峰入口一带下车；自驾可导航至水月峰停车场。",
+      "tips": [
+        "海边悬崖步道风大，冬季注意防风保暖，不要靠近崖边护栏外。",
+        "2021 年地震后部分崖壁曾有坍塌，请遵守现场封闭与警示标识。",
+        "看落日需提前查当天日落时间，下山路段傍晚光线较暗。"
+      ],
+      "hours": "全天开放（建议白天前往）",
+      "fee": "免费",
+      "address": "제주특별자치도 제주시 한경면 고산리 3760",
+      "map_query": "수월봉",
+      "cover": "/static/attraction-photos/suwolbong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/suwolbong-cover.jpg",
+        "/static/attraction-photos/suwolbong-2.jpg"
+      ],
+      "photo_credit": "照片：Sohyeon Bak（CC BY-SA 3.0）；Grapesurgeon（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%94%EB%B4%89",
+      "source_note": "查阅 2026-12-26。维基百科与公开旅游资料（引用韩国旅游发展局介绍）核对：位于济州市翰京面高山里，海拔约 77 米的凝灰岩环，西侧海崖地层与地质步道为游览重点；地址高山里 3760。"
+    },
+    {
+      "id": "geum-oreum",
+      "name_zh": "金岳（今岳）火山丘",
+      "name_ko": "금오름",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 翰林邑 今岳里（济州西部中山间）",
+      "category": "nature",
+      "desc": "济州西部翰林邑今岳里的一座寄生火山丘，海拔约 427 米，因泥土颜色偏深也被称为「黑岳」。山顶有一处深约 52 米的圆形火山口，南北两个高点之间由较缓的坡地相连，火山口底部在雨后会积水。四周是牧场和开阔的丘陵草地，登上棱线后能看到西部海岸和远处的飞扬岛方向，是喜欢轻徒步和开阔风景的旅客常去的地方。",
+      "transport": "岛内无地铁。从济州市区乘往翰林、今岳方向的公交，或自驾沿中山间道路前往今岳里；入口附近有停车空间。",
+      "tips": [
+        "上坡路段有碎石和草地，冬季结霜时穿防滑鞋。",
+        "山顶没有遮蔽，风大时注意保暖并远离火山口边缘。",
+        "可与翰林公园、挟才海边安排在西部一日路线中。"
+      ],
+      "hours": "全天开放（建议白天前往）",
+      "fee": "免费",
+      "address": "제주특별자치도 제주시 한림읍 금악리 산1-1",
+      "map_query": "금오름",
+      "cover": "/static/attraction-photos/geum-oreum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/geum-oreum-cover.jpg",
+        "/static/attraction-photos/geum-oreum-2.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=113130",
+      "source_note": "查阅 2026-12-26。韩国旅游发展局 VisitKorea 与维基百科核对：位于济州市翰林邑今岳里，山顶圆形火山口深约 52 米，地址今岳里 山 1-1，免费开放。"
+    },
+    {
+      "id": "citrus-museum-seogwipo",
+      "name_zh": "济州柑橘博物馆",
+      "name_ko": "감귤박물관",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 新孝洞（孝敦一带）",
+      "category": "hidden",
+      "desc": "以济州特产柑橘为主题的博物馆，展厅介绍柑橘的历史、品种、栽培方法和世界各地的柑橘，另有民俗遗物展示和立体影像放映。馆内的世界柑橘园温室种着多个国家和地区的柑橘品种，旁边还有亚热带植物园。冬季是济州柑橘季，馆方在 11 月到次年年初安排柑橘采摘体验，二楼咖啡厅也卖柑橘风味饮品，适合雨天或降温时带孩子室内参观。",
+      "transport": "岛内无地铁。从西归浦市外巴士客运站乘往新孝洞、孝敦方向的公交，或打车前往孝敦循环路 441 号（효돈순환로 441）；馆内有停车场。",
+      "tips": [
+        "元旦、春节和中秋闭馆，出发前确认开放日。",
+        "采摘体验的品种和场次随季节变化，以馆内公告为准。",
+        "立体影像一般整点放映，可先看当日场次表。"
+      ],
+      "hours": "09:00–18:00（17:30 停止入场；以馆内公示为准）",
+      "fee": "收费（门票以现场公示为准）",
+      "address": "제주특별자치도 서귀포시 효돈순환로 441",
+      "map_query": "감귤박물관",
+      "cover": "/static/attraction-photos/citrus-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/citrus-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Bonnielou2013（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=82153",
+      "source_note": "查阅 2026-12-26。韩国旅游发展局 VisitKorea 繁体中文页核对：地址西归浦市孝敦循环路 441，柑橘主题展示、世界柑橘园与亚热带植物园，09:00–18:00，元旦等节日闭馆。"
+    },
+    {
+      "id": "maison-glad-jeju",
+      "name_zh": "济州美居格拉德酒店",
+      "name_ko": "메종 글래드 제주",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 老衡洞（莲洞·济州机场西侧）",
+      "category": "landmark",
+      "desc": "位于济州市老衡洞老延路的大型酒店，前身为 1981 年开业的济州 Grand 酒店，2015 年改为现名，由格拉德酒店及度假村运营。建筑为地上 12 层，客房数量较多，周边是莲洞、老衡洞的餐饮和购物街区，距离济州国际机场车程不远，适合落地后直接入住、再从市区出发环岛的行程。站内暂无单独的酒店栏目，先作为济州市区住宿地标收进来。",
+      "transport": "岛内无地铁。从济州国际机场打车约 10 分钟，或乘市区公交至莲洞、老衡洞一带下车步行前往老延路 80 号（노연로 80）。",
+      "tips": [
+        "入住退房时间、早餐与房型以预订确认单为准。",
+        "年末和元旦假期济州市区酒店房态偏紧，建议提前核对预订。",
+        "周边餐饮街步行可达，晚间外出注意保暖。"
+      ],
+      "hours": "酒店全天营业（前台、餐厅与设施按各自时段开放）",
+      "fee": "住宿及餐饮费用以官网或预订渠道公示为准",
+      "address": "제주특별자치도 제주시 노연로 80 (노형동)",
+      "map_query": "메종 글래드 제주",
+      "cover": "/static/attraction-photos/maison-glad-jeju-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/maison-glad-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：GLADMKT（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EB%A9%94%EC%A2%85_%EA%B8%80%EB%9E%98%EB%93%9C_%EC%A0%9C%EC%A3%BC",
+      "source_note": "查阅 2026-12-26。维基百科与酒店官方位置页核对：地址济州市老延路 80（老衡洞），1981 年以济州 Grand 酒店开业，2015 年 9 月更名为美居格拉德济州。"
+    },
+    {
+      "id": "spirited-garden",
+      "name_zh": "思索之苑（생각하는정원）",
+      "name_ko": "생각하는정원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 翰京面 楮旨里（济州西部）",
+      "category": "nature",
+      "desc": "济州西部翰京面楮旨里的一座私人园林，由园长成范永从 1968 年起在多石的荒地上一点点捡石、种树整理而成，1992 年以盆景艺术园开园，2007 年改为现在的名字，2015 年登记为济州民间园林。园内分成多个小庭园，摆放石爷爷像、造型树和盆景，石板路在修剪整齐的树木之间蜿蜒。园方近年在路上放置提问式的小牌子，鼓励游客放慢脚步边走边想，适合冬季想找一处安静散步地点的旅客。",
+      "transport": "岛内无地铁。从济州市区或济州国际机场乘往翰京面楮旨方向的公交，或自驾前往绿茶盆栽培路 675 号（녹차분재로 675）；园内有停车场。",
+      "tips": [
+        "冬季开放时间约为 09:00–18:00，售票提前结束，以园方当日公告为准。",
+        "入园收费，门票与体验项目以现场或预约页面为准。",
+        "可与附近的水月峰、翰林公园安排在济州西部同一天。"
+      ],
+      "hours": "11 月至 3 月 09:00–18:00（以园方公示为准）",
+      "fee": "收费（门票以现场公示为准）",
+      "address": "제주특별자치도 제주시 한경면 녹차분재로 675",
+      "map_query": "생각하는정원",
+      "cover": "/static/attraction-photos/spirited-garden-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/spirited-garden-cover.jpg",
+        "/static/attraction-photos/spirited-garden-2.jpg"
+      ],
+      "photo_credit": "照片：Bernard Gagnon（CC0）/ Wikimedia Commons",
+      "source_url": "https://www.grandculture.net/jeju/toc/GC00710242",
+      "source_note": "查阅 2026-12-26。韩国学中央研究院数字济州文化大典与园林官网核对：地址济州市翰京面绿茶盆栽培路 675，1968 年起营造、1992 年开园，冬季 09:00–18:00。"
     }
   ]
 }
