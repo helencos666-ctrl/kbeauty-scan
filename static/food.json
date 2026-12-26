@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3767,6 +3767,34 @@
       "photo_credit": "照片：Sharon Hahn Darlin（CC BY 2.0）/ Wikimedia Commons",
       "source_url": "https://www.foodyas.com/KR/Seogwipo/1772537393033751/%EC%B9%B4%ED%8E%98%EC%98%A4%EB%B2%84%EB%8D%94%EC%9C%88%EB%8F%84%EC%9A%B0",
       "source_note": "查阅 2026-12-26。门店公开页面（2026 年 10 月仍有营业公告）核对：地址西归浦市太平路 379-1，自烘咖啡店；Commons 照片题为 Coffee “Over The Window”，摄于 2021 年 11 月西归浦。"
+    },
+    {
+      "id": "majang-meat-market",
+      "name_zh": "马场洞畜产物市场与烤肉美食街",
+      "name_ko": "마장축산물시장·먹자골목",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "城东区 马场洞（马场站·龙头站一带）",
+      "area_id": "seongsu",
+      "category": "bbq",
+      "cuisine": "韩牛烤肉 / 肉铺现挑现烤 / 传统市场美食",
+      "desc": "位于首尔城东区马场洞的大型肉类批发与零售市场，周边聚集了众多韩牛专卖店与烤肉美食巷。常见吃法是在一楼肉铺按部位现场挑选韩牛，再带到楼上或隔壁合作的炭火烤肉店按人头付台位费现烤，也可以直接进美食街的烤肉店点拼盘。离圣水洞、往十里和清溪川不远，适合逛完圣水或首尔林后安排一顿扎实的晚饭。",
+      "transport": "地铁 5 号线马场站 2 号出口步行约 10 分钟，或 2 号线龙头站 4 号出口步行约 10 分钟可达市场北门与美食街。",
+      "tips": [
+        "挑选韩牛时可先确认产地等级、重量与每百克单价，再去合作烤肉店付小菜与炭火台位费。",
+        "晚间与周末用餐高峰排队较多，建议避开 18:30–20:00 或提前到场。",
+        "部分老店周日或节假日轮休，营业时间以各门店当日公示为准。"
+      ],
+      "hours": "市场肉铺多为上午至晚间营业，美食街烤肉店多开至 22:00 左右（各店不同，以现场公示为准）",
+      "address": "서울특별시 성동구 마장로33길 53 일대",
+      "map_query": "마장축산물시장",
+      "cover": "/static/food-photos/majang-meat-market-cover.jpg",
+      "photos": [
+        "/static/food-photos/majang-meat-market-cover.jpg"
+      ],
+      "photo_credit": "照片：Korea Tourism Organization / Lee Bumsu（KOGL Type 1）/ Wikimedia Commons",
+      "source_url": "https://english.visitseoul.net/attractions/Majang-Meat-Market/ENP001781",
+      "source_note": "查阅 2026-12-27。VisitSeoul 与城东区公开观光资料核对地址与交通；Commons 实景照为韩国观光公社 KOGL Type 1 授权。"
     }
   ],
   "areas": [

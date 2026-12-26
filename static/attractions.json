@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7842,6 +7842,146 @@
       "photo_credit": "照片：Bernard Gagnon（CC0）/ Wikimedia Commons",
       "source_url": "https://www.grandculture.net/jeju/toc/GC00710242",
       "source_note": "查阅 2026-12-26。韩国学中央研究院数字济州文化大典与园林官网核对：地址济州市翰京面绿茶盆栽培路 675，1968 年起营造、1992 年开园，冬季 09:00–18:00。"
+    },
+    {
+      "id": "achasan-mountain",
+      "name_zh": "峨嵯山与高句丽堡垒步道",
+      "name_ko": "아차산·아차산 보루군",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 广壮洞·九宜洞（峨嵯山站旁）",
+      "category": "nature",
+      "desc": "位于首尔东郊广津区与九里市交界处的低缓山岭，海拔不到三百米，步道坡度平缓、木栈道与石阶完善，对新手徒步者很友好。沿山脊分布着多处三国时期高句丽留下的石筑堡垒遗址（峨嵯山堡垒群），登上海拔开阔处可以俯瞰汉江东段、蚕室乐天世界塔与首尔东部天际线，也是首尔市民元旦看日出和傍晚看晚霞的热门去处。",
+      "transport": "地铁 5 号线峨嵯山站 2 号出口步行约 15 分钟至峨嵯山生态公园入口，也可从广渡口站步行或转乘区间公交上山。",
+      "tips": [
+        "冬季山脊风大且背阴台阶偶有结冰，建议穿防滑徒步鞋并备好手套、围巾。",
+        "元旦清晨看日出人流密集，建议提前出门并携带照明头灯或手电。",
+        "下山后可顺路在峨嵯山站周边吃豆腐料理或年糕锅暖身。"
+      ],
+      "hours": "全天开放（建议白天或携照明设备徒步）",
+      "fee": "免费",
+      "address": "서울특별시 광진구 영화사로 135 일대",
+      "map_query": "아차산생태공원",
+      "cover": "/static/attraction-photos/achasan-mountain-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/achasan-mountain-cover.jpg",
+        "/static/attraction-photos/achasan-mountain-2.jpg"
+      ],
+      "photo_credit": "照片：Straitgate（CC BY-SA 3.0）、Black207（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitseoul.net/nature/Achasan-Mountain/ENP001789",
+      "source_note": "查阅 2026-12-27。VisitSeoul 与广津区公开资料核对路线与高句丽堡垒遗址信息。"
+    },
+    {
+      "id": "gwangjin-bridge",
+      "name_zh": "广津桥步行桥与汉江景观",
+      "name_ko": "광진교",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 广壮洞 ~ 江东区 千户洞",
+      "category": "landmark",
+      "desc": "横跨汉江东段、连接广津区广壮洞与江东区千户洞的老牌跨江桥梁，改建后保留宽敞的双向人行步道与桥面绿化休息带，步行过桥不会紧贴车流，视野开阔。站在桥上可以远眺峨嵯山山景、蚕室高楼群与汉江水色，桥下还设有面向江面的玻璃观景文化空间（广津桥 8 号街），适合傍晚散步与拍江景。",
+      "transport": "地铁 5 号线广渡口站 2 号出口步行约 10 分钟可达桥北端，或 5/8 号线千户站 2 号出口步行至桥南端。",
+      "tips": [
+        "桥面江风比市区明显更冷，冬季散步务必戴帽子和防风外套。",
+        "桥下文化空间开放时段随季节与活动调整，前往前建议先查首尔汉江事业本部公示。",
+        "可与广渡口汉江公园、峨嵯山或华克山庄串成城东—广津半日游。"
+      ],
+      "hours": "桥面人行道全天开放（桥下观景空间开放时间以官方公示为准）",
+      "fee": "免费",
+      "address": "서울특별시 광진구 광장동 ~ 강동구 천호동",
+      "map_query": "광진교",
+      "cover": "/static/attraction-photos/gwangjin-bridge-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwangjin-bridge-cover.jpg",
+        "/static/attraction-photos/gwangjin-bridge-2.jpg"
+      ],
+      "photo_credit": "照片：Glabb（Public domain）/ Wikimedia Commons",
+      "source_url": "https://hangang.seoul.go.kr/www/contents/654.do",
+      "source_note": "查阅 2026-12-27。首尔市未来汉江本部公开资料核对广津桥步行桥与桥下观景空间信息。"
+    },
+    {
+      "id": "gwangnaru-safety-center",
+      "name_zh": "广渡口首尔市民安全体验馆",
+      "name_ko": "광나루안전체험관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 能洞（首尔儿童大公园内）",
+      "category": "hidden",
+      "desc": "由首尔消防灾难本部运营的室内防灾与应急体验馆，坐落在儿童大公园一侧。馆内通过实景模拟地震晃动、台风风力、浓烟火场逃生与心肺复苏等日常安全课程，在专业消防教官带领下动手操作，对亲子家庭和在韩生活的留学生都很实用。冬季户外寒冷或遇雨雪天时，适合与儿童大公园安排成半日室内行程。",
+      "transport": "地铁 7 号线儿童大公园站 1 号出口步行约 8 分钟，进入儿童大公园后按馆区指示牌即可到达。",
+      "tips": [
+        "体验项目实行分场次免费预约制，出行前需通过首尔市公开预约页面确认名额与语言场次。",
+        "每周一及元旦等法定公休日通常休馆，出发前请核对当月开放公告。",
+        "馆内有模拟逃生与行走体验，建议穿运动鞋和方便活动的裤装。"
+      ],
+      "hours": "周二至周日分场次预约开放，周一及部分公休日休馆（以官方公示为准）",
+      "fee": "免费（需提前预约）",
+      "address": "서울특별시 광진구 능동로 238",
+      "map_query": "광나루안전체험관",
+      "cover": "/static/attraction-photos/gwangnaru-safety-center-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/gwangnaru-safety-center-cover.jpg",
+        "/static/attraction-photos/gwangnaru-safety-center-2.jpg"
+      ],
+      "photo_credit": "照片：최광모 (Choe Kwangmo)（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://safe119.seoul.go.kr/gwangnaru/mainPage.do",
+      "source_note": "查阅 2026-12-27。首尔消防灾难本部广渡口安全体验馆官网核对地址、预约制与休馆日。"
+    },
+    {
+      "id": "grand-walkerhill-seoul",
+      "name_zh": "首尔华克山庄格兰德酒店",
+      "name_ko": "그랜드 워커힐 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 广壮洞（峨嵯山麓·汉江北岸）",
+      "category": "landmark",
+      "desc": "依峨嵯山林坡而建、面向汉江东段的老牌度假型地标酒店，环境清静，远离市中心拥挤街道。园区内串联了餐饮、江景露台、艺术光影展馆（光之剧场）以及通往峨嵯山的林间散步道，既适合想在首尔城东体验度假氛围的旅客入住，也常被安排成看展、下午茶和欣赏汉江山景的半日打卡地。",
+      "transport": "地铁 5 号线广渡口站 2 号出口或 2 号线江边站 1 号出口外可乘酒店免费接驳巴士，或从地铁站打车约 10 分钟上山。",
+      "tips": [
+        "酒店位于山坡上，拖大件行李建议直接乘接驳巴士或打车，不建议步行上坡。",
+        "入住与馆内光影展、餐饮均以酒店官网与现场公示为准，节假日建议提前预订。",
+        "冬季山林步道清晨温度较低，散步注意保暖防滑。"
+      ],
+      "hours": "酒店 24 小时前台，餐厅与展馆时段以官方公示为准",
+      "fee": "住宿及餐饮展馆另行收费",
+      "address": "서울특별시 광진구 워커힐로 177",
+      "map_query": "그랜드 워커힐 서울",
+      "cover": "/static/attraction-photos/grand-walkerhill-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/grand-walkerhill-seoul-cover.jpg",
+        "/static/attraction-photos/grand-walkerhill-seoul-2.jpg"
+      ],
+      "photo_credit": "照片：YellowTurtle9（CC BY-SA 4.0）、Matt @ PEK（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://www.walkerhill.com/grandwalkerhillseoul/cn/",
+      "source_note": "查阅 2026-12-27。华克山庄酒店官网核对地址、接驳巴士站点（广渡口站/江边站）与园区设施。"
+    },
+    {
+      "id": "the-classic-500-star-city",
+      "name_zh": "建大 The Classic 500 酒店与 Star City Mall",
+      "name_ko": "더 클래식 500·스타시티몰",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "广津区 紫阳洞（建大入口站 5 号出口旁）",
+      "category": "landmark",
+      "desc": "紧邻建大入口站双线换乘枢纽的高层地标综合体，包含酒店式套房公寓 The Classic 500（Pentaz Executive Residence）与地下及裙楼的 Star City Mall、乐天百货建大 Star City 店和大型超市。坐 2 号线往西仅两站即可抵达圣水站，往南可直达蚕室，楼下餐饮、购物与生活配套齐全，是兼顾圣水逛街、建大夜市与家庭宽敞住宿的热门落脚点。",
+      "transport": "地铁 2 号线、7 号线建大入口站 5 号出口步行约 2 分钟即达；仁川机场巴士也有直达周边站点。",
+      "tips": [
+        "套房户型偏宽敞，适合亲子或多人同行，具体房型与入住政策以预订平台及酒店公示为准。",
+        "冬季冷风天可直接从建大入口站连廊进商场吃饭和逛乐天百货，少走露天路段。",
+        "去圣水洞或首尔林坐 2 号线仅 1–2 站，早晚通勤高峰留意车厢拥挤。"
+      ],
+      "hours": "酒店 24 小时前台；商场与百货多为 10:30–20:00（周末延长，以各商户公示为准）",
+      "fee": "商场免费进入，住宿另行收费",
+      "address": "서울특별시 광진구 능동로 90",
+      "map_query": "더 클래식 500",
+      "cover": "/static/attraction-photos/the-classic-500-star-city-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/the-classic-500-star-city-cover.jpg",
+        "/static/attraction-photos/the-classic-500-star-city-2.jpg"
+      ],
+      "photo_credit": "照片：Theclassic500（CC BY-SA 4.0）、Crossmr（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.pentaz.co.kr/",
+      "source_note": "查阅 2026-12-27。The Classic 500 Pentaz 官网与乐天百货 Star City 店公开资料核对地址与地铁交通。"
     }
   ]
 }
