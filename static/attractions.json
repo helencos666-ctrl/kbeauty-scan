@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -7982,6 +7982,145 @@
       "photo_credit": "照片：Theclassic500（CC BY-SA 4.0）、Crossmr（CC BY-SA 3.0）/ Wikimedia Commons",
       "source_url": "https://www.pentaz.co.kr/",
       "source_note": "查阅 2026-12-27。The Classic 500 Pentaz 官网与乐天百货 Star City 店公开资料核对地址与地铁交通。"
+    },
+    {
+      "id": "busan-museum-of-movies",
+      "name_zh": "釜山电影体验博物馆",
+      "name_ko": "부산영화체험박물관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 东光洞（龙头山公园·光复路附近）",
+      "category": "landmark",
+      "desc": "位于釜山中区东光洞的电影主题展览与体验馆，围绕电影制作流程、韩国电影发展脉络和影像技术设置展区，可以了解拍摄、剪辑和特效的基本过程，也有面向游客的互动体验。位置靠近龙头山公园、光复路和 BIFF 广场，适合和南浦洞一带的老街、市场安排在同一天，雨天或寒风天也能在室内慢慢看。",
+      "transport": "地铁 1 号线南浦站（남포역）或中央站（중앙역）出站后步行约 10 分钟，往龙头山公园方向的大清路 126 番街（대청로126번길）12 号。",
+      "tips": [
+        "周一及元旦、春节和中秋当天休馆，周一逢公休日时顺延到次日休馆。",
+        "建议预留 1 小时到 1 小时 30 分钟参观。",
+        "门票与开放时间可能调整，出发前以官网公示为准。"
+      ],
+      "hours": "10:00–18:00（17:00 停止入场，以官网公示为准）",
+      "fee": "收费（票价以官网公示为准）",
+      "address": "부산광역시 중구 대청로126번길 12 (동광동3가)",
+      "map_query": "부산영화체험박물관",
+      "cover": "/static/attraction-photos/busan-museum-of-movies-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/busan-museum-of-movies-cover.jpg",
+        "/static/attraction-photos/busan-museum-of-movies-2.jpg"
+      ],
+      "photo_credit": "照片：Mobius6（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=194989",
+      "source_note": "查阅 2026-12-28。韩国旅游发展局 VisitKorea 页面核对地址、开放时间与休馆日；Commons 照片为该馆外观。"
+    },
+    {
+      "id": "provisional-capital-memorial-hall",
+      "name_zh": "临时首都纪念馆",
+      "name_ko": "임시수도기념관",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "西区 富民洞（临时首都纪念路）",
+      "category": "landmark",
+      "desc": "朝鲜战争期间釜山作为临时首都时，这里曾是总统官邸兼办公室，后来改为纪念馆，保留了当时的书房、卧室、客厅、餐厅和厨房等空间，并设有介绍战争与避难生活的展览。建筑是红砖坡顶样式，院内有修剪过的树木，参观节奏安静。离宝水洞书店街、碑石文化村不远，适合对近代史感兴趣的游客顺路安排。",
+      "transport": "地铁 1 号线土城站（토성역）出站后步行约 10–15 分钟，或乘市区公交到富民洞一带，按임시수도기념로 45 号前往。",
+      "tips": [
+        "每周一及元旦休馆，周一逢公休日时顺延到次日休馆。",
+        "每月月末的周三为文化日，开放时间延长。",
+        "室内展陈以历史资料为主，参观时保持安静。"
+      ],
+      "hours": "09:00–18:00（以官网公示为准）",
+      "fee": "免费",
+      "address": "부산광역시 서구 임시수도기념로 45 (부민동3가)",
+      "map_query": "임시수도기념관",
+      "cover": "/static/attraction-photos/provisional-capital-memorial-hall-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/provisional-capital-memorial-hall-cover.jpg",
+        "/static/attraction-photos/provisional-capital-memorial-hall-2.jpg"
+      ],
+      "photo_credit": "照片：Steve46814（CC BY-SA 4.0）、hyolee2（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=65647",
+      "source_note": "查阅 2026-12-28。韩国旅游发展局 VisitKorea 页面核对地址、开放时间、休馆日与免费参观；Commons 照片为纪念馆建筑与正门。"
+    },
+    {
+      "id": "amidong-tombstone-village",
+      "name_zh": "阿弥洞碑石文化村",
+      "name_ko": "아미동 비석문화마을",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "西区 阿弥洞（山腹道路一带）",
+      "category": "hidden",
+      "desc": "西区阿弥洞山坡上的居住村落。朝鲜战争前后大量避难民众在原有墓地一带搭屋居住，旧墓碑被用作台阶、挡土墙和房屋基石，如今在巷子的石阶和墙脚仍能看到刻字的石块。村里有壁画、小展馆和观景点，能从高处望向釜山港方向。和甘川文化村一样属于山坡村落，但游客相对少，适合慢慢走路看历史痕迹。",
+      "transport": "地铁 1 号线土城站（토성역）出站后转乘往阿弥洞方向的社区公交或步行上坡约 15–20 分钟，按아미로 49 号一带进入村落。",
+      "tips": [
+        "这里仍是居民生活的社区，拍照不要对着住家门口，也不要大声喧哗。",
+        "坡道和台阶较多，建议穿防滑的平底鞋。",
+        "可与临时首都纪念馆、宝水洞书店街安排在同一条西区路线。"
+      ],
+      "hours": "全天开放（村落公共区域）",
+      "fee": "免费",
+      "address": "부산광역시 서구 아미로 49 (아미동2가)",
+      "map_query": "아미동 비석문화마을",
+      "cover": "/static/attraction-photos/amidong-tombstone-village-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/amidong-tombstone-village-cover.jpg",
+        "/static/attraction-photos/amidong-tombstone-village-2.jpg"
+      ],
+      "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
+      "source_url": "https://www.korearank.com/tour/tour_detail.php?uid=51657",
+      "source_note": "查阅 2026-12-28。韩国旅游发展局资料来源的公开景点页核对地址、免费与常时开放；Commons 照片为村落屋舍与用作墙体的旧石碑。"
+    },
+    {
+      "id": "ilgwang-beach",
+      "name_zh": "日光海水浴场",
+      "name_ko": "일광해수욕장",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "机张郡 日光邑（东海线日光站附近）",
+      "category": "nature",
+      "desc": "机张郡日光邑的海湾沙滩，海岸线呈内凹的口袋形，两端的岬角把海面围成一圈，视野比开阔的直线海岸更紧凑。沙滩中段有一座低矮小丘，南侧有松林步道。夏季有水上活动和脚踏船，冬天人少，适合沿海边散步看海。坐东海线广域电铁到日光站即可步行到达，可与海东龙宫寺、机张海岸咖啡安排在同一天。",
+      "transport": "乘东海线广域电铁到日光站（일광역），出站后向海边步行约 10 分钟。",
+      "tips": [
+        "冬季海边风大，建议戴帽子、围巾并穿防风外套。",
+        "非夏季水上项目多停运，海边设施开放情况以现场为准。",
+        "日落较早，傍晚前往注意回程电铁时间。"
+      ],
+      "hours": "全天开放",
+      "fee": "免费",
+      "address": "부산광역시 기장군 일광읍 삼성리 116-9",
+      "map_query": "일광해수욕장",
+      "cover": "/static/attraction-photos/ilgwang-beach-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ilgwang-beach-cover.jpg",
+        "/static/attraction-photos/ilgwang-beach-2.jpg"
+      ],
+      "photo_credit": "照片：Kma80jihun（CC BY-SA 3.0、CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.gijang.go.kr/tour/index.gijang?menuCd=DOM_000000309002000000",
+      "source_note": "查阅 2026-12-28。机张郡文化观光公开页面与韩国百科条目核对位置（日光邑三成里）与口袋形海湾特点；Commons 照片为海湾全景与岸边脚踏船。"
+    },
+    {
+      "id": "westin-josun-busan",
+      "name_zh": "釜山西汀朝鲜酒店",
+      "name_ko": "웨스틴 조선 부산",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 佑洞（冬柏岛入口）",
+      "category": "landmark",
+      "desc": "位于海云台冬柏岛入口的海滨酒店，1978 年开业，2005 年亚太经合组织会议期间曾接待与会人员。客房可望向海云台海水浴场或马林城方向，酒店内有泳池、健身和宴会设施。出门即可走上冬柏岛海滨步道，前往 Nurimaru APEC 会议馆、冬柏岛海边和海云台海滩都很近，适合想住在海边、又不想离地铁太远的行程。",
+      "transport": "地铁 2 号线海云台站（해운대역）出站后往冬柏岛方向步行约 10–15 分钟；从金海国际机场可乘机场巴士到海云台一带。",
+      "tips": [
+        "入住 15:00、退房 12:00，具体以酒店当日安排为准。",
+        "跨年与元旦海云台一带人流较多，建议提前确认入住时间和交通。",
+        "冬柏岛步道冬季风大，早晚散步注意保暖。"
+      ],
+      "hours": "酒店前台 24 小时（入住与退房时间以酒店公示为准）",
+      "fee": "住宿费用按酒店实时公示为准",
+      "address": "부산광역시 해운대구 동백로 67 (우동)",
+      "map_query": "웨스틴 조선 부산",
+      "cover": "/static/attraction-photos/westin-josun-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/westin-josun-busan-cover.jpg"
+      ],
+      "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=99275",
+      "source_note": "查阅 2026-12-28。韩国旅游发展局 VisitKorea 页面核对地址（海云台区冬柏路 67）、1978 年开业与冬柏岛入口位置；Commons 照片为酒店外观。"
     }
   ]
 }

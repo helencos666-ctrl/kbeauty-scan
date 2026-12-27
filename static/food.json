@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3795,6 +3795,92 @@
       "photo_credit": "照片：Korea Tourism Organization / Lee Bumsu（KOGL Type 1）/ Wikimedia Commons",
       "source_url": "https://english.visitseoul.net/attractions/Majang-Meat-Market/ENP001781",
       "source_note": "查阅 2026-12-27。VisitSeoul 与城东区公开观光资料核对地址与交通；Commons 实景照为韩国观光公社 KOGL Type 1 授权。"
+    },
+    {
+      "id": "slow-cali-seomyeon",
+      "name_zh": "Slow Cali 慢食加州（西面站店）",
+      "name_ko": "슬로우캘리 서면역점",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "釜山镇区 釜田洞（西面站 12 号出口附近）",
+      "area_id": "seomyeon",
+      "category": "traditional",
+      "cuisine": "波奇饭 / 沙拉碗 / 健康轻食",
+      "desc": "西面站附近巷子里的轻食小店，主打把米饭、蔬菜、肉类或海鲜分层摆进碗里的波奇饭（poke），也有牛排碗等组合，酱料可以按口味挑选。店面不大，靠窗和吧台座位适合一个人吃饭，逛西面商圈、乐天百货西面店前后想吃得清爽一些时比较方便。",
+      "transport": "地铁 1 号线、2 号线西面站（서면역）12 号出口出来步行约 1 分钟，沿西田路 9 号街（서전로9번길）即可找到。",
+      "tips": [
+        "午餐和傍晚下班时段座位容易坐满，可错开 12:00–13:00。",
+        "店内不提供停车，开车前来可使用附近建筑的收费塔楼停车场。",
+        "营业时间与休息日可能调整，以门店当日公示为准。"
+      ],
+      "hours": "公开门店信息多为工作日 11:00 前后开门、晚间 20:00–21:00 左右结束，午后有短暂休息时段（以门店当日公示为准）",
+      "address": "부산광역시 부산진구 서전로9번길 20 1층 102 (부전동)",
+      "map_query": "슬로우캘리 서면역점",
+      "cover": "/static/food-photos/slow-cali-seomyeon-cover.jpg",
+      "photos": [
+        "/static/food-photos/slow-cali-seomyeon-cover.jpg",
+        "/static/food-photos/slow-cali-seomyeon-2.jpg"
+      ],
+      "photo_credit": "照片：씅씅（CC BY-SA 2.0 KR）/ Wikimedia Commons",
+      "source_url": "https://www.114.co.kr/life/localBillStore/detail/280096",
+      "source_note": "查阅 2026-12-28。114On 公共数据商户页核对地址（釜山镇区西田路9番街20号1层102），近期公开探店记录显示门店仍在营业；Commons 照片说明为该店室内与牛排碗。"
+    },
+    {
+      "id": "cafe-cloud-bam-nampo",
+      "name_zh": "Cloud Bam 云朵夜咖啡（南浦洞）",
+      "name_ko": "카페 클라우드밤",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "中区 南浦洞（BIFF 广场·札嘎其站一带）",
+      "area_id": "nampo",
+      "category": "cafe",
+      "cuisine": "哈密瓜冰 / 芒果冰 / 可颂与贝果甜点",
+      "desc": "南浦洞 BIFF 广场路上的二、三层咖啡甜点店，楼下是临街招牌，上楼后是暖色灯光的座位区。店里以哈密瓜刨冰为招牌，也有芒果刨冰、芒果芭菲、可颂和贝果等甜点，逛完札嘎其市场、国际市场或晚上看 BIFF 广场手印后，适合上来坐一会儿歇脚。",
+      "transport": "地铁 1 号线札嘎其站（자갈치역）出站步行约 5 分钟到 BIFF 广场路，按비프광장로 12-1 号上楼。",
+      "tips": [
+        "店在二、三楼，入口在临街楼梯处，留意楼外招牌。",
+        "刨冰分量偏大，同行可以分着吃再加点其他甜点。",
+        "营业时间与休息日可能调整，以门店当日公示为准。"
+      ],
+      "hours": "以门店当日公示为准",
+      "address": "부산광역시 중구 비프광장로 12-1 2~3층 (남포동6가)",
+      "map_query": "카페 클라우드밤 남포동",
+      "cover": "/static/food-photos/cafe-cloud-bam-nampo-cover.jpg",
+      "photos": [
+        "/static/food-photos/cafe-cloud-bam-nampo-cover.jpg",
+        "/static/food-photos/cafe-cloud-bam-nampo-2.jpg"
+      ],
+      "photo_credit": "照片：bryan...（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://www.114.co.kr/life/localBillStore/detail/700668",
+      "source_note": "查阅 2026-12-28。114On 公共数据商户页核对地址（中区 BIFF 广场路 12-1 号 2~3 层，南浦洞），近期公开探店记录显示门店仍在营业；Commons 照片说明为 Cafe Cloud Bam 的门面与哈密瓜冰。"
+    },
+    {
+      "id": "jeongdeun-daegutang-haeundae",
+      "name_zh": "情谊鳕鱼汤（海云台）",
+      "name_ko": "정든대구탕",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 中洞（海云台海边路·诺富特酒店对面）",
+      "area_id": "haeundae",
+      "category": "seafood",
+      "cuisine": "鳕鱼汤 / 鳕鱼籽 / 海云台汤饭",
+      "desc": "海云台海边路上的鳕鱼汤专门店，店招写着开业年份，主打清汤底的鳕鱼汤，汤里有鳕鱼块，可搭配鳕鱼籽，桌上常备调味酱和小菜。位置在诺富特大使酒店对面，离海云台海水浴场和海云台市场都不远，冬天早上看完海边或逛完市场后，喝一碗热汤比较暖身。",
+      "transport": "地铁 2 号线海云台站（해운대역）出站后往海边方向步行约 10 分钟，到海云台海边路 291 号（해운대해변로 291）。",
+      "tips": [
+        "清汤鳕鱼汤本身偏清淡，桌上的辣椒酱可少量加入调味。",
+        "早餐时段也有不少客人，具体供应时间以门店当日公示为准。",
+        "冬季海边风大，从沙滩过来记得带好外套。"
+      ],
+      "hours": "以门店当日公示为准",
+      "address": "부산광역시 해운대구 해운대해변로 291",
+      "map_query": "정든대구탕 해운대",
+      "cover": "/static/food-photos/jeongdeun-daegutang-haeundae-cover.jpg",
+      "photos": [
+        "/static/food-photos/jeongdeun-daegutang-haeundae-cover.jpg"
+      ],
+      "photo_credit": "照片：bryan...（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://www.sluurpy.com/en/%EB%B6%80%EC%82%B0/restaurant/5618715/%EC%A0%95%EB%93%A0%EB%8C%80%EA%B5%AC%ED%83%95",
+      "source_note": "查阅 2026-12-28。公开餐厅资料与门店社交账号核对地址（海云台区海云台海边路 291，诺富特前）；Commons 照片说明为该店门面。"
     }
   ],
   "areas": [
