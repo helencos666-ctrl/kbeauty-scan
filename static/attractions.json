@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -8121,6 +8121,142 @@
       "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
       "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=99275",
       "source_note": "查阅 2026-12-28。韩国旅游发展局 VisitKorea 页面核对地址（海云台区冬柏路 67）、1978 年开业与冬柏岛入口位置；Commons 照片为酒店外观。"
+    },
+    {
+      "id": "seoul-archdiocesan-catholic-history-museum",
+      "name_zh": "天主教首尔大教区历史馆",
+      "name_ko": "천주교 서울대교구 역사관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 明洞（明洞圣堂旁）",
+      "category": "hidden",
+      "desc": "位于明洞圣堂旁的红砖建筑，1890 年作为主教馆兼财务部门建成，之后先后用作学校、出版社、教育馆和教区办公室，曾被称为「使徒会馆」。2018 年 6 月改为历史馆开放，展览分为建筑空间的历史、首尔大教区的历史和历任教区长三个部分。建筑本身是韩国较早的西式砖造建筑之一，参观明洞圣堂时可以顺路进去看看。",
+      "transport": "地铁 4 号线明洞站（명동역）出站后沿明洞街往明洞圣堂方向步行，历史馆在明洞圣堂院内一侧，地址为明洞街 74 号。",
+      "tips": [
+        "公开资料显示每周一休馆，参观前先确认当日是否开放。",
+        "馆内是安静的展览空间，拍照前留意现场是否允许。",
+        "可与明洞圣堂安排在同一段行程。"
+      ],
+      "hours": "公开资料为 09:00–17:00，周一休馆（以现场公示为准）",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 중구 명동길 74",
+      "map_query": "천주교 서울대교구 역사관",
+      "cover": "/static/attraction-photos/seoul-archdiocesan-catholic-history-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/seoul-archdiocesan-catholic-history-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Logicprmer（CC BY 4.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EC%A3%BC%EA%B5%90_%EC%84%9C%EC%9A%B8%EB%8C%80%EA%B5%90%EA%B5%AC_%EC%97%AD%EC%82%AC%EA%B4%80",
+      "source_note": "查阅 2026-12-29。韩文维基核对地址（中区明洞街 74）、2018-06-25 开馆与建筑沿革；开馆报道核对 09:00–17:00、周一休馆；Commons 照片为历史馆建筑正面。"
+    },
+    {
+      "id": "savoy-hotel-seoul",
+      "name_zh": "首尔明洞萨伏伊酒店",
+      "name_ko": "사보이호텔",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 明洞（忠武路1街·明洞站一带）",
+      "category": "landmark",
+      "desc": "位于明洞 8 街巷内的酒店，1957 年开业，公开资料称其为韩国较早由纯民间资本设立的酒店。1968 年扩建新馆，2011 年新建别馆，A 栋有客房、餐厅和咖啡店，B 栋为商铺。位置在明洞主街南侧，去明洞站、忠武路和南山缆车方向都比较方便。",
+      "transport": "地铁 4 号线明洞站（명동역）出站后往忠武路方向步行约 5 分钟；3 号线、4 号线忠武路站（충무로역）步行也可到达。",
+      "tips": [
+        "入住与退房时间以酒店公示为准。",
+        "跨年期间明洞一带晚间人流较多，回酒店时可预留时间。",
+        "酒店楼下及周边有咖啡店和商铺，具体营业情况以现场为准。"
+      ],
+      "hours": "酒店前台 24 小时（入住与退房时间以酒店公示为准）",
+      "fee": "住宿费用按酒店实时公示为准",
+      "address": "서울특별시 중구 명동8나길 10",
+      "map_query": "사보이호텔 명동",
+      "cover": "/static/attraction-photos/savoy-hotel-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/savoy-hotel-seoul-cover.jpg",
+        "/static/attraction-photos/savoy-hotel-seoul-2.jpg"
+      ],
+      "photo_credit": "照片：지누2009（CC BY-SA 3.0、CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EB%B3%B4%EC%9D%B4%ED%98%B8%ED%85%94",
+      "source_note": "查阅 2026-12-29。韩文维基核对地址（中区明洞8나길 10）、1957 年开业、1968 年扩建与 2011 年别馆；Commons 照片为酒店外观。"
+    },
+    {
+      "id": "solaria-nishitetsu-hotel-myeongdong",
+      "name_zh": "索拉利亚西铁酒店 首尔明洞",
+      "name_ko": "솔라리아 니시테츠 호텔 서울 명동",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 明洞2街（明洞站一带）",
+      "category": "landmark",
+      "desc": "位于明洞 8 街附近的日系品牌酒店，客房在建筑的较高楼层，楼下为商业设施。位置在明洞购物街中间，出门就是明洞的商店和小吃街，去明洞圣堂、南山方向也在步行范围内，适合把行程集中在明洞一带的旅客。",
+      "transport": "地铁 4 号线明洞站（명동역）出站后步行约 3–5 分钟，沿明洞 8 街方向可找到。",
+      "tips": [
+        "入住与退房时间以酒店公示为准。",
+        "12 月 31 日晚明洞有跨年活动，周边道路可能临时管制，建议提前确认回酒店路线。",
+        "从机场过来可乘机场大巴到明洞一带，停靠站以当季时刻表为准。"
+      ],
+      "hours": "酒店前台 24 小时（入住与退房时间以酒店公示为准）",
+      "fee": "住宿费用按酒店实时公示为准",
+      "address": "서울특별시 중구 명동8길 27 (명동2가)",
+      "map_query": "솔라리아 니시테츠 호텔 서울 명동",
+      "cover": "/static/attraction-photos/solaria-nishitetsu-hotel-myeongdong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/solaria-nishitetsu-hotel-myeongdong-cover.jpg"
+      ],
+      "photo_credit": "照片：Asacyan（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.114.co.kr/compLocal/detail/cd1e702f-2d60-394f-afb9-b412007a9130",
+      "source_note": "查阅 2026-12-29。114On 公共许可数据核对地址（中区明洞8街 27，明洞2街）与观光酒店业种；Commons 照片为酒店外观。"
+    },
+    {
+      "id": "hotel-president-seoul",
+      "name_zh": "首尔总统酒店",
+      "name_ko": "프레지던트 호텔",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 乙支路1街（市厅与明洞之间）",
+      "category": "landmark",
+      "desc": "位于乙支路 16 号的高层酒店，在市厅和明洞之间，靠近乐天百货总店和明洞购物街。酒店官网列出的交通方式包括从市厅站 5 号出口或乙支路入口站 8 号出口步行前往。周边有北仓洞美食街、德寿宫和清溪川，适合想住在市中心、步行去明洞和光化门方向的行程。",
+      "transport": "地铁 1 号线市厅站（시청역）5 号出口，或 2 号线乙支路入口站（을지로입구역）8 号出口步行可达。",
+      "tips": [
+        "入住与退房时间以酒店公示为准。",
+        "跨年夜光化门、明洞一带人流集中，晚间出行建议预留时间。",
+        "机场大巴可在乐天百货或乐天酒店附近站点下车，以当季时刻表为准。"
+      ],
+      "hours": "酒店前台 24 小时（入住与退房时间以酒店公示为准）",
+      "fee": "住宿费用按酒店实时公示为准",
+      "address": "서울특별시 중구 을지로 16 (을지로1가)",
+      "map_query": "프레지던트 호텔 서울",
+      "cover": "/static/attraction-photos/hotel-president-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/hotel-president-seoul-cover.jpg"
+      ],
+      "photo_credit": "照片：Gapo（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.hotelpresident.co.kr/eng/about/location.php",
+      "source_note": "查阅 2026-12-29。酒店官网位置页核对地址（中区乙支路 16）及市厅站 5 号出口、乙支路入口站 8 号出口的步行指引；Commons 照片为酒店外观。"
+    },
+    {
+      "id": "ramada-hotel-suites-seoul-namdaemun",
+      "name_zh": "华美达酒店及套房 首尔南大门",
+      "name_ko": "라마다 호텔앤스위트 서울남대문",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "中区 七牌路（南大门·首尔站北侧）",
+      "category": "landmark",
+      "desc": "位于中区七牌路 27 号的酒店，官方介绍称可步行前往首尔站、市厅站和首尔广场，离南大门市场和明洞也不远。酒店有 244 间客房，设有咖啡店和早晚自助餐，前台 24 小时。适合乘机场铁路到首尔站、再去明洞和市厅一带游览的行程。",
+      "transport": "从首尔站步行约 10 分钟；地铁 1 号线、2 号线市厅站或 4 号线会贤站步行也可到达，具体出口以地图为准。",
+      "tips": [
+        "入住与退房时间以酒店公示为准。",
+        "酒店官方说明可接待小型犬同住，需另付费用，携带宠物前先确认规定。",
+        "冬季早晚温差大，从首尔站步行过来注意保暖。"
+      ],
+      "hours": "酒店前台 24 小时（入住与退房时间以酒店公示为准）",
+      "fee": "住宿费用按酒店实时公示为准",
+      "address": "서울특별시 중구 칠패로 27",
+      "map_query": "라마다 호텔앤스위트 서울남대문",
+      "cover": "/static/attraction-photos/ramada-hotel-suites-seoul-namdaemun-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ramada-hotel-suites-seoul-namdaemun-cover.jpg"
+      ],
+      "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
+      "source_url": "https://www.seanhotelgroup.com/hotels/ramada-namdaemun/ko/about",
+      "source_note": "查阅 2026-12-29。酒店官网介绍页核对地址（中区七牌路 27）、244 间客房、前台 24 小时及可步行到首尔站、市厅站、首尔广场；Commons 照片为酒店外观。"
     }
   ]
 }
