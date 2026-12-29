@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -3967,6 +3967,90 @@
       "photo_credit": "照片：우한길(HK Woo)（CC BY 3.0）/ Wikimedia Commons",
       "source_url": "https://www.bizhankook.com/bk/article/18669",
       "source_note": "查阅 2026-12-29。公开报道核对北仓洞位于市厅、南大门与明洞之间、地名由来、老店类型与市厅站出口方向；Commons 照片说明为北仓洞美食街入口。"
+    },
+    {
+      "id": "hongdae-joseonsidae",
+      "name_zh": "弘大朝鲜时代传统酒馆",
+      "name_ko": "홍대 조선시대",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 弘大（弘益路附近）",
+      "area_id": "hongdae",
+      "category": "traditional",
+      "cuisine": "韩式传统酒馆 / 火锅 / 煎饼",
+      "desc": "以朝鲜时代为主题布置的韩式酒馆，入口有醒目的「조선시대」招牌。店里提供火锅类菜肴，也有泡菜煎饼等适合多人分享的食物，营业时间主要在傍晚到深夜，适合白天逛完弘大后和朋友一起吃晚饭。",
+      "transport": "从地铁 2 号线弘益大学站或 6 号线上水站步行前往，店铺在地下层，可用地图搜索「홍대 조선시대」。",
+      "tips": [
+        "下午晚些时候才开始营业，不适合安排午餐。",
+        "有辣味菜肴，不能吃辣可在点餐时询问。",
+        "深夜用餐后记得提前确认回住处的交通。"
+      ],
+      "hours": "傍晚至深夜营业（以门店当日公示为准）",
+      "address": "서울특별시 마포구 홍익로3길 44 지하1층",
+      "map_query": "홍대 조선시대",
+      "cover": "/static/food-photos/hongdae-joseonsidae-cover.jpg",
+      "photos": [
+        "/static/food-photos/hongdae-joseonsidae-cover.jpg"
+      ],
+      "photo_credit": "照片：lumoplank（CC0）/ Wikimedia Commons",
+      "source_url": "https://tabelog.com/southkorea/A5301/A530107/53001518/",
+      "source_note": "查阅 2026-12-30。DiningCode 弘大餐饮分类列出该店；公开餐饮目录核对地址、傍晚至深夜营业及火锅、煎饼等菜品；Commons 照片为该店入口。"
+    },
+    {
+      "id": "quafe-yeonnam",
+      "name_zh": "Quafé 麻花甜品咖啡（弘大·延南）",
+      "name_ko": "꽈페 연남점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 延南洞（弘益大学站北侧）",
+      "area_id": "hongdae",
+      "category": "cafe",
+      "cuisine": "韩式麻花 / 甜甜圈 / 咖啡",
+      "desc": "以韩式麻花为主的甜品咖啡店，招牌点心不像传统麻花那样只裹砂糖，而是加上不同颜色的奶油、巧克力等装饰。适合和朋友各选一种分着尝，再搭配一杯咖啡，逛延南洞时可以顺路休息。",
+      "transport": "地铁 2 号线、机场铁路弘益大学站（홍대입구역）出站后，往延南洞方向步行。",
+      "tips": [
+        "多数点心偏甜，可先少买几样分着吃。",
+        "带回去送人时注意奶油类点心的保存。",
+        "口味会调整，以门店当天陈列为准。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "서울특별시 마포구 동교로46길 20 1층",
+      "map_query": "꽈페 연남점",
+      "cover": "/static/food-photos/quafe-yeonnam-cover.jpg",
+      "photos": [
+        "/static/food-photos/quafe-yeonnam-cover.jpg"
+      ],
+      "photo_credit": "照片：rjs5967（CC BY 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.hyundailivart.co.kr/community/magazine/B200022022?typeCd=&sortBy=cncnCnt",
+      "source_note": "查阅 2026-12-30。现代LIVART 杂志介绍 Quafé 的各式麻花甜品；Seoul Navi 核对延南店地址；Commons 照片标注为 Quafé 弘大一带门店的甜品，拍摄于 2022 年。"
+    },
+    {
+      "id": "starbucks-ewha",
+      "name_zh": "星巴克 梨大店",
+      "name_ko": "스타벅스 이대R점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "西大门区 梨大（大岘洞）",
+      "area_id": "sinchon",
+      "category": "cafe",
+      "cuisine": "咖啡 / 拿铁 / 品牌周边",
+      "desc": "1999 年开业的星巴克门店，位于梨花女子大学旁的街上，2024 年重新装修为具有纪念特色的门店。重新开业时推出了纪念标识相关的杯子和饮品，适合参观梨花校园前后过来休息。",
+      "transport": "地铁 2 号线梨大站（이대역）出站后，沿梨花女子大学路往校园方向步行。",
+      "tips": [
+        "可与梨花女子大学博物馆安排在同一个下午。",
+        "纪念品和饮品种类可能变化，以门店陈列为准。",
+        "照片拍摄较早，店内外现在的样子可能不同。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "서울특별시 서대문구 이화여대길 34",
+      "map_query": "스타벅스 이대R점",
+      "cover": "/static/food-photos/starbucks-ewha-cover.jpg",
+      "photos": [
+        "/static/food-photos/starbucks-ewha-cover.jpg"
+      ],
+      "photo_credit": "照片：TFurban（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://www.newsis.com/view/NISX20240923_0002894844",
+      "source_note": "查阅 2026-12-30。纽西斯报道核对 1999 年开业及 2024 年重新装修；公开商户资料核对地址；Commons 照片为 2009 年拍摄的梨大店外观。"
     }
   ],
   "areas": [

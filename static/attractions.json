@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -8257,6 +8257,116 @@
       "photo_credit": "照片：Abasaa（Public domain）/ Wikimedia Commons",
       "source_url": "https://www.seanhotelgroup.com/hotels/ramada-namdaemun/ko/about",
       "source_note": "查阅 2026-12-29。酒店官网介绍页核对地址（中区七牌路 27）、244 间客房、前台 24 小时及可步行到首尔站、市厅站、首尔广场；Commons 照片为酒店外观。"
+    },
+    {
+      "id": "t1-base-camp-hongdae",
+      "name_zh": "T1 Base Camp 电竞基地（弘大店）",
+      "name_ko": "T1 베이스 캠프 홍대",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 弘大（弘益大学站附近）",
+      "category": "hidden",
+      "desc": "T1 电竞战队在弘大开设的体验空间，把韩国网吧和战队周边商店结合在一起。现场有以战队红黑配色布置的电脑座位，粉丝可以来看看周边商品，也可以坐下玩游戏，是雨天或寒冷时的室内去处。",
+      "transport": "地铁 2 号线、机场铁路弘益大学站（홍대입구역）1 号出口附近，位于杨花路 147 号的地下层。",
+      "tips": [
+        "只想看周边也可以，使用电脑前先询问收费和登记方式。",
+        "拍摄其他玩家时注意保护他人隐私。",
+        "江南等地另有分店，导航时选弘大店。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 마포구 양화로 147 지하1층",
+      "map_query": "T1 베이스 캠프 홍대",
+      "cover": "/static/attraction-photos/t1-base-camp-hongdae-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/t1-base-camp-hongdae-cover.jpg"
+      ],
+      "photo_credit": "照片：Wvdp（CC0）/ Wikimedia Commons",
+      "source_url": "https://www.haniseoul.com/travels/korea/t1-base-camp-hongdae-pc-bang-merch-viewing-party-guide",
+      "source_note": "查阅 2026-12-30。2026 年 11 月更新的 HaniSeoul 指南核对弘大店地址、交通及网吧与周边商店设施；Commons 照片为弘大店内部。"
+    },
+    {
+      "id": "mangwonjeong-hapjeong",
+      "name_zh": "望远亭遗址",
+      "name_ko": "망원정 터",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 合井洞（汉江北侧）",
+      "category": "hidden",
+      "desc": "名字里有「望远」，实际位于合井洞靠近汉江的一侧，是首尔市指定的纪念物。这里曾是朝鲜时代的亭子所在地，现在看到的亭子是后来重建的，周围有树木，适合和汉江边散步安排在一起。",
+      "transport": "地铁 2、6 号线合井站（합정역）出站后往汉江方向步行，或乘坐附近公交；可用地图搜索「망원정 터」。",
+      "tips": [
+        "亭子本身不大，短暂停留即可。",
+        "可与望远汉江公园或望远市场串成半日行程。",
+        "注意保护亭子和周边设施，不在建筑上攀爬。"
+      ],
+      "hours": "户外场所，参观时遵守现场规定",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 마포구 동교로8안길 23",
+      "map_query": "망원정 터",
+      "cover": "/static/attraction-photos/mangwonjeong-hapjeong-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/mangwonjeong-hapjeong-cover.jpg"
+      ],
+      "photo_credit": "照片：韩国文化财厅（KOGL Type 1）/ Wikimedia Commons",
+      "source_url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2331100090000",
+      "source_note": "查阅 2026-12-30。韩国国家遗产门户登记为望远亭遗址；地址及重建情况参考公开百科资料；Commons 照片为望远亭。"
+    },
+    {
+      "id": "bamseom-island",
+      "name_zh": "汉江栗岛",
+      "name_ko": "밤섬",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "麻浦区 堂仁洞至永登浦区汝矣岛（西江大桥一带）",
+      "category": "nature",
+      "desc": "汉江中的两座生态岛屿，位于西江大桥附近，是候鸟栖息的湿地。岛上不对外开放，游客可以在岸边或附近桥梁远望岛上的树木和鸟群；麻浦大桥上还设有介绍栗岛的生态体验馆。",
+      "transport": "从弘大、合井一带可往汉江北岸的西江大桥方向前往；生态体验馆位于麻浦大桥上，在汝矣渡口站一侧。",
+      "tips": [
+        "不要尝试登岛，遵守生态保护规定。",
+        "冬季江边风大，穿防风保暖衣物。",
+        "生态体验馆在法定公休日休馆。"
+      ],
+      "hours": "岸边观景；生态体验馆周二至周日 10:00–17:00，法定公休日休馆",
+      "fee": "岛屿不开放登岛",
+      "address": "서울특별시 마포구 당인동 및 영등포구 여의도동 일대",
+      "map_query": "밤섬",
+      "cover": "/static/attraction-photos/bamseom-island-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/bamseom-island-cover.jpg",
+        "/static/attraction-photos/bamseom-island-2.jpg"
+      ],
+      "photo_credit": "照片：韩国文化体育观光部（Korea.net）（Public domain）、韩国文化体育观光部（Korea.net）（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://korean.visitseoul.net/nature/2024-BamseomIsland_/46433",
+      "source_note": "查阅 2026-12-30。VisitSeoul 与首尔汉江公园官网核对栗岛生态保护、不可登岛及湿地情况；首尔市资料核对生态体验馆位置和休馆日；Commons 照片为栗岛景观。"
+    },
+    {
+      "id": "ewha-womans-university-museum",
+      "name_zh": "梨花女子大学博物馆",
+      "name_ko": "이화여자대학교 박물관",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "西大门区 梨大（梨花女子大学校园内）",
+      "category": "hidden",
+      "desc": "位于梨花女子大学校园内的综合博物馆，收藏包括陶瓷等韩国文物，也会举办不同主题的展览。展馆规模适合慢慢参观一个时段，冬天或雨天可以从弘大过来，顺便逛逛梨花校园。",
+      "transport": "地铁 2 号线梨大站（이대역）2 或 3 号出口出站，步行进入梨花女子大学校园；从弘益大学站乘 2 号线两站可达梨大站。",
+      "tips": [
+        "公开参观时间以工作日为主，周末前往前先确认。",
+        "元旦等公休日可能休馆，出发前查看馆方公告。",
+        "馆内拍照遵守各展厅规定。"
+      ],
+      "hours": "周一至周五 09:30–17:00（以馆方公告为准）",
+      "fee": "免费（以馆方公告为准）",
+      "address": "서울특별시 서대문구 이화여대길 52",
+      "map_query": "이화여자대학교 박물관",
+      "cover": "/static/attraction-photos/ewha-womans-university-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ewha-womans-university-museum-cover.jpg",
+        "/static/attraction-photos/ewha-womans-university-museum-2.jpg"
+      ],
+      "photo_credit": "照片：Bonnielou2013（CC BY-SA 4.0）、Ismoon（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "http://awcms.ewha.ac.kr/eng_musem/watching/come.do",
+      "source_note": "查阅 2026-12-30。梨花女子大学博物馆官网核对地址、交通、工作日开放时间及陶瓷等馆藏；Commons 照片为博物馆外观。"
     }
   ]
 }
