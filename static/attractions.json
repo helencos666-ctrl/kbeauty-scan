@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -8367,6 +8367,141 @@
       "photo_credit": "照片：Bonnielou2013（CC BY-SA 4.0）、Ismoon（CC BY-SA 4.0）/ Wikimedia Commons",
       "source_url": "http://awcms.ewha.ac.kr/eng_musem/watching/come.do",
       "source_note": "查阅 2026-12-30。梨花女子大学博物馆官网核对地址、交通、工作日开放时间及陶瓷等馆藏；Commons 照片为博物馆外观。"
+    },
+    {
+      "id": "coreana-cosmetic-museum",
+      "name_zh": "科丽娜化妆品博物馆 Space C",
+      "name_ko": "코리아나 화장박물관 스페이스 씨",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 新沙洞（狎鸥亭站南侧）",
+      "category": "hidden",
+      "desc": "由韩国化妆品品牌科丽娜运营的文化空间，博物馆收藏朝鲜时代女性使用过的化妆用品，另有画廊、美妆商店和咖啡空间。对韩国美妆历史感兴趣的人，可以在这里用一个下午慢慢参观。",
+      "transport": "地铁 3 号线狎鸥亭站（압구정역）3 号出口出站，往彦州路方向步行约十分钟。",
+      "tips": [
+        "博物馆主要展区在 5 层和 6 层。",
+        "公休日可能调整开放安排，出发前查看馆方公告。",
+        "可以和附近的岛山公园、狎鸥亭一带安排在同一天。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 강남구 언주로 827",
+      "map_query": "코리아나 화장박물관 스페이스 씨",
+      "cover": "/static/attraction-photos/coreana-cosmetic-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/coreana-cosmetic-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：韩国观光公社（Korea Tourism Organization）（KOGL Type 1）/ Wikimedia Commons",
+      "source_url": "https://english.visitseoul.net/attractions/Space-C_/1444",
+      "source_note": "查阅 2026-12-31。VisitSeoul 核对 Space C 的地址、交通、馆内设施及朝鲜时代化妆用品收藏；Commons 照片为韩国观光公社拍摄的馆内展厅。"
+    },
+    {
+      "id": "yangjae-at-center",
+      "name_zh": "良才 aT 中心",
+      "name_ko": "양재 aT센터",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 良才洞（良才川旁）",
+      "category": "landmark",
+      "desc": "良才川边的展览与会议场馆，经常举办农产品、食品相关展会和其他公众活动，也有音乐会等演出。来之前先看看当期活动，看完可以沿旁边的良才川散步。",
+      "transport": "可乘地铁 3 号线或新盆唐线到良才站（양재역），再步行前往；也可以用地图搜索「양재 aT센터」。",
+      "tips": [
+        "不同活动的入场方式和收费不同，参观前确认具体场次。",
+        "场馆没有固定的常设旅游展览，没有活动时不必专程前往。",
+        "照片拍摄于 2013 年，周边和建筑外观可能已有变化。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 서초구 강남대로 27",
+      "map_query": "양재 aT센터",
+      "cover": "/static/attraction-photos/yangjae-at-center-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/yangjae-at-center-cover.jpg"
+      ],
+      "photo_credit": "照片：Piotrus（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.at.or.kr/contents/apko316510/view.action",
+      "source_note": "查阅 2026-12-31。韩国农水产食品流通公社官网核对地址；韩国观光公社无障碍旅游资料核对展览和活动类型；Commons 照片为 aT 中心及良才川一侧景观。"
+    },
+    {
+      "id": "jw-marriott-hotel-seoul",
+      "name_zh": "首尔 JW 万豪酒店（盘浦）",
+      "name_ko": "JW 메리어트 호텔 서울",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 盘浦洞（高速巴士客运站一带）",
+      "category": "landmark",
+      "desc": "与中央城商场相连的高层酒店，位于盘浦洞的高速巴士客运站一带。住在这里可以就近购物、用餐，也能步行前往盘浦汉江公园，适合需要乘坐长途巴士或主要游览江南、瑞草的游客。",
+      "transport": "地铁 3、7、9 号线高速巴士客运站（고속터미널역）出站后，可经中央城（센트럴시티）前往。",
+      "tips": [
+        "预订时确认房型是否包含早餐。",
+        "健身和泳池等设施的使用规定，以酒店为准。",
+        "照片拍摄于 2009 年，酒店内外此后可能已经翻新。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 서초구 신반포로 176",
+      "map_query": "JW 메리어트 호텔 서울",
+      "cover": "/static/attraction-photos/jw-marriott-hotel-seoul-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jw-marriott-hotel-seoul-cover.jpg"
+      ],
+      "photo_credit": "照片：Pectus Solentis（CC BY-SA 2.0 kr）/ Wikimedia Commons",
+      "source_url": "https://access.visitkorea.or.kr/acm/detail.do?cotId=964b84ba-5b99-4f72-bb92-38b648f43385",
+      "source_note": "查阅 2026-12-31。韩国观光公社无障碍旅游资料核对酒店地址和设施；韩文百科及 Commons 照片说明核对酒店与中央城的位置关系。"
+    },
+    {
+      "id": "lotte-department-store-gangnam",
+      "name_zh": "乐天百货江南店",
+      "name_ko": "롯데백화점 강남점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 大峙洞（汉堤站一带）",
+      "category": "landmark",
+      "desc": "大峙洞住宅区附近的百货商场，由主楼和附属楼组成，店内有服装、生活用品、食品区和餐饮楼层。相比狎鸥亭、高速巴士客运站一带的大型商场，这里更贴近当地居民的日常购物。",
+      "transport": "可乘水仁·盆唐线到汉堤站（한티역），再前往商场。",
+      "tips": [
+        "交通位置不在江南站旁，导航时搜索大峙洞的「롯데백화점 강남점」。",
+        "商场可能进行装修，部分区域或营业安排会有变化。",
+        "节假日营业时间以商场公告为准。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 강남구 도곡로 401",
+      "map_query": "롯데백화점 강남점",
+      "cover": "/static/attraction-photos/lotte-department-store-gangnam-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/lotte-department-store-gangnam-cover.jpg"
+      ],
+      "photo_credit": "照片：LERK（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91743",
+      "source_note": "查阅 2026-12-31。韩国观光公社收录乐天百货江南店；公开百科核对汉堤站交通及商场构成；Commons 照片为该店外观。"
+    },
+    {
+      "id": "starfield-coex-mall",
+      "name_zh": "星域 COEX 地下商城",
+      "name_ko": "스타필드 코엑스몰",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 三成洞（三成站与奉恩寺站之间）",
+      "category": "landmark",
+      "desc": "三成洞的大型地下购物中心，集合服饰、化妆品、书店、餐厅和电影院，星空图书馆和水族馆也在商场内。下雨或天气寒冷时，可以在这里完成购物、吃饭和休息。",
+      "transport": "地铁 2 号线三成站（삼성역）或 9 号线奉恩寺站（봉은사역）可通往商场，场内通道较多，建议先看楼层导览图。",
+      "tips": [
+        "商场范围较大，和同行的人提前约好醒目的集合位置。",
+        "各店铺和餐饮店的营业时间可能不同。",
+        "需要退税的商品，结账前向店铺确认办理方式。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "서울특별시 강남구 영동대로 513",
+      "map_query": "스타필드 코엑스몰",
+      "cover": "/static/attraction-photos/starfield-coex-mall-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/starfield-coex-mall-cover.jpg"
+      ],
+      "photo_credit": "照片：Striker9498（CC0）/ Wikimedia Commons",
+      "source_url": "https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=73372",
+      "source_note": "查阅 2026-12-31。韩国观光公社核对星域 COEX 商城地址和商品类型；韩文百科核对商场设施；Commons 照片为 2025 年拍摄的商场内部。"
     }
   ]
 }

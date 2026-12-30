@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -4051,6 +4051,63 @@
       "photo_credit": "照片：TFurban（CC BY-SA 2.0）/ Wikimedia Commons",
       "source_url": "https://www.newsis.com/view/NISX20240923_0002894844",
       "source_note": "查阅 2026-12-30。纽西斯报道核对 1999 年开业及 2024 年重新装修；公开商户资料核对地址；Commons 照片为 2009 年拍摄的梨大店外观。"
+    },
+    {
+      "id": "haidilao-gangnam",
+      "name_zh": "海底捞火锅（江南店）",
+      "name_ko": "하이디라오 강남점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "瑞草区 瑞草洞（新论岘站与江南站之间）",
+      "area_id": "gangnam",
+      "category": "chinese_fav",
+      "cuisine": "中式火锅 / 麻辣锅",
+      "desc": "位于江南大路西侧的中式火锅门店，可以自己选择锅底，再搭配肉类、蔬菜等涮煮食材。适合想吃熟悉的中餐、几个人一起分享的游客，也是晚上逛完江南后的聚餐选择。",
+      "transport": "从地铁 9 号线新论岘站（신논현역）往江南大路西侧步行，门店在 W塔 2 层；导航可搜索「하이디라오 강남점」。",
+      "tips": [
+        "晚餐时段可能需要等候，建议先确认排队情况。",
+        "点锅底时说明能接受的辣度。",
+        "门店营业到深夜，离开前仍要确认返程交通。",
+        "照片拍摄于 2019 年，现在的餐具和布置可能不同。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "서울특별시 서초구 서초대로77길 54 2층",
+      "map_query": "하이디라오 강남점",
+      "cover": "/static/food-photos/haidilao-gangnam-cover.jpg",
+      "photos": [
+        "/static/food-photos/haidilao-gangnam-cover.jpg"
+      ],
+      "photo_credit": "照片：lazy fri13th（CC BY 2.0）/ Wikimedia Commons",
+      "source_url": "https://www.siksinhot.com/P/371861",
+      "source_note": "查阅 2026-12-31。食神（Siksin）餐饮目录核对江南店地址、楼层及营业情况；海底捞韩国官方渠道也列出江南店；Commons 照片分类为韩国海底捞门店，拍摄位置紧邻该店。"
+    },
+    {
+      "id": "gontran-cherrier-gangnam",
+      "name_zh": "Gontran Cherrier 法式面包坊（江南站店）",
+      "name_ko": "곤트란쉐리에 강남역점",
+      "city": "seoul",
+      "city_zh": "首尔",
+      "area": "江南区 驿三洞（江南站东侧）",
+      "area_id": "gangnam",
+      "category": "cafe",
+      "cuisine": "法式面包 / 可颂 / 咖啡",
+      "desc": "以法式面包和可颂等点心为主的烘焙咖啡店，透过临街玻璃窗可以看到店内陈列。适合买一块点心配咖啡休息，也可以打包几样面包，留作早餐或路上的小食。",
+      "transport": "地铁 2 号线、新盆唐线江南站（강남역）出站后，往江南大路东侧的江南大路 102 街步行。",
+      "tips": [
+        "想带回去吃的点心，可询问保存方式。",
+        "不同时段的面包种类可能不同，以当天陈列为准。",
+        "可以和江南大路一带的逛街安排在一起。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "서울특별시 강남구 강남대로102길 15",
+      "map_query": "곤트란쉐리에 강남역점",
+      "cover": "/static/food-photos/gontran-cherrier-gangnam-cover.jpg",
+      "photos": [
+        "/static/food-photos/gontran-cherrier-gangnam-cover.jpg"
+      ],
+      "photo_credit": "照片：Choikwangmo25（CC0）/ Wikimedia Commons",
+      "source_url": "https://www.diningcode.com/profile.php?rid=gcJRkIpbEBEs",
+      "source_note": "查阅 2026-12-31。DiningCode 核对江南站店地址及烘焙、咖啡经营类型；Commons 照片拍摄于 2025 年，为同一街区的该店门面。"
     }
   ],
   "areas": [
