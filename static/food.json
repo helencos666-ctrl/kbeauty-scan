@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -4108,6 +4108,147 @@
       "photo_credit": "照片：Choikwangmo25（CC0）/ Wikimedia Commons",
       "source_url": "https://www.diningcode.com/profile.php?rid=gcJRkIpbEBEs",
       "source_note": "查阅 2026-12-31。DiningCode 核对江南站店地址及烘焙、咖啡经营类型；Commons 照片拍摄于 2025 年，为同一街区的该店门面。"
+    },
+    {
+      "id": "golmak-restaurant-jeju",
+      "name_zh": "Golmak 济州猪肉面食堂",
+      "name_ko": "골막식당",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 二徒二洞（济州东部警察署附近）",
+      "area_id": "jejusi",
+      "category": "traditional",
+      "cuisine": "济州猪肉面",
+      "desc": "在济州市区经营多年的济州猪肉面店。汤底用猪骨和鳀鱼熬煮，配上较粗的面条和切成厚片的猪肉，口味浓郁，适合想在早上或抵达济州当天吃一顿热食的游客。",
+      "transport": "岛内无地铁。从济州国际机场或东门市场乘市区公交、出租车到济州东部警察署附近，再搜索「골막식당」。",
+      "tips": [
+        "这里较早开始营业，可以安排成早餐。",
+        "傍晚结束营业较早，不适合作为晚餐安排。",
+        "对海鲜或猪肉过敏的人，点餐前向店员说明。",
+        "照片拍摄于 2013 年，餐具和摆盘可能已有变化。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "제주특별자치도 제주시 천수로 12",
+      "map_query": "골막식당",
+      "cover": "/static/food-photos/golmak-restaurant-jeju-cover.jpg",
+      "photos": [
+        "/static/food-photos/golmak-restaurant-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：Ksait（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000501163",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、猪肉面做法及营业提示；Commons 照片说明为这家店的济州猪肉面。"
+    },
+    {
+      "id": "sinseol-oreum-jeju",
+      "name_zh": "Sinseol Oreum 济州乡土餐厅",
+      "name_ko": "신설오름",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 一日二洞（旧城区附近）",
+      "area_id": "jejusi",
+      "category": "traditional",
+      "cuisine": "济州猪肉海藻汤 / 白切猪肉",
+      "desc": "以济州乡土菜为主的餐厅，招牌菜猪肉海藻汤（몸국）用马尾藻和猪肉汤熬成，汤汁浓稠，也可以点加了面条的猪肉海藻汤面。另有济州式白切猪肉和海鲜菜，几个人同行时可以点不同的菜一起分享。",
+      "transport": "岛内无地铁。从济州国际机场乘市区公交或出租车前往济州市一日二洞，导航可搜索「신설오름」。",
+      "tips": [
+        "不熟悉海藻味道的话，可以多人分享一碗先尝试。",
+        "点菜时区分猪肉海藻汤和加面的猪肉海藻汤面。",
+        "照片拍摄于 2019 年，餐具和摆盘可能已有变化。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "제주특별자치도 제주시 고마로17길 2",
+      "map_query": "신설오름",
+      "cover": "/static/food-photos/sinseol-oreum-jeju-cover.jpg",
+      "photos": [
+        "/static/food-photos/sinseol-oreum-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：공석배（CC BY 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020185",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、猪肉海藻汤及其他济州乡土菜；Commons 照片说明为该餐厅的猪肉海藻汤。"
+    },
+    {
+      "id": "gaengine-bomal-kalguksu-jeju",
+      "name_zh": "Gaengine 海螺刀切面",
+      "name_ko": "갱이네보말칼국수",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 二徒二洞南部（九南路一带）",
+      "area_id": "jejusi",
+      "category": "seafood",
+      "cuisine": "济州海螺刀切面 / 海螺粥",
+      "desc": "专门做济州小海螺（보말）料理的餐厅。海螺刀切面里有海螺和裙带菜，汤味带有海藻的清香；还提供海螺粥等食物，适合冬天想喝热汤的人。",
+      "transport": "岛内无地铁。可从济州市区乘公交车或出租车前往，地图搜索「갱이네보말칼국수」，并核对九南路 4 街 18 的地址。",
+      "tips": [
+        "VisitJeju 标注每周日休息，出发前再确认。",
+        "对贝类过敏的人不要点海螺料理。",
+        "冬季可以把这里作为济州市区午餐的选择。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "제주특별자치도 제주시 구남로4길 18",
+      "map_query": "갱이네보말칼국수",
+      "cover": "/static/food-photos/gaengine-bomal-kalguksu-jeju-cover.jpg",
+      "photos": [
+        "/static/food-photos/gaengine-bomal-kalguksu-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：Yujinbaek（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000014779",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、菜单及周日休息；Commons 照片说明为该餐厅的海螺刀切面，拍摄坐标与餐厅位置吻合。"
+    },
+    {
+      "id": "cafe-lucia-jeju",
+      "name_zh": "Lucia 海景咖啡（安德本店）",
+      "name_ko": "카페루시아 본점",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 安德面 仓川里（大平浦口一带）",
+      "area_id": "seogwipo",
+      "category": "cafe",
+      "cuisine": "咖啡 / 柚子茶 / 烘焙",
+      "desc": "位于济州西南海岸的咖啡店，可以从窗边看到大平浦口和海边的岩壁景色。除了咖啡，还提供济州柚子茶、布朗尼和面包等，另有露台和户外座位。",
+      "transport": "岛内无地铁。可自驾或乘出租车前往西归浦市安德面，地图搜索「카페루시아 본점」；乘公交需预留从车站步行到海岸的时间。",
+      "tips": [
+        "导航时搜索安德面本店的韩文名称和地址。",
+        "冬季风大，户外座位较冷，可以优先选择室内。",
+        "附近海岸风浪较大时，不要越过护栏。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "제주특별자치도 서귀포시 안덕면 난드르로 49-17",
+      "map_query": "카페루시아 본점",
+      "cover": "/static/food-photos/cafe-lucia-jeju-cover.jpg",
+      "photos": [
+        "/static/food-photos/cafe-lucia-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：Sharon Hahn Darlin（CC BY 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020735",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对安德本店地址、海景位置及饮品和烘焙；Commons 照片拍摄于 2026 年 4 月，为该咖啡店窗边景色。"
+    },
+    {
+      "id": "hans-garden-hallim",
+      "name_zh": "韩亨秀庭院咖啡",
+      "name_ko": "한형수정원",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 翰林邑（挟才附近）",
+      "area_id": "other",
+      "category": "cafe",
+      "cuisine": "庭院咖啡",
+      "desc": "济州西部的庭院式咖啡空间，园内用石头和树木布置景观，散布着供人休息的咖啡区。可以在林间小路上散步，再坐下来喝一杯饮品，适合和挟才海边安排在同一天。",
+      "transport": "岛内无地铁。可从挟才海边一带乘出租车或自驾前往，导航搜索「한형수정원」。",
+      "tips": [
+        "入园和咖啡店的使用规则可能不同，出发前查看园方说明。",
+        "园内植物和花朵随季节变化。",
+        "雨雪后石板路较滑，请穿防滑鞋。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "제주특별자치도 제주시 한림읍 옹포2길 44",
+      "map_query": "한형수정원",
+      "cover": "/static/food-photos/hans-garden-hallim-cover.jpg",
+      "photos": [
+        "/static/food-photos/hans-garden-hallim-cover.jpg"
+      ],
+      "photo_credit": "照片：Grapesurgeon（CC BY-SA 4.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000015227",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、庭院及园内咖啡店；Commons 照片拍摄于 2026 年 6 月，为该庭院景观。"
     }
   ],
   "areas": [

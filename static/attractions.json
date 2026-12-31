@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -8502,6 +8502,88 @@
       "photo_credit": "照片：Striker9498（CC0）/ Wikimedia Commons",
       "source_url": "https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=73372",
       "source_note": "查阅 2026-12-31。韩国观光公社核对星域 COEX 商城地址和商品类型；韩文百科核对商场设施；Commons 照片为 2025 年拍摄的商场内部。"
+    },
+    {
+      "id": "jeju-haenyeo-museum",
+      "name_zh": "济州海女博物馆",
+      "name_ko": "제주해녀박물관",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 旧左邑 细花里（济州东北海岸）",
+      "category": "landmark",
+      "desc": "介绍济州海女生活和文化的博物馆，位于能看到细花海边的渔村。馆内外展品由海女捐赠，馆内还展示了迁建保存的海女旧居，以及海女的饮食、育儿和民俗活动。",
+      "transport": "岛内无地铁。从济州市区乘前往城山方向的东线公交，在海女博物馆附近下车；也可以自驾或乘出租车前往，搜索「제주해녀박물관」。",
+      "tips": [
+        "通常周一休馆，节假日安排请提前查看馆方公告。",
+        "可以和附近的细花海边安排在一起。",
+        "遇到雪天或大风时，可作为东部行程中的室内选择。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "제주특별자치도 제주시 구좌읍 해녀박물관길 26",
+      "map_query": "제주해녀박물관",
+      "cover": "/static/attraction-photos/jeju-haenyeo-museum-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-haenyeo-museum-cover.jpg"
+      ],
+      "photo_credit": "照片：Vanbasten 23（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500580",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、展馆内容和休馆日；Commons 照片为 2025 年拍摄的博物馆外观。"
+    },
+    {
+      "id": "jeju-ecoland",
+      "name_zh": "济州生态乐园 Ecoland",
+      "name_ko": "에코랜드 테마파크",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "济州市 朝天邑（桥来森林一带）",
+      "category": "nature",
+      "desc": "建在济州中部桥来森林里的生态主题公园，游客可以乘坐森林小火车，在不同主题的站点停留，观察森林植物和动物。部分站点旁有湖泊和木栈道，适合带孩子的家庭。",
+      "transport": "岛内无地铁。位于济州市中部的朝天邑，可自驾或乘出租车前往；乘公交时提前查看班次和返程时间。导航搜索「에코랜드」。",
+      "tips": [
+        "小火车在多个站点停靠，游玩时预留足够时间。",
+        "冬季森林区域较冷，注意保暖。",
+        "山区和中山间地区雪大时，先确认园区运营和道路情况。",
+        "照片拍摄于 2014 年，列车和园区设施可能已有变化。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "收费，以现场公示为准",
+      "address": "제주특별자치도 제주시 조천읍 번영로 1278-169",
+      "map_query": "에코랜드 테마파크",
+      "cover": "/static/attraction-photos/jeju-ecoland-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/jeju-ecoland-cover.jpg"
+      ],
+      "photo_credit": "照片：ProjectManhattan（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500438",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、森林小火车路线及站点设施；Commons 照片为园区内的森林小火车。"
+    },
+    {
+      "id": "lotte-hotel-jeju",
+      "name_zh": "济州乐天酒店（中文）",
+      "name_ko": "롯데호텔 제주",
+      "city": "jeju",
+      "city_zh": "济州",
+      "area": "西归浦市 中文观光团地（济州南部海岸）",
+      "category": "landmark",
+      "desc": "位于西归浦中文观光团地的度假型酒店，附近有如美地植物园、天帝渊瀑布和中文穑达海水浴场。酒店设有热水泳池、餐厅和儿童游乐设施，适合在济州南部安排数日住宿的游客和家庭。",
+      "transport": "岛内无地铁。从济州国际机场可乘前往中文观光团地的机场巴士，再步行或转乘出租车；也可以直接打车，导航搜索「롯데호텔 제주」。",
+      "tips": [
+        "预订时分清中文的济州乐天酒店与济州市区的乐天城市酒店。",
+        "泳池、餐厅和儿童设施的开放时间及费用以酒店说明为准。",
+        "照片为 2019 年拍摄的酒店及周边航拍，建筑周边可能已有变化。"
+      ],
+      "hours": "酒店全天营业（餐厅与休闲设施按各自时段开放）",
+      "fee": "住宿及餐饮费用以官方渠道或预订确认单为准",
+      "address": "제주특별자치도 서귀포시 중문관광로72번길 35",
+      "map_query": "롯데호텔 제주",
+      "cover": "/static/attraction-photos/lotte-hotel-jeju-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/lotte-hotel-jeju-cover.jpg"
+      ],
+      "photo_credit": "照片：대한민국역사박물관 현대사아카이브（大韩民国历史博物馆现代史档案）（KOGL Type 1）/ Wikimedia Commons",
+      "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500859",
+      "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对中文酒店地址及客房、泳池和儿童设施；Commons 照片为韩国近现代史档案提供的该酒店航拍，采用 KOGL Type 1 许可。"
     }
   ]
 }
