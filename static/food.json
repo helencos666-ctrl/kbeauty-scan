@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "title": "韩国美食推荐",
   "disclaimer": "本页只收录公开资料中有记载、近期仍见诸米其林指南或官方/百科旅游介绍的餐厅与市场。营业状态、菜单和价格可能随时变化，请出发前用地图或电话再确认。米其林必比登是「性价比」标注，其符号并不等同本页的人均₩档；没有把握的人均价格已省略。信息可能变化，请出行前核实。餐厅已按游客常去的打卡区域归类，具体门牌以各条地址和地图为准；不在热门区域内、但资料可靠的店会放在「其他」。部分明洞门店根据实地招牌和公开地图资料补充收录。",
   "price_legend": [
@@ -4249,6 +4249,146 @@
       "photo_credit": "照片：Grapesurgeon（CC BY-SA 4.0）/ Wikimedia Commons",
       "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000015227",
       "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对地址、庭院及园内咖啡店；Commons 照片拍摄于 2026 年 6 月，为该庭院景观。"
+    },
+    {
+      "id": "songjeong-samdae-gukbap-seomyeon",
+      "name_zh": "松亭三代猪肉汤饭（西面）",
+      "name_ko": "송정3대국밥",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "釜山镇区 釜田洞（西面商圈附近）",
+      "area_id": "seomyeon",
+      "category": "traditional",
+      "cuisine": "釜山猪肉汤饭 / 白切猪肉",
+      "desc": "釜山西面的一家老牌猪肉汤饭店，招牌菜是浓郁的猪肉汤配米饭和猪肉片（돼지국밥）。店里还提供白切猪肉和白切猪肉定食，一个人用餐或多人同行都合适。",
+      "transport": "乘地铁 1 号线、2 号线到西面站（서면역），沿西面商圈步行前往，地图搜索「송정3대국밥」。",
+      "tips": [
+        "店名虽然带「松亭」，这家店实际位于西面，不要导航到松亭海水浴场。",
+        "店内没有自备停车场，建议乘公共交通。",
+        "照片拍摄于 2018 年，餐具和摆盘可能已有变化。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "부산광역시 부산진구 서면로68번길 33",
+      "map_query": "송정3대국밥",
+      "cover": "/static/food-photos/songjeong-samdae-gukbap-seomyeon-cover.jpg",
+      "photos": [
+        "/static/food-photos/songjeong-samdae-gukbap-seomyeon-cover.jpg"
+      ],
+      "photo_credit": "照片：bryan...（CC BY-SA 2.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=216936",
+      "source_note": "查阅 2027-01-02。韩国观光公社 VisitKorea 核对地址、招牌菜单及停车信息；Commons 照片为该店的猪肉汤饭。"
+    },
+    {
+      "id": "chunhachudong-milmyeon-seomyeon",
+      "name_zh": "春夏秋冬小麦面（西面本店）",
+      "name_ko": "춘하추동밀면 서면본점",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "釜山镇区 西面（西面文化路一带）",
+      "area_id": "seomyeon",
+      "category": "traditional",
+      "cuisine": "釜山小麦面",
+      "desc": "釜山本地老牌小麦面店的西面本店，提供汤小麦面和拌小麦面。汤面的深色汤底带有汉方香气，拌面偏辣，两人同行时可以各点一种一起分享。",
+      "transport": "乘地铁 1 号线、2 号线到西面站（서면역）步行前往；饭后可继续逛西面或前往田浦咖啡街。",
+      "tips": [
+        "海云台等地区也有同名分店，导航时确认「서면본점」。",
+        "不能吃辣可优先点汤小麦面。",
+        "营业及休息时间可能调整，出发前查看门店公告。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "부산광역시 부산진구 서면문화로 48-1",
+      "map_query": "춘하추동밀면 서면본점",
+      "cover": "/static/food-photos/chunhachudong-milmyeon-seomyeon-cover.jpg",
+      "photos": [
+        "/static/food-photos/chunhachudong-milmyeon-seomyeon-cover.jpg"
+      ],
+      "photo_credit": "照片：하이픈그룹（KOGL Type 1）/ 釜山旅游档案 Visit Busan",
+      "source_url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA012364",
+      "source_note": "查阅 2027-01-02。釜山市官方釜山旅游档案核对西面店地址；照片为 2025 年拍摄的该店，另经公开餐饮资料核对汤面与拌面特点。"
+    },
+    {
+      "id": "dohine-grilled-shellfish-cheongsapo",
+      "name_zh": "道希贝类烧烤（青沙浦）",
+      "name_ko": "도희네조개구이",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 青沙浦海岸",
+      "area_id": "haeundae",
+      "category": "seafood",
+      "cuisine": "烤贝类 / 海鲜套餐",
+      "desc": "青沙浦海边的海鲜餐厅，店内有朝向大海的大窗户。除了烤贝类，还有鳗鱼、生鱼片和辣海鲜汤等组合，单点菜品包括鲍鱼粥和海鲜刀切面。",
+      "transport": "可乘海云台蓝线公园海边列车或天空舱到青沙浦，再步行前往；也可乘公交或出租车，搜索「도희네조개구이」。",
+      "tips": [
+        "点套餐前先确认包含哪些菜品以及适合几个人吃。",
+        "对贝类过敏的人请避开烤贝套餐。",
+        "海边傍晚风较大，吃完饭逛街注意保暖。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "부산광역시 해운대구 청사포로 157",
+      "map_query": "도희네조개구이",
+      "cover": "/static/food-photos/dohine-grilled-shellfish-cheongsapo-cover.jpg",
+      "photos": [
+        "/static/food-photos/dohine-grilled-shellfish-cheongsapo-cover.jpg"
+      ],
+      "photo_credit": "照片：하이픈그룹（KOGL Type 1）/ 釜山旅游档案 Visit Busan",
+      "source_url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA012527",
+      "source_note": "查阅 2027-01-02。釜山市官方釜山旅游档案核对地址、海边位置及菜品种类；照片为 2025 年拍摄的该店。"
+    },
+    {
+      "id": "jeonpo-cafe-street",
+      "name_zh": "田浦咖啡街",
+      "name_ko": "전포카페거리",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "釜山镇区 田浦洞（西面对侧）",
+      "area_id": "jeonpo",
+      "category": "cafe",
+      "cuisine": "咖啡 / 甜点",
+      "desc": "西面附近的咖啡街区，过去这里集中售卖工具和五金材料，如今许多小店改成了各有特色的咖啡馆和小商店。沿着巷子慢慢走，可以一边看涂鸦和橱窗，一边找地方休息。",
+      "transport": "乘地铁 2 号线到田浦站（전포역），或从西面站步行过去，地图搜索「전포카페거리」。",
+      "tips": [
+        "部分巷子较窄，拍照时留意来往行人和车辆。",
+        "各店开门和休息时间不同。",
+        "适合和同在田浦一带的餐厅安排在一起。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "부산광역시 부산진구 전포대로209번길 26 일대",
+      "map_query": "전포카페거리",
+      "cover": "/static/food-photos/jeonpo-cafe-street-cover.jpg",
+      "photos": [
+        "/static/food-photos/jeonpo-cafe-street-cover.jpg"
+      ],
+      "photo_credit": "照片：부산광역시（KOGL Type 1）/ 釜山旅游档案 Visit Busan",
+      "source_url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005807",
+      "source_note": "查阅 2027-01-02。釜山市官方釜山旅游档案核对街区位置、历史及咖啡店分布；照片为该街区的墙面装饰。"
+    },
+    {
+      "id": "oncheoncheon-cafe-street",
+      "name_zh": "温泉川咖啡街",
+      "name_ko": "온천천카페거리",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "东莱区 温泉川沿岸",
+      "area_id": "other",
+      "category": "cafe",
+      "cuisine": "咖啡 / 溪边散步",
+      "desc": "温泉川边由普通民居改造而成的一排小咖啡馆，每家店的装修风格不同。喝完咖啡可以沿溪散步，适合想离开热闹商圈、放慢节奏的下午。",
+      "transport": "乘地铁到东莱或温泉场一带后步行或转乘公交前往，地图搜索「온천천카페거리」。",
+      "tips": [
+        "附近有居民住宅，傍晚和夜晚请降低音量。",
+        "雨后溪边步道可能湿滑。",
+        "冬季沿溪较冷，散步时注意穿外套。"
+      ],
+      "hours": "以现场当日公示为准",
+      "address": "부산광역시 동래구 온천천 일대",
+      "map_query": "온천천카페거리",
+      "cover": "/static/food-photos/oncheoncheon-cafe-street-cover.jpg",
+      "photos": [
+        "/static/food-photos/oncheoncheon-cafe-street-cover.jpg"
+      ],
+      "photo_credit": "照片：하이픈그룹（KOGL Type 1）/ 釜山旅游档案 Visit Busan",
+      "source_url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013475",
+      "source_note": "查阅 2027-01-02。釜山市官方釜山旅游档案核对街区位置及由民居改造的咖啡店特点；照片为 2024 年拍摄的该街区。"
     }
   ],
   "areas": [

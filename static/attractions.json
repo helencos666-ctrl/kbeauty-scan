@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "title": "韩国免费景点指南",
   "disclaimer": "本页为公开资料整理的免费指南，不接入收费接口。开放时间、门票、交通和节庆日期可能调整，请以现场公示、官方网站和韩国旅游咨询热线 1330（有中文服务）为准。",
   "sources": [
@@ -8584,6 +8584,87 @@
       "photo_credit": "照片：대한민국역사박물관 현대사아카이브（大韩民国历史博物馆现代史档案）（KOGL Type 1）/ Wikimedia Commons",
       "source_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500859",
       "source_note": "查阅 2027-01-01。济州官方旅游网站 VisitJeju 核对中文酒店地址及客房、泳池和儿童设施；Commons 照片为韩国近现代史档案提供的该酒店航拍，采用 KOGL Type 1 许可。"
+    },
+    {
+      "id": "f1963-busan",
+      "name_zh": "釜山 F1963 文化园区",
+      "name_ko": "F1963",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "水营区 望美洞（温泉川东侧）",
+      "category": "landmark",
+      "desc": "由过去生产钢丝缆绳的工厂改造而成的综合文化空间。保留工业建筑外貌的园区里有展览空间、书店、餐厅和咖啡馆，户外还有竹林和花园，适合用一个下午慢慢逛。",
+      "transport": "乘地铁 3 号线到望美站（망미역）后步行前往，或打车搜索「F1963」。",
+      "tips": [
+        "园区开放时间和各商铺、展览的时间可能不同。",
+        "部分展览或活动需要另外购票或预约。",
+        "雨天可以主要在园区室内空间停留。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "부산광역시 수영구 구락로123번길 20",
+      "map_query": "F1963",
+      "cover": "/static/attraction-photos/f1963-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/f1963-busan-cover.jpg"
+      ],
+      "photo_credit": "照片：하이픈그룹（KOGL Type 1）/ 釜山旅游档案 Visit Busan",
+      "source_url": "http://www.f1963.org/en/?c=contact&s=3",
+      "source_note": "查阅 2027-01-02。F1963 官网与韩国观光公社 VisitKorea核对地址、工厂历史及园区设施；照片来自釜山旅游档案，拍摄于 2025 年。"
+    },
+    {
+      "id": "ahopsan-forest-busan",
+      "name_zh": "九山森林（机张）",
+      "name_ko": "아홉산숲",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "机张郡 铁马面山区",
+      "category": "nature",
+      "desc": "釜山东北郊的一片竹林和森林步道，高大的竹子沿着小径生长，阳光穿过竹叶时景色很有层次。环境比市区景点安静，适合喜欢散步和拍摄自然风光的游客。",
+      "transport": "位于机张郡铁马面，公共交通班次较少，建议从海云台或机张乘出租车或自驾前往，地图搜索「아홉산숲」。",
+      "tips": [
+        "出发前确认当天是否开放以及入场安排。",
+        "提前安排好返程交通，山区返回的出租车可能需要等待。",
+        "请沿步道行走，不要进入竹林内部。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "부산광역시 기장군 철마면 미동길 37-1",
+      "map_query": "아홉산숲",
+      "cover": "/static/attraction-photos/ahopsan-forest-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/ahopsan-forest-busan-cover.jpg"
+      ],
+      "photo_credit": "照片：(주)써머트리（KOGL Type 1）/ 釜山旅游档案 Visit Busan",
+      "source_url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA002953",
+      "source_note": "查阅 2027-01-02。釜山市官方釜山旅游档案核对地址；照片为该机构 2022 年发布的竹林实景。"
+    },
+    {
+      "id": "grand-josun-busan",
+      "name_zh": "釜山格兰德朝鲜酒店",
+      "name_ko": "그랜드 조선 부산",
+      "city": "busan",
+      "city_zh": "釜山",
+      "area": "海云台区 海云台海水浴场东侧",
+      "category": "landmark",
+      "desc": "位于海云台海滨路的大型酒店，对面就是海云台海水浴场东部，步行可达青沙浦方向的蓝线公园米浦站。适合计划在海云台和东部海岸停留几天的游客。",
+      "transport": "乘地铁 2 号线到海云台站（해운대역）后沿海滩方向步行，或打车搜索「그랜드 조선 부산」。",
+      "tips": [
+        "预订时分清同一片海边的釜山西汀朝鲜酒店（웨스틴 조선 부산）。",
+        "景观房型、入住和退房时间以预订确认单为准。",
+        "海云台周末和节假日人多，打车可预留等待时间。"
+      ],
+      "hours": "以现场当日公示为准",
+      "fee": "以现场公示为准",
+      "address": "부산광역시 해운대구 해운대해변로 292",
+      "map_query": "그랜드 조선 부산",
+      "cover": "/static/attraction-photos/grand-josun-busan-cover.jpg",
+      "photos": [
+        "/static/attraction-photos/grand-josun-busan-cover.jpg"
+      ],
+      "photo_credit": "照片：Vanbasten 23（CC BY-SA 3.0）/ Wikimedia Commons",
+      "source_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=33490",
+      "source_note": "查阅 2027-01-02。韩国观光公社 VisitKorea 核对酒店地址、客房及配套设施；Commons 照片为 2025 年拍摄的酒店外观。"
     }
   ]
 }
